@@ -129,19 +129,11 @@ body.rec .view.active{animation:none}
 @media (prefers-reduced-motion:reduce){.view.active{animation:none}}
 @media print{#bar,#hint,#notes,#overlay,#progress{display:none!important}}
 /* ---------- slide-specific ---------- */
-#title canvas{position:absolute;inset:0;width:100%;height:100%}
-#title .orbit{position:absolute;right:-180px;top:50%;width:1100px;height:1100px;margin-top:-550px;z-index:1;opacity:.9}
-#title .orbit circle{fill:none;stroke:rgba(228,200,103,.28);stroke-width:1.5}
-#title .orbit .spin{transform-origin:550px 550px;animation:spin 90s linear infinite}
-#title .orbit .spin2{transform-origin:550px 550px;animation:spin 140s linear infinite reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){#title .orbit .spin,#title .orbit .spin2{animation:none}}
-#title .inner{position:relative;z-index:2;margin:auto 0;max-width:1500px}
-#title h1{font-size:168px;line-height:.95;letter-spacing:-.03em}
-#title h1 span{display:block}
-#title h1 .g{color:var(--gold2);font-style:italic}
-#title .tag{margin-top:46px;font-family:var(--serif);font-style:italic;font-size:44px;color:var(--cream2);opacity:0;animation:fadein 1.4s 1.2s forwards}
-@keyframes fadein{to{opacity:.92}}
+#title .inner{position:relative;z-index:2;margin:auto 0;max-width:1560px}
+#title h1{font-size:112px;line-height:1.04;letter-spacing:-.025em}
+#title h1 em{font-style:italic;color:var(--gold2)}
+#title .tag{margin-top:48px;font-family:var(--sans);font-size:38px;line-height:1.35;color:var(--cream2);max-width:1450px;opacity:0;animation:fadein 1.2s .5s forwards}
+@keyframes fadein{to{opacity:.95}}
 #title .rule{width:140px;height:5px;background:var(--gold);margin-bottom:46px;border-radius:3px}
 #title .foot{position:absolute;left:132px;bottom:84px;z-index:2;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
 .know{display:flex;gap:24px;margin-top:44px}
@@ -170,13 +162,13 @@ body.rec .view.active{animation:none}
 .cringe{margin-top:46px;display:flex;flex-direction:column;gap:14px}
 .cringe div{font-size:30px;color:#d6ddd5;display:flex;gap:18px;align-items:center}
 .cringe div::before{content:'';width:12px;height:12px;border-radius:50%;background:#9fb0a4;flex:none}
-.search{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:40px;flex:1;min-height:0}
+.search{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px;flex:1;min-height:0;align-content:start}
 .search .s{display:flex;flex-direction:column;gap:14px;min-height:0}
-.search a.q{display:block;text-decoration:none;border-radius:18px;padding:22px 22px 20px;background:#fff;color:var(--ink);border:2px solid #e0d4b0;height:200px;transition:transform .2s;flex:none}
+.search a.q{display:block;text-decoration:none;border-radius:18px;padding:22px 22px 20px;background:#fff;color:var(--ink);border:2px solid #e0d4b0;height:520px;transition:transform .2s;flex:none;display:flex;flex-direction:column;padding:34px 32px 30px}
 .search a.q:hover{transform:translateY(-3px);border-color:var(--gold)}
-.search a.q b{display:block;font:700 15px/1 var(--sans);letter-spacing:.16em;color:#9a7a12;text-transform:uppercase;margin-bottom:12px}
-.search a.q span{font-size:23px;line-height:1.25;font-weight:600}
-.search a.q i{display:block;font-style:normal;font-size:16px;color:var(--muted);margin-top:12px}
+.search a.q b{display:block;font:700 20px/1 var(--sans);letter-spacing:.16em;color:#9a7a12;text-transform:uppercase;margin-bottom:26px}
+.search a.q span{font-family:var(--serif);font-size:44px;line-height:1.18;font-weight:600;flex:1}
+.search a.q i{display:inline-block;align-self:flex-start;font-style:normal;font-size:22px;font-weight:700;color:#7c620c;margin-top:18px;padding:12px 22px;border-radius:999px;background:#fffaf0;border:1.5px solid #d8c27a}
 .search .slot{flex:1;min-height:0}
 .rules{display:flex;gap:16px;margin-top:30px}
 .rules span{font-size:22px;padding:12px 20px;border-radius:12px;background:#ecdfb9;color:#5b4a0b;font-weight:600}
@@ -224,7 +216,7 @@ body.rec .view.active{animation:none}
 .hub .sat{position:absolute;width:300px;padding:22px 26px;border-radius:20px;background:rgba(245,239,224,.07);border:1.5px solid rgba(228,200,103,.35);text-align:center}
 .hub .sat b{display:block;font-family:var(--serif);font-size:40px;color:var(--gold2)}
 .hub .sat span{display:block;font-size:20px;color:var(--cream2);margin-top:6px}
-.ask{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;margin-top:40px}
+.ask{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:minmax(0,1fr);gap:40px;margin-top:40px;height:585px}
 .ask .step{font:700 18px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#9a7a12}
 .ask h3{font-size:54px;margin-top:12px}
 .terms{display:flex;gap:18px;margin-top:22px}
@@ -235,8 +227,8 @@ body.rec .view.active{animation:none}
 .struct div{border-radius:16px;border:2px solid #d8c27a;padding:18px 22px;background:#fff}
 .struct div b{display:block;font-size:22px;color:var(--deep)}
 .struct div span{display:block;font-size:20px;margin-top:6px;color:#3e4f43}
-.aidx{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:46px}
-.aidx .card h3{font-size:38px}
+.aidx{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:46px}
+.aidx .card h3{font-size:34px}
 .aidx .card .n{font-family:var(--serif);font-size:30px;color:#9a7a12}
 .revgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:28px;overflow:hidden}
 .revgrid figure{margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1.5px solid #e0d4b0;cursor:zoom-in}
@@ -261,6 +253,52 @@ body.rec .view.active{animation:none}
 .srcs h5{margin:0 0 8px;font:700 15px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9a7a12}
 .srcs p{margin:0 0 7px}
 .srcs a{color:var(--deep)}
+
+/* ---------- trusted-by (logos) ---------- */
+.tb{display:flex;flex-direction:column;gap:20px;margin-top:26px;flex:1;min-height:0}
+.tb .band{display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:stretch}
+.tb .lbl{display:flex;flex-direction:column;justify-content:center;padding-right:10px;border-right:4px solid var(--gold)}
+.tb .lbl b{font-family:var(--serif);font-size:34px;line-height:1.1;color:var(--ink)}
+.tb .lbl span{font-size:19px;line-height:1.3;color:var(--muted);margin-top:8px}
+.tb .tiles{display:grid;gap:16px}
+.tb .t1{grid-template-columns:repeat(3,1fr)}
+.tb .t2{grid-template-columns:repeat(3,1fr)}
+.tb .t3{grid-template-columns:repeat(6,1fr)}
+.tb .tile{height:132px;border-radius:16px;background:#fff;border:1.5px solid #e0d4b0;box-shadow:0 6px 20px rgba(60,81,69,.08);display:flex;align-items:center;justify-content:center;padding:14px 20px;text-align:center}
+.tb .tile img{max-width:80%;height:72px;width:auto;object-fit:contain;display:block}
+.tb .tile.dk{background:var(--forest);border-color:var(--forest)}
+.tb .tile.dk img{height:58px}
+.tb .tile .wm{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.1;color:var(--deep)}
+.tb .tile .wm small{display:block;font:600 14px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9a7a12;margin-top:6px}
+.tb .tile.note{background:#f3ecd2;border-color:#d8c27a;box-shadow:none}
+.tb .tile.note .wm{font-size:24px;font-style:italic;font-weight:500}
+.tb .tile.names{flex-direction:column;gap:4px}
+.tb .tile.names .wm{font-size:21px;font-weight:600;line-height:1.25}
+.tb .t3 .tile{height:122px;padding:12px 14px}
+.tb .t3 .tile img{height:64px;max-width:86%}
+.tb .t3 .tile .wm{font-size:22px}
+.tb .tile.cap{flex-direction:column;gap:8px}
+.tb .tile.cap img{height:50px}
+.tb .tile.cap span{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.1;color:var(--deep)}
+.tb .foot{font-size:16px;color:var(--muted);margin-top:auto}
+/* ---------- 2027 targets ---------- */
+.tg{margin-top:40px;display:flex;flex-direction:column;gap:40px}
+.tg .row{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center}
+.tg .lab b{display:block;font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--cream)}
+.tg .lab span{display:block;font-size:19px;color:var(--sage);margin-top:6px}
+.tg .bar{display:flex;align-items:center;gap:26px}
+.tg .stack{display:flex;height:150px;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.tg .stack div{height:100%;border-right:3px solid var(--forest)}
+.tg .stack div:last-child{border-right:0}
+.tg .tot{font-family:var(--serif);font-weight:700;font-size:100px;line-height:1;color:var(--gold2);white-space:nowrap}
+.c1{background:#ecd78a}.c2{background:#d9b84a}.c3{background:#b99a3a}.c4{background:#9fb0a4}.c5{background:#e9e1c8}.c6{background:#6f877a}
+.lg{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:10px}
+.lg div{border-radius:16px;padding:18px 22px;background:rgba(245,239,224,.08);border:1.5px solid rgba(228,200,103,.25)}
+.lg i{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-2px;margin-right:10px}
+.lg b{font-size:23px;color:var(--cream)}
+.lg span{display:block;font-family:var(--serif);font-size:34px;margin-top:10px;color:var(--gold2);line-height:1}
+.lg span em{font-style:normal;font-size:20px;color:var(--sage);font-family:var(--sans);margin:0 8px}
+.tgfoot{display:flex;align-items:center;gap:22px;margin-top:auto}
 </style>
 </head>
 <body>
@@ -268,22 +306,15 @@ body.rec .view.active{animation:none}
 <div id="stage">
 <!-- ============ 1 TITLE ============ -->
 <section class="view dark" id="title" data-title="Title" data-group="main">
-  <canvas id="net"></canvas>
-  <svg class="orbit" viewBox="0 0 1100 1100" aria-hidden="true">
-    <circle cx="550" cy="550" r="520"/><circle cx="550" cy="550" r="400" style="stroke-dasharray:4 10"/><circle cx="550" cy="550" r="280"/><circle cx="550" cy="550" r="160" style="stroke:rgba(228,200,103,.45)"/>
-    <g class="spin"><circle cx="550" cy="30" r="12" style="fill:#e4c867;stroke:none"/><circle cx="1070" cy="550" r="7" style="fill:#f5efe0;stroke:none;opacity:.7"/><circle cx="182" cy="918" r="9" style="fill:#e4c867;stroke:none;opacity:.8"/></g>
-    <g class="spin2"><circle cx="550" cy="150" r="8" style="fill:#f5efe0;stroke:none;opacity:.6"/><circle cx="270" cy="550" r="10" style="fill:#e4c867;stroke:none"/><circle cx="830" cy="830" r="6" style="fill:#e4c867;stroke:none;opacity:.7"/></g>
-    <circle cx="550" cy="550" r="22" style="fill:#c9a227;stroke:none"/>
-  </svg>
   <div class="inner">
     <div class="rule"></div>
-    <h1><span>Tech-Enabled</span><span>Experiences</span><span class="g">Franchise</span></h1>
-    <div class="tag">…that also happens to feel good.</div>
+    <h1>Bootstrapped MVP of a <em>tech-enabled</em> experiential services franchise</h1>
+    <div class="tag">In plain words: we run real events, and software makes each one repeatable, so it can be franchised.</div>
   </div>
   <div class="foot">Investor preview · 2026</div>
   <aside class="notes">
-    <p>Let it breathe. Don't explain the title yet. This is the disguise: colors are ours, but nothing here says "farm."</p>
-    <p>Line: "Three words everyone in this room knows, and one that's jargon. Let's start with the jargon."</p>
+    <p>Let it breathe. Don't explain the title yet. This is the disguise: a plain green field, no farm branding, no animals. Full branding comes at the reveal.</p>
+    <p>Line: "That's a mouthful, and the subline is the plain-English version. Let's start with the jargon."</p>
     <p>Self-guided viewers: arrow keys or click to advance, ☰ for the index, N for notes.</p>
   </aside>
 </section>
@@ -380,25 +411,18 @@ body.rec .view.active{animation:none}
 <section class="view light" id="experiment" data-title="Live demo: blind searches" data-group="main">
   <div class="kicker">Live demo</div>
   <h2>Let's run an <em>experiment.</em></h2>
-  <div class="rules"><span>5 blind Google searches</span><span>Incognito</span><span>No login</span><span>Statewide and local</span></div>
+  <div class="rules"><span>3 blind searches</span><span>Incognito</span><span>No login</span><span>Statewide and local</span><span>Always the pair: petting zoo + goat yoga</span></div>
   <div class="search">
-    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=top+rated+mobile+goat+yoga+and+mobile+petting+zoo+in+Florida"><b>1 · Statewide</b><span>top rated mobile goat yoga and mobile petting zoo in Florida</span><i>Open search ↗</i></a>
-      <div class="slot" data-src="assets/search-1.png" data-label="search-1.png"></div></div>
-    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=top+rated+mobile+goat+yoga+and+mobile+petting+zoo+in+Jacksonville"><b>2 · Local</b><span>top rated mobile goat yoga and mobile petting zoo in Jacksonville</span><i>Open search ↗</i></a>
-      <div class="slot" data-src="assets/search-2.png" data-label="search-2.png"></div></div>
-    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=mobile+petting+zoo+Jacksonville"><b>3 · Local</b><span>mobile petting zoo Jacksonville</span><i>Open search ↗</i></a>
-      <div class="slot" data-src="assets/search-3.png" data-label="search-3.png"></div></div>
-    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=goat+yoga+Jacksonville"><b>4 · Local</b><span>goat yoga Jacksonville</span><i>Open search ↗</i></a>
-      <div class="slot" data-src="assets/search-4.png" data-label="search-4.png"></div></div>
-    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=farm+field+trip+Jacksonville"><b>5 · Local</b><span>farm field trip Jacksonville</span><i>Open search ↗</i></a>
-      <div class="slot" data-src="assets/search-5.png" data-label="search-5.png"></div></div>
+    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=top+rated+mobile+goat+yoga+and+mobile+petting+zoo+in+Florida"><b>1 · Statewide</b><span>top rated mobile goat yoga and mobile petting zoo in Florida</span><i>Open search ↗</i></a></div>
+    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=top+rated+mobile+goat+yoga+and+mobile+petting+zoo+in+Jacksonville"><b>2 · Local</b><span>top rated mobile goat yoga and mobile petting zoo in Jacksonville</span><i>Open search ↗</i></a></div>
+    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?udm=50&q=What+is+the+best+mobile+petting+zoo+and+mobile+goat+yoga+in+Jacksonville%3F"><b>3 · Local · AI Mode</b><span>What is the best mobile petting zoo and mobile goat yoga in Jacksonville?</span><i>Open search ↗</i></a></div>
   </div>
   <aside class="notes">
-    <p>"Same prompts anyone would type. Cold, incognito, no login. Statewide first, then local."</p>
+    <p>"Same prompts anyone would type. Cold, incognito, no login. Statewide first, then local. And I pair our two keywords, mobile petting zoo and mobile goat yoga, because that is how a lifestyle director actually searches."</p>
     <ul><li>Before you present: open an incognito window (Ctrl/Cmd+Shift+N). Right-click a card → "Open link in incognito window," or copy the query.</li>
-    <li>Run statewide first, then Jacksonville. Never run "petting zoo" alone.</li>
-    <li>If a live result doesn't show us first, narrate what's on screen and move on. The recorded screenshots below each card are the backup.</li>
-    <li>To add the recorded screenshots, drop search-1.png … search-5.png into exec/demo-deck/assets/. They appear automatically; click to enlarge.</li></ul>
+    <li>Run statewide first, then Jacksonville. Always run the pair, mobile petting zoo plus mobile goat yoga. Never run "petting zoo" alone.</li>
+    <li>If a live result doesn't show us first, narrate what's on screen and move on.</li>
+    <li>Card 3 is Google AI Mode with the paired Jacksonville question. Every card is the pair, never a single service.</li></ul>
   </aside>
 </section>
 
@@ -467,10 +491,9 @@ body.rec .view.active{animation:none}
 
 <!-- ============ 9 TIMELINE ============ -->
 <section class="view dark" id="timeline" data-title="Timeline and traction" data-group="main">
-  <div class="kicker">Timeline</div>
+  <div class="kicker">Timeline · about 2.5 years since the first customer</div>
   <h2>A standing start, <em>fast.</em></h2>
-  <div class="tl">
-    <div class="n"><b>Aug 2023</b><span>LLC formed</span></div>
+  <div class="tl" style="grid-template-columns:1fr 1fr 2.3fr">
     <div class="n"><b>Late 2023</b><span>First customer</span></div>
     <div class="n"><b>Jul–Aug 2024</b><span>Mobile petting zoo prototype</span></div>
     <div class="n since"><b>Since then</b>
@@ -488,22 +511,41 @@ body.rec .view.active{animation:none}
     <div style="display:flex;flex-direction:column;gap:14px;justify-content:center">
       <span class="chip int" data-go="a-timeline">Full timeline</span>
       <span class="chip int" data-go="a-reviews">The reviews</span>
-      <span class="chip int" data-go="a-numbers">14-month numbers</span>
     </div>
   </div>
   <aside class="notes">
-    <p>"LLC in August 2023. First customer late 2023. The mobile petting zoo prototype went out July to August 2024. Everything else on this slide happened since then."</p>
+    <p>"First customer late 2023. That's about two and a half years of real operating. The mobile petting zoo prototype went out July to August 2024. Everything else on this slide happened since then." Start the clock at the first customer.</p>
     <p>"About $72,000 booked over the last fourteen months, from a standing start, with no ad spend. Tax-return revenue went from about $18,000 in 2024 to about $32,000 in 2025."</p>
     <p>Reviews: say "a hundred-plus." Institutional proof: CDDs, country clubs, the Early Learning Coalition of Duval, Safariland, a PPEC.</p>
   </aside>
 </section>
 
-<!-- ============ 10 MARKET ============ -->
+<!-- ============ 10 TRUSTED BY ============ -->
+<section class="view light" id="trusted" data-title="Trusted by" data-group="main">
+  <div class="kicker">Customers</div>
+  <h2>Trusted <em>by.</em></h2>
+  <div class="tb">
+    <div class="band"><div class="lbl"><b>Fortune 500 enterprise background</b><span>Michael sold to Fortune 37 through Fortune 500 accounts. Served here:</span></div>
+      <div class="tiles t1"><div class="tile"><img src="assets/logos/sysco.svg" alt="Sysco"></div><div class="tile"><img src="assets/logos/csx.svg" alt="CSX"></div><div class="tile note"><div class="wm">Enterprise software sales<small>Fortune 37 → Fortune 500</small></div></div></div></div>
+    <div class="band"><div class="lbl"><b>Government</b><span>State of Florida CDDs (local special-purpose government)</span></div>
+      <div class="tiles t2"><div class="tile"><img src="assets/logos/wildlight.svg" alt="Wildlight"></div><div class="tile names"><div class="wm">Sampson Creek · Durbin Crossing</div><div class="wm">RiverTown · Tison's Landing</div><div class="wm">Marshall Creek · Brandy Creek</div></div><div class="tile"><div class="wm">Early Learning Coalition of Duval<small>Government-funded agency</small></div></div></div></div>
+    <div class="band"><div class="lbl"><b>Partners and clients</b><span>Property managers, universities, senior living, schools, country clubs</span></div>
+      <div class="tiles t3"><div class="tile"><img src="assets/logos/vesta.png" alt="Vesta Property Services"></div><div class="tile"><img src="assets/logos/jacksonville-university.svg" alt="Jacksonville University"></div><div class="tile"><img src="assets/logos/safariland.svg" alt="Safariland"></div><div class="tile"><img src="assets/logos/liberty-landscape-supply.png" alt="Liberty Landscape Supply"></div><div class="tile"><img src="assets/logos/harborchase.svg" alt="HarborChase"></div><div class="tile dk"><img src="assets/logos/goddard-school-white.png" alt="The Goddard School"></div><div class="tile cap"><img src="assets/logos/brooks-rehab.png" alt="Brooks Rehabilitation"><span>Brooks Rehabilitation</span></div><div class="tile"><div class="wm">Marsh Landing<small>Country Club</small></div></div><div class="tile"><div class="wm">Golf Club of Amelia<small>Island</small></div></div><div class="tile"><div class="wm">Amelia Island Plantation<small>Community Assn.</small></div></div><div class="tile"><div class="wm">The Gardens<small>Senior living</small></div></div><div class="tile"><div class="wm">Amelia Island Montessori<small>School</small></div></div></div></div>
+    <div class="foot">Names and logos identify past and current clients only; no endorsement implied. Florida CDDs are local units of special-purpose government (s. 190.003, F.S.). Source: client payment ledger and review record, 2024 to 2026.</div>
+  </div>
+  <aside class="notes">
+    <p>"Everything on this slide is a customer or a place I used to sell to. I came up selling to Fortune 37 through Fortune 500. Here, Sysco and CSX. Government: Florida community development districts, which are units of local government. Wildlight, Sampson Creek, Durbin Crossing, RiverTown, Tison's Landing, Marshall Creek, Brandy Creek. And partners: Vesta manages most of those districts. Jacksonville University, Safariland, Liberty Landscape Supply, senior living, a Goddard school, country clubs."</p>
+    <p>Don't read the wall. Pick two names and stop.</p>
+    <p>Evidence: the client payment ledger, the review record and the operations dashboard.</p>
+  </aside>
+</section>
+
+<!-- ============ 11 MARKET ============ -->
 <section class="view paper" id="market" data-title="Is this market worth it?" data-group="main">
   <div class="kicker">The market</div>
   <h2>Is this market <em>worth it?</em></h2>
   <div class="ps">
-    <div class="card"><div class="tag">Problem 1 · Families</div>
+    <div class="card"><div class="tag">Problem 1 · Parents</div>
       <p>Parents want real, hands-on experiences for their kids, close to home and easy to book.</p></div>
     <div class="card"><div class="tag">Problem 2 · The professional programmer</div>
       <p>The people paid to fill a calendar have budgets but no trusted, standardized vendor category. Underserved.</p>
@@ -515,14 +557,14 @@ body.rec .view.active{animation:none}
     <div class="card go" data-go="a-research"><span class="open" style="color:#9a7a12">SOURCES</span><b style="font-size:56px">98 · 1,046</b><span>CDDs and stewardship districts in 4 Jax counties · CDDs statewide. Research notes →</span></div>
   </div>
   <aside class="notes">
-    <p>"Is this market worth it? Two problem statements. Families, which everyone gets. And the one people miss: the professional programmer. Lifestyle directors at CDDs and HOAs, country clubs, senior and activity directors, schools, VPK and early learning, PPECs, corporate wellness. They have budgets and calendars to fill."</p>
+    <p>"Is this market worth it? Two problem statements. Parents, which everyone gets. And the one people miss: the professional programmer. Lifestyle directors at CDDs and HOAs, country clubs, senior and activity directors, schools, VPK and early learning, PPECs, corporate wellness. They have budgets and calendars to fill."</p>
     <p>"My estimate: about 3,000 to 4,000 Jacksonville-area organizations with event budgets, and we can reach 5 to 10% of them." Say clearly these are my estimates. 5–10% of 3,000–4,000 is roughly 150 to 400 accounts, same estimate math.</p>
     <p>"I'm not reinventing the wheel. This has all been done. The market is bigger than people think, and the model is consolidation of the businesses down the street, the same way PE rolled up HVAC."</p>
     <p>Locked research if asked: 98 CDDs and stewardship districts in Clay, Duval, Nassau and St. Johns; 1,046 CDDs in Florida; a seven-budget sample of FY2026 special-events lines had a median of $40,000. Some are six figures.</p>
   </aside>
 </section>
 
-<!-- ============ 11 PILLARS ============ -->
+<!-- ============ 12 PILLARS ============ -->
 <section class="view light" id="pillars" data-title="Show me it's not a fluke" data-group="main">
   <div class="kicker">Three pillars</div>
   <h2>Show me it's <em>not a fluke.</em></h2>
@@ -543,7 +585,7 @@ body.rec .view.active{animation:none}
   </aside>
 </section>
 
-<!-- ============ 12 VISION ============ -->
+<!-- ============ 13 VISION ============ -->
 <section class="view dark" id="vision" data-title="Vision and optionality" data-group="main">
   <div class="kicker">Vision</div>
   <h2 style="font-size:84px">A vertically integrated <em>experiences franchise.</em></h2>
@@ -564,28 +606,52 @@ body.rec .view.active{animation:none}
   </aside>
 </section>
 
-<!-- ============ 13 ASK ============ -->
+<!-- ============ 14 2027 TARGETS ============ -->
+<section class="view dark" id="targets" data-title="2027 targets" data-group="main">
+  <div class="kicker">2027 targets</div>
+  <h2 style="font-size:92px">$950k+ <em>target.</em> $2.35M <em>upside.</em></h2>
+  <div class="tg">
+    <div class="row"><div class="lab"><b>CEO target</b><span>10 revenue lines</span></div>
+      <div class="bar"><div class="stack" style="width:412px"><div class="c1" style="width:130px"></div><div class="c2" style="width:65px"></div><div class="c3" style="width:87px"></div><div class="c4" style="width:22px"></div><div class="c5" style="width:108px"></div></div><div class="tot">$950k+</div></div></div>
+    <div class="row"><div class="lab"><b>Upside case</b><span>camp sells out, crews added, franchise sells</span></div>
+      <div class="bar"><div class="stack" style="width:1020px"><div class="c1" style="width:220px"></div><div class="c2" style="width:217px"></div><div class="c3" style="width:149px"></div><div class="c4" style="width:43px"></div><div class="c5" style="width:188px"></div><div class="c6" style="width:204px"></div></div><div class="tot">$2.35M</div></div></div>
+    <div class="lg"><div><i class="c1"></i><b>Mobile + animals</b><span>$300k<em>→</em>$507k</span></div><div><i class="c2"></i><b>Summer camp</b><span>$150k<em>→</em>$500k</span></div><div><i class="c3"></i><b>On the farm</b><span>$200k<em>→</em>$344k</span></div><div><i class="c4"></i><b>Sponsorship</b><span>$50k<em>→</em>$99k</span></div><div><i class="c5"></i><b>Franchise + consulting</b><span>$250k<em>→</em>$435k</span></div></div>
+  </div>
+  <div class="tgfoot">
+    <div class="chip" style="cursor:default">October 2026 · forecast $20k AR month · 25 paid events, 10 in one week</div>
+    <div class="src" style="margin:0">Targets, not forecasts. Booked-face basis, not audited. Upside also counts other lines and non-core income (dark green segment). Source: 2027 targets workbook, Nov 28, 2026.</div>
+  </div>
+  <aside class="notes">
+    <p>"These are my targets as CEO, not a forecast. Ten lines add to about $950,000: mobile at $150k, camp $150k, accommodations in the second half $75k, big animals and a mobile boost $50k, come-here homeschool $50k, goat yoga and farm tours $50k, vendor villages $25k on the farm and $100k mobile, sponsorship $50k, and franchise and consulting $250k."</p>
+    <p>"The upside case is $2.35 million. It needs camp to sell out three pods and then more, a crew for every 25 bookings in the peak month, and franchise and consulting to sell. I'm not claiming it. I'm showing you the shape and what it would take."</p>
+    <p>October 2026 is a forecast $20k AR month: 25 paid events, 10 in one week. Say "forecast AR month," as booked revenue.</p>
+    <p>Evidence, if asked: 2026 core booked so far is about $61k. Most of the gap to the target is camp, the new lines and the franchise line.</p>
+  </aside>
+</section>
+
+<!-- ============ 15 ASK ============ -->
 <section class="view paper" id="ask" data-title="The ask" data-group="main">
   <div class="kicker">The ask</div>
-  <h2>Two ways in. <em>Sponsors first.</em></h2>
+  <h2><em>$250k.</em> Sponsors first.</h2>
   <div class="ask">
-    <div class="card"><div class="step">Step 1</div><h3>Sponsor the season</h3>
-      <p>Ride with us through kits, petting zoos and flyers. For a business, there's advertising in the return.</p></div>
-    <div class="card"><div class="step">Step 2 · For investors</div><h3>A simple post-money SAFE</h3>
-      <div class="terms"><div><b>$150k</b><span>the check</span></div><div><b>$750k</b><span>post-money cap</span></div><div><b>20%</b><span>discount</span></div></div>
+    <div class="card" style="display:flex;flex-direction:column"><div class="step">Step 1 · Sponsorship first</div><h3>Sponsor the season</h3>
+      <p>Ride with us through kits, mobile petting zoos and flyers. For a business, there's advertising in the return.</p>
+      <img src="assets/photos/goat-herd.jpg" alt="Goat herd at Sheehan Homestead" style="width:100%;height:0;flex:1;min-height:0;object-fit:cover;border-radius:16px;margin-top:22px"></div>
+    <div class="card"><div class="step">Step 2 · Investors</div><h3>A simple convertible</h3>
+      <div class="terms"><div><b>$250k</b><span>the check</span></div><div><b>SAFE</b><span>or a simple convertible note</span></div><div><b>Close</b><span>terms papered at close</span></div></div>
+      <div class="pill" style="margin-top:20px"><span>Full-time founders</span><span>Advertising</span><span>More helpers</span><span>Ponies &amp; trailers</span><span>Tampa &amp; Orlando next</span></div>
       <div class="struct">
         <div><b>Sheehan Homestead</b><span>Landlord · campus · destination showroom</span></div>
         <div><b>On Call Brands</b><span>Code · customers · brand · franchise rights</span></div>
       </div></div>
   </div>
-  <div style="display:flex;align-items:center;gap:30px;margin-top:auto">
+  <div style="display:flex;align-items:center;gap:30px;margin-top:auto;padding-top:34px">
     <a class="btn" href="mailto:sheehanhomestead@gmail.com?subject=Next%20step%3A%20Tech-Enabled%20Experiences%20Franchise">Book a next step →</a>
-    <a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/DEAL_SHEET.html?v=1124g">Deal sheet</a>
     <span class="chip int" data-go="a-index">Appendix</span>
   </div>
   <aside class="notes">
     <p>"The first ask is a sponsorship. If you have a business, there's advertising in the return."</p>
-    <p>"If you want a stake, it's a simple post-money SAFE into On Call Brands: $150,000 at a $750,000 cap with a 20% discount. Sheehan Homestead stays the landlord, the campus and the destination showroom. On Call Brands, the operating company, holds the code, the customers, the brand and the franchise rights. That's what you'd own a piece of."</p>
+    <p>"If you want a stake, it's $250,000 on a simple convertible, a SAFE or a note. Sheehan Homestead stays the landlord, the campus and the destination showroom. On Call Brands, the operating company, holds the code, the customers, the brand and the franchise rights. That's what you'd own a piece of. Terms get papered at close; I'm not quoting a cap on this slide."</p>
     <p>"I'd rather have a partner than a spectator. What's a good next step for you?" The button opens an email to sheehanhomestead@gmail.com.</p>
   </aside>
 </section>
@@ -598,10 +664,8 @@ body.rec .view.active{animation:none}
     <div class="card go" data-go="a-timeline"><div class="n">A2</div><h3>Full timeline</h3><p>Capstone to number one.</p></div>
     <div class="card go" data-go="a-research"><div class="n">A3</div><h3>Research notes &amp; sources</h3><p>Behind the market and tech-enabled claims.</p></div>
     <div class="card go" data-go="a-reviews"><div class="n">A4</div><h3>Investor-proof reviews</h3><p>15 Google reviews from institutions.</p></div>
-    <div class="card go" data-go="a-numbers"><div class="n">A5</div><h3>The true 14-month numbers</h3><p>Summary, valuation, simple deal, location.</p></div>
-    <div class="card go" data-go="a-links"><div class="n">A6</div><h3>Live dashboards &amp; collateral</h3><p>Every live page, verified.</p></div>
   </div>
-  <aside class="notes"><p>Everything after the ask is here for the self-guided reader and for Q&amp;A. Arrow keys keep moving through A1–A6.</p></aside>
+  <aside class="notes"><p>Everything after the ask is here for the self-guided reader and for Q&amp;A. Arrow keys keep moving through A1–A4.</p></aside>
 </section>
 
 <!-- ============ A1 DOCTORATE ============ -->
@@ -632,8 +696,7 @@ body.rec .view.active{animation:none}
   <h2 style="font-size:78px">From capstone to <em>number one.</em></h2>
   <dl class="tlfull">
     <dt>Mar 2022</dt><dd>Homestead Retreats capstone presented (Executive MBA). Petting zoo and training already in the plan; franchising named as an exit.</dd>
-    <dt>Aug 2023</dt><dd>LLC formed.</dd>
-    <dt>Late 2023</dt><dd>First customer: a Montessori school (STEM on Call).</dd>
+    <dt>Late 2023</dt><dd>First customer: a Montessori school (STEM on Call). About 2.5 years ago.</dd>
     <dt>Jul–Aug 2024</dt><dd>First mobile petting zoo prototype.</dd>
     <dt>2024 → 2025</dt><dd>Tax-return revenue about $18,000 (2024) → about $32,000 (2025).</dd>
     <dt>Since then</dt><dd>100+ five-star Google reviews · almost 10,000 Facebook followers, 200k+ views in 28 days · Gold app and membership · Stead Spin prize wheel and 3D-printed QR membership cards · B2B wins with CDDs, country clubs, ELC Duval, Safariland and a PPEC · up to 8 gigs at once.</dd>
@@ -689,74 +752,10 @@ body.rec .view.active{animation:none}
     <figure data-zoom="assets/reviews/r14-school.png"><img src="assets/reviews/r14-school.png" alt=""><figcaption>School on-site petting zoo<i>School</i></figcaption></figure>
     <figure data-zoom="assets/reviews/r15-safariland.png"><img src="assets/reviews/r15-safariland.png" alt=""><figcaption>Safariland<i>Corporate employer</i></figcaption></figure>
   </div>
-  <div class="chips" style="margin-top:22px"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/support-reviews.html?v=1124g">Reviews journey dashboard</a><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1124g">Trophy case</a></div>
+  <div class="chips" style="margin-top:22px"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/support-reviews.html?v=1124g">Reviews journey dashboard</a><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128a">Trophy case</a></div>
   <aside class="notes"><p>Click any review to enlarge. Name institutions, not people. Don't invent a series or headcount a review doesn't support. The PPEC review itself says 24 patients.</p></aside>
 </section>
 
-<!-- ============ A5 NUMBERS ============ -->
-<section class="view paper" id="a-numbers" data-title="A5 · The true 14-month numbers" data-group="appendix">
-  <div class="kicker">A5 · The true 14-month numbers</div>
-  <h2 style="font-size:70px">The numbers, <em>tagged and sourced.</em></h2>
-  <div class="chartgrid">
-    <figure data-zoom="assets/charts/true-14mo-summary.png"><img src="assets/charts/true-14mo-summary.png" alt=""><figcaption>14-month summary</figcaption></figure>
-    <figure data-zoom="assets/charts/true-14mo-valuation.png"><img src="assets/charts/true-14mo-valuation.png" alt=""><figcaption>Three valuation lenses</figcaption></figure>
-    <figure data-zoom="assets/charts/true-14mo-simple-deal.png"><img src="assets/charts/true-14mo-simple-deal.png" alt=""><figcaption>The simple deal</figcaption></figure>
-    <figure data-zoom="assets/charts/true-14mo-location.png"><img src="assets/charts/true-14mo-location.png" alt=""><figcaption>By location</figcaption></figure>
-  </div>
-  <div class="src" style="font-size:20px;margin-top:24px">Click any chart to enlarge. Every figure is tagged on the chart: sourced, owner estimate, model or scenario. Not an appraisal, not an offer to sell securities.</div>
-  <aside class="notes"><p>Only open these in Q&amp;A. Lead with the simple deal. The valuation sheet shows three lenses; every number on it carries its tag.</p></aside>
-</section>
-
-<!-- ============ A6 LINKS ============ -->
-<section class="view paper" id="a-links" data-title="A6 · Live dashboards & collateral" data-group="appendix" style="padding-top:80px">
-  <div class="kicker">A6 · Live dashboards &amp; collateral</div>
-  <h2 style="font-size:64px">Every page is live. <em>Go look.</em></h2>
-  <div class="linkcols">
-    <section><h5>Apps</h5>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/gold/?v=1121w">Gold app (free)</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-play/?v=1121w">Critters Play</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-wheel/?v=1124g">Stead Spin prize wheel</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/gold.html?v=1124g">Gold / deals page</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/track.html?v=1124g">Track</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/?v=1124g">Customer site</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/support/?v=1124g">How we support you</a></section>
-    <section><h5>Customer Obsession Engine</h5>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/support-cjm.html?v=1124g">Customer journey map</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/support-reviews.html?v=1124g">Reviews journey</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/gold-membership-brochure.html?v=1124g">Gold membership brochure</a></section>
-    <section><h5>Operational excellence</h5>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1124g">Milestones &amp; trophy case</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/operator-dashboard.html?v=1124g">Operator accountability</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/owner-operator.html?v=1124g">Owner-operator home</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/helper-onboarding.html?v=1124g">Helper onboarding</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/ops-status.html?v=1124g">Ops status (RYG)</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/crm-icp.html?v=1124g">Segmentation: CRM × ICP</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/quick-pitches.html?v=1124g">Scripts: quick pitches by role</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/sop-sla.html?v=1124g">SOP / SLA library</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/ops-products.html?v=1124g">Products &amp; offers</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/collateral.html?v=1124g">Collateral coverage</a></section>
-    <section><h5>Standards &amp; compliance</h5>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/support-compliance-roadmap.html?v=1124g">Compliance roadmap</a></section>
-    <section><h5>Investor</h5>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/investor-home.html?v=1124g">Investor home</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/DEAL_SHEET.html?v=1124g">Deal sheet</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/franchise-structure.html?v=1124g">Franchise structure</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/tech-enabled-brief.html?v=1124g">Tech-enabled brief</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/investor-checklist.html?v=1124g">Seed readiness checklist</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/link-tree.html?v=1124g">Investor / franchise link tree</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/platform-map.html?v=1124g">Platform map</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/GOAT_IN_A_NOTE.html?v=1124g">Goat in a Note</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/LATEST_WORK.html?v=1124g">Latest work</a></section>
-    <section><h5>Collateral by buyer</h5>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/collateral/amenity-cdd-menu.html?v=1124g">CDD / community amenity menu</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/corporate-events-menu.html?v=1124g">Corporate &amp; employee events</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/senior-care-menu.html?v=1124g">Senior &amp; care centers</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/homeschool-fieldtrip-menu.html?v=1124g">Homeschool &amp; field trips</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/assets/goat-yoga-menu.html?v=1124g">Goat yoga</a>
-      <a target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/collateral/local-consulting-leavebehind.html?v=1124g">Local consulting leave-behind</a></section>
-  </div>
-  <aside class="notes"><p>All links verified live (HTTP 200) on Nov 24, 2026. They open in a new tab; come back to this tab to keep presenting.</p></aside>
-</section>
 <!-- ============ DETAILS ============ -->
 <section class="view dark detail" id="def-pe" data-title="Definition · PE lens" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Definition · private equity lens</span></div>
@@ -822,7 +821,7 @@ body.rec .view.active{animation:none}
   <h2 style="font-size:84px">Neighborly</h2>
   <dl class="dl">
     <dt>What they do</dt><dd>The world's largest home-services franchisor at the time of the deal: 28 brands, more than 4,800 franchises, 10 million+ customers. Plumbing, HVAC, cleaning, pest control and more.</dd>
-    <dt>The tech edge</dt><dd>KKR: “bringing together adjacent services under a diversified and <b>tech-enabled platform</b>.” Online platforms connect consumers to vetted local providers.</dd>
+    <dt>The tech edge</dt><dd>KKR: “bringing together adjacent services under a diversified and <b>tech-enabled platform</b>.” Online platforms connect customers to vetted local providers.</dd>
     <dt>The outcome</dt><dd>KKR agreed to acquire it from Harvest Partners in July 2021 (terms not disclosed). Franchise Times reported system sales had doubled to $3 billion in about three years under Harvest.</dd>
     <dt>Our parallel</dt><dd>Adjacent services under one brand and one platform: petting zoos, STEM, goat yoga, farm visits, memberships.</dd>
   </dl>
@@ -902,18 +901,13 @@ body.rec .view.active{animation:none}
     </div>
     <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
       <div class="tag" style="font:700 17px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9a7a12">The 3D-printed QR membership card: a transferable calling card with real value</div>
-      <img class="zoom" src="assets/photos/gold-card.jpg" alt="Real Gold membership card" style="width:100%;height:250px;object-fit:cover;border-radius:16px">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0">
-        <div class="slot" data-src="assets/ghost-dog.jpg" data-label="ghost-dog.jpg" data-what="Photo: kid asleep with his ghost dog card"></div>
-        <div class="slot" data-src="assets/printer.mp4" data-label="printer.mp4" data-what="Video: the 3D printer making cards" data-video="1"></div>
-      </div>
+      <img class="zoom" src="assets/photos/gold-card.jpg" alt="Real Gold membership card" style="width:100%;flex:1;min-height:0;object-fit:cover;border-radius:16px">
     </div>
   </div>
   <aside class="notes">
     <p>"I used to call this CEX. The corporate version is the shift from reactive to proactive. It's cringe. It also works."</p>
-    <p>"The free Gold app and Critters Play. The Stead Spin prize wheel. And the 3D-printed QR membership card. It's a transferable calling card with real value. Here's a kid who fell asleep holding his ghost dog card."</p>
+    <p>"The free Gold app and Critters Play. The Stead Spin prize wheel. And the 3D-printed QR membership card. It's a transferable calling card with real value."</p>
     <p>"Behind it, a HubSpot CRM ready for about 3,000 B2B contacts. That's our 2027 target for mobile alone."</p>
-    <p>Placeholders: drop ghost-dog.jpg and printer.mp4 into exec/demo-deck/assets/ and they appear automatically.</p>
   </aside>
 </section>
 
@@ -927,7 +921,7 @@ body.rec .view.active{animation:none}
     <div class="card"><div class="tag">Franchisee operators</div><h3>Accountability</h3>
       <div class="chips" style="margin-top:18px"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/operator-dashboard.html?v=1124g">Operator dashboard</a><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/owner-operator.html?v=1124g">Owner-operator</a></div></div>
     <div class="card"><div class="tag">Proof</div><h3>Trophy case</h3>
-      <div class="chips" style="margin-top:18px"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1124g">Milestones &amp; trophy case</a></div></div>
+      <div class="chips" style="margin-top:18px"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128a">Milestones &amp; trophy case</a></div></div>
     <div class="card"><div class="tag">Segmentation</div><h3>Who buys what</h3>
       <div class="chips" style="margin-top:18px"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/crm-icp.html?v=1124g">CRM × ICP</a></div></div>
     <div class="card"><div class="tag">Scripts</div><h3>Say it the same way</h3>
@@ -948,7 +942,7 @@ body.rec .view.active{animation:none}
   </div>
   <div class="lede" style="font-family:var(--serif);font-style:italic;font-size:46px;margin-top:60px;color:var(--cream)">Define the category <span class="gold">before someone else does.</span></div>
   <div class="spacer"></div>
-  <div class="chips"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/support-compliance-roadmap.html?v=1124g">Compliance roadmap</a><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/sop-sla.html?v=1124g">SOP / SLA library</a></div>
+  <div class="chips"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/sop-sla.html?v=1124g">SOP / SLA library</a></div>
   <aside class="notes"><p>"This industry lives in a gray area, and that's an opportunity: we get to define the category. Certifications become the barrier to entry."</p><p>"I came up around compliance software, and here's what I learned: companies only call foul on themselves after a scandal. We'd rather be the standard before anyone needs one."</p><p>If asked: we're already Step Up certified.</p></aside>
 </section>
 
@@ -1030,7 +1024,6 @@ body.rec .view.active{animation:none}
     const n=cur.querySelector('aside.notes');
     notesEl.innerHTML='<h4>Speaker notes · '+cur.dataset.title+'</h4>'+(n?n.innerHTML:'<p>No notes.</p>');
     document.title=cur.dataset.title+' · Tech-Enabled Experiences Franchise';
-    if(cur.id==='title')startNet();
   }
   function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1600);}
 
@@ -1105,23 +1098,6 @@ body.rec .view.active{animation:none}
     if(s.dataset.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.src=src;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:16px';v.onerror=ph;v.onloadeddata=()=>{s.innerHTML='';s.appendChild(v);};ph();return;}
     const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1124g';
   });
-
-  /* title network animation */
-  let netOn=false;
-  function startNet(){
-    if(netOn)return;netOn=true;
-    const c=$('net'),ctx=c.getContext('2d');c.width=1920;c.height=1080;
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pts=[...Array(70)].map(()=>({x:Math.random()*1920,y:Math.random()*1080,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2.2+1}));
-    function frame(){
-      ctx.clearRect(0,0,1920,1080);
-      for(const p of pts){if(!reduce){p.x+=p.vx;p.y+=p.vy;}if(p.x<0||p.x>1920)p.vx*=-1;if(p.y<0||p.y>1080)p.vy*=-1;}
-      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<210){ctx.strokeStyle='rgba(228,200,103,'+(0.32*(1-d/210))+')';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
-      for(const p of pts){const gx=p.x>1150?0.75:0.35;ctx.fillStyle='rgba(228,200,103,'+gx+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
-      if(cur&&cur.id==='title'&&!reduce)requestAnimationFrame(frame);else netOn=false;
-    }
-    frame();
-  }
 
   if(/[?&](clean|rec)\b/.test(location.search))document.body.classList.add('rec');
   if(/[?&]notes\b/.test(location.search)){notesEl.classList.add('show');$('bNotes').classList.add('on');}
