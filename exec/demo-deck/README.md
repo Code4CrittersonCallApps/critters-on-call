@@ -1,10 +1,17 @@
-# Interactive demo deck
+# Interactive demo deck · choose-your-adventure
 
-Open: https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/?v=1128e
+Open: https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/?v=1128f
 
 Keys: → / Space / click = next · ← = back · ☰ or M = index · A = appendix · N = speaker notes · B / Esc = back from a drill-down · F = fullscreen · H = hide controls for recording · 1–9 = jump.
-Add `?clean` to the URL to hide the controls, `?notes` to open notes on load. Deep links: `#cases`, `#cs-senior`, `#deal`, `#close`, `#precedent`, `#a-reviews`, etc.
+Add `?clean` to the URL to hide the controls, `?notes` to open notes on load. Deep links: `#doors`, `#ask`, `#schedule`, `#endhere`, `#modelhouse`, `#cases`, `#close`, etc.
 
-## Deck (17 main slides)
-Title · Who am I, and who do I represent? · What the company does · Why tech-enabled earns a multiple · Games that move people · Problem and how · Who it's for · Blind-search demo · #1 reveal · Ann-Marie · Trusted by (logos in `assets/logos/`) · Case studies · Don't take my word for it (credibility levers) · 2027 targets · The ask ($250k, three ways in) · Deal structure (license now, franchise later) · Roadmap-meeting close.
-Appendix A1–A9 and the drill-downs are reached by link or the index. PDF: `Investor-Deck-1128e.pdf`.
+## Flow
+Teaser (~12 min): 1 Title · 2 Who am I · 3 What the company does · 4 Blind-search demo · 5 #1 reveal · 6 **Doors** ("Picking up what I'm putting down?").
+
+- Door 1 · Keep going → 7 Why tech-enabled · 8 The model house · 9 Proof: repeat buyers · 10 Trusted by · 11 Ask ladder · 12 Deal structure · 13 Roadmap meeting
+- Door 2 · Just tell me the ask → 11 Ask ladder → 12 Deal → 13 close (with "Or just sponsor the season")
+- Door 3 · Schedule another date → `#schedule`
+- Door 4 · End here → `#endhere` (warm thank-you + sponsor)
+
+Every branch end has "↺ Back to the doors". Long deck lives in the appendix (A1–A15) and, unchanged from 1128e, at `long.html`.
+PDF: `Investor-Deck-1128f.pdf`. Built by `deck-build-1128/c/build_combined.py`.

@@ -443,6 +443,31 @@ body.rec .view.active{animation:none}
 .gfoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 .gfoot .cred{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.15;color:var(--deep)}
 .gfoot .cred em{color:#9a7a12}
+
+/* ---------- 1128f doors ---------- */
+.dr{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:56px}
+.dr .d{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:26px;padding:34px 32px;min-height:520px;background:rgba(245,239,224,.10);border:2px solid rgba(228,200,103,.45);color:var(--cream);cursor:pointer;transition:transform .2s}
+.dr .d:hover{transform:translateY(-6px);border-color:var(--gold)}
+.dr .d.d1{background:var(--gold);color:var(--forest3);border-color:var(--gold)}
+.dr .d i{font:700 22px/1 var(--sans);font-style:normal;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(245,239,224,.15)}
+.dr .d.d1 i{background:var(--forest3);color:var(--gold2)}
+.dr .d b{font-family:var(--serif);font-weight:600;font-size:50px;line-height:1.05;margin-top:auto}
+.dr .d span{font-size:25px;line-height:1.35;margin-top:14px;opacity:.9}
+.mh{display:flex;align-items:stretch;gap:14px;margin-top:40px}
+.mh i{display:flex;align-items:center;font-style:normal;font-size:40px;color:#9a7a12}
+.mh .st{flex:1;border-radius:18px;padding:22px 22px;background:#fff;border:1.5px solid #e0d4b0}
+.mh .st.on{background:var(--forest);border-color:var(--forest)}
+.mh .st b{display:block;font-family:var(--serif);font-size:32px;line-height:1.1;color:var(--deep)}
+.mh .st.on b{color:var(--gold2)}
+.mh .st span{display:block;font-size:19px;margin-top:8px;color:var(--muted)}
+.mh .st.on span{color:var(--cream2)}
+.mhb{display:grid;grid-template-columns:900px 1fr;gap:56px;margin-top:36px;height:540px}
+.mhb .photo{height:100%}
+.mhr{display:flex;flex-direction:column;justify-content:center}
+.eh{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:40px;margin-top:40px;height:600px}
+.eh .card{display:flex;flex-direction:column}
+.eh h3{font-size:54px;margin-top:12px}
+.eh img{width:100%;height:0;flex:1;min-height:0;object-fit:cover;border-radius:16px;margin-top:22px}
 </style>
 </head>
 <body>
@@ -507,6 +532,7 @@ body.rec .view.active{animation:none}
     <p>Don't explain the title. No farm, no animals, no name yet. That's the disguise.</p>
   </aside>
 </section>
+
 <section class="view dark" id="who-heck" data-title="Who am I, and who do I represent?" data-group="main">
   <div class="kicker">First things first</div>
   <h2>Who am I, and <em>who do I represent?</em></h2>
@@ -526,9 +552,10 @@ body.rec .view.active{animation:none}
   <aside class="notes">
     <p class="cue"><b>Click cue:</b> Click once to land. Point left to right along 2022 → 2023 → 2026. Optional (Cut B, or if the room leans in): click <b>▶ Watch the capstone</b>, play about 15 seconds in the new tab, Alt+Tab back. In the teaser, just point at it.</p>
     <p><b>Line:</b> "I'm Michael. In 2022 I was living in an apartment, and in my MBA capstone, Homestead Retreats, I said I'd buy a homestead and start a business. Then I did it: a homestead in Callahan, first customer late 2023. That capstone is my real-world MBA, and this is what I've found so far. I started out to be the down-the-street McKinsey, the down-the-street VC, a consolidation engine. Now it's tech-enabled, because I spent about ten years inside tech companies and I know how they get valued. So don't grade this like a petting zoo. It's an operator punching way over his weight, in under three years. And I'm not telling you the name yet."</p>
-    <p>Keep it under 60 seconds. Never say the company name here; the reveal is slide 9. The video link is the proof, so show it, don't describe it.</p>
+    <p>Keep it under 60 seconds. Never say the company name here; the reveal is slide 5. The video link is the proof, so show it, don't describe it.</p>
   </aside>
 </section>
+
 <section class="view light" id="company" data-title="What the company does" data-group="main">
   <div class="kicker">What the company does · a tech-enabled experiences &amp; services franchise</div>
   <h2>Real animals and real learning, <em>booked and run on software.</em></h2>
@@ -544,8 +571,58 @@ body.rec .view.active{animation:none}
     <p><b>Line:</b> "We're a tech-enabled experiences and services franchise. Here's what that looks like on the ground: mobile petting zoos, goat yoga, monthly visits and STEM. Real animals, real people. And underneath, a layer of software: the app, the membership, the CRM and the dashboards. That bottom bar is the part that matters to an investor."</p>
   </aside>
 </section>
+
+<section class="view light" id="experiment" data-title="Live demo: blind searches" data-group="main">
+  <div class="kicker">Live demo</div>
+  <h2>Let's run an <em>experiment.</em></h2>
+  <div class="rules"><span>3 blind searches</span><span>Incognito</span><span>No login</span><span>Statewide and local</span><span>Always the pair: petting zoo + goat yoga</span></div>
+  <div class="search">
+    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=top+rated+mobile+goat+yoga+and+mobile+petting+zoo+in+Florida"><b>1 · Statewide</b><span>top rated mobile goat yoga and mobile petting zoo in Florida</span><i>Open search ↗</i></a></div>
+    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=top+rated+mobile+goat+yoga+and+mobile+petting+zoo+in+Jacksonville"><b>2 · Local</b><span>top rated mobile goat yoga and mobile petting zoo in Jacksonville</span><i>Open search ↗</i></a></div>
+    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?udm=50&q=What+is+the+best+mobile+petting+zoo+and+mobile+goat+yoga+in+Jacksonville%3F"><b>3 · Local · AI Mode</b><span>What is the best mobile petting zoo and mobile goat yoga in Jacksonville?</span><i>Open search ↗</i></a></div>
+  </div>
+
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Then Alt+Tab to the incognito Search window and run card 1, then card 2, then card 3. Alt+Tab back.</p>
+    <p><b>Line:</b> "Let's run an experiment. Same searches anyone would type. Cold, incognito, no login. Statewide, then Jacksonville, then Google's AI. Always the pair: mobile petting zoo and mobile goat yoga, because that's how a lifestyle director searches."</p>
+    <ul><li>Right-click a card → "Open link in incognito window," or copy the query.</li><li>Never run "petting zoo" alone. If a live result doesn't show us first, narrate what's on screen and move on.</li><li>Don't name a competitor, even when one is on screen.</li></ul>
+  </aside>
+</section>
+
+<section class="view dark" id="reveal" data-title="Surprising result" data-group="main">
+  <div class="bgimg"></div>
+  <div class="inner">
+    <div class="kicker">Surprising result</div>
+    <div class="num">#1</div>
+    <h2>Sheehan Homestead</h2>
+    <div class="lede" style="margin:20px auto 0">Blind searches. Statewide and local.</div>
+  </div>
+
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click once. Three full seconds of silence. Then → to the doors.</p>
+    <p><b>Line:</b> "Number one. That little homestead in Callahan is Sheehan Homestead. Two and a half years, a few acres, no outside money, against people who've been doing this for fifty years. Nobody has defined this category. So we are."</p>
+  </aside>
+</section>
+
+<section class="view dark" id="doors" data-title="Your call: pick a door" data-group="main">
+  <div class="kicker">Your call</div>
+  <h2>Picking up what <em>I'm putting down?</em></h2>
+  <div class="lede" style="margin-top:14px">Pick a door.</div>
+  <div class="dr">
+    <button class="d d1" data-go="what"><i>1</i><b>Keep going →</b><span>Why I did it, the model house, the proof, then the ask</span></button>
+    <button class="d" data-go="ask"><i>2</i><b>Just tell me the ask</b><span>Straight to the ask ladder</span></button>
+    <button class="d" data-go="schedule"><i>3</i><b>Schedule another date</b><span>Book the second meeting</span></button>
+    <button class="d" data-go="endhere"><i>4</i><b>End here</b><span>Thank you, and we're done</span></button>
+  </div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Land here and stop. Say the line, then say nothing until they pick. Their answer is the click. Door 1 (or →) → why tech-enabled. Door 2 → the ask ladder. Door 3 → the booking slide. Door 4 → thank you. Clicking the background does nothing here.</p>
+    <p><b>Line:</b> "So, are you picking up what I'm putting down? You pick the door. Keep going, just tell you the ask, schedule another date, or end it here. All four are fine."</p>
+    <p>Don't sell past this slide. If they hesitate: "Door two is ninety seconds."</p>
+  </aside>
+</section>
+
 <section class="view dark" id="what" data-title="Why tech-enabled matters" data-group="main">
-  <div class="kicker">What the heck is “tech-enabled”?</div>
+  <div class="kicker">Door 1 · What the heck is “tech-enabled”?</div>
   <h2 style="font-size:84px">Software runs the work. <em>So it earns a multiple.</em></h2>
   <div class="why">
     <div class="mult">
@@ -570,124 +647,50 @@ body.rec .view.active{animation:none}
   </div>
   <aside class="notes">
     <p class="cue"><b>Click cue:</b> Click to land. Let the bars build in their heads: point at 0.62x, then 4.33x, then 7.15x. Precedent cards open sources in a new tab; don't open them live.</p>
-    <p><b>Line:</b> "Tech-enabled just means software runs the work, and a person still delivers it. Why should you care? Because the market pays for it. A Main Street business sells for about six-tenths of a year's revenue. Entertainment trades around four times revenue. Put software at the core of a trade and it's seven. Same dollar of revenue, very different check. And it's easier to invest in: a playbook, auditable numbers, and it grows by license, not headcount. HomeServe, Fantastic Services, KidStrong: this has been done."</p>
+    <p><b>Line:</b> "Door one. Here's why I did it. Tech-enabled just means software runs the work, and a person still delivers it. Why should you care? Because the market pays for it. A Main Street business sells for about six-tenths of a year's revenue. Entertainment trades around four times revenue. Put software at the core of a trade and it's seven. Same dollar of revenue, very different check. And it's easier to invest in: a playbook, auditable numbers, and it grows by license, not headcount. HomeServe, Fantastic Services, KidStrong: this has been done."</p>
     <p>Be straight if asked: these are market ranges, not our valuation. Damodaran figures are the January dataset cited in the Oct 21, 2026 valuation memo; BizBuySell is its Q3 2026 Insight Report; ServiceTitan is stockanalysis.com on Oct 21, 2026.</p>
   </aside>
 </section>
-<section class="view light" id="games" data-title="Games that move people" data-group="main">
-  <div class="kicker">The engagement layer</div>
-  <h2>Games that <em>move people.</em></h2>
-  <div class="gm">
-    <div class="phone"><div class="scr" style="background-image:url(assets/photos/kids-pen.jpg)">
-      <div class="hud"><b>Quest</b><span>Visit the farm. Find the goats.</span></div>
-      <div class="cta">Check in at the farm → unlock a reward</div>
-      <div class="wm">Free version, thanks to <u>[sponsor slot]</u></div></div>
-      <div class="ill">Illustrative mock-up · sponsor slot is a placeholder</div></div>
-    <div class="gr">
-      <div class="loop"><div><b>Play</b>a custom game on the phone</div><i>→</i><div><b>Show up</b>at the farm, an event or a partner venue</div><i>→</i><div><b>Join</b>Gold membership and franchise sites</div></div>
-      <div class="pgo"><div class="tag">Precedent · Pokémon GO, Japan</div><p>Launch day, Jul 22, 2016: McDonald's Japan was the sole launch partner. About <b>2,900 restaurants</b> became in-game stops: ~400 Gyms, ~2,500 PokéStops.</p>
-        <div class="src">McDonald's Japan / Niantic joint release, Jul 22, 2016 · <a target="_blank" rel="noopener" href="https://techcrunch.com/2016/07/21/pokemon-go-is-finally-available-in-japan/">TechCrunch ↗</a></div></div>
-      <div class="mon"><div><b>Sponsor watermark</b>“Free version, thanks to [sponsor slot]”</div><div><b>Sponsored locations</b>partner venues on the map</div><div><b>Ads, later</b>only once traffic exists</div></div>
-    </div>
-  </div>
-  <div class="gfoot"><div class="cred">An app with a plan into the Play Store. Closed test underway. <em>No petting zoo is doing this.</em></div>
-    <div class="src" style="margin:0">Games alone trade around 3–5x revenue (Tencent valued Supercell at $10.2B on $2.3B of 2015 revenue, about 4.4x). Here, games are the marketing layer, not a standalone multiple. <a class="chip ext" style="margin-left:8px" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/gold.html?v=1128e">Gold app</a></div></div>
-  <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Point at the phone, then the three-step loop, then the Pokémon GO card. Don't open links live.</p>
-    <p><b>Line:</b> "Here's the part no petting zoo is doing. Custom games with real-world calls to action: play on your phone, then show up at the farm, an event or a partner venue. Pokémon GO proved it: on launch day in Japan, McDonald's turned about twenty-nine hundred restaurants into stops in the game. We monetize without ads first: a sponsor watermark, 'free version, thanks to' a local business, then sponsored locations, then ads once the traffic is there. We have an app with a plan into the Play Store, and the closed test is underway. And to be straight: game revenue alone trades around four times. For us, games are the marketing layer that feeds memberships and the franchise."</p>
-    <p>The phone is an illustrative mock-up. There are no sponsor deals and no user counts to quote; say "sponsor slot," never a business name.</p>
-  </aside>
-</section>
-<section class="view paper" id="market" data-title="The problem, and how we solve it" data-group="main">
-  <div class="kicker">The problem</div>
-  <h2>A real budget, <em>no trusted vendor.</em></h2>
-  <div class="ph2">
-    <div class="col"><h4>The problem</h4>
-      <div class="card"><div class="tag">The professional programmer</div><p>Lifestyle, activity and program directors have budgets and a calendar to fill, but no trusted, standardized vendor category. It's volunteers, side hustles and outfits two hours away.</p></div>
-      <div class="card"><div class="tag">Parents</div><p>They want real, hands-on experiences for their kids, close to home and easy to book.</p></div></div>
-    <div class="col"><h4>How we solve it</h4>
-      <div class="steps">
-        <div><b>1</b><span>One booking, one price book<small>Online booking, the Gold app and a CRM behind every account</small></span></div>
-        <div><b>2</b><span>A standard kit and a trained handler<small>Same setup, same scripts, insured, every time</small></span></div>
-        <div><b>3</b><span>Put it on the calendar<small>Monthly visits and repeat bookings, not one-offs</small></span></div>
-        <div><b>4</b><span>Prove it<small>Dashboards, reviews and photos the director can show their board</small></span></div>
-      </div></div>
-  </div>
-  <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Left column first, then walk the four steps on the right.</p>
-    <p><b>Line:</b> "The problem isn't demand. The people paid to fill a calendar, lifestyle directors, activity directors, program directors, have budgets and nobody reliable to call. So we made it one booking, a standard kit with a trained handler, put it on their calendar every month, and give them proof they can show their board."</p>
-  </aside>
-</section>
-<section class="view light" id="whofor" data-title="Who it's for" data-group="main">
-  <div class="kicker">Who it's for</div>
-  <h2>The people paid to <em>fill a calendar.</em></h2>
-  <div class="seg">
-    <div class="card go" data-go="cs-senior"><span class="open" style="color:#9a7a12">CASE</span><div class="tag">Recurring</div><h3>Senior living &amp; memory care</h3><div class="n">112 events<small>11 communities, mostly monthly</small></div></div>
-    <div class="card go" data-go="cs-vesta"><span class="open" style="color:#9a7a12">CASE</span><div class="tag">Government &amp; HOA</div><h3>CDDs, HOAs &amp; clubs</h3><div class="n">40 events<small>21 communities and clubs</small></div></div>
-    <div class="card go" data-go="cs-early"><span class="open" style="color:#9a7a12">CASE</span><div class="tag">Education</div><h3>Schools, VPK &amp; early learning</h3><div class="n">47 events<small>21 schools and programs</small></div></div>
-    <div class="card go" data-go="cs-ppec"><span class="open" style="color:#9a7a12">CASE</span><div class="tag">Healthcare</div><h3>Pediatric medical day care</h3><div class="n">26 events<small>6 PPEC centers</small></div></div>
-    <div class="card"><div class="tag">Corporate &amp; university</div><h3>Employers &amp; campuses</h3><div class="n">10 events<small>Jacksonville University, Safariland, Sysco and others</small></div></div>
-    <div class="card"><div class="tag">Consumer</div><h3>Parents</h3><div class="n">Gold<small>membership, birthdays and farm visits</small></div></div>
-  </div>
-  <div class="src" style="margin-top:22px">Counts: client ledger, Oct 21, 2026 (78 organizations, 246 events booked, including visits scheduled into 2027). <span class="chip int" data-go="d-ledger" style="margin-left:10px">The ledger</span></div>
-  <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Tap the senior-living tile only if someone asks "who actually pays?"; otherwise keep going.</p>
-    <p><b>Line:</b> "Who is it for? The people paid to fill a calendar. Senior living is our biggest by count: a hundred and twelve events, mostly the same communities every month. Then CDDs and HOAs, schools and early learning, and pediatric medical day care. Parents come in through the Gold membership."</p>
-  </aside>
-</section>
-<section class="view light" id="experiment" data-title="Live demo: blind searches" data-group="main">
-  <div class="kicker">Live demo</div>
-  <h2>Let's run an <em>experiment.</em></h2>
-  <div class="rules"><span>3 blind searches</span><span>Incognito</span><span>No login</span><span>Statewide and local</span><span>Always the pair: petting zoo + goat yoga</span></div>
-  <div class="search">
-    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=top+rated+mobile+goat+yoga+and+mobile+petting+zoo+in+Florida"><b>1 · Statewide</b><span>top rated mobile goat yoga and mobile petting zoo in Florida</span><i>Open search ↗</i></a></div>
-    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?q=top+rated+mobile+goat+yoga+and+mobile+petting+zoo+in+Jacksonville"><b>2 · Local</b><span>top rated mobile goat yoga and mobile petting zoo in Jacksonville</span><i>Open search ↗</i></a></div>
-    <div class="s"><a class="q" target="_blank" rel="noopener" href="https://www.google.com/search?udm=50&q=What+is+the+best+mobile+petting+zoo+and+mobile+goat+yoga+in+Jacksonville%3F"><b>3 · Local · AI Mode</b><span>What is the best mobile petting zoo and mobile goat yoga in Jacksonville?</span><i>Open search ↗</i></a></div>
-  </div>
 
-  <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Then Alt+Tab to the incognito Search window and run card 1, then card 2, then card 3. Alt+Tab back.</p>
-    <p><b>Line:</b> "Let's run an experiment. Same searches anyone would type. Cold, incognito, no login. Statewide, then Jacksonville, then Google's AI. Always the pair: mobile petting zoo and mobile goat yoga, because that's how a lifestyle director searches."</p>
-    <ul><li>Right-click a card → "Open link in incognito window," or copy the query.</li><li>Never run "petting zoo" alone. If a live result doesn't show us first, narrate what's on screen and move on.</li><li>Don't name a competitor, even when one is on screen.</li></ul>
-  </aside>
-</section>
-<section class="view dark" id="reveal" data-title="Surprising result" data-group="main">
-  <div class="bgimg"></div>
-  <div class="inner">
-    <div class="kicker">Surprising result</div>
-    <div class="num">#1</div>
-    <h2>Sheehan Homestead</h2>
-    <div class="lede" style="margin:20px auto 0">Blind searches. Statewide and local.</div>
+<section class="view light" id="modelhouse" data-title="The model house" data-group="main">
+  <div class="kicker">The model house</div>
+  <h2>Jacksonville is <em>the model house.</em></h2>
+  <div class="mh">
+    <div class="st on"><b>Jacksonville</b><span>Model house. Running today.</span></div><i>→</i>
+    <div class="st"><b>Tampa · Orlando</b><span>Next cities</span></div><i>→</i>
+    <div class="st"><b>Copycat cities</b><span>National</span></div><i>→</i>
+    <div class="st"><b>Licensed playbook</b><span>License now, franchise later</span></div><i>→</i>
+    <div class="st"><b>Adjacencies</b><span>Consult · sponsor · software</span></div>
   </div>
-
-  <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click once. Then stop talking for three full seconds.</p>
-    <p><b>Line:</b> "Number one. That little homestead in Callahan is Sheehan Homestead. Two and a half years, a few acres, no outside money, against people who've been doing this for fifty years. There's no Gartner in this space yet. Nobody has defined the category. So we are."</p>
-  </aside>
-</section>
-<section class="view light" id="ann-marie" data-title="Who we are: Ann-Marie" data-group="main" style="padding:80px 110px 110px">
-  <div class="who">
-    <figure class="photo" style="margin:0"><img src="assets/photos/kids-pen.jpg" alt="Kids crowding a chick and bunny pen at a festival"><figcaption>Kids at a festival pen. Real event photo.</figcaption></figure>
-    <div style="display:flex;flex-direction:column;justify-content:center">
-      <div class="kicker">Who we are</div>
-      <h2>Ann-Marie</h2>
-      <div class="lede" style="font-size:36px">An incredible educator. Middle school teacher. Mom. She built the curriculum.</div>
-      <div class="small" style="margin-top:40px;font-size:24px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9a7a12">She asked for three things</div>
-      <div class="three">
-        <div><b>1</b>A farm</div>
-        <div><b>2</b>A mobile petting zoo</div>
-        <div><b>3</b>Mommy &amp; Me</div>
-      </div>
-      <div class="lede" style="font-family:var(--serif);font-style:italic;font-size:38px;margin-top:40px;color:var(--deep)">I built everything else around her.</div>
-    </div>
+  <div class="mhb">
+    <figure class="photo" style="margin:0"><img src="assets/photos/goat-herd.jpg" alt="Goats at Sheehan Homestead"><figcaption>The homestead in Callahan. Real photo.</figcaption></figure>
+    <div class="mhr"><div class="lede" style="margin-top:0">The map is already drawn: segmentation, scripts, pricing, search, app code. Each next city starts with it.</div>
+      <div class="chips" style="margin-top:28px"><span class="chip int" data-go="cases">Repeat buyers</span><span class="chip int" data-go="trusted">Logos</span><span class="chip int" data-go="deal">Deal structure</span></div></div>
   </div>
-
   <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Point at the three numbered asks.</p>
-    <p><b>Line:</b> "Now I can tell you who we are. Ann-Marie first, always. An incredible educator, a middle school teacher and a mom, and she built the curriculum. She asked me for three things: a farm, a mobile petting zoo and Mommy and Me. I built everything else around her."</p>
-    <p>"The mobile petting zoo was her idea. I didn't believe in it. Now I'm a convert, and there's no better salesman than a convert."</p>
+    <p class="cue"><b>Click cue:</b> Click to land. Trace the arrow left to right with the cursor once.</p>
+    <p><b>Line:</b> "Jacksonville is the model house. It's running today. Next is Tampa and Orlando, then copycat cities, then a licensed playbook, then the adjacencies: consulting, sponsorship, software. The map is already drawn, so each next city starts with it."</p>
+    <p>Plan, not results: only Jacksonville is running. Don't put dates on the other cities.</p>
   </aside>
 </section>
+
+<section class="view paper" id="cases" data-title="Proof: repeat buyers" data-group="main">
+  <div class="kicker">Case studies · click any one</div>
+  <h2 style="font-size:84px">Four accounts. <em>Same pattern: they come back.</em></h2>
+  <div class="c1strip"><b>Customer #1</b><span>Ann-Marie's farm (Sheehan Homestead / Critters on Call)</span><i>→</i><span>platform runs bookings, Gold, CRM, dashboards</span><i>→</i><span class="go" data-go="targets">results below, then the forecast</span></div>
+  <div class="cs4">
+    <div class="card go" data-go="cs-senior"><div class="im" style="background-image:url(assets/photos/senior-care.jpg)"></div><div class="bd"><div class="tag">Senior living</div><h3>Monthly visits in memory care</h3><div class="res">86 events<small>at three communities, booked into Dec 2027</small></div></div></div>
+    <div class="card go" data-go="cs-vesta"><div class="im" style="background-image:url(assets/photos/community-event.jpg)"></div><div class="bd"><div class="tag">Vesta-managed CDDs</div><h3>One manager, four communities</h3><div class="res">$10.2k<small>booked across 15 events at 4 Vesta communities</small></div></div></div>
+    <div class="card go" data-go="cs-ppec"><div class="im" style="background-image:url(assets/photos/kids-pen.jpg)"></div><div class="bd"><div class="tag">Pediatric medical day care</div><h3>The farm comes to the clinic</h3><div class="res">17 visits<small>at one PPEC, plus “24 patients” in a single visit at another</small></div></div></div>
+    <div class="card go" data-go="cs-early"><div class="im" style="background-image:url(assets/photos/kids-wagon.jpg)"></div><div class="bd"><div class="tag">Early learning</div><h3>A government-funded coalition</h3><div class="res">6 bookings<small>ELC Duval, running into March 2027</small></div></div></div>
+  </div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Click the senior-living card, read the result line, press B. Open one more only if the room leans in.</p>
+    <p><b>Line:</b> "Platform customer number one is Ann-Marie's farm, Sheehan Homestead and Critters on Call. The platform runs her bookings, the Gold membership, the CRM and the dashboards. Here's what it did for her: four case studies, and they all say the same thing: they come back. Memory care communities that book us every month. A management company that brought us into four of its communities. Pediatric medical day care, where the kids can't go on a field trip, so the farm comes to them. And the Early Learning Coalition, booked into 2027."</p>
+    <p>Every number here is from the client ledger (Oct 21, 2026) or the institution's own Google review. "Booked" includes visits already scheduled into 2027.</p>
+  </aside>
+</section>
+
 <section class="view light" id="trusted" data-title="Trusted by" data-group="main">
   <div class="kicker">Customers</div>
   <h2>Trusted <em>by.</em></h2>
@@ -730,64 +733,9 @@ body.rec .view.active{animation:none}
     <p>Don't read the small tiles. If asked, the Fortune tile is my own sales background, not a client.</p>
   </aside>
 </section>
-<section class="view paper" id="cases" data-title="Case studies" data-group="main">
-  <div class="kicker">Case studies · click any one</div>
-  <h2 style="font-size:84px">Four accounts. <em>Same pattern: they come back.</em></h2>
-  <div class="c1strip"><b>Customer #1</b><span>Ann-Marie's farm (Sheehan Homestead / Critters on Call)</span><i>→</i><span>platform runs bookings, Gold, CRM, dashboards</span><i>→</i><span class="go" data-go="targets">results below, then the forecast</span></div>
-  <div class="cs4">
-    <div class="card go" data-go="cs-senior"><div class="im" style="background-image:url(assets/photos/senior-care.jpg)"></div><div class="bd"><div class="tag">Senior living</div><h3>Monthly visits in memory care</h3><div class="res">86 events<small>at three communities, booked into Dec 2027</small></div></div></div>
-    <div class="card go" data-go="cs-vesta"><div class="im" style="background-image:url(assets/photos/community-event.jpg)"></div><div class="bd"><div class="tag">Vesta-managed CDDs</div><h3>One manager, four communities</h3><div class="res">$10.2k<small>booked across 15 events at 4 Vesta communities</small></div></div></div>
-    <div class="card go" data-go="cs-ppec"><div class="im" style="background-image:url(assets/photos/kids-pen.jpg)"></div><div class="bd"><div class="tag">Pediatric medical day care</div><h3>The farm comes to the clinic</h3><div class="res">17 visits<small>at one PPEC, plus “24 patients” in a single visit at another</small></div></div></div>
-    <div class="card go" data-go="cs-early"><div class="im" style="background-image:url(assets/photos/kids-wagon.jpg)"></div><div class="bd"><div class="tag">Early learning</div><h3>A government-funded coalition</h3><div class="res">6 bookings<small>ELC Duval, running into March 2027</small></div></div></div>
-  </div>
-  <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Click the senior-living card, read the result line, press B. Open one more only if the room leans in.</p>
-    <p><b>Line:</b> "Platform customer number one is Ann-Marie's farm, Sheehan Homestead and Critters on Call. The platform runs her bookings, the Gold membership, the CRM and the dashboards. Here's what it did for her: four case studies, and they all say the same thing: they come back. Memory care communities that book us every month. A management company that brought us into four of its communities. Pediatric medical day care, where the kids can't go on a field trip, so the farm comes to them. And the Early Learning Coalition, booked into 2027."</p>
-    <p>Every number here is from the client ledger (Oct 21, 2026) or the institution's own Google review. "Booked" includes visits already scheduled into 2027.</p>
-  </aside>
-</section>
-<section class="view dark" id="proof" data-title="Don't take my word for it" data-group="main">
-  <div class="kicker">Credibility</div>
-  <h2>Don't take <em>my word for it.</em></h2>
-  <div class="lev">
-    <div class="card go" data-go="d-fireside"><div class="im" style="background-image:url(assets/photos/farm-field.jpg)"></div><div class="bd"><div class="tag">Lever 1</div><h3>A fireside chat on the farm</h3><p>Sit with Ann-Marie and me. Ask anything. Meet the animals.</p></div></div>
-    <div class="card go" data-go="close"><div class="im" style="background-image:url(assets/photos/gold-card.jpg)"></div><div class="bd"><div class="tag">Lever 2</div><h3>A roadmap meeting</h3><p>Walk the 2027 plan line by line, dashboards open.</p></div></div>
-  </div>
-  <div class="stats">
-    <div class="stat" data-go="a-reviews"><b>100+</b><span>five-star Google reviews; 15 from institutions</span></div>
-    <div class="stat" data-go="d-ledger"><b>78 · 246</b><span>organizations · events in the client ledger</span></div>
-    <div class="stat" data-go="timeline"><b>~$72k</b><span>booked in 14 months, from a standing start</span></div>
-    <div class="stat" data-go="a-doctorate"><b>2022 → now</b><span>wrote the plan in an MBA capstone, then built it</span></div>
-  </div>
-  <div class="chips" style="margin-top:24px"><span class="chip int" data-go="pillars">Three pillars</span><span class="chip int" data-go="timeline">Almost 10,000 Facebook followers</span><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128e">Trophy case</a></div>
-  <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Click one stat chip (the ledger is the strongest), press B, then point at the two levers.</p>
-    <p><b>Line:</b> "Don't take my word for it. Every number here opens to its proof: a hundred-plus reviews, seventy-eight organizations and two hundred forty-six events in the ledger, about seventy-two thousand booked in fourteen months. And two ways to check me in person: a fireside chat on the farm, or a roadmap meeting where we open the dashboards together."</p>
-  </aside>
-</section>
-<section class="view dark" id="targets" data-title="2027 targets" data-group="main">
-  <div class="kicker">2027 targets</div>
-  <h2 style="font-size:92px">$950k+ <em>target.</em> $2.35M <em>upside.</em></h2>
-  <div class="tg">
-    <div class="row"><div class="lab"><b>CEO target</b><span>10 revenue lines</span></div>
-      <div class="bar"><div class="stack" style="width:412px"><div class="c1" style="width:130px"></div><div class="c2" style="width:65px"></div><div class="c3" style="width:87px"></div><div class="c4" style="width:22px"></div><div class="c5" style="width:108px"></div></div><div class="tot">$950k+</div></div></div>
-    <div class="row"><div class="lab"><b>Upside case</b><span>camp sells out, crews added, franchise sells</span></div>
-      <div class="bar"><div class="stack" style="width:1020px"><div class="c1" style="width:220px"></div><div class="c2" style="width:217px"></div><div class="c3" style="width:149px"></div><div class="c4" style="width:43px"></div><div class="c5" style="width:188px"></div><div class="c6" style="width:204px"></div></div><div class="tot">$2.35M</div></div></div>
-    <div class="lg"><div><i class="c1"></i><b>Mobile + animals</b><span>$300k<em>→</em>$507k</span></div><div><i class="c2"></i><b>Summer camp</b><span>$150k<em>→</em>$500k</span></div><div><i class="c3"></i><b>On the farm</b><span>$200k<em>→</em>$344k</span></div><div><i class="c4"></i><b>Sponsorship</b><span>$50k<em>→</em>$99k</span></div><div><i class="c5"></i><b>Franchise + consulting</b><span>$250k<em>→</em>$435k</span></div></div>
-  </div>
-  <div class="tgfoot">
-    <div class="chip" style="cursor:default">October 2026 · forecast $20k AR month · 25 paid events, 10 in one week</div>
-    <div class="src" style="margin:0">Targets, not forecasts. Booked-face basis, not audited. Upside also counts other lines and non-core income (dark green segment). Source: 2027 targets workbook, Nov 28, 2026.</div>
-  </div>
 
-  <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Point at the top bar, then the bottom bar. Don't read the legend.</p>
-    <p><b>Line:</b> "These are my targets as CEO, not a forecast. Ten lines add up to about nine hundred fifty thousand for 2027. The upside case is two point three five million. October is the proof point: we forecast a twenty-thousand-dollar AR month, with twenty-five paid events, ten in one week."</p>
-    <p>Say "forecast AR month." Never "collected," never "twenty-thousand-dollar months."</p>
-  </aside>
-</section>
 <section class="view paper" id="ask" data-title="The ask" data-group="main">
-  <div class="kicker">The ask</div>
+  <div class="kicker">The ask ladder</div>
   <h2><em>$250k.</em> Three ways in.</h2>
   <div class="opts">
     <div class="card"><div class="step">1 · Start here</div><h3>Sponsor the season</h3><p>Ride with us through kits, mobile petting zoos and flyers. For a business, there's advertising in the return.</p><img src="assets/photos/goat-herd.jpg" alt="Goat herd at Sheehan Homestead"></div>
@@ -798,13 +746,14 @@ body.rec .view.active{animation:none}
         <div><b>Sheehan Homestead</b><span>Landlord · campus · showroom</span></div>
         <div><b>On Call Brands</b><span>Code · customers · brand · franchise rights</span></div></div></div>
   </div>
-  <div style="display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:26px"><span class="chip int" data-go="deal">How the deal works</span><span class="chip int" data-go="close">Roadmap meeting</span></div>
+  <div style="display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:26px"><span class="chip int" data-go="deal">How the deal works</span><span class="chip int" data-go="close">Roadmap meeting</span><span class="chip int" data-go="doors">↺ Back to the doors</span></div>
   <aside class="notes">
     <p class="cue"><b>Click cue:</b> Click to land. Left to right: sponsor, convertible, stake. Then → to the deal structure.</p>
     <p><b>Line:</b> "The ask is two hundred fifty thousand, and there are three ways in. Start with a sponsorship; if you have a business, there's advertising in the return. If you want a stake, it's a simple convertible, a SAFE or a note. And for a substantial check, I'm open to a minority stake, up to forty-nine percent. Sheehan Homestead stays the landlord and the showroom. On Call Brands holds the code, the customers, the brand and the franchise rights."</p>
     <p>No cap, no valuation and no percentage-for-dollars on this slide. "Up to 49%" is an option for the right check, not an offer.</p>
   </aside>
 </section>
+
 <section class="view dark" id="deal" data-title="Deal structure" data-group="main">
   <div class="kicker">Deal structure</div>
   <h2>License now. <em>Franchise later.</em></h2>
@@ -828,30 +777,32 @@ body.rec .view.active{animation:none}
     <p>If asked for the split: "Six percent is the median royalty in the comparables; it's an example, not a term. We set terms together."</p>
   </aside>
 </section>
+
 <section class="view paper" id="close" data-title="Next step: a roadmap meeting" data-group="main">
   <div class="kicker">Next step</div>
-  <h2>Let's book <em>a roadmap meeting.</em></h2>
+  <h2>Let's book <em>the roadmap meeting.</em></h2>
   <div class="agenda">
     <div style="display:flex;flex-direction:column">
       <div class="steps">
         <div><b>1</b><span>Walk the 2027 targets line by line</span></div>
         <div><b>2</b><span>Open the dashboards live: bookings, ledger, reviews</span></div>
-        <div><b>3</b><span>Pick the door: sponsor, SAFE or note, stake, or license</span></div>
+        <div><b>3</b><span>Pick the structure: sponsor, SAFE or note, stake, or license</span></div>
         <div><b>4</b><span>Agree the first 30 days</span></div>
       </div>
       <div style="display:flex;align-items:center;gap:22px;margin-top:auto;flex-wrap:wrap">
         <a class="btn" href="mailto:sheehanhomestead@gmail.com?subject=Roadmap%20meeting%3A%20Tech-Enabled%20Experiences%20Franchise">Book the roadmap meeting →</a>
-        <span class="chip int" data-go="d-fireside">Fireside chat</span><span class="chip int" data-go="a-index">Appendix</span>
+        <span class="chip int" data-go="endhere">Or just sponsor the season</span><span class="chip int" data-go="d-fireside">Fireside chat</span><span class="chip int" data-go="doors">↺ Back to the doors</span>
       </div>
     </div>
     <figure class="photo" style="margin:0"><img src="assets/photos/farm-yoga.jpg" alt="Goat yoga on the farm"><figcaption>On the farm or on a call. Real photo.</figcaption></figure>
   </div>
   <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Stop. Hand them the button.</p>
-    <p><b>Line:</b> "So here's the next step: a roadmap meeting. We walk the 2027 targets, open the dashboards, you pick the door, and we agree the first thirty days. On the farm or on a call. What does your calendar look like?"</p>
-    <p>Then stop talking. The button opens an email to sheehanhomestead@gmail.com.</p>
+    <p class="cue"><b>Click cue:</b> Click to land. Stop. Hand them the button. If the room is cool, click <b>Or just sponsor the season</b>.</p>
+    <p><b>Line:</b> "So here's the next step: a roadmap meeting. We walk the 2027 targets, open the dashboards, you pick the door, and we agree the first thirty days. On the farm or on a call. And if a stake isn't for you, sponsor the season. What does your calendar look like?"</p>
+    <p>Then stop talking. Everything after this slide is the long-deck appendix.</p>
   </aside>
 </section>
+
 <section class="view paper" id="a-index" data-title="Appendix" data-group="appendix">
   <div class="kicker">Appendix</div>
   <h2>The long version. <em>Click anything.</em></h2>
@@ -865,11 +816,18 @@ body.rec .view.active{animation:none}
     <div class="card go" data-go="timeline"><div class="n">A7</div><h3>Traction</h3><p>Standing start to now.</p></div>
     <div class="card go" data-go="pillars"><div class="n">A8</div><h3>Three pillars</h3><p>Customer, operations, standards.</p></div>
     <div class="card go" data-go="vision"><div class="n">A9</div><h3>Vision</h3><p>The experiences franchise.</p></div>
+    <div class="card go" data-go="games"><div class="n">A10</div><h3>Games that move people</h3></div>
+    <div class="card go" data-go="market"><div class="n">A11</div><h3>The problem, and how we solve it</h3></div>
+    <div class="card go" data-go="whofor"><div class="n">A12</div><h3>Who it's for</h3></div>
+    <div class="card go" data-go="ann-marie"><div class="n">A13</div><h3>Ann-Marie</h3></div>
+    <div class="card go" data-go="proof"><div class="n">A14</div><h3>Don't take my word for it</h3></div>
+    <div class="card go" data-go="targets"><div class="n">A15</div><h3>2027 targets</h3></div>
   </div>
-  <aside class="notes"><p>Everything after the ask is here for the self-guided reader and for Q&amp;A. Arrow keys keep moving through A1–A9.</p></aside>
+  <aside class="notes"><p>Everything after the ask is here for the self-guided reader and for Q&amp;A. Arrow keys keep moving through A1–A15 (the long deck).</p></aside>
 </section>
 
 <!-- ============ A1 DOCTORATE ============ -->
+
 <section class="view paper" id="a-doctorate" data-title="A1 · The Real-World Doctorate" data-group="appendix">
   <div class="kicker">A1 · The Real-World Doctorate</div>
   <h2 style="font-size:78px">Homestead Retreats: <em>the capstone.</em></h2>
@@ -892,6 +850,7 @@ body.rec .view.active{animation:none}
 </section>
 
 <!-- ============ A2 TIMELINE ============ -->
+
 <section class="view paper" id="a-timeline" data-title="A2 · Full timeline" data-group="appendix">
   <div class="kicker">A2 · Full timeline</div>
   <h2 style="font-size:78px">From capstone to <em>number one.</em></h2>
@@ -908,6 +867,7 @@ body.rec .view.active{animation:none}
 </section>
 
 <!-- ============ A3 RESEARCH ============ -->
+
 <section class="view paper" id="a-research" data-title="A3 · Research notes & sources" data-group="appendix">
   <div class="kicker">A3 · Research notes &amp; sources</div>
   <h2 style="font-size:70px">Why I'm confident: <em>it's been done.</em></h2>
@@ -933,6 +893,7 @@ body.rec .view.active{animation:none}
 </section>
 
 <!-- ============ A4 REVIEWS ============ -->
+
 <section class="view paper" id="a-reviews" data-title="A4 · Investor-proof reviews" data-group="appendix" style="padding-top:80px">
   <div class="kicker">A4 · Investor-proof reviews</div>
   <h2 style="font-size:70px">Fifteen five-star reviews from <em>institutions.</em></h2>
@@ -956,6 +917,7 @@ body.rec .view.active{animation:none}
   <div class="chips" style="margin-top:22px"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/support-reviews.html?v=1124g">Reviews journey dashboard</a><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128b">Trophy case</a></div>
   <aside class="notes"><p>Click any review to enlarge. Name institutions, not people. Don't invent a series or headcount a review doesn't support. The PPEC review itself says 24 patients.</p></aside>
 </section>
+
 <section class="view light" id="precedent" data-title="A5 · Precedent" data-group="appendix">
   <div class="kicker">Precedent</div>
   <h2>This has been done. <em>Many times.</em></h2>
@@ -988,6 +950,7 @@ body.rec .view.active{animation:none}
   </aside>
   <div class="chips" style="position:absolute;right:132px;bottom:60px"><button class="backbtn" data-back>← Back</button></div>
 </section>
+
 <section class="view dark" id="michael" data-title="A6 · Michael" data-group="appendix" style="padding:80px 110px 110px">
   <div class="who" style="grid-template-columns:1fr 680px">
     <div style="display:flex;flex-direction:column;justify-content:center">
@@ -1009,6 +972,7 @@ body.rec .view.active{animation:none}
   </aside>
   <div class="chips" style="position:absolute;right:132px;bottom:60px"><button class="backbtn" data-back>← Back</button></div>
 </section>
+
 <section class="view dark" id="timeline" data-title="A7 · Traction" data-group="appendix">
   <div class="kicker">Timeline · about 2.5 years since the first customer</div>
   <h2>A standing start, <em>fast.</em></h2>
@@ -1039,6 +1003,7 @@ body.rec .view.active{animation:none}
   </aside>
   <div class="chips" style="position:absolute;right:132px;bottom:60px"><button class="backbtn" data-back>← Back</button></div>
 </section>
+
 <section class="view light" id="pillars" data-title="A8 · Three pillars" data-group="appendix">
   <div class="kicker">Three pillars</div>
   <h2>Show me it's <em>not a fluke.</em></h2>
@@ -1059,6 +1024,7 @@ body.rec .view.active{animation:none}
   </aside>
   <div class="chips" style="position:absolute;right:132px;bottom:60px"><button class="backbtn" data-back>← Back</button></div>
 </section>
+
 <section class="view dark" id="vision" data-title="A9 · Vision" data-group="appendix">
   <div class="kicker">Vision</div>
   <h2 style="font-size:84px">A vertically integrated <em>experiences franchise.</em></h2>
@@ -1082,6 +1048,137 @@ body.rec .view.active{animation:none}
 
 
 <!-- ============ DETAILS ============ -->
+
+<section class="view light" id="games" data-title="A10 · Games that move people" data-group="appendix">
+  <div class="kicker">The engagement layer</div>
+  <h2>Games that <em>move people.</em></h2>
+  <div class="gm">
+    <div class="phone"><div class="scr" style="background-image:url(assets/photos/kids-pen.jpg)">
+      <div class="hud"><b>Quest</b><span>Visit the farm. Find the goats.</span></div>
+      <div class="cta">Check in at the farm → unlock a reward</div>
+      <div class="wm">Free version, thanks to <u>[sponsor slot]</u></div></div>
+      <div class="ill">Illustrative mock-up · sponsor slot is a placeholder</div></div>
+    <div class="gr">
+      <div class="loop"><div><b>Play</b>a custom game on the phone</div><i>→</i><div><b>Show up</b>at the farm, an event or a partner venue</div><i>→</i><div><b>Join</b>Gold membership and franchise sites</div></div>
+      <div class="pgo"><div class="tag">Precedent · Pokémon GO, Japan</div><p>Launch day, Jul 22, 2016: McDonald's Japan was the sole launch partner. About <b>2,900 restaurants</b> became in-game stops: ~400 Gyms, ~2,500 PokéStops.</p>
+        <div class="src">McDonald's Japan / Niantic joint release, Jul 22, 2016 · <a target="_blank" rel="noopener" href="https://techcrunch.com/2016/07/21/pokemon-go-is-finally-available-in-japan/">TechCrunch ↗</a></div></div>
+      <div class="mon"><div><b>Sponsor watermark</b>“Free version, thanks to [sponsor slot]”</div><div><b>Sponsored locations</b>partner venues on the map</div><div><b>Ads, later</b>only once traffic exists</div></div>
+    </div>
+  </div>
+  <div class="gfoot"><div class="cred">An app with a plan into the Play Store. Closed test underway. <em>No petting zoo is doing this.</em></div>
+    <div class="src" style="margin:0">Games alone trade around 3–5x revenue (Tencent valued Supercell at $10.2B on $2.3B of 2015 revenue, about 4.4x). Here, games are the marketing layer, not a standalone multiple. <a class="chip ext" style="margin-left:8px" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/gold.html?v=1128e">Gold app</a></div></div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Point at the phone, then the three-step loop, then the Pokémon GO card. Don't open links live.</p>
+    <p><b>Line:</b> "Here's the part no petting zoo is doing. Custom games with real-world calls to action: play on your phone, then show up at the farm, an event or a partner venue. Pokémon GO proved it: on launch day in Japan, McDonald's turned about twenty-nine hundred restaurants into stops in the game. We monetize without ads first: a sponsor watermark, 'free version, thanks to' a local business, then sponsored locations, then ads once the traffic is there. We have an app with a plan into the Play Store, and the closed test is underway. And to be straight: game revenue alone trades around four times. For us, games are the marketing layer that feeds memberships and the franchise."</p>
+    <p>The phone is an illustrative mock-up. There are no sponsor deals and no user counts to quote; say "sponsor slot," never a business name.</p>
+  </aside>
+</section>
+
+<section class="view paper" id="market" data-title="A11 · The problem, and how we solve it" data-group="appendix">
+  <div class="kicker">The problem</div>
+  <h2>A real budget, <em>no trusted vendor.</em></h2>
+  <div class="ph2">
+    <div class="col"><h4>The problem</h4>
+      <div class="card"><div class="tag">The professional programmer</div><p>Lifestyle, activity and program directors have budgets and a calendar to fill, but no trusted, standardized vendor category. It's volunteers, side hustles and outfits two hours away.</p></div>
+      <div class="card"><div class="tag">Parents</div><p>They want real, hands-on experiences for their kids, close to home and easy to book.</p></div></div>
+    <div class="col"><h4>How we solve it</h4>
+      <div class="steps">
+        <div><b>1</b><span>One booking, one price book<small>Online booking, the Gold app and a CRM behind every account</small></span></div>
+        <div><b>2</b><span>A standard kit and a trained handler<small>Same setup, same scripts, insured, every time</small></span></div>
+        <div><b>3</b><span>Put it on the calendar<small>Monthly visits and repeat bookings, not one-offs</small></span></div>
+        <div><b>4</b><span>Prove it<small>Dashboards, reviews and photos the director can show their board</small></span></div>
+      </div></div>
+  </div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Left column first, then walk the four steps on the right.</p>
+    <p><b>Line:</b> "The problem isn't demand. The people paid to fill a calendar, lifestyle directors, activity directors, program directors, have budgets and nobody reliable to call. So we made it one booking, a standard kit with a trained handler, put it on their calendar every month, and give them proof they can show their board."</p>
+  </aside>
+</section>
+
+<section class="view light" id="whofor" data-title="A12 · Who it's for" data-group="appendix">
+  <div class="kicker">Who it's for</div>
+  <h2>The people paid to <em>fill a calendar.</em></h2>
+  <div class="seg">
+    <div class="card go" data-go="cs-senior"><span class="open" style="color:#9a7a12">CASE</span><div class="tag">Recurring</div><h3>Senior living &amp; memory care</h3><div class="n">112 events<small>11 communities, mostly monthly</small></div></div>
+    <div class="card go" data-go="cs-vesta"><span class="open" style="color:#9a7a12">CASE</span><div class="tag">Government &amp; HOA</div><h3>CDDs, HOAs &amp; clubs</h3><div class="n">40 events<small>21 communities and clubs</small></div></div>
+    <div class="card go" data-go="cs-early"><span class="open" style="color:#9a7a12">CASE</span><div class="tag">Education</div><h3>Schools, VPK &amp; early learning</h3><div class="n">47 events<small>21 schools and programs</small></div></div>
+    <div class="card go" data-go="cs-ppec"><span class="open" style="color:#9a7a12">CASE</span><div class="tag">Healthcare</div><h3>Pediatric medical day care</h3><div class="n">26 events<small>6 PPEC centers</small></div></div>
+    <div class="card"><div class="tag">Corporate &amp; university</div><h3>Employers &amp; campuses</h3><div class="n">10 events<small>Jacksonville University, Safariland, Sysco and others</small></div></div>
+    <div class="card"><div class="tag">Consumer</div><h3>Parents</h3><div class="n">Gold<small>membership, birthdays and farm visits</small></div></div>
+  </div>
+  <div class="src" style="margin-top:22px">Counts: client ledger, Oct 21, 2026 (78 organizations, 246 events booked, including visits scheduled into 2027). <span class="chip int" data-go="d-ledger" style="margin-left:10px">The ledger</span></div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Tap the senior-living tile only if someone asks "who actually pays?"; otherwise keep going.</p>
+    <p><b>Line:</b> "Who is it for? The people paid to fill a calendar. Senior living is our biggest by count: a hundred and twelve events, mostly the same communities every month. Then CDDs and HOAs, schools and early learning, and pediatric medical day care. Parents come in through the Gold membership."</p>
+  </aside>
+</section>
+
+<section class="view light" id="ann-marie" data-title="A13 · Ann-Marie" data-group="appendix" style="padding:80px 110px 110px">
+  <div class="who">
+    <figure class="photo" style="margin:0"><img src="assets/photos/kids-pen.jpg" alt="Kids crowding a chick and bunny pen at a festival"><figcaption>Kids at a festival pen. Real event photo.</figcaption></figure>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div class="kicker">Who we are</div>
+      <h2>Ann-Marie</h2>
+      <div class="lede" style="font-size:36px">An incredible educator. Middle school teacher. Mom. She built the curriculum.</div>
+      <div class="small" style="margin-top:40px;font-size:24px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9a7a12">She asked for three things</div>
+      <div class="three">
+        <div><b>1</b>A farm</div>
+        <div><b>2</b>A mobile petting zoo</div>
+        <div><b>3</b>Mommy &amp; Me</div>
+      </div>
+      <div class="lede" style="font-family:var(--serif);font-style:italic;font-size:38px;margin-top:40px;color:var(--deep)">I built everything else around her.</div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Point at the three numbered asks.</p>
+    <p><b>Line:</b> "Now I can tell you who we are. Ann-Marie first, always. An incredible educator, a middle school teacher and a mom, and she built the curriculum. She asked me for three things: a farm, a mobile petting zoo and Mommy and Me. I built everything else around her."</p>
+    <p>"The mobile petting zoo was her idea. I didn't believe in it. Now I'm a convert, and there's no better salesman than a convert."</p>
+  </aside>
+</section>
+
+<section class="view dark" id="proof" data-title="A14 · Don't take my word for it" data-group="appendix">
+  <div class="kicker">Credibility</div>
+  <h2>Don't take <em>my word for it.</em></h2>
+  <div class="lev">
+    <div class="card go" data-go="d-fireside"><div class="im" style="background-image:url(assets/photos/farm-field.jpg)"></div><div class="bd"><div class="tag">Lever 1</div><h3>A fireside chat on the farm</h3><p>Sit with Ann-Marie and me. Ask anything. Meet the animals.</p></div></div>
+    <div class="card go" data-go="close"><div class="im" style="background-image:url(assets/photos/gold-card.jpg)"></div><div class="bd"><div class="tag">Lever 2</div><h3>A roadmap meeting</h3><p>Walk the 2027 plan line by line, dashboards open.</p></div></div>
+  </div>
+  <div class="stats">
+    <div class="stat" data-go="a-reviews"><b>100+</b><span>five-star Google reviews; 15 from institutions</span></div>
+    <div class="stat" data-go="d-ledger"><b>78 · 246</b><span>organizations · events in the client ledger</span></div>
+    <div class="stat" data-go="timeline"><b>~$72k</b><span>booked in 14 months, from a standing start</span></div>
+    <div class="stat" data-go="a-doctorate"><b>2022 → now</b><span>wrote the plan in an MBA capstone, then built it</span></div>
+  </div>
+  <div class="chips" style="margin-top:24px"><span class="chip int" data-go="pillars">Three pillars</span><span class="chip int" data-go="timeline">Almost 10,000 Facebook followers</span><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128f">Trophy case</a></div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Click one stat chip (the ledger is the strongest), press B, then point at the two levers.</p>
+    <p><b>Line:</b> "Don't take my word for it. Every number here opens to its proof: a hundred-plus reviews, seventy-eight organizations and two hundred forty-six events in the ledger, about seventy-two thousand booked in fourteen months. And two ways to check me in person: a fireside chat on the farm, or a roadmap meeting where we open the dashboards together."</p>
+  </aside>
+</section>
+
+<section class="view dark" id="targets" data-title="A15 · 2027 targets" data-group="appendix">
+  <div class="kicker">2027 targets</div>
+  <h2 style="font-size:92px">$950k+ <em>target.</em> $2.35M <em>upside.</em></h2>
+  <div class="tg">
+    <div class="row"><div class="lab"><b>CEO target</b><span>10 revenue lines</span></div>
+      <div class="bar"><div class="stack" style="width:412px"><div class="c1" style="width:130px"></div><div class="c2" style="width:65px"></div><div class="c3" style="width:87px"></div><div class="c4" style="width:22px"></div><div class="c5" style="width:108px"></div></div><div class="tot">$950k+</div></div></div>
+    <div class="row"><div class="lab"><b>Upside case</b><span>camp sells out, crews added, franchise sells</span></div>
+      <div class="bar"><div class="stack" style="width:1020px"><div class="c1" style="width:220px"></div><div class="c2" style="width:217px"></div><div class="c3" style="width:149px"></div><div class="c4" style="width:43px"></div><div class="c5" style="width:188px"></div><div class="c6" style="width:204px"></div></div><div class="tot">$2.35M</div></div></div>
+    <div class="lg"><div><i class="c1"></i><b>Mobile + animals</b><span>$300k<em>→</em>$507k</span></div><div><i class="c2"></i><b>Summer camp</b><span>$150k<em>→</em>$500k</span></div><div><i class="c3"></i><b>On the farm</b><span>$200k<em>→</em>$344k</span></div><div><i class="c4"></i><b>Sponsorship</b><span>$50k<em>→</em>$99k</span></div><div><i class="c5"></i><b>Franchise + consulting</b><span>$250k<em>→</em>$435k</span></div></div>
+  </div>
+  <div class="tgfoot">
+    <div class="chip" style="cursor:default">October 2026 · forecast $20k AR month · 25 paid events, 10 in one week</div>
+    <div class="src" style="margin:0">Targets, not forecasts. Booked-face basis, not audited. Upside also counts other lines and non-core income (dark green segment). Source: 2027 targets workbook, Nov 28, 2026.</div>
+  </div>
+
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Point at the top bar, then the bottom bar. Don't read the legend.</p>
+    <p><b>Line:</b> "These are my targets as CEO, not a forecast. Ten lines add up to about nine hundred fifty thousand for 2027. The upside case is two point three five million. October is the proof point: we forecast a twenty-thousand-dollar AR month, with twenty-five paid events, ten in one week."</p>
+    <p>Say "forecast AR month." Never "collected," never "twenty-thousand-dollar months."</p>
+  </aside>
+</section>
+
 <section class="view dark detail" id="def-pe" data-title="Definition · PE lens" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Definition · private equity lens</span></div>
   <h2 style="font-size:72px">An investable middle.</h2>
@@ -1279,6 +1376,7 @@ body.rec .view.active{animation:none}
   <div class="chips"><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/collateral/local-consulting-leavebehind.html?v=1124g">Local growth consulting leave-behind</a></div>
   <aside class="notes"><p>Use only if the room cools on animals. Same playbook, same software, pointed at Main Street businesses.</p></aside>
 </section>
+
 <section class="view light detail" id="cs-senior" data-title="Case · Senior living" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Case study · senior living &amp; memory care</span></div>
   <h2 style="font-size:72px">Monthly visits, <em>booked a year out.</em></h2>
@@ -1293,6 +1391,7 @@ body.rec .view.active{animation:none}
   <div class="chips"></div>
   <aside class="notes"><p>Lead with this one. It is recurring revenue with a calendar attached.</p></aside>
 </section>
+
 <section class="view light detail" id="cs-vesta" data-title="Case · Vesta-managed CDDs" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Case study · government districts</span></div>
   <h2 style="font-size:72px">One manager. <em>Four communities.</em></h2>
@@ -1307,6 +1406,7 @@ body.rec .view.active{animation:none}
   <div class="chips"></div>
   <aside class="notes"><p>This is the franchise logic: one relationship, many sites. Wildlight (CDD, 3 events, $2.5k) is the same pattern under a different manager.</p></aside>
 </section>
+
 <section class="view light detail" id="cs-ppec" data-title="Case · PPEC" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Case study · pediatric medical day care</span></div>
   <h2 style="font-size:72px">The kids can't go on a field trip. <em>So the farm comes to them.</em></h2>
@@ -1321,6 +1421,7 @@ body.rec .view.active{animation:none}
   <div class="chips"></div>
   <aside class="notes"><p>Healthcare settings raise the bar on standards. That's the compliance pillar in real life.</p></aside>
 </section>
+
 <section class="view light detail" id="cs-early" data-title="Case · Early learning" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Case study · early learning</span></div>
   <h2 style="font-size:72px">A government-funded coalition <em>keeps booking.</em></h2>
@@ -1335,6 +1436,7 @@ body.rec .view.active{animation:none}
   <div class="chips"></div>
   <aside class="notes"><p>Schools and early learning are our biggest segment by account count: 21 organizations, 47 events.</p></aside>
 </section>
+
 <section class="view light detail" id="d-ledger" data-title="Proof · Client ledger" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Proof · the client ledger</span></div>
   <h2 style="font-size:72px">78 organizations. <em>246 events.</em></h2>
@@ -1349,6 +1451,7 @@ body.rec .view.active{animation:none}
   <div class="chips"></div>
   <aside class="notes"><p>Open this when someone asks "is this real?" Say "booked, including scheduled," never "collected."</p></aside>
 </section>
+
 <section class="view dark detail" id="d-fireside" data-title="Lever · Fireside chat" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Credibility lever</span></div>
   <h2 style="font-size:84px">A fireside chat <em>on the farm.</em></h2>
@@ -1362,6 +1465,45 @@ body.rec .view.active{animation:none}
     <figure class="photo" style="margin:0"><img src="assets/photos/farm-field.jpg" alt="The farm"><figcaption>The homestead. Real photo.</figcaption></figure>
   </div>
   <aside class="notes"><p>An invitation, not an event on a calendar. Offer a date that works for them.</p></aside>
+</section>
+
+<section class="view paper detail" id="schedule" data-title="Schedule the second meeting" data-group="detail">
+  <div class="kicker">Door 3 · Another date</div>
+  <h2>Let's pick a date for <em>the second meeting.</em></h2>
+  <div class="agenda">
+    <div style="display:flex;flex-direction:column">
+      <div class="steps">
+        <div><b>1</b><span>Why it works: tech-enabled, the model house<small>the long version of what you just saw</small></span></div>
+        <div><b>2</b><span>The proof: repeat buyers, logos, the ledger</span></div>
+        <div><b>3</b><span>The 2027 plan and the ask ladder</span></div>
+        <div><b>4</b><span>On the farm or on a call, 60 to 90 minutes</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;margin-top:auto;flex-wrap:wrap">
+        <a class="btn" href="mailto:sheehanhomestead@gmail.com?subject=Second%20meeting%3A%20pick%20a%20date">Pick a date →</a><span class="chip int" data-go="doors">↺ Back to the doors</span>
+      </div>
+    </div>
+    <figure class="photo" style="margin:0"><img src="assets/photos/farm-yoga.jpg" alt="Goat yoga on the farm"><figcaption>On the farm or on a call. Real photo.</figcaption></figure>
+  </div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Land here from door 3. Point at the button. Get a date before you leave the room.</p>
+    <p><b>Line:</b> "Easy. Let's pick a date. Next time I'll walk you through why it works, the proof, and the 2027 plan. On the farm or on a call. What week works for you?"</p>
+  </aside>
+</section>
+
+<section class="view paper detail" id="endhere" data-title="End here: thank you" data-group="detail">
+  <div class="kicker">Door 4 · Thank you</div>
+  <h2>Thank you. <em>Two easy ways to stay close.</em></h2>
+  <div class="eh">
+    <div class="card"><div class="tag">Option 1</div><h3>Sponsor the season</h3><p>Ride with us through kits, mobile petting zoos and flyers. For a business, there's advertising in the return.</p><img src="assets/photos/goat-herd.jpg" alt="Goat herd at Sheehan Homestead"></div>
+    <div class="card"><div class="tag">Option 2</div><h3>Another day</h3><p>The long version, when it suits you: why it works, the proof, the 2027 plan and the deal structure.</p>
+      <a class="btn" style="margin-top:auto;align-self:flex-start" href="mailto:sheehanhomestead@gmail.com?subject=Second%20meeting%3A%20Sheehan%20Homestead">Book the second meeting →</a></div>
+  </div>
+  <div class="small" style="margin-top:20px">Changed your mind? <span class="chip int" data-go="doors">↺ Back to the doors</span></div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Land here from door 4. Point at the two cards. Hands off.</p>
+    <p><b>Line:</b> "Totally fair. Thank you for your time. Two easy ways to stay close: sponsor the season, there's advertising in it for a business, or book a second meeting whenever it suits you."</p>
+    <p>Warm, short, done. No more slides.</p>
+  </aside>
 </section>
 
 </div><!-- /stage -->
@@ -1460,7 +1602,7 @@ body.rec .view.active{animation:none}
     const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return;}
     if(e.target.closest('[data-back]')){back();return;}
     if(e.target.closest('a,button,video,input,.card,.chip,.slot,figure'))return;
-    if(isDetail(cur))return;
+    if(isDetail(cur)||cur.id==='doors')return;
     if(window.getSelection&&String(window.getSelection()).length)return;
     next();
   });
