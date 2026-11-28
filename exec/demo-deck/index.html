@@ -445,6 +445,20 @@ body.rec .view.active{animation:none}
 .gfoot .cred em{color:#9a7a12}
 
 /* ---------- 1128f doors ---------- */
+.wyb{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:44px;height:620px}
+.wyb .tag{font:700 20px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.wyb .base{background:var(--forest);border-radius:28px;padding:44px 48px;color:var(--cream);display:flex;flex-direction:column}
+.wyb .base .tag{color:var(--gold2)}
+.wyb .nums{display:flex;align-items:center;gap:30px;margin-top:50px}
+.wyb .nums i{font-style:normal;font-size:60px;color:var(--gold2)}
+.wyb .nums b{display:block;font-family:var(--serif);font-weight:600;font-size:92px;line-height:1;color:var(--gold2);white-space:nowrap}
+.wyb .nums span{display:block;font-size:26px;margin-top:12px;color:var(--cream2)}
+.wyb .plus{margin-top:auto;display:flex;flex-direction:column;gap:14px;font-size:30px}
+.wyb .up{background:#fff;border:1.5px solid #e0d4b0;border-radius:28px;padding:44px 40px;display:flex;flex-direction:column}
+.wyb .up .tag{color:#9a7a12}
+.wyb .ups{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;flex:1;align-content:start}
+.wyb .ups span{background:#f6f0dc;border-radius:14px;padding:20px 22px;font-size:27px;font-weight:600;color:var(--deep)}
+
 .dr{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:56px}
 .dr .d{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:26px;padding:34px 32px;min-height:520px;background:rgba(245,239,224,.10);border:2px solid rgba(228,200,103,.45);color:var(--cream);cursor:pointer;transition:transform .2s}
 .dr .d:hover{transform:translateY(-6px);border-color:var(--gold)}
@@ -609,13 +623,13 @@ body.rec .view.active{animation:none}
   <h2>Picking up what <em>I'm putting down?</em></h2>
   <div class="lede" style="margin-top:14px">Pick a door.</div>
   <div class="dr">
-    <button class="d d1" data-go="what"><i>1</i><b>Keep going →</b><span>Why I did it, the model house, the proof, then the ask</span></button>
-    <button class="d" data-go="ask"><i>2</i><b>Just tell me the ask</b><span>Straight to the ask ladder</span></button>
+    <button class="d d1" data-go="what"><i>1</i><b>Keep going →</b><span>Why I did it, the model house, the proof, what you’re buying, the ask</span></button>
+    <button class="d" data-go="buying"><i>2</i><b>Just tell me the ask</b><span>What you’re buying, then the ask ladder</span></button>
     <button class="d" data-go="schedule"><i>3</i><b>Schedule another date</b><span>Book the second meeting</span></button>
     <button class="d" data-go="endhere"><i>4</i><b>End here</b><span>Thank you, and we're done</span></button>
   </div>
   <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Land here and stop. Say the line, then say nothing until they pick. Their answer is the click. Door 1 (or →) → why tech-enabled. Door 2 → the ask ladder. Door 3 → the booking slide. Door 4 → thank you. Clicking the background does nothing here.</p>
+    <p class="cue"><b>Click cue:</b> Land here and stop. Say the line, then say nothing until they pick. Their answer is the click. Door 1 (or →) → why tech-enabled. Door 2 → What you’re buying, then the ask ladder. Door 3 → the booking slide. Door 4 → thank you. Clicking the background does nothing here.</p>
     <p><b>Line:</b> "So, are you picking up what I'm putting down? You pick the door. Keep going, just tell you the ask, schedule another date, or end it here. All four are fine."</p>
     <p>Don't sell past this slide. If they hesitate: "Door two is ninety seconds."</p>
   </aside>
@@ -731,6 +745,27 @@ body.rec .view.active{animation:none}
     <p class="cue"><b>Click cue:</b> Click to land. Sweep a hand across the top row only.</p>
     <p><b>Line:</b> "And who trusts us. The blue-chip row: the State of Florida and GMS, the company that runs the government side of CDD boards, plus Vesta, Jacksonville University, Sysco and Wildlight. Underneath, the communities, schools and clubs that book us again."</p>
     <p>Don't read the small tiles. If asked, the Fortune tile is my own sales background, not a client.</p>
+  </aside>
+</section>
+
+<section class="view light" id="buying" data-title="What you’re buying" data-group="main">
+  <div class="kicker">What you’re buying</div>
+  <h2>A real line today. <em>Upside on top.</em></h2>
+  <div class="wyb">
+    <div class="base">
+      <div class="tag">Base · Mobile petting zoo line</div>
+      <div class="nums"><div><b>~$75k</b><span>sold this year</span></div><i>→</i><div><b>$100–150k</b><span>forecast next year</span></div></div>
+      <div class="plus"><span>+ The customer list: 78 organizations, 246 events</span><span>+ Modest organic growth</span></div>
+    </div>
+    <div class="up">
+      <div class="tag">Upside · new this year</div>
+      <div class="ups"><span>Camps</span><span>Homeschool</span><span>Goat yoga</span><span>Mommy &amp; Me</span><span>Hosting · Visit Us</span><span>Gold memberships · app</span><span>Farm stays</span><span>Sponsors</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="cue"><b>Click cue:</b> Click to land. Point at the base box first, left number then right. Then sweep the upside tiles once. Then → to the ask ladder.</p>
+    <p><b>Line:</b> "Here’s what you’re buying. The base is the mobile petting zoo line alone: about seventy-five thousand sold this year, a forecast of a hundred to a hundred fifty next year, plus the customer list and modest organic growth. Everything on the right is upside: camps, homeschool, goat yoga, Mommy and Me, hosting, Gold memberships and the app, farm stays, sponsors. None of those existed last year."</p>
+    <p>Price it on the base; upside is weighted low on purpose. Camps: twenty to thirty kids makes real money. Stays: a couple done, Hipcamp-style.</p>
   </aside>
 </section>
 
@@ -1150,7 +1185,7 @@ body.rec .view.active{animation:none}
     <div class="stat" data-go="timeline"><b>~$72k</b><span>booked in 14 months, from a standing start</span></div>
     <div class="stat" data-go="a-doctorate"><b>2022 → now</b><span>wrote the plan in an MBA capstone, then built it</span></div>
   </div>
-  <div class="chips" style="margin-top:24px"><span class="chip int" data-go="pillars">Three pillars</span><span class="chip int" data-go="timeline">Almost 10,000 Facebook followers</span><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128f">Trophy case</a></div>
+  <div class="chips" style="margin-top:24px"><span class="chip int" data-go="pillars">Three pillars</span><span class="chip int" data-go="timeline">Almost 10,000 Facebook followers</span><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128g">Trophy case</a></div>
   <aside class="notes">
     <p class="cue"><b>Click cue:</b> Click to land. Click one stat chip (the ledger is the strongest), press B, then point at the two levers.</p>
     <p><b>Line:</b> "Don't take my word for it. Every number here opens to its proof: a hundred-plus reviews, seventy-eight organizations and two hundred forty-six events in the ledger, about seventy-two thousand booked in fourteen months. And two ways to check me in person: a fireside chat on the farm, or a roadmap meeting where we open the dashboards together."</p>
@@ -1475,7 +1510,7 @@ body.rec .view.active{animation:none}
       <div class="steps">
         <div><b>1</b><span>Why it works: tech-enabled, the model house<small>the long version of what you just saw</small></span></div>
         <div><b>2</b><span>The proof: repeat buyers, logos, the ledger</span></div>
-        <div><b>3</b><span>The 2027 plan and the ask ladder</span></div>
+        <div><b>3</b><span>What you’re buying, the 2027 plan and the ask ladder</span></div>
         <div><b>4</b><span>On the farm or on a call, 60 to 90 minutes</span></div>
       </div>
       <div style="display:flex;align-items:center;gap:22px;margin-top:auto;flex-wrap:wrap">
