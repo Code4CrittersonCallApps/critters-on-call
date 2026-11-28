@@ -2,336 +2,125 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Be a Tester · Sheehan Homestead / Critters on Call</title>
+<title>Be a Tester · Critters on Call Gold</title>
 <style>
-@font-face {
-  font-family: "Playfair Display";
-  src: url("assets/PlayfairDisplay-Variable.ttf") format("truetype");
-  font-weight: 400 900; font-style: normal;
-}
-@font-face {
-  font-family: "Source Sans 3";
-  src: url("assets/SourceSans3-Variable.ttf") format("truetype");
-  font-weight: 200 900; font-style: normal;
-}
-@font-face {
-  font-family: "Cinzel";
-  src: url("assets/Cinzel-Variable.ttf") format("truetype");
-  font-weight: 400 900; font-style: normal;
-}
+@font-face{font-family:"Playfair Display";src:url("assets/PlayfairDisplay-Variable.ttf") format("truetype");font-weight:400 900}
+@font-face{font-family:"Source Sans 3";src:url("assets/SourceSans3-Variable.ttf") format("truetype");font-weight:200 900}
+@font-face{font-family:"Cinzel";src:url("assets/Cinzel-Variable.ttf") format("truetype");font-weight:400 900}
+:root{--gold:#c9a227;--gold-l:#f3dc8a;--gold-d:#8a6a1e;--cream:#F3EEE4;--deep:#0f1d16}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:8.5in;height:11in;background:var(--deep);font-family:"Source Sans 3","Liberation Sans",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:Letter;margin:0}
+.page{position:relative;width:8.5in;height:11in;overflow:hidden;color:var(--cream);
+  background:
+   radial-gradient(ellipse 70% 38% at 50% 44%,rgba(201,162,39,.38) 0%,rgba(201,162,39,.10) 55%,transparent 75%),
+   radial-gradient(ellipse 90% 60% at 50% 0%,#3d5a49 0%,transparent 70%),
+   linear-gradient(180deg,#22392d 0%,#142a1f 45%,#0b1711 100%);}
+.page::before{content:"";position:absolute;inset:.16in;border:2px solid rgba(201,162,39,.7);border-radius:14px;pointer-events:none;z-index:30}
+.page::after{content:"";position:absolute;inset:.22in;border:1px solid rgba(201,162,39,.28);border-radius:10px;pointer-events:none;z-index:30}
 
-:root {
-  --forest: #4C6458;
-  --forest-deep: #3A4F45;
-  --sage: #5A7366;
-  --gold: #c9a227;
-  --gold-deep: #B8923A;
-  --gold-light: #E8D48C;
-  --cream: #F3EEE4;
-  --ink: #1a241c;
-}
+.brand{position:absolute;top:.42in;left:0;right:0;text-align:center;font-family:"Cinzel",serif;font-weight:700;font-size:10.5pt;letter-spacing:.3em;color:var(--gold-l);text-transform:uppercase}
+.h1{position:absolute;top:.72in;left:0;right:0;text-align:center;font-family:"Playfair Display",serif;font-weight:900;text-transform:uppercase;font-size:86pt;line-height:.95;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff3c4 0%,#f3dc8a 30%,#c9a227 62%,#8a6a1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .04in .05in rgba(0,0,0,.55))}
+.h1 small{font-family:"Cinzel",serif;font-size:.34em;letter-spacing:.14em;vertical-align:.5em;margin:0 .05em}
+.sub{position:absolute;top:2.1in;left:0;right:0;text-align:center;font-family:"Cinzel",serif;font-weight:700;font-size:13pt;letter-spacing:.22em;text-transform:uppercase;color:var(--cream)}
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* stage */
+.stage{position:absolute;top:2.55in;left:0;right:0;height:5.0in}
+.phone{position:absolute;background:#070b09;border-radius:.3in;padding:.065in;
+  box-shadow:0 0 0 .022in var(--gold),0 0 .5in rgba(243,220,138,.45),0 .25in .45in rgba(0,0,0,.6);}
+.phone::before{content:"";position:absolute;top:.1in;left:50%;width:.55in;height:.07in;margin-left:-.275in;background:#000;border-radius:.05in;z-index:3}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:.24in}
+.p-list{width:1.9in;height:3.4in;left:.38in;top:.82in;transform:rotate(-14deg);z-index:1;opacity:.92}
+.p-sel{width:2.2in;height:3.95in;left:1.28in;top:.55in;transform:rotate(-7deg);z-index:2}
+.p-play{width:2.62in;height:4.7in;left:2.94in;top:.1in;z-index:4;box-shadow:0 0 0 .03in var(--gold-l),0 0 .7in rgba(243,220,138,.6),0 .3in .5in rgba(0,0,0,.65)}
+.p-match{width:2.2in;height:3.95in;left:5.12in;top:.55in;transform:rotate(7deg);z-index:2}
 
-html, body {
-  width: 8.5in; height: 11in;
-  background: var(--cream); color: var(--ink);
-  font-family: "Source Sans 3", "Liberation Sans", sans-serif;
-  -webkit-print-color-adjust: exact; print-color-adjust: exact;
-}
-@page { size: Letter; margin: 0; }
+/* real animal medallions */
+.real{position:absolute;z-index:6;text-align:center}
+.real .ring{width:1.15in;height:1.15in;border-radius:50%;overflow:hidden;border:.045in solid var(--gold-l);box-shadow:0 0 0 .02in var(--gold-d),0 .1in .25in rgba(0,0,0,.6),0 0 .3in rgba(243,220,138,.4);background:#000}
+.real img{width:100%;height:100%;object-fit:cover;display:block}
+.real span{display:inline-block;margin-top:.05in;padding:.02in .1in;background:rgba(7,11,9,.85);border:1px solid var(--gold);border-radius:99px;font-family:"Cinzel",serif;font-weight:800;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l)}
+.r-betty{left:.55in;top:3.75in}
+.r-gus{left:6.8in;top:3.62in}
+.r-goat{left:2.05in;top:4.1in;transform:scale(.88)}
 
-.page {
-  width: 8.5in; height: 11in;
-  background: var(--cream);
-  display: flex; flex-direction: column;
-  overflow: hidden; position: relative;
-  border: 0.105in solid var(--forest-deep);
-  outline: 0.055in solid var(--gold);
-  outline-offset: -0.175in;
-}
+/* burst */
+.burst{position:absolute;right:.42in;top:2.05in;width:1.75in;height:1.75in;z-index:10;transform:rotate(10deg);filter:drop-shadow(0 .06in .12in rgba(0,0,0,.55))}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.burst .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#17261d;font-family:"Playfair Display",serif;font-weight:900;line-height:.95}
+.burst .t b{font-size:15pt;text-transform:uppercase}
+.burst .t i{font-style:normal;font-size:19pt;text-transform:uppercase;letter-spacing:-.01em}
+.burst .t em{font-style:normal;font-family:"Cinzel",serif;font-weight:800;font-size:6.5pt;letter-spacing:.12em;margin-top:.04in;text-transform:uppercase}
 
-.why {
-  flex: 0 0 auto;
-  background: linear-gradient(180deg, #E8D48C 0%, #c9a227 50%, #B8923A 100%);
-  color: var(--forest-deep);
-  text-align: center;
-  padding: 0.09in 0.16in 0.08in;
-  border-bottom: 0.05in solid var(--forest-deep);
-}
-.why .headline {
-  font-family: "Playfair Display", serif;
-  font-weight: 900;
-  font-size: 54pt;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  color: var(--forest-deep);
-  text-shadow:
-    0 0.012in 0 rgba(255,253,248,0.55),
-    0 0.03in 0 rgba(58,79,69,0.18);
-}
-.why .headline .and {
-  display: inline-block;
-  font-family: "Cinzel", serif;
-  font-weight: 800;
-  font-size: 0.36em;
-  letter-spacing: 0.16em;
-  vertical-align: 0.34em;
-  margin: 0 0.05em;
-}
+/* google play badge */
+.gp{position:absolute;left:.46in;top:2.6in;z-index:10;display:flex;align-items:center;gap:.09in;background:#000;border:1.5px solid #bdbdbd;border-radius:.1in;padding:.07in .16in .07in .12in;box-shadow:0 .05in .12in rgba(0,0,0,.5)}
+.gp svg{width:.34in;height:.38in}
+.gp .a{font-size:6.5pt;font-weight:700;letter-spacing:.08em;color:#e9e9e9;text-transform:uppercase;line-height:1}
+.gp .b{font-size:14pt;font-weight:800;color:#fff;line-height:1.05}
+.gp .c{font-size:7.5pt;font-weight:900;letter-spacing:.14em;color:var(--gold-l);text-transform:uppercase}
 
-.event {
-  flex: 0 0 auto;
-  background: var(--forest-deep);
-  color: var(--cream);
-  text-align: center;
-  padding: 0.05in 0.14in;
-  font-family: "Cinzel", serif;
-  font-size: 10.5pt; font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border-bottom: 0.04in solid var(--gold);
-}
-.event .gold { color: var(--gold); }
-
-.main {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1in;
-  padding: 0.12in 0.26in 0.08in;
-  min-height: 0;
-  background: var(--cream);
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  gap: 0.12in;
-  flex: 1 1 auto;
-  min-height: 4.5in;
-  max-height: 4.8in;
-}
-.side {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 0.12in;
-  min-height: 0;
-}
-.pic, .phone {
-  overflow: hidden;
-  border-radius: 10px;
-  height: 100%;
-}
-.pic img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.pic {
-  border: 2px solid var(--gold);
-  box-shadow: 0 0.03in 0.08in rgba(26,36,28,0.16);
-}
-.phone {
-  background: #1a241c;
-  border: 0.06in solid var(--forest-deep);
-  box-shadow:
-    0 0 0 0.025in var(--gold),
-    0 0.04in 0.1in rgba(26,36,28,0.28);
-  padding: 0.08in 0.07in 0.1in;
-  display: flex;
-  flex-direction: column;
-}
-.phone .cap {
-  font-family: "Cinzel", serif;
-  font-size: 7pt;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  text-align: center;
-  margin-bottom: 0.05in;
-}
-.phone img {
-  width: 100%;
-  flex: 1 1 auto;
-  height: 0;
-  width: 100%;
-  object-fit: contain;
-  object-position: center center;
-  border-radius: 6px;
-  display: block;
-  background: #1a241c;
-}
-
-.strip {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 0.1in;
-  height: 1.55in;
-  flex: 0 0 1.55in;
-}
-.strip .pic img.wagon { object-position: center 40%; }
-.strip .pic img.pen { object-position: center 40%; }
-
-.tiles {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 0.1in;
-  flex: 0 0 auto;
-}
-.tile {
-  background: #FFFdf8;
-  border: 1.5px solid rgba(201,162,39,0.7);
-  border-radius: 8px;
-  padding: 0.07in 0.08in 0.08in;
-  text-align: center;
-}
-.tile h3 {
-  font-family: "Cinzel", serif;
-  font-size: 8pt;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  margin-bottom: 0.03in;
-}
-.tile p {
-  font-size: 9.5pt;
-  font-weight: 650;
-  line-height: 1.22;
-  color: var(--ink);
-}
-
-.gift {
-  background: linear-gradient(165deg, rgba(58,79,69,0.98), rgba(76,100,88,0.94));
-  border: 0.03in solid var(--gold);
-  border-radius: 8px;
-  padding: 0.08in 0.14in;
-  text-align: center;
-  color: var(--cream);
-  flex: 0 0 auto;
-}
-.gift .big {
-  font-family: "Playfair Display", serif;
-  font-weight: 800;
-  font-size: 16pt;
-  color: var(--gold-light);
-  line-height: 1.1;
-}
-.gift p {
-  margin-top: 0.03in;
-  font-size: 10pt;
-  font-weight: 650;
-  line-height: 1.25;
-  color: #FFFdf8;
-}
-
-.cta {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.cta img {
-  width: 1.95in;
-  height: 1.95in;
-  display: block;
-  background: #fff;
-  border: 0.04in solid var(--forest-deep);
-  box-shadow: 0 0 0 0.022in var(--gold);
-  padding: 0.06in;
-  border-radius: 8px;
-  image-rendering: -webkit-optimize-contrast;
-}
-.cta .action {
-  margin-top: 0.06in;
-  font-family: "Playfair Display", serif;
-  font-weight: 800;
-  font-size: 18pt;
-  color: var(--forest-deep);
-  line-height: 1;
-}
-.cta .num {
-  margin-top: 0.02in;
-  font-size: 13pt;
-  font-weight: 800;
-  color: var(--forest-deep);
-  letter-spacing: 0.02em;
-}
-.cta .book {
-  margin-top: 0.04in;
-  font-size: 8.5pt;
-  font-weight: 650;
-  color: var(--sage);
-}
-
-.backup {
-  flex: 0 0 auto;
-  text-align: center;
-  padding: 0.055in 0.16in 0.06in;
-  font-size: 9pt;
-  font-weight: 700;
-  color: var(--forest-deep);
-  background: var(--cream);
-  border-top: 0.028in solid var(--gold);
-}
-.backup strong { font-weight: 900; }
+/* bottom */
+.bottom{position:absolute;left:.5in;right:.5in;top:7.72in;height:2.6in;display:grid;grid-template-columns:1fr 2.55in;gap:.28in;align-items:center}
+.lines{display:flex;flex-direction:column;gap:.13in}
+.line{display:flex;gap:.14in;align-items:flex-start;padding-left:.12in;border-left:.045in solid var(--gold)}
+.line h3{font-family:"Cinzel",serif;font-weight:800;font-size:9.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);margin-bottom:.02in}
+.line p{font-size:13pt;font-weight:600;line-height:1.2;color:var(--cream)}
+.qr{background:#fff;border-radius:.16in;padding:.1in .1in .12in;text-align:center;box-shadow:0 0 0 .04in var(--gold),0 0 .45in rgba(243,220,138,.5),0 .15in .3in rgba(0,0,0,.5);color:#17261d}
+.qr img{width:1.95in;height:1.95in;display:block;margin:0 auto}
+.qr .go{font-family:"Playfair Display",serif;font-weight:900;font-size:21pt;line-height:1;margin-top:.04in;color:#17261d}
+.qr .num{font-weight:800;font-size:12.5pt;margin-top:.02in}
+.foot{position:absolute;left:0;right:0;bottom:.34in;text-align:center;font-size:9.5pt;font-weight:600;letter-spacing:.03em;color:rgba(243,238,228,.78);z-index:31}
+.foot b{color:var(--gold-l);font-weight:800}
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="why">
-    <div class="headline">Be <span class="and">a</span> Tester</div>
+  <div class="brand">Sheehan Homestead · Critters on Call</div>
+  <div class="h1">Be <small>a</small> Tester</div>
+  <div class="sub">Play the farm · Help us launch</div>
+
+  <div class="gp" aria-label="Google Play coming soon">
+    <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 2 L26 22 L3 42 Q1 41 1 38 V6 Q1 3 3 2Z" fill="#00d3ff"/><path d="M26 22 L33 15 L38 18 Q41 20 38 23 L33 26Z" fill="#ffd400"/><path d="M3 42 L26 22 L33 29 L8 43 Q5 44 3 42Z" fill="#ff3a44"/><path d="M3 2 L26 22 L33 15 L8 1 Q5 0 3 2Z" fill="#00f076"/></svg>
+    <div><div class="a">Google Play</div><div class="c">Coming soon</div></div>
   </div>
 
-  <div class="event">
-    Sheehan Homestead <span class="gold">·</span> Critters on Call <span class="gold">·</span> Callahan, FL
+  <div class="burst" aria-label="Free surprise farm gift for testers">
+    <svg viewBox="0 0 200 200"><defs><radialGradient id="bg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#f3dc8a"/><stop offset="1" stop-color="#c9a227"/></radialGradient></defs>
+      <polygon id="star" fill="url(#bg)" stroke="#8a6a1e" stroke-width="3" stroke-linejoin="round" points=""/>
+    </svg>
+    <div class="t"><em>Testers get a</em><b>Free</b><i>Surprise</i><b>Farm Gift</b></div>
   </div>
 
-  <div class="main">
-    <div class="hero">
-      <div class="phone">
-        <div class="cap">From the app</div>
-        <img src="assets/shot-farm-star.png" alt="Homestead Defender in Critters on Call Gold: Farm Star earned, with Betty, Gus, and Sophie">
-      </div>
-      <div class="side">
-        <div class="pic"><img src="assets/photo-goat-herd.jpg" alt="Goats in the pasture at Sheehan Homestead" style="object-position:center 40%"></div>
-        <div class="pic"><img src="assets/photo-kids-wagon.jpg" alt="A child meets a chicken and a rabbit at the farm" style="object-fit:contain;object-position:center center;background:#3A4F45"></div>
-      </div>
-    </div>
+  <div class="stage">
+    <div class="phone p-list"><img src="assets/game-list.jpg" alt="Gold games list"></div>
+    <div class="phone p-sel"><img src="assets/game-select.jpg" alt="Homestead Defender character select: Betty, Gus, Sophie"></div>
+    <div class="phone p-match"><img src="assets/game-match.jpg" alt="Critter Match"></div>
+    <div class="phone p-play"><img src="assets/game-play.jpg" alt="Homestead Defender gameplay"></div>
 
-    <div class="tiles">
-      <div class="tile">
-        <h3>The games</h3>
-        <p>Safe handling, herd facts, Critter Match, calm and care, Farm Stars.</p>
-      </div>
-      <div class="tile">
-        <h3>For parents</h3>
-        <p>Fun, educational screen time. No ads. Easy planning and booking.</p>
-      </div>
-      <div class="tile">
-        <h3>Help us launch</h3>
-        <p>Michael and Ann-Marie need 12 testers for 14 days to get our free app into Google Play.</p>
-      </div>
-    </div>
+    <div class="real r-betty"><div class="ring"><img src="assets/real-betty.png" alt="Real Betty"></div><span>Real Betty</span></div>
+    <div class="real r-gus"><div class="ring"><img src="assets/real-gus.png" alt="Real Gus"></div><span>Real Gus</span></div>
+  </div>
 
-    <div class="gift">
-      <div class="big">Testers get a surprise farm gift</div>
+  <div class="bottom">
+    <div class="lines">
+      <div class="line"><div><h3>The games</h3><p>Defend the herd, match critters, earn Farm Stars.</p></div></div>
+      <div class="line"><div><h3>For parents</h3><p>No ads. Real animal learning. Easy planning and booking.</p></div></div>
+      <div class="line"><div><h3>Local small business</h3><p>Our Callahan farm needs 12 testers for 14 days to launch.</p></div></div>
     </div>
-
-    <div class="cta">
+    <div class="qr">
       <img src="assets/qr-text-gamer.png" alt="QR code: text GAMER to 914-263-1311">
-      <div class="action">Text GAMER</div>
+      <div class="go">Text GAMER</div>
       <div class="num">to 914-263-1311</div>
     </div>
   </div>
 
-  <div class="backup">
-    Michael &amp; Ann-Marie · 914-263-1311 · sheehanhomestead.com/booking-help
-  </div>
+  <div class="foot">Michael &amp; Ann-Marie · Callahan, FL · Need to book? <b>sheehanhomestead.com/booking-help</b></div>
 </div>
+<script>
+// build a 16-point starburst
+(function(){var pts=[],n=16,cx=100,cy=100;for(var i=0;i<n*2;i++){var r=i%2?80:98,a=Math.PI*i/n;pts.push((cx+r*Math.sin(a)).toFixed(1)+","+(cy-r*Math.cos(a)).toFixed(1));}
+document.getElementById("star").setAttribute("points",pts.join(" "));})();
+</script>
 </body>
 </html>

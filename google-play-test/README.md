@@ -2,11 +2,11 @@
 
 Letter (8.5 x 11) print PDF and share PNG. One CTA: text **GAMER** to **914-263-1311**.
 
-## Live (cache-bust `?v=1128b`)
+## Live (cache-bust `?v=1128c`)
 
-- Page: https://code4crittersoncallapps.github.io/critters-on-call/google-play-test/?v=1128b
-- PDF: https://code4crittersoncallapps.github.io/critters-on-call/google-play-test/flyer.pdf?v=1128b
-- PNG: https://code4crittersoncallapps.github.io/critters-on-call/google-play-test/png/flyer.png?v=1128b
+- Page: https://code4crittersoncallapps.github.io/critters-on-call/google-play-test/?v=1128c
+- PDF: https://code4crittersoncallapps.github.io/critters-on-call/google-play-test/flyer.pdf?v=1128c
+- PNG: https://code4crittersoncallapps.github.io/critters-on-call/google-play-test/png/flyer.png?v=1128c
 
 ## CTA
 
@@ -15,8 +15,8 @@ Letter (8.5 x 11) print PDF and share PNG. One CTA: text **GAMER** to **914-263-
 
 ## Art used
 
-- Game screenshot (hero): crop of `exports/gold-fixes-2026-11-13/live-6-farm-star.png` — Homestead Defender in Critters on Call Gold, Farm Star earned, with real in-app photos of Betty, Gus, and Sophie.
-- Farm photos: `critters-on-call/exec/demo-deck/assets/photos/goat-herd.jpg` and `kids-wagon.jpg`.
+- Game-launch poster: 4 phone mockups from the live Gold app (code4crittersoncallapps.github.io/gold/), captured with headless Chrome: Gold games list, Homestead Defender character select (Betty/Gus/Sophie), Homestead Defender gameplay (Betty), Critter Match.
+- Real animal accents: the in-game real photos of Betty and Gus (`gold/games/assets/betty.png`, `gus.png`).
 
 ## Rebuild
 
