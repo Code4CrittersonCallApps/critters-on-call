@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Join Our Play Test · Sheehan Homestead / Critters on Call</title>
+<title>Be a Tester · Sheehan Homestead / Critters on Call</title>
 <style>
 @font-face {
   font-family: "Playfair Display";
@@ -28,7 +28,6 @@
   --gold-deep: #B8923A;
   --gold-light: #E8D48C;
   --cream: #F3EEE4;
-  --white: #FFFdf8;
   --ink: #1a241c;
 }
 
@@ -57,31 +56,29 @@ html, body {
   background: linear-gradient(180deg, #E8D48C 0%, #c9a227 50%, #B8923A 100%);
   color: var(--forest-deep);
   text-align: center;
-  padding: 0.08in 0.16in 0.07in;
-  border-bottom: 0.055in solid var(--forest-deep);
+  padding: 0.09in 0.16in 0.08in;
+  border-bottom: 0.05in solid var(--forest-deep);
 }
 .why .headline {
   font-family: "Playfair Display", serif;
   font-weight: 900;
-  font-size: 46pt;
+  font-size: 54pt;
   line-height: 0.9;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   color: var(--forest-deep);
   text-shadow:
     0 0.012in 0 rgba(255,253,248,0.55),
-    0 0.03in 0 rgba(58,79,69,0.18),
-    0 0.04in 0.08in rgba(26,36,28,0.22);
+    0 0.03in 0 rgba(58,79,69,0.18);
 }
 .why .headline .and {
   display: inline-block;
   font-family: "Cinzel", serif;
   font-weight: 800;
-  font-size: 0.38em;
+  font-size: 0.36em;
   letter-spacing: 0.16em;
-  vertical-align: 0.32em;
-  margin: 0 0.06em;
-  opacity: 0.92;
+  vertical-align: 0.34em;
+  margin: 0 0.05em;
 }
 
 .event {
@@ -89,210 +86,197 @@ html, body {
   background: var(--forest-deep);
   color: var(--cream);
   text-align: center;
-  padding: 0.055in 0.14in;
+  padding: 0.05in 0.14in;
   font-family: "Cinzel", serif;
   font-size: 10.5pt; font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-bottom: 0.045in solid var(--gold);
+  border-bottom: 0.04in solid var(--gold);
 }
 .event .gold { color: var(--gold); }
 
 .main {
   flex: 1 1 auto;
-  display: flex; flex-direction: column;
-  gap: 0.09in;
-  padding: 0.12in 0.28in 0.08in;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1in;
+  padding: 0.12in 0.26in 0.08in;
   min-height: 0;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(201,162,39,0.16) 0%, transparent 58%),
-    var(--cream);
+  background: var(--cream);
 }
 
-.lead {
-  text-align: center;
-  font-size: 12.5pt;
-  font-weight: 650;
-  line-height: 1.28;
-  color: var(--forest-deep);
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 0.12in;
+  flex: 1 1 auto;
+  min-height: 4.5in;
+  max-height: 4.8in;
 }
-.lead strong { font-weight: 800; }
+.side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.12in;
+  min-height: 0;
+}
+.pic, .phone {
+  overflow: hidden;
+  border-radius: 10px;
+  height: 100%;
+}
+.pic img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pic {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0.03in 0.08in rgba(26,36,28,0.16);
+}
+.phone {
+  background: #1a241c;
+  border: 0.06in solid var(--forest-deep);
+  box-shadow:
+    0 0 0 0.025in var(--gold),
+    0 0.04in 0.1in rgba(26,36,28,0.28);
+  padding: 0.08in 0.07in 0.1in;
+  display: flex;
+  flex-direction: column;
+}
+.phone .cap {
+  font-family: "Cinzel", serif;
+  font-size: 7pt;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-align: center;
+  margin-bottom: 0.05in;
+}
+.phone img {
+  width: 100%;
+  flex: 1 1 auto;
+  height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: center center;
+  border-radius: 6px;
+  display: block;
+  background: #1a241c;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0.1in;
+  height: 1.55in;
+  flex: 0 0 1.55in;
+}
+.strip .pic img.wagon { object-position: center 40%; }
+.strip .pic img.pen { object-position: center 40%; }
 
 .tiles {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 0.1in;
+  flex: 0 0 auto;
 }
 .tile {
-  background: var(--white);
-  border: 1.5px solid rgba(201,162,39,0.65);
-  border-radius: 10px;
-  padding: 0.1in 0.1in 0.11in;
+  background: #FFFdf8;
+  border: 1.5px solid rgba(201,162,39,0.7);
+  border-radius: 8px;
+  padding: 0.07in 0.08in 0.08in;
   text-align: center;
-  box-shadow: 0 0.02in 0.06in rgba(26,36,28,0.08);
 }
 .tile h3 {
   font-family: "Cinzel", serif;
-  font-size: 8.5pt;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  margin-bottom: 0.04in;
-}
-.tile p {
-  font-size: 10pt;
-  font-weight: 650;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.goal {
-  background: linear-gradient(165deg, rgba(58,79,69,0.98), rgba(76,100,88,0.94));
-  border: 0.03in solid var(--gold);
-  border-radius: 10px;
-  padding: 0.12in 0.16in 0.13in;
-  color: var(--cream);
-  text-align: center;
-  box-shadow: 0 0.03in 0.08in rgba(26,36,28,0.22);
-}
-.goal .kicker {
-  font-family: "Cinzel", serif;
   font-size: 8pt;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  margin-bottom: 0.05in;
-}
-.goal p {
-  font-size: 11.5pt;
-  font-weight: 650;
-  line-height: 1.3;
-  color: #FFFdf8;
-}
-.goal strong { color: var(--gold-light); font-weight: 800; }
-
-.games-label {
-  font-family: "Cinzel", serif;
-  font-size: 8.5pt;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--forest-deep);
-  text-align: center;
-  margin-bottom: -0.02in;
-}
-
-.perk {
-  text-align: center;
-  font-size: 11.5pt;
-  font-weight: 700;
-  color: var(--forest-deep);
-  line-height: 1.3;
-}
-.perk strong { font-weight: 900; }
-
-.badges {
-  display: flex;
-  justify-content: center;
-  gap: 0.09in;
-}
-.badge {
-  flex: 1;
-  background: var(--forest-deep);
-  color: var(--cream);
-  border: 1.5px solid var(--gold);
-  border-radius: 999px;
-  text-align: center;
-  padding: 0.055in 0.06in 0.05in;
-  line-height: 1.15;
-}
-.badge .top {
-  display: block;
-  font-family: "Cinzel", serif;
-  font-size: 7.2pt;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-.badge .bot {
-  display: block;
-  font-size: 9.8pt;
-  font-weight: 800;
-  color: #FFFdf8;
-}
-
-.ctas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.14in;
-  align-items: stretch;
-}
-.cta {
-  background: #fff;
-  border: 0.04in solid var(--forest-deep);
-  border-radius: 12px;
-  box-shadow:
-    0 0 0 0.025in var(--gold),
-    0 0.03in 0.08in rgba(26,36,28,0.16);
-  padding: 0.1in 0.1in 0.11in;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.cta .label {
-  font-family: "Cinzel", serif;
-  font-size: 8.5pt;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  margin-bottom: 0.06in;
+  margin-bottom: 0.03in;
+}
+.tile p {
+  font-size: 9.5pt;
+  font-weight: 650;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.gift {
+  background: linear-gradient(165deg, rgba(58,79,69,0.98), rgba(76,100,88,0.94));
+  border: 0.03in solid var(--gold);
+  border-radius: 8px;
+  padding: 0.08in 0.14in;
+  text-align: center;
+  color: var(--cream);
+  flex: 0 0 auto;
+}
+.gift .big {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: 16pt;
+  color: var(--gold-light);
+  line-height: 1.1;
+}
+.gift p {
+  margin-top: 0.03in;
+  font-size: 10pt;
+  font-weight: 650;
+  line-height: 1.25;
+  color: #FFFdf8;
+}
+
+.cta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 .cta img {
-  width: 2.05in;
-  height: 2.05in;
+  width: 1.95in;
+  height: 1.95in;
   display: block;
+  background: #fff;
+  border: 0.04in solid var(--forest-deep);
+  box-shadow: 0 0 0 0.022in var(--gold);
+  padding: 0.06in;
+  border-radius: 8px;
   image-rendering: -webkit-optimize-contrast;
 }
 .cta .action {
-  margin-top: 0.07in;
+  margin-top: 0.06in;
   font-family: "Playfair Display", serif;
   font-weight: 800;
-  font-size: 14pt;
-  line-height: 1.1;
+  font-size: 18pt;
   color: var(--forest-deep);
+  line-height: 1;
 }
-.cta .sub {
-  margin-top: 0.03in;
-  font-size: 9pt;
-  font-weight: 700;
+.cta .num {
+  margin-top: 0.02in;
+  font-size: 13pt;
+  font-weight: 800;
+  color: var(--forest-deep);
+  letter-spacing: 0.02em;
+}
+.cta .book {
+  margin-top: 0.04in;
+  font-size: 8.5pt;
+  font-weight: 650;
   color: var(--sage);
-  line-height: 1.25;
-}
-.cta .sub strong { color: var(--forest-deep); font-weight: 800; }
-
-.hen {
-  width: 0.32in;
-  height: auto;
-  vertical-align: -0.04in;
-  margin-right: 0.06in;
 }
 
 .backup {
   flex: 0 0 auto;
   text-align: center;
-  padding: 0.065in 0.16in 0.07in;
-  font-size: 9.5pt;
+  padding: 0.055in 0.16in 0.06in;
+  font-size: 9pt;
   font-weight: 700;
   color: var(--forest-deep);
   background: var(--cream);
   border-top: 0.028in solid var(--gold);
-  line-height: 1.3;
 }
 .backup strong { font-weight: 900; }
 </style>
@@ -300,7 +284,7 @@ html, body {
 <body>
 <div class="page">
   <div class="why">
-    <div class="headline">We've <span class="and">got</span> You</div>
+    <div class="headline">Be <span class="and">a</span> Tester</div>
   </div>
 
   <div class="event">
@@ -308,80 +292,45 @@ html, body {
   </div>
 
   <div class="main">
-    <p class="lead">
-      Planning a party, a school visit, or a day at the farm shouldn't feel like a second job.
-      We help you find something <strong>fun and educational</strong> - and we make <strong>booking easy</strong>.
-    </p>
+    <div class="hero">
+      <div class="phone">
+        <div class="cap">From the app</div>
+        <img src="assets/shot-farm-star.png" alt="Homestead Defender in Critters on Call Gold: Farm Star earned, with Betty, Gus, and Sophie">
+      </div>
+      <div class="side">
+        <div class="pic"><img src="assets/photo-goat-herd.jpg" alt="Goats in the pasture at Sheehan Homestead" style="object-position:center 40%"></div>
+        <div class="pic"><img src="assets/photo-kids-wagon.jpg" alt="A child meets a chicken and a rabbit at the farm" style="object-fit:contain;object-position:center center;background:#3A4F45"></div>
+      </div>
+    </div>
 
     <div class="tiles">
       <div class="tile">
-        <h3>Planning</h3>
-        <p>Too much to juggle? We help you pick the date and the plan.</p>
+        <h3>The games</h3>
+        <p>Safe handling, herd facts, Critter Match, calm and care, Farm Stars.</p>
       </div>
       <div class="tile">
-        <h3>Fun that teaches</h3>
-        <p>Animal care, real farm facts, and visits you can feel good about.</p>
+        <h3>For parents</h3>
+        <p>Fun, educational screen time. No ads. Easy planning and booking.</p>
       </div>
       <div class="tile">
-        <h3>Easy booking</h3>
-        <p>Scan the QR for our booking help page, or just text us.</p>
+        <h3>Help us launch</h3>
+        <p>Michael and Ann-Marie need 12 testers for 14 days to get our free app into Google Play.</p>
       </div>
     </div>
 
-    <div class="goal">
-      <div class="kicker">Michael's goal</div>
-      <p>
-        Michael and Ann-Marie are launching our <strong>free Critters on Call Gold app</strong>
-        and need local testers to help get it into the <strong>Google Play Store</strong>.
-        Google requires <strong>12 or more testers for 14 days</strong> before a public launch.
-      </p>
+    <div class="gift">
+      <div class="big">Testers get a surprise farm gift</div>
     </div>
 
-    <div class="games-label">What the games are for</div>
-    <div class="tiles">
-      <div class="tile">
-        <h3>Learn</h3>
-        <p>Safe animal handling, 25 true facts from our Callahan herd, and a match game for names and faces.</p>
-      </div>
-      <div class="tile">
-        <h3>Care</h3>
-        <p>Play the night-watch, practice calm in the barn, and build focus - kind farm play, no ads.</p>
-      </div>
-      <div class="tile">
-        <h3>Stars</h3>
-        <p>Beat a goal and you always earn a Farm Star. Grown-ups can book a farm visit or a mobile petting zoo from the app.</p>
-      </div>
-    </div>
-
-    <p class="perk">
-      Testers get <strong>early access</strong> to the free app.
-      You'll need an Android phone and a Google account.
-    </p>
-
-    <div class="badges">
-      <div class="badge"><span class="top">Google Play</span><span class="bot">Coming soon</span></div>
-      <div class="badge"><span class="top">Google 5-star reviews</span><span class="bot">100+ reviews</span></div>
-      <div class="badge"><span class="top">Facebook</span><span class="bot">almost 10,000 followers</span></div>
-    </div>
-
-    <div class="ctas">
-      <div class="cta">
-        <div class="label">Scan to book</div>
-        <img src="assets/qr-booking-help.png" alt="QR code: booking help page">
-        <div class="action">Booking help</div>
-        <div class="sub">sheehanhomestead.com/booking-help</div>
-      </div>
-      <div class="cta">
-        <div class="label">Join the Play test</div>
-        <img src="assets/qr-text-gamer.png" alt="QR code: text GAMER to 914-263-1311">
-        <div class="action">Text GAMER</div>
-        <div class="sub">to <strong>914-263-1311</strong><br>Scan, or type it - we'll get you in</div>
-      </div>
+    <div class="cta">
+      <img src="assets/qr-text-gamer.png" alt="QR code: text GAMER to 914-263-1311">
+      <div class="action">Text GAMER</div>
+      <div class="num">to 914-263-1311</div>
     </div>
   </div>
 
   <div class="backup">
-    Michael &amp; Ann-Marie · 44065 Cushman Road, Callahan, FL · 914-263-1311 · sheehanhomestead.com
+    Michael &amp; Ann-Marie · 914-263-1311 · sheehanhomestead.com/booking-help
   </div>
 </div>
 </body>
