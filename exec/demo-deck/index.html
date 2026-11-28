@@ -391,6 +391,26 @@ body.rec .view.active{animation:none}
 .csimg figure{margin:20px 0 0;cursor:zoom-in}
 .csimg figure img{width:100%;border-radius:14px;border:1.5px solid #e0d4b0;box-shadow:0 8px 30px rgba(60,81,69,.12)}
 .csimg figure figcaption{font-size:16px;color:var(--muted);margin-top:8px}
+
+/* ---------- 1128d slide 2 ---------- */
+.idrow{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.idrow>div{border-left:5px solid var(--gold);padding:6px 0 6px 26px}
+.idrow>div.go{cursor:pointer}
+.idrow b{display:block;font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.1;color:var(--cream)}
+.idrow span{display:block;font-size:25px;color:var(--cream2);margin-top:8px}
+.sd{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;margin-top:44px;align-items:stretch}
+.sd .arr{display:flex;align-items:center;justify-content:center;font-size:52px;color:var(--gold2)}
+.sd .c{border-radius:22px;padding:30px 32px;background:rgba(245,239,224,.10);border:1.5px solid rgba(228,200,103,.28);display:flex;flex-direction:column}
+.sd .c.said{background:rgba(245,239,224,.16);border-color:var(--gold)}
+.sd .c.now{background:var(--gold);border-color:var(--gold)}
+.sd .y{font:700 20px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.sd .c.now .y{color:var(--forest3)}
+.sd p{font-size:29px;line-height:1.35;margin:16px 0 0;color:var(--cream)}
+.sd .c.now p{color:var(--forest3)}
+.sd .play{align-self:flex-start;margin-top:22px;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:#c4302b;color:#fff;font:700 22px/1 var(--sans);text-decoration:none}
+.sd .play:hover{filter:brightness(1.1)}
+.punch{margin-top:auto;font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.2;color:var(--cream)}
+.punch em{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -458,17 +478,23 @@ body.rec .view.active{animation:none}
 <section class="view dark" id="who-heck" data-title="Who am I, and who do I represent?" data-group="main">
   <div class="kicker">First things first</div>
   <h2>Who am I, and <em>who do I represent?</em></h2>
-  <div class="w2">
-    <div class="card go" data-go="michael"><span class="open">OPEN</span><div class="tag">Me</div><h3>Michael Sheehan</h3>
-      <p>Executive MBA. Came up in corporate B2B software sales: built a lead-gen department to <b class="gold">~120 meetings a month</b> and sold to Fortune 37 through Fortune 500 companies.</p></div>
-    <div class="card"><div class="tag">Who I represent</div><h3>A little homestead in Callahan, Florida</h3>
-      <p>Two founders, a few acres, no outside money. I'll show you the name in about five minutes. You'll find it yourself.</p></div>
+  <div class="idrow">
+    <div class="go" data-go="michael"><b>Michael Sheehan</b><span>Executive MBA · about 10 years inside tech companies →</span></div>
+    <div><b>A little homestead in Callahan, FL</b><span>Name in five minutes. You'll find it yourself.</span></div>
   </div>
-  <div class="mini"><span>About two and a half years in</span><span>A few acres</span><span>Bootstrapped</span><span>An MVP</span><span>I did every gig myself, at first</span><span>Up against farms with 50 years and hundreds of acres</span></div>
+  <div class="sd">
+    <div class="c said"><div class="y">2022 · Said</div><p>In an apartment. MBA capstone, <i>Homestead Retreats</i>: buy a homestead, start a business.</p>
+      <a class="play" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=AHixY_g41HE">▶ Watch the capstone</a></div>
+    <div class="arr">→</div>
+    <div class="c"><div class="y">2023 · Did</div><p>The Callahan homestead. Our first customer, late 2023.</p></div>
+    <div class="arr">→</div>
+    <div class="c now"><div class="y">2026 · Now</div><p>Started as the down-the-street McKinsey, VC and roll-up. Now tech-enabled, because I know how tech gets valued.</p></div>
+  </div>
+  <div class="punch">Not a petting zoo graded as a small business. <em>An operator punching way over his weight, in under three years.</em></div>
   <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click once to land here. Optional: click the Michael card for the one-slide bio, then B to come back.</p>
-    <p><b>Line:</b> "I'm Michael. Executive MBA, and a career selling software to big companies. I represent a little homestead in Callahan. I'm not going to tell you its name yet. Show, don't tell."</p>
-    <p>Read the grey strip slowly, a little apologetic: two and a half years in, a few acres, bootstrapped. Let the room expect excuses. Don't rescue it.</p>
+    <p class="cue"><b>Click cue:</b> Click once to land. Point left to right along 2022 → 2023 → 2026. Optional (Cut B, or if the room leans in): click <b>▶ Watch the capstone</b>, play about 15 seconds in the new tab, Alt+Tab back. In the teaser, just point at it.</p>
+    <p><b>Line:</b> "I'm Michael. In 2022 I was living in an apartment, and in my MBA capstone, Homestead Retreats, I said I'd buy a homestead and start a business. Then I did it: a homestead in Callahan, first customer late 2023. That capstone is my real-world MBA, and this is what I've found so far. I started out to be the down-the-street McKinsey, the down-the-street VC, a consolidation engine. Now it's tech-enabled, because I spent about ten years inside tech companies and I know how they get valued. So don't grade this like a petting zoo. It's an operator punching way over his weight, in under three years. And I'm not telling you the name yet."</p>
+    <p>Keep it under 60 seconds. Never say the company name here; the reveal is slide 8. The video link is the proof, so show it, don't describe it.</p>
   </aside>
 </section>
 <section class="view light" id="company" data-title="What the company does" data-group="main">
@@ -676,7 +702,7 @@ body.rec .view.active{animation:none}
     <div class="stat" data-go="timeline"><b>~$72k</b><span>booked in 14 months, from a standing start</span></div>
     <div class="stat" data-go="a-doctorate"><b>2022 → now</b><span>wrote the plan in an MBA capstone, then built it</span></div>
   </div>
-  <div class="chips" style="margin-top:24px"><span class="chip int" data-go="pillars">Three pillars</span><span class="chip int" data-go="timeline">Almost 10,000 Facebook followers</span><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128c">Trophy case</a></div>
+  <div class="chips" style="margin-top:24px"><span class="chip int" data-go="pillars">Three pillars</span><span class="chip int" data-go="timeline">Almost 10,000 Facebook followers</span><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128d">Trophy case</a></div>
   <aside class="notes">
     <p class="cue"><b>Click cue:</b> Click to land. Click one stat chip (the ledger is the strongest), press B, then point at the two levers.</p>
     <p><b>Line:</b> "Don't take my word for it. Every number here opens to its proof: a hundred-plus reviews, seventy-eight organizations and two hundred forty-six events in the ledger, about seventy-two thousand booked in fourteen months. And two ways to check me in person: a fireside chat on the farm, or a roadmap meeting where we open the dashboards together."</p>
