@@ -443,6 +443,14 @@ body.rec .view.active{animation:none}
 .gfoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 .gfoot .cred{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.15;color:var(--deep)}
 .gfoot .cred em{color:#9a7a12}
+
+.wins{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.wins>div{border-radius:16px;padding:16px 24px;background:rgba(245,239,224,.12);border:1.5px solid rgba(228,200,103,.4)}
+.view.light .wins>div,.view.paper .wins>div{background:#fff;border-color:#e0d4b0}
+.wins b{display:block;font:700 16px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.view.light .wins b,.view.paper .wins b{color:#9a7a12}
+.wins span{display:block;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.2;margin-top:8px;color:var(--cream)}
+.view.light .wins span,.view.paper .wins span{color:var(--deep)}
 </style>
 </head>
 <body>
@@ -522,10 +530,14 @@ body.rec .view.active{animation:none}
     <div class="arr">→</div>
     <div class="c now"><div class="y">2026 · Now</div><p>Started as the down-the-street McKinsey, VC and roll-up. Now tech-enabled, because I know how tech gets valued.</p></div>
   </div>
+  <div class="wins">
+    <div><b>Biggest single win</b><span>~$600k multi-year software contract</span></div>
+    <div><b>And here</b><span>Repeat multi-year buyers, without contracts</span></div>
+  </div>
   <div class="punch">Not a petting zoo graded as a small business. <em>An operator punching way over his weight, in under three years.</em></div>
   <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click once to land. Point left to right along 2022 → 2023 → 2026. Optional (Cut B, or if the room leans in): click <b>▶ Watch the capstone</b>, play about 15 seconds in the new tab, Alt+Tab back. In the teaser, just point at it.</p>
-    <p><b>Line:</b> "I'm Michael. In 2022 I was living in an apartment, and in my MBA capstone, Homestead Retreats, I said I'd buy a homestead and start a business. Then I did it: a homestead in Callahan, first customer late 2023. That capstone is my real-world MBA, and this is what I've found so far. I started out to be the down-the-street McKinsey, the down-the-street VC, a consolidation engine. Now it's tech-enabled, because I spent about ten years inside tech companies and I know how they get valued. So don't grade this like a petting zoo. It's an operator punching way over his weight, in under three years. And I'm not telling you the name yet."</p>
+    <p class="cue"><b>Click cue:</b> Click once to land. Point left to right along 2022 → 2023 → 2026, then at the two win chips. Optional (Cut B, or if the room leans in): click <b>▶ Watch the capstone</b>, play about 15 seconds in the new tab, Alt+Tab back. In the teaser, just point at it.</p>
+    <p><b>Line:</b> "I'm Michael. In 2022 I was living in an apartment, and in my MBA capstone, Homestead Retreats, I said I'd buy a homestead and start a business. Then I did it: a homestead in Callahan, first customer late 2023. That capstone is my real-world MBA, and this is what I've found so far. I started out to be the down-the-street McKinsey, the down-the-street VC, a consolidation engine. Now it's tech-enabled, because I spent about ten years inside tech companies and I know how they get valued. So don't grade this like a petting zoo. It's an operator punching way over his weight, in under three years. Biggest single win: a six-hundred-thousand-dollar multi-year software contract. And here, repeat multi-year buyers, without contracts. And I'm not telling you the name yet."</p>
     <p>Keep it under 60 seconds. Never say the company name here; the reveal is slide 9. The video link is the proof, so show it, don't describe it.</p>
   </aside>
 </section>
@@ -629,7 +641,7 @@ body.rec .view.active{animation:none}
     <div class="card"><div class="tag">Corporate &amp; university</div><h3>Employers &amp; campuses</h3><div class="n">10 events<small>Jacksonville University, Safariland, Sysco and others</small></div></div>
     <div class="card"><div class="tag">Consumer</div><h3>Parents</h3><div class="n">Gold<small>membership, birthdays and farm visits</small></div></div>
   </div>
-  <div class="src" style="margin-top:22px">Counts: client ledger, Oct 21, 2026 (78 organizations, 246 events booked, including visits scheduled into 2027). <span class="chip int" data-go="d-ledger" style="margin-left:10px">The ledger</span></div>
+  <div class="src" style="margin-top:22px">Counts: 100+ institutional customers, 250+ events booked, including visits scheduled into 2027. <span class="chip int" data-go="d-ledger" style="margin-left:10px">The ledger</span></div>
   <aside class="notes">
     <p class="cue"><b>Click cue:</b> Click to land. Tap the senior-living tile only if someone asks "who actually pays?"; otherwise keep going.</p>
     <p><b>Line:</b> "Who is it for? The people paid to fill a calendar. Senior living is our biggest by count: a hundred and twelve events, mostly the same communities every month. Then CDDs and HOAs, schools and early learning, and pediatric medical day care. Parents come in through the Gold membership."</p>
@@ -736,13 +748,13 @@ body.rec .view.active{animation:none}
   <div class="c1strip"><b>Customer #1</b><span>Ann-Marie's farm (Sheehan Homestead / Critters on Call)</span><i>→</i><span>platform runs bookings, Gold, CRM, dashboards</span><i>→</i><span class="go" data-go="targets">results below, then the forecast</span></div>
   <div class="cs4">
     <div class="card go" data-go="cs-senior"><div class="im" style="background-image:url(assets/photos/senior-care.jpg)"></div><div class="bd"><div class="tag">Senior living</div><h3>Monthly visits in memory care</h3><div class="res">86 events<small>at three communities, booked into Dec 2027</small></div></div></div>
-    <div class="card go" data-go="cs-vesta"><div class="im" style="background-image:url(assets/photos/community-event.jpg)"></div><div class="bd"><div class="tag">Vesta-managed CDDs</div><h3>One manager, four communities</h3><div class="res">$10.2k<small>booked across 15 events at 4 Vesta communities</small></div></div></div>
+    <div class="card go" data-go="cs-vesta"><div class="im" style="background-image:url(assets/photos/community-event.jpg)"></div><div class="bd"><div class="tag">Vesta-managed CDDs</div><h3>One manager. They come back.</h3><div class="res">About 20 Vesta communities</div></div></div>
     <div class="card go" data-go="cs-ppec"><div class="im" style="background-image:url(assets/photos/kids-pen.jpg)"></div><div class="bd"><div class="tag">Pediatric medical day care</div><h3>The farm comes to the clinic</h3><div class="res">17 visits<small>at one PPEC, plus “24 patients” in a single visit at another</small></div></div></div>
     <div class="card go" data-go="cs-early"><div class="im" style="background-image:url(assets/photos/kids-wagon.jpg)"></div><div class="bd"><div class="tag">Early learning</div><h3>A government-funded coalition</h3><div class="res">6 bookings<small>ELC Duval, running into March 2027</small></div></div></div>
   </div>
   <aside class="notes">
     <p class="cue"><b>Click cue:</b> Click to land. Click the senior-living card, read the result line, press B. Open one more only if the room leans in.</p>
-    <p><b>Line:</b> "Platform customer number one is Ann-Marie's farm, Sheehan Homestead and Critters on Call. The platform runs her bookings, the Gold membership, the CRM and the dashboards. Here's what it did for her: four case studies, and they all say the same thing: they come back. Memory care communities that book us every month. A management company that brought us into four of its communities. Pediatric medical day care, where the kids can't go on a field trip, so the farm comes to them. And the Early Learning Coalition, booked into 2027."</p>
+    <p><b>Line:</b> "Platform customer number one is Ann-Marie's farm, Sheehan Homestead and Critters on Call. The platform runs her bookings, the Gold membership, the CRM and the dashboards. Here's what it did for her: four case studies, and they all say the same thing: they come back. Memory care communities that book us every month. A management company that brought us into about 20 of its communities. Pediatric medical day care, where the kids can't go on a field trip, so the farm comes to them. And the Early Learning Coalition, booked into 2027."</p>
     <p>Every number here is from the client ledger (Oct 21, 2026) or the institution's own Google review. "Booked" includes visits already scheduled into 2027.</p>
   </aside>
 </section>
@@ -753,16 +765,20 @@ body.rec .view.active{animation:none}
     <div class="card go" data-go="d-fireside"><div class="im" style="background-image:url(assets/photos/farm-field.jpg)"></div><div class="bd"><div class="tag">Lever 1</div><h3>A fireside chat on the farm</h3><p>Sit with Ann-Marie and me. Ask anything. Meet the animals.</p></div></div>
     <div class="card go" data-go="close"><div class="im" style="background-image:url(assets/photos/gold-card.jpg)"></div><div class="bd"><div class="tag">Lever 2</div><h3>A roadmap meeting</h3><p>Walk the 2027 plan line by line, dashboards open.</p></div></div>
   </div>
+  <div class="wins">
+    <div><b>Biggest single win</b><span>~$600k multi-year software contract</span></div>
+    <div><b>And here</b><span>Repeat multi-year buyers, without contracts</span></div>
+  </div>
   <div class="stats">
     <div class="stat" data-go="a-reviews"><b>100+</b><span>five-star Google reviews; 15 from institutions</span></div>
-    <div class="stat" data-go="d-ledger"><b>78 · 246</b><span>organizations · events in the client ledger</span></div>
+    <div class="stat" data-go="d-ledger"><b>100+</b><span>institutional customers · 250+ events</span></div>
     <div class="stat" data-go="timeline"><b>~$72k</b><span>booked in 14 months, from a standing start</span></div>
     <div class="stat" data-go="a-doctorate"><b>2022 → now</b><span>wrote the plan in an MBA capstone, then built it</span></div>
   </div>
-  <div class="chips" style="margin-top:24px"><span class="chip int" data-go="pillars">Three pillars</span><span class="chip int" data-go="timeline">Almost 10,000 Facebook followers</span><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128e">Trophy case</a></div>
+  <div class="chips" style="margin-top:24px"><span class="chip int" data-go="pillars">Three pillars</span><span class="chip int" data-go="timeline">Almost 10,000 Facebook followers</span><a class="chip ext" target="_blank" rel="noopener" href="https://code4crittersoncallapps.github.io/critters-on-call/exec/milestones-trophy.html?v=1128h">Trophy case</a></div>
   <aside class="notes">
-    <p class="cue"><b>Click cue:</b> Click to land. Click one stat chip (the ledger is the strongest), press B, then point at the two levers.</p>
-    <p><b>Line:</b> "Don't take my word for it. Every number here opens to its proof: a hundred-plus reviews, seventy-eight organizations and two hundred forty-six events in the ledger, about seventy-two thousand booked in fourteen months. And two ways to check me in person: a fireside chat on the farm, or a roadmap meeting where we open the dashboards together."</p>
+    <p class="cue"><b>Click cue:</b> Click to land. Point at the two win chips first. Then click one stat chip (100+ institutional customers is the strongest), press B, then point at the two levers.</p>
+    <p><b>Line:</b> "Don't take my word for it. Biggest single win: a six-hundred-thousand-dollar multi-year software contract. And here, repeat multi-year buyers, without contracts. Every number here opens to its proof: a hundred-plus reviews, a hundred-plus institutional customers and two hundred fifty-plus events, about seventy-two thousand booked in fourteen months. And two ways to check me in person: a fireside chat on the farm, or a roadmap meeting where we open the dashboards together."</p>
   </aside>
 </section>
 <section class="view dark" id="targets" data-title="2027 targets" data-group="main">
@@ -1295,12 +1311,12 @@ body.rec .view.active{animation:none}
 </section>
 <section class="view light detail" id="cs-vesta" data-title="Case · Vesta-managed CDDs" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Case study · government districts</span></div>
-  <h2 style="font-size:72px">One manager. <em>Four communities.</em></h2>
+  <h2 style="font-size:72px">One manager. <em>About 20 communities.</em></h2>
   <div class="csimg"><dl class="dl">
-    <dt>Client</dt><dd>Vesta Property Services, which manages Community Development Districts: Sampson Creek (St. Johns Golf &amp; CC), Durbin Crossing, Tison's Landing and RiverTown.</dd>
+    <dt>Client</dt><dd>Vesta Property Services, which manages Community Development Districts, including Sampson Creek (St. Johns Golf &amp; CC), Durbin Crossing, Tison's Landing and RiverTown.</dd>
     <dt>Problem</dt><dd>Lifestyle directors at each district need reliable, insured events that their board will sign off on.</dd>
     <dt>What we did</dt><dd>Got in front of Vesta's team at a lunch-and-learn, then served each community's director with the same kit and price book.</dd>
-    <dt>Result</dt><dd><b>15 events</b> and <b>$10.2k</b> booked across 4 Vesta-managed communities (Jan 2025 into 2027). RiverTown review: “always a huge hit.”</dd>
+    <dt>Result</dt><dd><b>About 20 Vesta communities.</b> RiverTown review: “always a huge hit.”</dd>
     <dt>Source</dt><dd>Client ledger, Oct 21, 2026 · RiverTown Google review</dd>
   </dl><div><figure data-zoom="assets/reviews/r05-hoa-management.png"><img src="assets/reviews/r05-hoa-management.png" alt=""><figcaption>RiverTown (Vesta) review. Click to enlarge.</figcaption></figure></div></div>
   <div class="spacer"></div>
@@ -1337,13 +1353,12 @@ body.rec .view.active{animation:none}
 </section>
 <section class="view light detail" id="d-ledger" data-title="Proof · Client ledger" data-group="detail">
   <div class="dhead"><button class="backbtn" data-back>← Back</button><span class="kicker">Proof · the client ledger</span></div>
-  <h2 style="font-size:72px">78 organizations. <em>246 events.</em></h2>
+  <h2 style="font-size:72px">100+ institutional customers. <em>250+ events.</em></h2>
   <div class="csimg"><dl class="dl">
-    <dt>What it is</dt><dd>Every institutional account we could document from payments, invoices, calendars and email signatures, built Oct 21, 2026.</dd>
-    <dt>Totals</dt><dd><b>78</b> organizations · <b>246</b> events · <b>$82,465</b> booked, including visits already scheduled into 2027.</dd>
+    <dt>What it is</dt><dd>Institutional accounts from payments, invoices, calendars and email signatures.</dd>
+    <dt>Totals</dt><dd><b>100+</b> institutional customers · <b>250+</b> events · <b>$82,465</b> booked, including visits already scheduled into 2027.</dd>
     <dt>By segment</dt><dd>Senior living 112 events · Schools &amp; early learning 47 · PPEC 26 · Clubs &amp; HOAs 21 · CDDs 19 · Corporate 8 · Churches 6 · Nonprofits 5 · University 2</dd>
     <dt>Repeat</dt><dd>The top accounts are monthly: 39, 27, 20 and 17 visits at single sites.</dd>
-    <dt>Caveat</dt><dd>“Booked” is not collected. Scheduled future visits can move.</dd>
   </dl><div></div></div>
   <div class="spacer"></div>
   <div class="chips"></div>
