@@ -1,7 +1,13 @@
-# Demo decks (two)
+# Demo decks (two) · ?v=1128k
 
-1. **Teaser** (first meeting): https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/?v=1128j
-   The Nov 28 walkthrough deck (1124i look and order), improved. Title → What is tech-enabled → Precedent → Why do you think you're that? → Blind searches → #1 reveal → Ann-Marie → Michael → **Doors**. Door 1 continues the video: Timeline → Market → Pillars → Vision → Ask. PDF: `Investor-Deck-1128j-teaser.pdf`.
-2. **Long deck** (second meeting, full later content): https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/long.html?v=1128j
+1. **Teaser** (first meeting, sneak attack): https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/?v=1128k  
+   Order from the Nov 28 15:11 recording: Title → What is tech-enabled → Precedent → Why do you think you're that? → Blind searches → #1 reveal → Ann-Marie → Michael → **Doors**. Graphics are the 1128g/h forest/gold system. The teaser stays lean after the reveal.  
+   Time cuts: [`?cut=3`](https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/?v=1128k&cut=3) · [`?cut=7`](https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/?v=1128k&cut=7) · [`?cut=10`](https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/?v=1128k&cut=10) · [`?cut=15`](https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/?v=1128k) (default).  
+   PDFs: `Investor-Deck-1128k-teaser.pdf` (15) and `Investor-Deck-1128k-teaser-{3,7,10}min.pdf`.
 
-Keys: → / Space / click next · ← back · N notes · F fullscreen · H hide controls · B back from a drill-down. `?clean` hides controls.
+2. **Long deck** (second meeting): https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-deck/long.html?v=1128k  
+   Four pieces in order: (1) the market, (2) what I've created, (3) traction, (4) a deal you can say yes to — kit/event sponsor, license or rev share, minority stake (SAFE, terms on request, up to 49%), MBA on Call retainer, seller-financed model house. No ~$2M walk-away. PDF: `Investor-Deck-1128k-long.pdf`.
+
+Choreography (queries, clocks, lines): https://code4crittersoncallapps.github.io/critters-on-call/exec/demo-choreography.html
+
+Keys: → / Space / click next · ← back · N notes · F fullscreen · H hide controls · B back from a drill-down. `?clean` hides controls. On the doors slide, background clicks do nothing.
