@@ -49,16 +49,18 @@ html,body{background:#d9d2c3;color:var(--ink);font-family:"Source Sans 3",sans-s
 .cert{text-align:center;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:15.5pt;color:var(--green);line-height:1.25;padding:0 0.1in}
 .cert small{display:block;font-family:"Source Sans 3",sans-serif;font-size:11.5pt;font-weight:700;letter-spacing:.04em;color:var(--green-deep);margin-top:4px}
 
-.ft{background:var(--green);color:var(--cream);border-top:5px solid var(--gold);padding:.16in .58in .28in;display:flex;align-items:center;justify-content:space-between;gap:.2in}
-.ft .left{display:flex;align-items:center;gap:.14in;flex:0 0 auto}
-.ft .qr{background:#fff;border-radius:12px;padding:7px;flex:0 0 auto;display:flex;align-items:center;line-height:0}
-.ft .qr img{width:1.15in;height:1.15in;display:block}
-.ft .scan small{display:block;font-family:"Source Sans 3",sans-serif;font-size:11pt;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#fff;margin-top:5px}
-.ft .scan{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:16.5pt;line-height:1.1;color:var(--gold-lt)}
-.ft .right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;flex:0 0 auto}
-.ft .ph{font-family:Fraunces,Georgia,serif;font-size:20pt;font-weight:700;color:var(--gold-lt);white-space:nowrap;line-height:1;text-align:right}
+.ft{background:var(--green);color:var(--cream);border-top:5px solid var(--gold);padding:.12in .42in .34in;display:flex;align-items:center;justify-content:space-between;gap:.16in}
+.ft .left{display:flex;align-items:flex-start;gap:.36in;flex:0 1 auto;min-width:0}
+.ft .pair{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;flex:0 0 auto;max-width:1.7in}
+.ft .qr{background:#fff;border-radius:10px;padding:6px;flex:0 0 auto;display:flex;align-items:center;line-height:0}
+.ft .qr img{width:0.95in;height:0.95in;display:block}
+.ft .scan small{display:block;font-family:"Source Sans 3",sans-serif;font-size:8.25pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-top:2px}
+.ft .scan{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:12.5pt;line-height:1.15;color:var(--gold-lt);text-align:center}
+.ft .scan a{color:var(--gold-lt);text-decoration:none}
+.ft .right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;flex:0 0 auto;margin-left:auto}
+.ft .ph{font-family:Fraunces,Georgia,serif;font-size:18pt;font-weight:700;color:var(--gold-lt);white-space:nowrap;line-height:1;text-align:right}
 .ft .ph a{color:var(--gold-lt);text-decoration:none}
-.ft .tag{font-size:10pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.ft .tag{font-size:9.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
 </style>
 </head>
 <body>
@@ -125,8 +127,14 @@ html,body{background:#d9d2c3;color:var(--ink);font-family:"Source Sans 3",sans-s
 
   <footer class="ft">
     <div class="left">
-      <a class="qr" href="https://sheehanhomestead.com/services" target="_blank" rel="noopener"><img src="assets/qr-mobile-gift.png" alt="QR code to sheehanhomestead.com/services"></a>
-      <div class="scan">Scan to book<small>A mobile petting zoo</small></div>
+      <div class="pair">
+        <a class="qr" href="https://sheehanhomestead.com/services" target="_blank" rel="noopener"><img src="assets/qr-mobile-gift.png" alt="QR code to sheehanhomestead.com/services"></a>
+        <div class="scan">Scan to book<small>A mobile petting zoo</small></div>
+      </div>
+      <div class="pair">
+        <a class="qr" href="https://code4crittersoncallapps.github.io/critters-play/" target="_blank" rel="noopener"><img src="assets/qr-critters-play.png" alt="QR code to the Critters Play farm game"></a>
+        <div class="scan"><a href="https://code4crittersoncallapps.github.io/critters-play/" target="_blank" rel="noopener">Play our farm game</a><small>Critters Play</small></div>
+      </div>
     </div>
     <div class="right">
       <div class="ph"><a href="tel:9142631311">914-263-1311</a></div>
