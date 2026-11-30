@@ -76,18 +76,18 @@ header #headline b.unsent-n{color:#e8eefc}
 <header>
   <div class="wrap" style="padding-top:0;padding-bottom:0">
     <div class="crumb">
-      <a href="holiday-gold-dunks.html?v=1130a">Holiday GOLD dunk lists</a>
+      <a href="holiday-gold-dunks.html?v=1130b">Holiday GOLD dunk lists</a>
       &nbsp;·&nbsp;
       <a href="cyber-week.html?v=1130j">Cyber Week hub</a>
     </div>
     <h1>Interest form dunk list</h1>
-    <p id="headline"><b class="unsent-n">Unsent (35)</b> · <b class="sent-n">Sent (0)</b> · camp, homeschool, and program interest-form submitters · Gmail drafts only · nothing auto-sends · ?v=1130a</p>
+    <p id="headline"><b class="unsent-n">Unsent (35)</b> · <b class="sent-n">Sent (0)</b> · camp, homeschool, and program interest-form submitters · Gmail drafts only · nothing auto-sends · ?v=1130b</p>
     <nav class="tabs" aria-label="Holiday GOLD dunk lists">
     <a class="" href="mobile-gift-dunk.html?v=1130s">Mobile gift</a>
-    <a class="" href="farm-visit-dunk.html?v=1130a">Farm visits</a>
-    <a class="" href="mommy-me-dunk.html?v=1130a">Mommy &amp; Me</a>
-    <a class="on" href="interest-form-dunk.html?v=1130a">Interest forms</a>
-    <a href="holiday-gold-dunks.html?v=1130a">All lists</a>
+    <a class="" href="farm-visit-dunk.html?v=1130b">Farm visits</a>
+    <a class="" href="mommy-me-dunk.html?v=1130b">Mommy &amp; Me</a>
+    <a class="on" href="interest-form-dunk.html?v=1130b">Interest forms</a>
+    <a href="holiday-gold-dunks.html?v=1130b">All lists</a>
     </nav>
   </div>
 </header>
@@ -213,7 +213,7 @@ function renderBody(){
   if(headline){
     const base = headline.dataset.base || headline.textContent;
     if(!headline.dataset.base) headline.dataset.base = base;
-    headline.innerHTML = `<b class="unsent-n">Unsent (${unsentAll})</b> · <b class="sent-n">Sent (${sentAll})</b> · camp, homeschool, and program interest-form submitters · Gmail drafts only · nothing auto-sends · ?v=1130a`;
+    headline.innerHTML = `<b class="unsent-n">Unsent (${unsentAll})</b> · <b class="sent-n">Sent (${sentAll})</b> · camp, homeschool, and program interest-form submitters · Gmail drafts only · nothing auto-sends · ?v=1130b`;
   }
   let stat = `Unsent (${unsentView.length}) · Sent (${sentView.length})` + (multi?` · ${multi} multi-event buyers`:"");
   if(q) stat = `Showing ${unsentView.length} unsent and ${sentView.length} sent in this filter · ` + stat;
@@ -233,7 +233,7 @@ function renderBody(){
     const sentTitle = r.sent_note ? esc(r.sent_note) : "";
     const tags = (r.sent?`<span class="badge sent" title="${sentTitle}">${esc(r.sent_label||"Sent")}</span>`:"")
       + (phantom?`<span class="badge warn" title="This box was checked in this browser, but there is no matching email in Sent. Uncheck it if you have not emailed them.">checked, but not in Sent</span>`:"")
-      + (r.notes?`<span class="badge flag" title="${esc(r.notes)}">note</span>`:"");
+      + (r.notes?`<div style="font-size:.78rem;color:#666;margin-top:3px;max-width:340px">${esc(r.notes)}</div>`:"");
     const cls = [(isDone?"done":""), (r.sent?"sent":""), (phantom?"phantom":""), (r.multi?"multi":"")].filter(Boolean).join(" ");
     return `<tr class="${cls}"><td>${nameCell(r, href, tags)}</td><td>${emailCell(r, href)}</td><td>${esc(r.bought||"")}</td><td>${esc(r.date||"")}</td><td>${esc(r.last_touch||"—")}</td><td class="num">${esc(r.spent_label)}</td><td class="num">${evLabel}</td><td><a class="pdf" href="${esc(r.pdf_url)}" target="_blank" rel="noopener">${esc(r.pdf)}</a></td><td>${check}</td></tr>`;
   }
