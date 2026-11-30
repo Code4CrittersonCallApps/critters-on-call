@@ -77,6 +77,21 @@ a.card:hover{border-color:var(--gold);text-decoration:none}
 a.card .k{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 a.card .v{font-size:1.4rem;font-weight:800;color:var(--gold);margin:8px 0 6px}
 a.card .s{font-size:.86rem;color:var(--muted);font-weight:400;line-height:1.45}
+
+.campaign-stats{background:#121a2b;border:1px solid #3dd68c55;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.campaign-stats h2{margin:0 0 2px;font-size:.92rem;color:#fff}
+.campaign-stats .cs-asof{color:#93a0b8;font-size:.76rem;margin:0 0 10px}
+.campaign-stats .cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+.campaign-stats .cs-tile{background:#0e1626;border:1px solid #1e2a44;border-radius:10px;padding:8px 10px}
+.campaign-stats .cs-k{font-size:.66rem;color:#93a0b8;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.campaign-stats .cs-v{font-size:1.2rem;font-weight:800;color:#c9a227;font-variant-numeric:tabular-nums;margin:2px 0}
+.campaign-stats .cs-s{font-size:.72rem;color:#93a0b8;line-height:1.3}
+.campaign-stats .cs-foot{margin:10px 0 0;color:#93a0b8;font-size:.78rem;line-height:1.4}
+.campaign-stats table.cs-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0 0;background:transparent;border:0}
+.campaign-stats table.cs-table th{background:#0e1626;color:#c5d0e6;padding:7px 8px;cursor:default}
+.campaign-stats table.cs-table td{padding:7px 8px;border-bottom:1px solid #1e2a44}
+.campaign-stats table.cs-table tr.tot td{font-weight:800;color:#fff;border-top:2px solid #3dd68c55}
+.campaign-stats table.cs-table a{font-weight:700}
 </style>
 </head>
 <body>
@@ -86,42 +101,60 @@ a.card .s{font-size:.86rem;color:var(--muted);font-weight:400;line-height:1.45}
       <a href="cyber-week.html?v=1130j">Cyber Week hub</a>
     </div>
     <h1>Holiday GOLD dunk lists</h1>
-    <p>Four lists, one email. Gmail drafts only · nothing auto-sends · ?v=1130b</p>
+    <p>Four lists, one email. Gmail drafts only · nothing auto-sends · ?v=1130c</p>
     <nav class="tabs" aria-label="Holiday GOLD dunk lists">
-    <a class="" href="mobile-gift-dunk.html?v=1130s">Mobile gift</a>
-    <a class="" href="farm-visit-dunk.html?v=1130b">Farm visits</a>
-    <a class="" href="mommy-me-dunk.html?v=1130b">Mommy &amp; Me</a>
-    <a class="" href="interest-form-dunk.html?v=1130b">Interest forms</a>
-    <a href="holiday-gold-dunks.html?v=1130b">All lists</a>
+    <a class="" href="mobile-gift-dunk.html?v=1130u">Mobile gift</a>
+    <a class="" href="farm-visit-dunk.html?v=1130c">Farm visits</a>
+    <a class="" href="mommy-me-dunk.html?v=1130c">Mommy &amp; Me</a>
+    <a class="" href="interest-form-dunk.html?v=1130c">Interest forms</a>
+    <a href="holiday-gold-dunks.html?v=1130c">All lists</a>
     </nav>
   </div>
 </header>
 <div class="wrap">
   <div class="banner"><b>GMAIL DRAFTS ONLY · never auto-send.</b> Open a list, click a name or email, and a Gmail compose window opens with the subject and body filled in. Attach the Gold benefits one-pager yourself. People already on the mobile list, people already emailed Holiday GOLD, helper / job applications, $0 contacts who are not a booked customer or a form submitter, and org rows are kept off the compose lists.</div>
+<div class="campaign-stats" id="campaign-stats">
+  <h2>Holiday GOLD campaign stats</h2>
+  <p class="cs-asof">As of Nov 30, 2026, 6:16 PM ET · sheehanhomestead@gmail.com Sent and Inbox, read-only · nothing sent from these pages</p>
+  <div class="cs-grid">
+    <div class="cs-tile"><div class="cs-k">Sent</div><div class="cs-v">52</div><div class="cs-s">locked in Sent</div></div>
+    <div class="cs-tile"><div class="cs-k">Remaining</div><div class="cs-v">87</div><div class="cs-s">still to email</div></div>
+    <div class="cs-tile"><div class="cs-k">Held</div><div class="cs-v">15</div><div class="cs-s">not in Unsent</div></div>
+    <div class="cs-tile"><div class="cs-k">Replies</div><div class="cs-v">0</div><div class="cs-s">Holiday GOLD inbox</div></div>
+    <div class="cs-tile"><div class="cs-k">Bookings</div><div class="cs-v">0</div><div class="cs-s">$0 attributed</div></div>
+  </div>
+  <table class="cs-table">
+    <thead><tr><th>List</th><th>Rows</th><th>Sent</th><th>Remaining</th><th>Held</th><th>Replies</th><th>Bookings</th><th>$ attributed</th></tr></thead>
+    <tbody>
+      <tr><td><a href="mobile-gift-dunk.html?v=1130u">Mobile gift</a></td><td class="num">75</td><td class="num">36</td><td class="num">37</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr><tr><td><a href="farm-visit-dunk.html?v=1130c">Farm visits</a></td><td class="num">15</td><td class="num">0</td><td class="num">15</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr><tr><td><a href="mommy-me-dunk.html?v=1130c">Mommy & Me</a></td><td class="num">16</td><td class="num">16</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr><tr><td><a href="interest-form-dunk.html?v=1130c">Interest forms</a></td><td class="num">35</td><td class="num">0</td><td class="num">35</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr><tr class="tot"><td>All four lists</td><td class="num">141</td><td class="num">52</td><td class="num">87</td><td class="num">15</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr>
+    </tbody>
+  </table>
+  <p class="cs-foot">No Holiday GOLD replies in Inbox (or elsewhere in the mailbox) as of this check. No new bookings or payments since 5:00 PM ET from people on these four lists. The only double-send on file is John Cinicola on the mobile list (Holiday GOLD at 5:10 PM and again at 5:18 PM ET).</p>
+</div>
   <div class="cards">
     
-    <a class="card" href="mobile-gift-dunk.html?v=1130s">
+    <a class="card" href="mobile-gift-dunk.html?v=1130u">
       <div class="k">Mobile gift</div>
-      <div class="v">75 compose rows (existing list)</div>
-      <div class="s">Past mobile petting zoo buyers. This page was already live; it is linked here, not rebuilt on this pass.</div>
+      <div class="v">75 rows · 36 sent · 37 remaining · 2 held</div>
+      <div class="s">Past mobile petting zoo buyers. Replies 0 · Bookings 0 ($0 attributed).</div>
     </a>
-    <a class="card" href="farm-visit-dunk.html?v=1130b">
+    <a class="card" href="farm-visit-dunk.html?v=1130c">
       <div class="k">Farm visits</div>
-      <div class="v">15 compose rows · 15 unsent · 0 sent · 7 held</div>
+      <div class="v">15 rows · 0 sent · 15 remaining · 7 held</div>
       <div class="s">People who paid for a farm tour or a farm visit ticket (Whole Car or 2-person). Mommy &amp; Me tickets that were once labeled &#x27;farm visit&#x27; were moved to the Mommy &amp; Me list.</div>
     </a>
-    <a class="card" href="mommy-me-dunk.html?v=1130b">
+    <a class="card" href="mommy-me-dunk.html?v=1130c">
       <div class="k">Mommy &amp; Me</div>
-      <div class="v">16 compose rows · 15 unsent · 1 sent · 3 held</div>
-      <div class="s">People who booked or attended Mommy &amp; Me. Treyleana (Elkton) is in Sent as Texted Nov 30 so she is not emailed.</div>
+      <div class="v">16 rows · 16 sent · 0 remaining · 3 held</div>
+      <div class="s">People who booked or attended Mommy &amp; Me. 15 received Holiday GOLD 6:03–6:12 PM ET Nov 30. Treyleana (Elkton) stays Texted Nov 30.</div>
     </a>
-    <a class="card" href="interest-form-dunk.html?v=1130b">
+    <a class="card" href="interest-form-dunk.html?v=1130c">
       <div class="k">Interest forms</div>
-      <div class="v">35 compose rows · 35 unsent · 0 sent · 3 held</div>
+      <div class="v">35 rows · 0 sent · 35 remaining · 3 held</div>
       <div class="s">Summer Camp Interest form plus homeschool / program interest forms. Helper and job applications are held, not compose rows.</div>
     </a>
   </div>
-  <div class="assumptions"><b>What this hub is.</b> Built Nov 30, 2026 (America/New_York). The mobile list was already being updated by another pass and was not edited here. Farm visits, Mommy &amp; Me, and interest forms are new. Subject on every compose row is “Holiday GOLD - Your Free Membership.” Booking link is only https://sheehanhomestead.com/services. No review ask and no Gold price.</div>
+  <div class="assumptions"><b>What this hub is.</b> Campaign stats as of Nov 30, 2026, 6:16 PM ET. Subject on every compose row is “Holiday GOLD - Your Free Membership.” Booking link is only https://sheehanhomestead.com/services. No review ask and no Gold price. Gmail drafts only — nothing auto-sends.</div>
 </div>
 </body>
 </html>

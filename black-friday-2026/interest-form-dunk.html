@@ -70,29 +70,56 @@ header #headline b.unsent-n{color:#e8eefc}
 .held table{margin-top:0}
 .held td,.held th{cursor:default}
 @media (max-width:800px){th:nth-child(4),td:nth-child(4){display:none}}
+
+.campaign-stats{background:#121a2b;border:1px solid #3dd68c55;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.campaign-stats h2{margin:0 0 2px;font-size:.92rem;color:#fff}
+.campaign-stats .cs-asof{color:#93a0b8;font-size:.76rem;margin:0 0 10px}
+.campaign-stats .cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+.campaign-stats .cs-tile{background:#0e1626;border:1px solid #1e2a44;border-radius:10px;padding:8px 10px}
+.campaign-stats .cs-k{font-size:.66rem;color:#93a0b8;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.campaign-stats .cs-v{font-size:1.2rem;font-weight:800;color:#c9a227;font-variant-numeric:tabular-nums;margin:2px 0}
+.campaign-stats .cs-s{font-size:.72rem;color:#93a0b8;line-height:1.3}
+.campaign-stats .cs-foot{margin:10px 0 0;color:#93a0b8;font-size:.78rem;line-height:1.4}
+.campaign-stats table.cs-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0 0;background:transparent;border:0}
+.campaign-stats table.cs-table th{background:#0e1626;color:#c5d0e6;padding:7px 8px;cursor:default}
+.campaign-stats table.cs-table td{padding:7px 8px;border-bottom:1px solid #1e2a44}
+.campaign-stats table.cs-table tr.tot td{font-weight:800;color:#fff;border-top:2px solid #3dd68c55}
+.campaign-stats table.cs-table a{font-weight:700}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap" style="padding-top:0;padding-bottom:0">
     <div class="crumb">
-      <a href="holiday-gold-dunks.html?v=1130b">Holiday GOLD dunk lists</a>
+      <a href="holiday-gold-dunks.html?v=1130c">Holiday GOLD dunk lists</a>
       &nbsp;·&nbsp;
       <a href="cyber-week.html?v=1130j">Cyber Week hub</a>
     </div>
     <h1>Interest form dunk list</h1>
-    <p id="headline"><b class="unsent-n">Unsent (35)</b> · <b class="sent-n">Sent (0)</b> · camp, homeschool, and program interest-form submitters · Gmail drafts only · nothing auto-sends · ?v=1130b</p>
+    <p id="headline"><b class="unsent-n">Unsent (35)</b> · <b class="sent-n">Sent (0)</b> · camp, homeschool, and program interest-form submitters · Gmail drafts only · nothing auto-sends · ?v=1130c</p>
     <nav class="tabs" aria-label="Holiday GOLD dunk lists">
-    <a class="" href="mobile-gift-dunk.html?v=1130s">Mobile gift</a>
-    <a class="" href="farm-visit-dunk.html?v=1130b">Farm visits</a>
-    <a class="" href="mommy-me-dunk.html?v=1130b">Mommy &amp; Me</a>
-    <a class="on" href="interest-form-dunk.html?v=1130b">Interest forms</a>
-    <a href="holiday-gold-dunks.html?v=1130b">All lists</a>
+    <a class="" href="mobile-gift-dunk.html?v=1130u">Mobile gift</a>
+    <a class="" href="farm-visit-dunk.html?v=1130c">Farm visits</a>
+    <a class="" href="mommy-me-dunk.html?v=1130c">Mommy &amp; Me</a>
+    <a class="on" href="interest-form-dunk.html?v=1130c">Interest forms</a>
+    <a href="holiday-gold-dunks.html?v=1130c">All lists</a>
     </nav>
   </div>
 </header>
 <div class="wrap">
   <div class="banner"><b>GMAIL DRAFTS ONLY · never auto-send.</b> Click a name or email to open a prefilled Gmail draft (subject + body). Attach the Gold benefits one-pager yourself. Done boxes already checked in this browser are kept. The list is split into <b>Unsent</b> on top and <b>Sent</b> at the bottom. Sent rows are locked checked, dimmed, and always stay below the divider — sorting and this browser’s Done boxes cannot move them. A row checked only in this browser, with no matching Sent or texted tag, gets a <b>checked, but not in Sent</b> warning and stays in Unsent. Default sort is Total spent, highest first. Helper applications and the form row with no real email are in Held. $0 spend on a form is expected and stays in Unsent.</div>
+<div class="campaign-stats" id="campaign-stats">
+  <h2>Holiday GOLD campaign stats</h2>
+  <p class="cs-asof">This list · as of Nov 30, 2026, 6:16 PM ET · Gmail read-only · nothing sent from this page</p>
+  <div class="cs-grid">
+    <div class="cs-tile"><div class="cs-k">Sent</div><div class="cs-v">0</div><div class="cs-s">locked in Sent</div></div>
+    <div class="cs-tile"><div class="cs-k">Remaining</div><div class="cs-v">35</div><div class="cs-s">still to email</div></div>
+    <div class="cs-tile"><div class="cs-k">Held</div><div class="cs-v">3</div><div class="cs-s">not in Unsent</div></div>
+    <div class="cs-tile"><div class="cs-k">Replies</div><div class="cs-v">0</div><div class="cs-s">Holiday GOLD inbox</div></div>
+    <div class="cs-tile"><div class="cs-k">Bookings</div><div class="cs-v">0</div><div class="cs-s">$0 attributed</div></div>
+  </div>
+  <p class="cs-foot">No Holiday GOLD sent to this list yet. Helper/job applications and a form with no real email are held off the compose list. All four lists combined: <b style="color:#fff">Sent 52</b> · Remaining 87 · Held 15 · Replies 0 · Bookings 0 ($0 attributed).</p>
+</div>
   <div class="panel" id="panel"></div>
   <div class="assumptions" id="assumptions"></div>
   <div class="subj" id="preview"></div>
@@ -213,7 +240,7 @@ function renderBody(){
   if(headline){
     const base = headline.dataset.base || headline.textContent;
     if(!headline.dataset.base) headline.dataset.base = base;
-    headline.innerHTML = `<b class="unsent-n">Unsent (${unsentAll})</b> · <b class="sent-n">Sent (${sentAll})</b> · camp, homeschool, and program interest-form submitters · Gmail drafts only · nothing auto-sends · ?v=1130b`;
+    headline.innerHTML = `<b class="unsent-n">Unsent (${unsentAll})</b> · <b class="sent-n">Sent (${sentAll})</b> · camp, homeschool, and program interest-form submitters · Gmail drafts only · nothing auto-sends · ?v=1130c`;
   }
   let stat = `Unsent (${unsentView.length}) · Sent (${sentView.length})` + (multi?` · ${multi} multi-event buyers`:"");
   if(q) stat = `Showing ${unsentView.length} unsent and ${sentView.length} sent in this filter · ` + stat;
@@ -270,7 +297,7 @@ function renderPanel(){
   document.getElementById("panel").innerHTML = tiles.map(([k,v,s]) =>
     `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`
   ).join("");
-  document.getElementById("assumptions").innerHTML = "<b>Who is on this list.</b> Submitters of the Summer Camp Interest Google Form, plus two website inquiries that were clearly about homeschool / programs. The Gold line in this list\u2019s body is \u201cBecause you reached out to us, you\u2019re automatically a Critter Gold Member,\u201d because these people had not booked. Helper and job applications (Summer Broussard, Daylen Southwood) are held, not compose rows. Amanda Lawrence\u2019s form has no real email and is held. A $0 recorded spend on an interest form is expected and is not treated as a helper flag. Default sort is Total spent, then name. Nothing was sent from this page.";
+  document.getElementById("assumptions").innerHTML = "<b>Who is on this list.</b> Submitters of the Summer Camp Interest Google Form, plus two website inquiries that were clearly about homeschool / programs. The Gold line in this list\u2019s body is \u201cBecause you reached out to us, you\u2019re automatically a Critter Gold Member,\u201d because these people had not booked. Helper and job applications (Summer Broussard, Daylen Southwood) are held, not compose rows. Amanda Lawrence\u2019s form has no real email and is held. A $0 recorded spend on an interest form is expected and is not treated as a helper flag. Default sort is Total spent, then name. As of Nov 30, 2026, 6:16 PM ET, no Holiday GOLD email has been sent to this list.";
 }
 function render(){ renderPanel(); renderPreview(); renderHead(); renderBody(); }
 document.getElementById("q").addEventListener("input", ev => { q=ev.target.value.trim(); render(); });
