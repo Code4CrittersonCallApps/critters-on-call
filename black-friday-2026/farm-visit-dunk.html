@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm visit dunk list · Sheehan Homestead</title>
+<style>
+:root{--bg:#0b1220;--card:#121a2b;--line:#1e2a44;--text:#e8eefc;--muted:#93a0b8;--ok:#3dd68c;--gold:#c9a227}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.4}
+header{padding:16px 20px 10px;border-bottom:1px solid var(--line);background:#0e1626}
+header .crumb{font-size:.78rem}
+header .crumb a{color:#c9a227;text-decoration:none;font-weight:700}
+header h1{margin:6px 0 4px;font-size:1.35rem}
+header p{margin:0;color:var(--muted);font-size:.88rem}
+.wrap{max-width:1400px;margin:0 auto;padding:14px 16px 80px}
+.banner{background:#1a3d2e;border:1px solid #3dd68c55;color:#c6f5dc;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.88rem}
+.banner b{color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+input[type=search]{flex:1;min-width:200px;background:#0e1626;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{text-align:left;background:#0e1626;color:#c5d0e6;padding:8px 10px;font-weight:700;cursor:pointer;user-select:none;white-space:nowrap;border-bottom:1px solid var(--line)}
+th .arrow{color:var(--gold);margin-left:4px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#18233a}
+tr.done td{opacity:.45}
+tr.done td:last-child{opacity:1}
+tr.multi td{background:#1a2410}
+tr.multi:hover td{background:#243016}
+tr.multi td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+a{color:#8fd4ff;text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+a.pdf{color:var(--gold)}
+.muted{color:var(--muted)}
+.check{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+.stat{color:var(--muted);font-size:.8rem}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;background:var(--gold);color:#1f2a24;font-size:.7rem;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.subj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;white-space:pre-wrap;font-size:.88rem}
+.subj b{color:var(--gold)}
+footer{color:var(--muted);font-size:.8rem;margin-top:16px}
+.badge.sent{background:#3dd68c;color:#0b1220}
+.badge.org{background:#6b8aff;color:#0b1220}
+.badge.flag{background:#5a3d3d;color:#f3c0c0}
+tr.sent td{opacity:.62}
+tr.sent td:last-child{opacity:1}
+tr.sent td:first-child{box-shadow:inset 4px 0 0 #3dd68c}
+tr.section-head td, tr.section-split td{opacity:1 !important; box-shadow:none !important; cursor:default; user-select:none}
+tr.section-head td{background:#1a2740;color:#c5d0e6;font-size:.95rem;font-weight:800;letter-spacing:.06em;padding:12px 14px;text-transform:uppercase;border-bottom:2px solid #3d4f73}
+tr.section-split td{background:#143325;color:#3dd68c;font-size:1.05rem;font-weight:800;letter-spacing:.08em;padding:16px 14px;text-transform:uppercase;border-top:6px solid #3dd68c;border-bottom:2px solid #3dd68c55}
+tr.section-head:hover td, tr.section-split:hover td{background:inherit}
+.badge.warn{background:#e8b84a;color:#1a1400}
+input.check:disabled{cursor:not-allowed;opacity:1;accent-color:#3dd68c}
+header #headline b{color:#fff}
+header #headline b.sent-n{color:#3dd68c}
+header #headline b.unsent-n{color:#e8eefc}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile .k{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.tile .v{font-size:1.12rem;font-weight:800;color:var(--gold);margin:3px 0 2px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:.76rem;color:var(--muted);line-height:1.35}
+.assumptions{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;color:var(--muted);font-size:.8rem;line-height:1.45}
+.assumptions b{color:var(--text)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tabs a{background:#18233a;border:1px solid var(--line);color:var(--text);text-decoration:none;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700}
+.tabs a:hover{text-decoration:none;border-color:var(--gold);color:#fff}
+.tabs a.on{background:var(--gold);color:#0b1220}
+.held{margin-top:28px}
+.held h2{font-size:1rem;margin:0 0 8px;color:var(--gold)}
+.held p{color:var(--muted);font-size:.84rem;margin:0 0 10px}
+.held table{margin-top:0}
+.held td,.held th{cursor:default}
+@media (max-width:800px){th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-top:0;padding-bottom:0">
+    <div class="crumb">
+      <a href="holiday-gold-dunks.html?v=1130a">Holiday GOLD dunk lists</a>
+      &nbsp;·&nbsp;
+      <a href="cyber-week.html?v=1130j">Cyber Week hub</a>
+    </div>
+    <h1>Farm visit dunk list</h1>
+    <p id="headline"><b class="unsent-n">Unsent (15)</b> · <b class="sent-n">Sent (0)</b> · past farm visit and farm tour buyers with email · Gmail drafts only · nothing auto-sends · ?v=1130a</p>
+    <nav class="tabs" aria-label="Holiday GOLD dunk lists">
+    <a class="" href="mobile-gift-dunk.html?v=1130s">Mobile gift</a>
+    <a class="on" href="farm-visit-dunk.html?v=1130a">Farm visits</a>
+    <a class="" href="mommy-me-dunk.html?v=1130a">Mommy &amp; Me</a>
+    <a class="" href="interest-form-dunk.html?v=1130a">Interest forms</a>
+    <a href="holiday-gold-dunks.html?v=1130a">All lists</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="banner"><b>GMAIL DRAFTS ONLY · never auto-send.</b> Click a name or email to open a prefilled Gmail draft (subject + body). Attach the Gold benefits one-pager yourself. Done boxes already checked in this browser are kept. The list is split into <b>Unsent</b> on top and <b>Sent</b> at the bottom. Sent rows are locked checked, dimmed, and always stay below the divider — sorting and this browser’s Done boxes cannot move them. A row checked only in this browser, with no matching Sent or texted tag, gets a <b>checked, but not in Sent</b> warning and stays in Unsent. Default sort is Total spent, highest first. People already on the mobile list, org rows, and $0 / no-email / no-name cases are in Held at the bottom.</div>
+  <div class="panel" id="panel"></div>
+  <div class="assumptions" id="assumptions"></div>
+  <div class="subj" id="preview"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Filter name, email, or date">
+    <span class="stat" id="stat"></span>
+  </div>
+  <div style="overflow:auto">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  
+  <div class="held" id="held">
+    <h2>Held — not compose rows (7)</h2>
+    <p>These people were reviewed and kept off the Gmail-compose list. Reasons are for you only. Nothing here is a draft, and nothing was sent.</p>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Why held</th></tr></thead>
+        <tbody>
+          <tr><td>Emily White</td><td>emilywhite723@yahoo.com</td><td>Already on the mobile gift dunk list. She is a farm-tour customer (Payments May 17, 2025, $40 completed), not a mobile booking — the mobile list already flags that. Do not email again from this list.</td></tr><tr><td>eebminer@gmail.com</td><td>eebminer@gmail.com</td><td>Paid $80 farm tour Nov 11, 2024 (completed). No first name is on the payment, calendar, or later Gold-membership emails (those emails start without a greeting). Held so a compose row is not built with a handle in place of a real first name.</td></tr><tr><td>Milana Bliuc</td><td>—</td><td>Paid $25 farm + $25 tip via Cash App on Jul 28, 2026 (tip not counted). No email on file.</td></tr><tr><td>Christie Matlosz</td><td>cmatlosz93@gmail.com</td><td>Wrote on Aug 20, 2025 that she booked a farm tour for Friday the 29th. No completed payment was found. $0 / no payment on file — not a compose row.</td></tr><tr><td>Jody</td><td>wdzjody@aol.com</td><td>Already on the mobile gift dunk list. Also a $0 wheel-winner free 2-person farm tour (calendar Nov 11, 2026). $0 prize visit, not a paying farm-visit customer.</td></tr><tr><td>Stacey (farm tour Nov 4)</td><td>—</td><td>Calendar &#x27;Stacey farm tour&#x27; Nov 4, 2026, 10:00 AM. Already happened. No payment record and no email on file. $0 / unknown amount.</td></tr><tr><td>YCC</td><td>—</td><td>Organization row (2024 payments $225). No email on file. Org rows are held, not compose rows. Org name is not used in any email copy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>Last touch is the most recent booking or correspondence date on file (YYYY-MM-DD), not a future event date. Total spent sums completed payments only — never invented. Offer through Sunday, Dec 6. PDF must be attached by hand. Booking link is only https://sheehanhomestead.com/services. No review ask and no Gold price are in the email.</footer>
+</div>
+<script>
+const DATA = {"subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi [Name],\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "book": "https://sheehanhomestead.com/services", "rows": [{"name": "Heather Carter", "email": "heanfra88@gmail.com", "bought": "Farm Tour", "date": "2024-09-13", "last_touch": "2026-07-29", "spent": 300.0, "spent_label": "$300.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Heather,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Heather", "greet": "Heather", "booked": true, "phone": "(904) 437-9917", "notes": "Payments 2024 Farm Tour $300 completed. Also a past homeschool / field-trip customer."}, {"name": "Candace Casey", "email": "candace.austin@me.com", "bought": "60 Min Visit — Whole Car Ticket (two visits, 9:00 AM and 3:00 PM)", "date": "2026-11-30", "last_touch": "2026-11-30", "spent": 100.0, "spent_label": "$100.00", "events": 2, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Candace,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": true, "first_name": "Candace", "greet": "Candace", "booked": true, "phone": "(931) 273-5655", "notes": "Two paid Whole Car tickets on Nov 30, 2026 (today)."}, {"name": "Kenneth Johnson", "email": "johnsonkenneth037@gmail.com", "bought": "60 Min Visit — 2-person ticket, plus Whole Car Ticket (same day, same email)", "date": "2026-07-12", "last_touch": "2026-07-12", "spent": 75.0, "spent_label": "$75.00", "events": 2, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Kenneth,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": true, "first_name": "Kenneth", "greet": "Kenneth", "booked": true, "phone": "(240) 467-8485", "notes": "Felicia Barrow booked the $50 Whole Car ticket on the same email and the same day (Jul 12, 2:00 PM). Kenneth booked the $25 2-person ticket at 3:00 PM. One compose row so this address is not emailed twice.", "name_orig": "Felicia Barrow"}, {"name": "Nikoesi Lisane", "email": "nikoesil78@gmail.com", "bought": "Farm Tour & Petting Zoo", "date": "2025-07-24", "last_touch": "2025-10-09", "spent": 75.0, "spent_label": "$75.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Nikoesi,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Nikoesi", "greet": "Nikoesi", "booked": true, "phone": "(904) 428-2338", "notes": "Payments 2025 Farm Tour $75 completed. GoDaddy appointment under Nikoesi Lisane."}, {"name": "Erica Soha", "email": "ericasoha3@gmail.com", "bought": "60 Min Visit — Whole Car Ticket", "date": "2026-07-31", "last_touch": "2026-07-31", "spent": 50.0, "spent_label": "$50.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Erica,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Erica", "greet": "Erica", "booked": true, "phone": "(904) 537-3838"}, {"name": "Ibraim Shakirov", "email": "ibraim-1995@live.com", "bought": "60 Min Visit — Whole Car Ticket", "date": "2026-10-11", "last_touch": "2026-10-11", "spent": 50.0, "spent_label": "$50.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Ibraim,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Ibraim", "greet": "Ibraim", "booked": true, "phone": "(904) 994-0075"}, {"name": "Kaltra Martini", "email": "kaltrameco17@gmail.com", "bought": "60 Min Visit — Whole Car Ticket", "date": "2026-07-22", "last_touch": "2026-07-22", "spent": 50.0, "spent_label": "$50.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Kaltra,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Kaltra", "greet": "Kaltra", "booked": true, "phone": "(727) 641-9508"}, {"name": "Kelli Robinson", "email": "kellirobinson1019@gmail.com", "bought": "60 Min Visit — Whole Car Ticket", "date": "2026-09-12", "last_touch": "2026-09-12", "spent": 50.0, "spent_label": "$50.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Kelli,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Kelli", "greet": "Kelli", "booked": true, "phone": "(979) 525-6351"}, {"name": "Andrea", "email": "andreag04@comcast.net", "bought": "Farm Tour / Homestead visit", "date": "2025-01-30", "last_touch": "2026-07-29", "spent": 40.0, "spent_label": "$40.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Andrea,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Andrea", "greet": "Andrea", "booked": true, "notes": "Payments 2025 Farm Tour $40 completed. Last name was not on the payment or Gold-membership emails; Michael has greeted her as Andrea."}, {"name": "Ivy Morgan", "email": "morganivy77@gmail.com", "bought": "Farm tour (Pay Link)", "date": "2026-10-23", "last_touch": "2026-10-23", "spent": 26.5, "spent_label": "$26.50", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Ivy,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Ivy", "greet": "Ivy", "booked": true, "notes": "GoDaddy Pay Link $26.50 farm tour, Oct 23, 2026."}, {"name": "Chad Jones", "email": "Schmutz_1342@hotmail.com", "bought": "60 Min Visit — 2-person ticket", "date": "2026-09-05", "last_touch": "2026-09-05", "spent": 25.0, "spent_label": "$25.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Chad,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Chad", "greet": "Chad", "booked": true, "phone": "(706) 830-8139"}, {"name": "Jacob Leonard", "email": "Jacobleon74@outlook.com", "bought": "60 Min Visit — 2-person ticket", "date": "2026-07-24", "last_touch": "2026-07-24", "spent": 25.0, "spent_label": "$25.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Jacob,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Jacob", "greet": "Jacob", "booked": true, "phone": "(386) 366-5108"}, {"name": "Kellynette Morales", "email": "janerkelly@outlook.com", "bought": "60 Min Visit — 2-person ticket", "date": "2026-07-18", "last_touch": "2026-07-18", "spent": 25.0, "spent_label": "$25.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Kellynette,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Kellynette", "greet": "Kellynette", "booked": true, "phone": "(561) 510-4349", "notes": "Waiver correspondence used the name Jane R. Kelly on this same email. Compose greeting is Kellynette, the name on the paid booking."}, {"name": "Rachael Wright", "email": "rachael.wright0@icloud.com", "bought": "Farm Tour", "date": "2025-03-22", "last_touch": "2026-03-17", "spent": 20.0, "spent_label": "$20.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Rachael,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Rachael", "greet": "Rachael", "booked": true, "notes": "Payments 2025 Farm Tour $20 completed. First name Rachael is from Prior Customers / correspondence."}, {"name": "Samuel Gardner", "email": "samhgardner1@gmail.com", "bought": "Farm Tour & Petting Zoo", "date": "2025-05-09", "last_touch": "2026-07-29", "spent": 20.0, "spent_label": "$20.00", "events": 1, "subject1": "Holiday GOLD - Your Free Membership", "body1": "Hi Sam,\n\nHappy holidays from Ann-Marie, Michael, and Violet (our new ten-month-old addition), plus all the goats, bunnies, chickens, and the rest of the critter crew at Sheehan Homestead!\n\nWe wanted to say thank you for being a customer. Because you've booked with us before, you're automatically a Critter Gold Member.\n\nHere's what that gets you:\n- All the free gifts on the attached flyer\n- 40% off mobile petting zoos\n- 40% off farm camp, homeschool programs and tutoring\n- Your own 3D-printed GOAT statue with gaming app access\n\nPetting zoos make for a great gift if you are still looking for anyone. If you are a busy beaver who is ahead of schedule, then we simply invite you enjoy the free gifts from your membership.\n\nJust reply with a date, or see our services page.\nBooking Page: https://sheehanhomestead.com/services\n\nAnd try the farm game we're building (kids love it).\nFarm Ed Game Prototype: https://code4crittersoncallapps.github.io/critters-play/\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "multi": false, "first_name": "Sam", "greet": "Sam", "booked": true, "phone": "(828) 450-3631", "notes": "Payments 2025 Farm Tour $20 completed. Michael greets him as Sam."}]};
+const STATS = {"n": 15, "n_sent": 0, "n_unsent": 15, "n_held": 7, "sum_spend": 931.5, "n_with_spend": 15};
+const LS_KEY = "farm-visit-dunk-done-v1130a";
+const COLS = ["Name","Email","What they bought","Date","Last touch","Total spent","# events","Attach PDF","Done"];
+let sortKey = "Total spent", sortDir = -1, q = "";
+function loadDone(){ try { return JSON.parse(localStorage.getItem(LS_KEY)||"{}"); } catch(e){ return {}; } }
+function saveDone(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+function keyOf(r){ return (r.email||"") + "|" + (r.name||""); }
+function keysOf(r){
+  const ks = [keyOf(r)];
+  if(r.name_orig && r.name_orig!==r.name) ks.push((r.email||"") + "|" + r.name_orig);
+  return ks;
+}
+function isStoredDone(done, r){ return keysOf(r).some(k => !!done[k]); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function mailto(r){
+  if(!r.email) return "";
+  return "https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(r.email)+"&su="+encodeURIComponent(r.subject1||"")+"&body="+encodeURIComponent(r.body1||"");
+}
+function field(r, key, done){
+  if(key==="Name") return r.name||"";
+  if(key==="Email") return r.email||"";
+  if(key==="What they bought") return r.bought||"";
+  if(key==="Date") return r.date||"";
+  if(key==="Last touch") return r.last_touch||"";
+  if(key==="Total spent") return (r.spent==null ? null : Number(r.spent));
+  if(key==="# events") return Number(r.events||0);
+  if(key==="Attach PDF") return r.pdf||"";
+  if(key==="Done") return done[keyOf(r)]?1:0;
+  return "";
+}
+function rowsFor(){
+  let rows = DATA.rows.slice();
+  if(q){
+    const qq = q.toLowerCase();
+    rows = rows.filter(r => (r.name+" "+(r.email||"")+" "+(r.bought||"")+" "+(r.date||"")+" "+(r.last_touch||"")+" "+(r.notes||"")).toLowerCase().includes(qq));
+  }
+  const done = loadDone();
+  rows.sort((a,b)=>{
+    let av = field(a, sortKey, done), bv = field(b, sortKey, done);
+    const unkA = (av===null || av==="");
+    const unkB = (bv===null || bv==="");
+    if(unkA && unkB) return 0;
+    if(unkA) return 1;
+    if(unkB) return -1;
+    if(typeof av==="string") av=av.toLowerCase();
+    if(typeof bv==="string") bv=bv.toLowerCase();
+    if(av<bv) return -sortDir; if(av>bv) return sortDir; return 0;
+  });
+  const unsent = rows.filter(r => !r.sent);
+  const sent = rows.filter(r => r.sent);
+  return unsent.concat(sent);
+}
+function renderHead(){
+  document.getElementById("head").innerHTML = COLS.map(c =>
+    `<th data-k="${esc(c)}">${esc(c)}${sortKey===c?`<span class="arrow">${sortDir>0?"▲":"▼"}</span>`:""}</th>`
+  ).join("");
+  document.querySelectorAll("#head th").forEach(th => th.onclick = () => {
+    const k = th.dataset.k;
+    if(sortKey===k) sortDir*=-1; else { sortKey=k; sortDir = (k==="Last touch" || k==="Total spent" || k==="# events") ? -1 : 1; }
+    render();
+  });
+}
+function nameCell(r, href, tags){
+  const label = esc(r.name);
+  if(href){
+    return `<a href="${esc(href)}" target="_blank" rel="noopener" style="font-weight:700">${label}</a>${tags}`;
+  }
+  return `<span style="font-weight:700">${label}</span>${tags}`;
+}
+function emailCell(r, href){
+  if(href && r.email){
+    return `<a href="${esc(href)}" target="_blank" rel="noopener" title="Opens a Gmail draft — attach the PDF yourself">${esc(r.email)}</a>`;
+  }
+  if(r.email) return esc(r.email);
+  return `<span class="muted">no email on file</span>`;
+}
+function renderBody(){
+  const rows = rowsFor();
+  const done = loadDone();
+  const multi = DATA.rows.filter(r => r.multi).length;
+  const sentAll = DATA.rows.filter(r => r.sent).length;
+  const unsentAll = DATA.rows.length - sentAll;
+  const sentView = rows.filter(r => r.sent);
+  const unsentView = rows.filter(r => !r.sent);
+  const phantomN = unsentView.filter(r => isStoredDone(done, r)).length;
+  const headline = document.getElementById("headline");
+  if(headline){
+    const base = headline.dataset.base || headline.textContent;
+    if(!headline.dataset.base) headline.dataset.base = base;
+    headline.innerHTML = `<b class="unsent-n">Unsent (${unsentAll})</b> · <b class="sent-n">Sent (${sentAll})</b> · past farm visit and farm tour buyers with email · Gmail drafts only · nothing auto-sends · ?v=1130a`;
+  }
+  let stat = `Unsent (${unsentView.length}) · Sent (${sentView.length})` + (multi?` · ${multi} multi-event buyers`:"");
+  if(q) stat = `Showing ${unsentView.length} unsent and ${sentView.length} sent in this filter · ` + stat;
+  if(phantomN) stat += ` · ${phantomN} checked in this browser but not in Sent`;
+  document.getElementById("stat").textContent = stat;
+  function rowHTML(r){
+    const k = keyOf(r);
+    const stored = isStoredDone(done, r);
+    const locked = !!r.sent;
+    const isDone = locked || stored;
+    const phantom = !locked && stored;
+    const href = mailto(r);
+    const check = locked
+      ? `<input class="check" type="checkbox" data-k="${esc(k)}" checked disabled title="Already emailed or texted — this box is locked">`
+      : `<input class="check" type="checkbox" data-k="${esc(k)}" ${isDone?"checked":""} title="Mark done in this browser only. This does not mean a Sent email exists.">`;
+    const evLabel = r.multi ? `${r.events}<span class="badge">multi</span>` : String(r.events);
+    const sentTitle = r.sent_note ? esc(r.sent_note) : "";
+    const tags = (r.sent?`<span class="badge sent" title="${sentTitle}">${esc(r.sent_label||"Sent")}</span>`:"")
+      + (phantom?`<span class="badge warn" title="This box was checked in this browser, but there is no matching email in Sent. Uncheck it if you have not emailed them.">checked, but not in Sent</span>`:"")
+      + (r.notes?`<span class="badge flag" title="${esc(r.notes)}">note</span>`:"");
+    const cls = [(isDone?"done":""), (r.sent?"sent":""), (phantom?"phantom":""), (r.multi?"multi":"")].filter(Boolean).join(" ");
+    return `<tr class="${cls}"><td>${nameCell(r, href, tags)}</td><td>${emailCell(r, href)}</td><td>${esc(r.bought||"")}</td><td>${esc(r.date||"")}</td><td>${esc(r.last_touch||"—")}</td><td class="num">${esc(r.spent_label)}</td><td class="num">${evLabel}</td><td><a class="pdf" href="${esc(r.pdf_url)}" target="_blank" rel="noopener">${esc(r.pdf)}</a></td><td>${check}</td></tr>`;
+  }
+  const parts = [];
+  parts.push(`<tr class="section-head unsent"><td colspan="9">Unsent (${unsentView.length}) — still to email</td></tr>`);
+  parts.push(unsentView.map(rowHTML).join("") || `<tr><td colspan="9" class="muted">No unsent rows</td></tr>`);
+  parts.push(`<tr class="section-split"><td colspan="9">Sent (${sentView.length}) — already emailed or texted, do not send again</td></tr>`);
+  parts.push(sentView.map(rowHTML).join("") || `<tr><td colspan="9" class="muted">No sent rows</td></tr>`);
+  document.getElementById("body").innerHTML = parts.join("");
+  document.querySelectorAll("input.check").forEach(ch => {
+    if(ch.disabled) return;
+    ch.onchange = () => {
+      const d = loadDone();
+      if(ch.checked) d[ch.dataset.k]=1; else delete d[ch.dataset.k];
+      saveDone(d);
+      render();
+    };
+  });
+}
+function renderPreview(){
+  const el = document.getElementById("preview");
+  if(!el) return;
+  el.innerHTML = "<b>Subject.</b> " + esc(DATA.subject1) + "\n\n<b>Body.</b>\n" + esc(DATA.body1) + "\n\n<b>Attach.</b> <a class=\"pdf\" href=\"" + esc(DATA.pdf_url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(DATA.pdf) + "</a>";
+}
+function money2(n){ return "$" + (Number(n)||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function renderPanel(){
+  const S = STATS;
+  const tiles = [
+    ["Compose rows", String(S.n), S.n_unsent + " unsent · " + S.n_sent + " sent / texted"],
+    ["Recorded spend", money2(S.sum_spend), S.n_with_spend + " rows have a completed payment on file"],
+    ["Held off the list", String(S.n_held), "See the Held section at the bottom — not compose rows"],
+    ["Unsent still to email", String(S.n_unsent), "Sent or texted rows stay locked at the bottom"]
+  ];
+  document.getElementById("panel").innerHTML = tiles.map(([k,v,s]) =>
+    `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`
+  ).join("");
+  document.getElementById("assumptions").innerHTML = "<b>Who is on this list.</b> Paying farm-tour or farm-visit customers (Whole Car or 2-person tickets, payments-book Farm Tour rows, and the Ivy Morgan Pay Link farm tour). GoDaddy $25 tickets whose booking product was Mommy &amp; Me were moved to the Mommy &amp; Me list, even when an earlier workbook labeled them as a farm visit. Emily White and Jody are already on the mobile list and are held here. Kenneth Johnson and Felicia Barrow share one email from the same day \u2014 one compose row, $75 combined. Default sort is Total spent, highest first. Nothing was sent from this page.";
+}
+function render(){ renderPanel(); renderPreview(); renderHead(); renderBody(); }
+document.getElementById("q").addEventListener("input", ev => { q=ev.target.value.trim(); render(); });
+render();
+</script>
+</body>
+</html>
