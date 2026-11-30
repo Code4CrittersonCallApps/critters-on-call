@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Active &amp; in Good Standing badge</title>
+<style>
+@font-face{font-family:"Fraunces";src:url("assets/fraunces-normal-latin.woff2") format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Source Sans 3";src:url("assets/SourceSans3-Variable.ttf") format("truetype");font-weight:200 900;font-style:normal}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1080px;background:transparent;overflow:hidden}
+.badge{
+  width:1080px;height:1080px;
+  background:#3A4F45;
+  border-radius:120px;
+  position:relative;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:70px 70px 64px;
+}
+.badge:before{
+  content:"";position:absolute;inset:28px;
+  border:14px solid #c9a227;border-radius:96px;pointer-events:none;
+}
+.badge:after{
+  content:"";position:absolute;inset:52px;
+  border:3px solid #E8D48C;border-radius:80px;pointer-events:none;
+}
+.sophie{
+  width:360px;height:360px;border-radius:50%;
+  border:10px solid #c9a227;
+  object-fit:cover;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);
+  margin-bottom:28px;
+  position:relative;z-index:1;
+}
+.kicker{
+  font-family:"Source Sans 3",sans-serif;
+  font-size:28px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;
+  color:#E8D48C;margin-bottom:10px;position:relative;z-index:1;
+}
+h1{
+  font-family:"Fraunces",Georgia,serif;
+  font-weight:700;font-size:72px;line-height:0.95;
+  color:#F3EEE4;text-align:center;position:relative;z-index:1;
+  letter-spacing:-0.02em;
+}
+.rule{
+  width:280px;height:4px;background:#c9a227;margin:22px 0 16px;
+  position:relative;z-index:1;
+}
+.florida{
+  font-family:"Source Sans 3",sans-serif;
+  font-size:30px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;
+  color:#E8D48C;text-align:center;position:relative;z-index:1;
+}
+.llc{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:32px;font-weight:700;color:#F3EEE4;margin-top:18px;
+  letter-spacing:0.04em;text-align:center;position:relative;z-index:1;
+}
+.brands{
+  font-family:"Source Sans 3",sans-serif;
+  font-size:22px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:#d9d2c3;margin-top:8px;text-align:center;position:relative;z-index:1;
+}
+</style>
+</head>
+<body>
+<div class="badge">
+  <img class="sophie" src="assets/sophie-logo.png" alt="Sophie">
+  <div class="kicker">Sheehan Homestead LLC</div>
+  <h1>Active &amp; in<br>Good Standing</h1>
+  <div class="rule"></div>
+  <div class="florida">State of Florida</div>
+  <div class="llc">Since 2023</div>
+  <div class="brands">Critters on Call &middot; STEM on Call</div>
+</div>
+</body>
+</html>

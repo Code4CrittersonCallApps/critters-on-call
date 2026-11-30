@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Operating Standards · Active &amp; in Good Standing · Sheehan Homestead</title>
+<meta name="description" content="Best practices for safe mobile petting zoos at CDDs, schools, and senior centers. Sheehan Homestead LLC is active and in good standing in Florida since 2023. Verify the public record.">
+<link rel="icon" type="image/png" href="assets/sophie-logo.png">
+<style>
+@font-face{font-family:"Fraunces";src:url("assets/fraunces-normal-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("assets/SourceSans3-Variable.ttf") format("truetype");font-weight:200 900;font-style:normal;font-display:swap}
+@page{size:letter portrait;margin:0}
+:root{
+  --green:#4e6558;
+  --deep:#26332b;
+  --forest:#3A4F45;
+  --gold:#c9a227;
+  --gold-lt:#E8D48C;
+  --cream:#F3EEE4;
+  --paper:#FFFDF8;
+  --ink:#1b241e;
+  --muted:#5c6961;
+  --rule:#ded5c2;
+  --check-bg:#edf4ef;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:8.5in;height:11in;
+  background:var(--cream);color:var(--ink);
+  font-family:"Source Sans 3",sans-serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.page{
+  width:8.5in;height:11in;
+  padding:0.32in 0.44in 0.28in;
+  display:flex;flex-direction:column;
+  background:var(--cream);
+  position:relative;
+  overflow:hidden;
+}
+.page:before{
+  content:"";position:absolute;inset:0.14in;
+  border:3px solid var(--gold);border-radius:10px;
+  pointer-events:none;z-index:4;
+}
+.page:after{
+  content:"";position:absolute;inset:0.22in;
+  border:1.25px solid var(--green);border-radius:6px;
+  pointer-events:none;z-index:4;
+}
+
+.cobrand{
+  background:var(--paper);
+  border:1.5px solid var(--rule);
+  border-radius:12px 12px 0 0;
+  padding:8px 16px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+  margin-top:0.12in;
+}
+.brand-side{display:flex;align-items:center;gap:10px}
+.brand-side.right{justify-content:flex-end;text-align:right}
+.brand-side img{
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--gold);object-fit:cover;
+}
+.brand-side .bname{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:14.5px;font-weight:700;color:var(--deep);line-height:1.12;
+}
+.brand-side .bsub{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.2}
+.brand-div{width:1px;height:34px;background:var(--rule)}
+.split-bar{height:4px;display:grid;grid-template-columns:1fr 1fr;flex:0 0 auto}
+.split-bar .g{background:var(--green)}
+.split-bar .y{background:var(--gold)}
+
+.hero{
+  background:linear-gradient(135deg, var(--forest) 0%, var(--green) 100%);
+  color:#fff;
+  padding:13px 20px 12px;
+  border-radius:0 0 12px 12px;
+  border-bottom:3px solid var(--gold);
+}
+.hero .kicker{
+  font-size:9.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--gold-lt);margin-bottom:3px;
+}
+.hero h1{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:23px;font-weight:700;line-height:1.12;color:#fff;margin-bottom:4px;
+}
+.hero p{font-size:12.4px;color:#e7efe9;line-height:1.36}
+
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  padding-top:12px;
+  min-height:0;
+}
+
+.cred{
+  background:var(--paper);
+  border:1.5px solid var(--green);
+  border-radius:11px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(38,51,43,0.06);
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  min-height:0;
+}
+.cred-left{padding:16px 18px 14px 20px}
+.cred-kicker{
+  font-size:9.5px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:4px;
+}
+.cred h2{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:20.5px;font-weight:700;color:var(--green);line-height:1.15;
+  margin-bottom:8px;
+}
+.entity{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:15.5px;font-weight:700;color:var(--deep);letter-spacing:0.02em;
+  margin-bottom:8px;
+}
+.facts{list-style:none;display:flex;flex-direction:column;gap:5px}
+.facts li{
+  font-size:12.2px;line-height:1.3;color:var(--ink);
+  padding-left:0;
+  display:grid;
+  grid-template-columns:1.15in 1fr;
+  gap:8px;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:5px;
+}
+.facts li:last-child{border-bottom:0;padding-bottom:0}
+.facts .lbl{
+  font-size:9.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);padding-top:2px;
+}
+.facts .val{font-weight:650;color:var(--deep)}
+.status{
+  display:inline-block;
+  background:var(--check-bg);
+  color:var(--forest);
+  border:1.5px solid var(--green);
+  border-radius:999px;
+  padding:1px 10px 2px;
+  font-weight:800;letter-spacing:0.12em;font-size:11px;
+}
+
+.cred-right{
+  background:var(--cream);
+  border-left:1.5px solid var(--rule);
+  padding:16px 16px 14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:8px;
+}
+.badge-shot{
+  width:1.55in;height:1.55in;object-fit:contain;
+  display:block;
+}
+.cred-right .verify-title{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:14.5px;font-weight:700;color:var(--deep);line-height:1.15;
+}
+.qr-wrap{
+  background:#fff;border-radius:10px;padding:6px;
+  border:1.5px solid var(--rule);
+  line-height:0;
+}
+.qr-wrap img{width:1.22in;height:1.22in;display:block}
+.track{
+  font-size:11.5px;font-weight:800;color:var(--deep);letter-spacing:0.02em;
+}
+.track span{display:block;font-size:9px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.auth{
+  font-size:9.2px;line-height:1.35;color:var(--muted);font-weight:600;
+  max-width:2.55in;
+}
+.auth .url{
+  display:block;margin-top:5px;font-size:8.2px;line-height:1.4;
+  overflow-wrap:anywhere;font-weight:650;color:var(--deep);
+}
+
+.proof-head{
+  font-size:9.5px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--green);margin:2px 0 0;
+}
+.tiles{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.tile{
+  background:var(--paper);
+  border:1.5px solid var(--rule);
+  border-top:5px solid var(--gold);
+  border-radius:11px;
+  padding:11px 12px 10px;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.tile .dot{
+  flex:0 0 auto;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--green);color:var(--gold-lt);
+  font-size:13px;font-weight:800;line-height:22px;text-align:center;
+  margin-top:1px;
+}
+.tile h3{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:14.5px;font-weight:700;color:var(--deep);line-height:1.15;
+  margin-bottom:3px;
+}
+.tile p{font-size:11.6px;line-height:1.35;color:var(--muted);font-weight:600}
+
+.takeaway{
+  background:var(--deep);
+  color:#fff;
+  border-radius:11px;
+  border-bottom:3px solid var(--gold);
+  padding:10px 16px 10px;
+}
+.takeaway .t-main{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:14.5px;font-weight:700;color:var(--gold-lt);margin-bottom:2px;
+}
+.takeaway p{font-size:12px;line-height:1.35;color:#e7efe9}
+
+.foot-card{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--paper);
+  border:1.5px solid var(--rule);
+  border-radius:11px;
+  padding:9px 14px;
+  gap:12px;
+}
+.foot-left{display:flex;align-items:center;gap:10px}
+.foot-left img{
+  width:58px;height:58px;border-radius:8px;
+  border:1px solid var(--rule);background:#fff;
+}
+.f-title{font-family:"Fraunces",Georgia,serif;font-size:13.5px;font-weight:700;color:var(--deep);line-height:1.15}
+.f-sub{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.foot-right{text-align:right;font-size:11.5px;line-height:1.4;color:var(--muted);font-weight:600}
+.foot-right b{font-family:"Fraunces",Georgia,serif;font-size:16px;color:var(--deep);font-weight:700}
+</style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <header class="cobrand">
+      <div class="brand-side">
+        <img src="assets/sh.png" alt="Sheehan Homestead">
+        <div>
+          <div class="bname">Sheehan Homestead</div>
+          <div class="bsub">Farm &amp; Education</div>
+        </div>
+      </div>
+      <div class="brand-div"></div>
+      <div class="brand-side right">
+        <div>
+          <div class="bname">Critters on Call</div>
+          <div class="bsub">Mobile Petting Zoos &middot; STEM on Call</div>
+        </div>
+        <img src="assets/sophie-logo.png" alt="Critters on Call">
+      </div>
+    </header>
+    <div class="split-bar"><span class="g"></span><span class="y"></span></div>
+    <section class="hero">
+      <div class="kicker">Our Operating Standards &middot; A Public Florida Record</div>
+      <h1>Best practices for safe mobile petting zoos</h1>
+      <p>The standard we hold at CDDs, schools, and senior centers &mdash; backed by a Florida record anyone can verify.</p>
+    </section>
+  </div>
+
+  <div class="main">
+    <section class="cred">
+      <div class="cred-left">
+        <div class="cred-kicker">Florida Department of State record</div>
+        <h2>Active and in good standing in Florida since 2023</h2>
+        <div class="entity">SHEEHAN HOMESTEAD LLC</div>
+        <ul class="facts">
+          <li><span class="lbl">Filed</span><span class="val">August 2, 2023</span></li>
+          <li><span class="lbl">Entity</span><span class="val">Florida limited liability company</span></li>
+          <li><span class="lbl">Document No.</span><span class="val">L23000363396</span></li>
+          <li><span class="lbl">Status</span><span class="val"><span class="status">ACTIVE</span></span></li>
+          <li><span class="lbl">State fees</span><span class="val">Paid through December 31, 2026</span></li>
+          <li><span class="lbl">Certified</span><span class="val">November 30, 2026</span></li>
+        </ul>
+      </div>
+      <div class="cred-right">
+        <div class="verify-title">Verify this record</div>
+        <a class="qr-wrap" href="https://services.sunbiz.org/Filings/CertificateOfStatus/CertificateAuthentication" target="_blank" rel="noopener">
+          <img src="assets/qr-sunbiz.png" alt="QR code to the Florida Department of State certificate authentication page">
+        </a>
+        <div class="track"><span>Tracking number</span>9106605057CR</div>
+        <div class="auth">Scan the QR code, or open the official authentication page and enter the tracking number.<br><span class="url">services.sunbiz.org/Filings/<wbr>CertificateOfStatus/<wbr>CertificateAuthentication</span></div>
+      </div>
+    </section>
+
+    <div class="proof-head">The work this record stands behind</div>
+    <div class="tiles">
+      <div class="tile">
+        <div class="dot">✓</div>
+        <div>
+          <h3>Step Up certified</h3>
+          <p>A standard we hold for educational programs across Sheehan Homestead, Critters on Call, and STEM on Call.</p>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="dot">✓</div>
+        <div>
+          <h3>CDDs, schools &amp; senior centers</h3>
+          <p>Wildlight, RiverTown, Amelia Island, Marsh Landing, and ELC Duval, plus senior centers across Metro Jacksonville.</p>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="dot">✓</div>
+        <div>
+          <h3>Almost 10,000 Facebook followers</h3>
+          <p>A public local following that new hosts can see for themselves.</p>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="dot">✓</div>
+        <div>
+          <h3>100+ five-star Google reviews</h3>
+          <p>Published reviews from CDDs, clubs, and the people who book us.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="t-main">How to use this sheet</div>
+      <p>Keep this sheet with your vendor packet. Anyone can verify the public Florida record with the tracking number above.</p>
+    </div>
+
+    <footer class="foot-card">
+      <div class="foot-left">
+        <img src="assets/sophie-logo.png" alt="Sophie, the Critters on Call mark">
+        <div>
+          <div class="f-title">Sheehan Homestead &middot; Critters on Call &middot; STEM on Call</div>
+          <div class="f-sub">Callahan, FL &middot; Serving NE Florida CDDs, schools &amp; senior centers</div>
+        </div>
+      </div>
+      <div class="foot-right">
+        <b>914-263-1311</b><br>
+        sheehanhomestead@gmail.com<br>
+        sheehanhomestead.com
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
