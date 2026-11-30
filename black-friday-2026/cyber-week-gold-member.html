@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critter Gold Membership · You're already a member · Sheehan Homestead</title>
+<meta name="description" content="You are already a Critter Gold member. Over $100 in gifts, Gold web app, about 40% off camps, mobile petting zoos, tutoring &amp; homeschool support. Share the wheel or gift up to 3 Gold cards a year.">
+<link rel="icon" type="image/png" href="assets/gold-poster/coc.png">
+<style>
+@font-face{font-family:"Fraunces";src:url("assets/gold-poster/fraunces-normal-latin.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("assets/gold-poster/SourceSans3-Variable.ttf") format("truetype");font-weight:200 900;font-style:normal;font-display:swap}
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#4e6558;--green-deep:#3A4F45;--gold:#c9a227;--gold-lt:#E8D48C;--cream:#F3EEE4;--ink:#1f2a24}
+html,body{background:#d9d2c3;color:var(--ink);font-family:"Source Sans 3",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;overflow:hidden;display:flex;flex-direction:column;background:var(--cream);margin:0 auto}
+@media print{html,body{background:var(--cream);width:8.5in;height:11in}.page{margin:0}}
+.lg{display:inline-block;width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center;flex:0 0 auto}
+.lg-sh{background-image:url("assets/gold-poster/sh.png")}
+.lg-coc{background-image:url("assets/gold-poster/coc.png");box-shadow:0 0 0 3px var(--gold)}
+.brand{display:flex;align-items:stretch;background:var(--cream)}
+.brand .side{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;padding:.18in 0 .14in}
+.brand .side+.side{border-left:1px solid #e2dacb}
+.brand .nm{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16pt;line-height:1.1;color:var(--green)}
+.rule{display:flex;height:6px}.rule .g{flex:1;background:var(--green)}.rule .y{flex:1;background:var(--gold)}
+
+.body{flex:1;padding:.22in .55in .16in;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.20in;min-height:0}
+.hero{display:flex;width:100%;align-items:center;gap:.18in}
+.hero .txt{flex:1;display:flex;align-items:center;min-width:0}
+.hero .lockup{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.eyebrow{font-size:10.5pt;font-weight:800;letter-spacing:.20em;text-transform:uppercase;color:var(--gold);line-height:1}
+.kicker{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:13.5pt;color:var(--green);line-height:1.15}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26pt;line-height:0.95;color:var(--green);letter-spacing:-0.02em}
+.hero .card{flex:0 0 3.22in;width:3.22in;transform:rotate(-3deg)}
+.hero .card img{width:100%;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.28);display:block}
+
+.bogo{background:#1f2a24;color:var(--gold-lt);border:2.5px solid var(--gold);border-radius:18px;padding:13px 24px;text-align:center;width:100%}
+.bogo strong{display:block;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:24pt;letter-spacing:.04em;line-height:1.05;color:var(--gold-lt)}
+.bogo span{display:block;font-size:12pt;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-top:3px}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.12in;width:100%;align-items:stretch}
+.tile{background:#fff;border:1.5px solid #e2dacb;border-top:6px solid var(--gold);border-radius:16px;padding:18px 8px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;min-height:2.58in}
+.tile svg.ic{width:80px;height:80px;flex:0 0 auto;stroke:var(--green);fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.tile h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:14.5pt;line-height:1.12;letter-spacing:-0.01em;color:var(--green);max-width:100%}
+.tile .sub{font-family:"Source Sans 3",sans-serif;font-size:10pt;font-weight:600;line-height:1.22;color:var(--green);margin:0;padding:0;list-style:none;width:100%}
+.tile .sub.tight{line-height:1.16;font-size:9.75pt}
+.tile .caption{font-size:8.5pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:2px;line-height:1.1}
+.tile .extras{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
+.soon{display:inline-block;background:var(--gold);color:var(--green-deep);font-size:11pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 12px 4px;line-height:1;font-family:"Source Sans 3",sans-serif}
+.gp{display:inline-flex;align-items:center;gap:7px;background:#000;color:#fff;border-radius:7px;padding:6px 10px 6px 8px;text-decoration:none;max-width:100%}
+.gp .tri{width:20px;height:22px;flex:0 0 auto;display:block}
+.gp .copy{text-align:left;line-height:1}
+.gp .copy b{display:block;font-size:11pt;font-weight:700;letter-spacing:0;font-family:Arial,Helvetica,sans-serif;white-space:nowrap;color:#fff}
+
+.tile{position:relative}
+.tile .x2{position:absolute;top:-14px;right:-8px;width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--gold-lt);border:2.5px solid var(--gold);font-family:Fraunces,Georgia,serif;font-weight:700;font-size:15pt;line-height:35px;text-align:center}
+.live{white-space:nowrap;display:inline-block;background:var(--green);color:#fff;font-size:10pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 10px 4px;line-height:1;font-family:"Source Sans 3",sans-serif}
+.livecap{font-size:9.5pt;font-weight:700;color:var(--green);line-height:1.1}
+.bogotag{display:inline-block;background:var(--gold);color:#1f2a24;font-weight:800;font-size:24pt;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:9px 24px 8px;line-height:1}
+.twice{text-align:center;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:25pt;color:var(--green);line-height:1.1}
+.twice small{display:block;font-family:"Source Sans 3",sans-serif;font-size:16pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.price{text-align:center;padding:0}
+.price .yl{display:block;font-size:11pt;font-weight:800;letter-spacing:.20em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.price .yp{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:40pt;line-height:.95;color:var(--green)}
+
+.ft{background:var(--green);color:var(--cream);border-top:5px solid var(--gold);padding:.20in .55in;display:flex;align-items:center;justify-content:space-between;gap:.24in}
+.ft .left{display:flex;align-items:center;gap:.16in;flex:0 0 auto}
+.ft .qr{background:#fff;border-radius:12px;padding:8px;flex:0 0 auto;display:flex;align-items:center;line-height:0}
+.ft .qr img{width:1.3in;height:1.3in;display:block}
+.ft .scan small{display:block;font-family:"Source Sans 3",sans-serif;font-size:12pt;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#fff;margin-top:6px}
+.ft .scan{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:18pt;line-height:1.1;color:var(--gold-lt);white-space:nowrap}
+.ft .right{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px;flex:0 0 auto}
+.ft .ph{font-family:Fraunces,Georgia,serif;font-size:22pt;font-weight:700;color:var(--gold-lt);white-space:nowrap;line-height:1;text-align:right}
+.ft .ph a{color:var(--gold-lt);text-decoration:none}
+.gbadge{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;color:#1f2a24;border-radius:12px;padding:8px 10px 7px;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.gbadge .grow{display:flex;align-items:center;justify-content:center;gap:7px}
+.gbadge .gicon{width:22px;height:22px;flex:0 0 auto;display:block}
+.gbadge .gstars{color:#d49d17;letter-spacing:1px;font-size:15pt;line-height:1}
+.gbadge .gcaption{font-family:"Source Sans 3",sans-serif;font-size:10.5pt;font-weight:700;color:#1f2a24;line-height:1.1;letter-spacing:.02em;white-space:nowrap}
+
+@media screen and (max-width:860px){
+  html,body{background:var(--cream)}
+  .page{width:100%;height:auto;margin:0}
+  .hero,.ft{flex-direction:column}
+  .tiles{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:28pt;text-align:center;white-space:nowrap}
+  .hero .txt{justify-content:center}
+  .hero .lockup{align-items:center;text-align:center}
+  .hero .card{transform:none;flex-basis:auto;width:min(320px,90%);margin:0 auto}
+  .body{padding:.24in .2in}
+  .ft{padding:.2in;gap:.16in;flex-wrap:wrap}
+  .ft .right{align-items:flex-start}
+  .ft .ph{text-align:left}
+}
+</style>
+</head>
+<body>
+<section class="page">
+  <header class="brand">
+    <div class="side"><span class="lg lg-sh" role="img" aria-label="Sheehan Homestead"></span><div class="nm">Sheehan<br>Homestead</div></div>
+    <div class="side"><span class="lg lg-coc" role="img" aria-label="Critters on Call"></span><div class="nm">Critters<br>on Call</div></div>
+  </header>
+  <div class="rule"><span class="g"></span><span class="y"></span></div>
+
+  <div class="body">
+    <div class="hero">
+      <div class="txt">
+        <div class="lockup">
+          <div class="kicker">Critter Gold Membership</div>
+          <h1>You're already<br>a member.</h1>
+          
+        </div>
+      </div>
+      <div class="card"><img src="assets/gold-poster/card.jpg" alt="The Critter Gold member card: In Critters We Trust"></div>
+    </div>
+
+    <div class="bogo">
+      <strong>YOUR MEMBERSHIP IS ACTIVE</strong>
+      <span>Critter Gold Membership</span>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M5 11h14"/><path d="M20 7h-5.2A2.8 2.8 0 0 0 12 5.2 2.8 2.8 0 0 0 9.2 7H4v14h16V7Z"/></svg>
+        <h2>$100 in gifts</h2>
+        <ul class="sub">
+          <li>Farm tour for two</li>
+          <li>STEM kit</li>
+          <li>Farm gift</li>
+          <li>Thrift gift</li>
+        </ul>
+        <div class="caption">Four $25 gifts</div>
+      </div>
+      <div class="tile">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 19h2"/></svg>
+        <h2>Gold web app</h2>
+        <div class="extras">
+          <div class="live">Prototype live now</div>
+          <div class="soon">Coming soon</div>
+          <div class="gp" aria-label="Coming soon on Google Play">
+            <svg class="tri" viewBox="0 0 18 20" aria-hidden="true">
+              <path fill="#EA4335" d="M.7 1.1 10.2 10 .7 18.9A1.6 1.6 0 0 1 0 17.6V2.4C0 1.6.3 1.2.7 1.1Z"/>
+              <path fill="#FBBC04" d="M13.2 7.1 10.2 10l3 2.9 3.9-2.2c.8-.5.8-1.3 0-1.8L13.2 7.1Z"/>
+              <path fill="#4285F4" d="M.7 18.9 10.2 10l3 2.9-12.5 7.2c-.5.3-1 0-1-.6v-.6Z"/>
+              <path fill="#34A853" d="M13.2 12.9 10.2 10 .7 1.1c.10.20.0.5 1-.2L13.2 7.1 17.1 9.3c.8.5 1.3 0 1.8l-3.9 1.8Z"/>
+            </svg>
+            <span class="copy"><b>Google Play</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="tile">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.5h-4.2a2 2 0 0 0 0 4H13a2 2 0 0 1 0 4H8.5M12 6.5V8.5m0 8V17.5"/></svg>
+        <h2>~40% off</h2>
+        <ul class="sub tight">
+          <li>camps</li>
+          <li>mobile petting zoos</li>
+          <li>tutoring</li>
+          <li>homeschool support</li>
+        </ul>
+      </div>
+      <div class="tile">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.4"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5"/><path d="M14 14.2c2.2-.2 3.9 1.1 4.5 3.8"/></svg>
+        <h2>Join 500+ members</h2>
+        <p class="sub">Across Metro Jax</p>
+      </div>
+    </div>
+
+    <div class="twice">Know someone who'd love this too?
+      <small>Share the wheel · or gift up to 3 Gold cards a year</small>
+    </div>
+  </div>
+
+  <footer class="ft">
+    <div class="left">
+      <a class="qr" href="https://code4crittersoncallapps.github.io/gold/?v=1130a" target="_blank" rel="noopener"><img src="assets/qr-cyber-app.png" alt="QR code to sheehanhomestead.com"></a>
+      <div class="scan">Scan the app<small>Critter Gold Membership</small></div>
+    </div>
+    <div class="right">
+      <div class="ph"><a href="tel:9142631311">914-263-1311</a></div>
+      <div class="gbadge" aria-label="100+ Google reviews, 5 stars">
+        <div class="grow">
+          <svg class="gicon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span class="gstars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        </div>
+        <div class="gcaption">100+ Google reviews</div>
+      </div>
+    </div>
+  </footer>
+</section>
+</body>
+</html>
