@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critter Gold Membership benefits · Give the gift of a mobile petting zoo · Sheehan Homestead</title>
+<meta name="description" content="Critter Gold Membership benefits. Give the gift of a mobile petting zoo. As a Critter Gold member you get about 40% off. Book or reserve by Sunday, Dec 6.">
+<link rel="icon" type="image/png" href="assets/gold-poster/coc.png">
+<style>
+@font-face{font-family:"Fraunces";src:url("assets/gold-poster/fraunces-normal-latin.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("assets/gold-poster/SourceSans3-Variable.ttf") format("truetype");font-weight:200 900;font-style:normal;font-display:swap}
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#4e6558;--green-deep:#3A4F45;--gold:#c9a227;--gold-lt:#E8D48C;--cream:#F3EEE4;--ink:#1f2a24}
+html,body{background:#d9d2c3;color:var(--ink);font-family:"Source Sans 3",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;overflow:hidden;display:flex;flex-direction:column;background:var(--cream);margin:0 auto;position:relative}
+.page:before{content:"";position:absolute;inset:0.18in;border:3px solid var(--gold);border-radius:6px;pointer-events:none;z-index:2}
+.page:after{content:"";position:absolute;inset:0.26in;border:1.5px solid var(--green);border-radius:3px;pointer-events:none;z-index:2}
+@media print{html,body{background:var(--cream);width:8.5in;height:11in}.page{margin:0}}
+.lg{display:inline-block;width:52px;height:52px;border-radius:50%;background-size:cover;background-position:center;flex:0 0 auto}
+.lg-sh{background-image:url("assets/gold-poster/sh.png")}
+.lg-coc{background-image:url("assets/gold-poster/coc.png");box-shadow:0 0 0 3px var(--gold)}
+.brand{display:flex;align-items:stretch;background:var(--cream);padding-top:.32in}
+.brand .side{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:.12in 0 .10in}
+.brand .side+.side{border-left:1px solid #e2dacb}
+.brand .nm{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15pt;line-height:1.1;color:var(--green)}
+.rule{display:flex;height:6px}.rule .g{flex:1;background:var(--green)}.rule .y{flex:1;background:var(--gold)}
+
+.body{flex:1;padding:.18in .58in .12in;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.14in;min-height:0}
+.hero{display:flex;width:100%;align-items:center;gap:.16in}
+.hero .txt{flex:1;display:flex;align-items:center;min-width:0}
+.hero .lockup{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.eyebrow{font-size:10pt;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);line-height:1.15}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26pt;line-height:0.98;color:var(--green);letter-spacing:-0.02em}
+.hero .card{flex:0 0 2.85in;width:2.85in;transform:rotate(-3deg)}
+.hero .card img{width:100%;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.28);display:block}
+
+.bogo{background:#1f2a24;color:var(--gold-lt);border:2.5px solid var(--gold);border-radius:16px;padding:12px 20px;text-align:center;width:100%}
+.bogo strong{display:block;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:18.5pt;letter-spacing:.02em;line-height:1.15;color:var(--gold-lt)}
+.bogo span{display:block;font-size:10.5pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-top:4px}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.12in;width:100%;align-items:stretch}
+.tile{background:#fff;border:1.5px solid #e2dacb;border-top:6px solid var(--gold);border-radius:16px;padding:16px 10px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:2.15in}
+.tile svg.ic{width:64px;height:64px;flex:0 0 auto;stroke:var(--green);fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.tile h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:15pt;line-height:1.12;letter-spacing:-0.01em;color:var(--green)}
+.tile .sub{font-family:"Source Sans 3",sans-serif;font-size:10.25pt;font-weight:600;line-height:1.25;color:var(--green);margin:0;padding:0;list-style:none;width:100%}
+.tile .caption{font-size:8.5pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:2px;line-height:1.1}
+
+.cert{text-align:center;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:15.5pt;color:var(--green);line-height:1.25;padding:0 0.1in}
+.cert small{display:block;font-family:"Source Sans 3",sans-serif;font-size:11.5pt;font-weight:700;letter-spacing:.04em;color:var(--green-deep);margin-top:4px}
+
+.ft{background:var(--green);color:var(--cream);border-top:5px solid var(--gold);padding:.16in .58in .28in;display:flex;align-items:center;justify-content:space-between;gap:.2in}
+.ft .left{display:flex;align-items:center;gap:.14in;flex:0 0 auto}
+.ft .qr{background:#fff;border-radius:12px;padding:7px;flex:0 0 auto;display:flex;align-items:center;line-height:0}
+.ft .qr img{width:1.15in;height:1.15in;display:block}
+.ft .scan small{display:block;font-family:"Source Sans 3",sans-serif;font-size:11pt;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#fff;margin-top:5px}
+.ft .scan{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:16.5pt;line-height:1.1;color:var(--gold-lt)}
+.ft .right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;flex:0 0 auto}
+.ft .ph{font-family:Fraunces,Georgia,serif;font-size:20pt;font-weight:700;color:var(--gold-lt);white-space:nowrap;line-height:1;text-align:right}
+.ft .ph a{color:var(--gold-lt);text-decoration:none}
+.ft .tag{font-size:10pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+</style>
+</head>
+<body>
+<section class="page">
+  <header class="brand">
+    <div class="side"><span class="lg lg-sh" role="img" aria-label="Sheehan Homestead"></span><div class="nm">Sheehan<br>Homestead</div></div>
+    <div class="side"><span class="lg lg-coc" role="img" aria-label="Critters on Call"></span><div class="nm">Critters<br>on Call</div></div>
+  </header>
+  <div class="rule"><span class="g"></span><span class="y"></span></div>
+
+  <div class="body">
+    <div class="hero">
+      <div class="txt">
+        <div class="lockup">
+          <div class="eyebrow">Critter Gold Membership benefits</div>
+          <h1>Give the gift of a<br>mobile petting zoo</h1>
+        </div>
+      </div>
+      <div class="card"><img src="assets/gold-poster/card.jpg" alt="The Critter Gold member card: In Critters We Trust"></div>
+    </div>
+
+    <div class="bogo">
+      <strong>As a Critter Gold member, you get about 40% off</strong>
+      <span>Your membership is the reason you get this rate</span>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M5 11h14"/><path d="M20 7h-5.2A2.8 2.8 0 0 0 12 5.2 2.8 2.8 0 0 0 9.2 7H4v14h16V7Z"/></svg>
+        <h2>$100 in gifts</h2>
+        <ul class="sub">
+          <li>Farm tour for two</li>
+          <li>STEM kit</li>
+          <li>Farm gift</li>
+          <li>Thrift gift</li>
+        </ul>
+        <div class="caption">Four $25 gifts</div>
+      </div>
+      <div class="tile">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.5h-4.2a2 2 0 0 0 0 4H13a2 2 0 0 1 0 4H8.5M12 6.5V8.5m0 8V17.5"/></svg>
+        <h2>~40% off</h2>
+        <ul class="sub">
+          <li>mobile petting zoos</li>
+          <li>camps</li>
+          <li>tutoring</li>
+          <li>homeschool support</li>
+        </ul>
+      </div>
+      <div class="tile">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 19h2"/></svg>
+        <h2>Gold web app</h2>
+        <ul class="sub">
+          <li>Prototype live now</li>
+          <li>Early member access</li>
+        </ul>
+        <div class="caption">Coming soon on Google Play</div>
+      </div>
+    </div>
+
+    <div class="cert">Book or reserve a mobile petting zoo by Sunday, Dec 6
+      <small>and we'll send a printable gift certificate to put under the tree.</small>
+    </div>
+  </div>
+
+  <footer class="ft">
+    <div class="left">
+      <a class="qr" href="https://code4crittersoncallapps.github.io/critters-on-call/book/?product=birthday-party&amp;v=1130d" target="_blank" rel="noopener"><img src="assets/qr-mobile-gift.png" alt="QR code to book a mobile petting zoo"></a>
+      <div class="scan">Scan to book<small>A mobile petting zoo</small></div>
+    </div>
+    <div class="right">
+      <div class="ph"><a href="tel:9142631311">914-263-1311</a></div>
+      <div class="tag">Sheehan Homestead</div>
+    </div>
+  </footer>
+</section>
+</body>
+</html>
