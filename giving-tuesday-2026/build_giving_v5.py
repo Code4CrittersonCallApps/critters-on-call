@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Giving Tuesday v4 graphic: three separated sections (donations / partial donations / promotional giving)."""
+"""Giving Tuesday v5 graphic (Dec 1 gb5: adds co-sponsored & sponsor-matched line under donations): three separated sections (donations / partial donations / promotional giving)."""
 import re, subprocess
 from pathlib import Path
 H = Path(__file__).parent
@@ -12,6 +12,8 @@ EXTRA = """
 .sec .cell+.cell{border-left:1px solid var(--line)}
 .sec .num{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:var(--accent);line-height:1;letter-spacing:-.02em}
 .sec p.d{color:var(--muted);font-weight:500;line-height:1.3}
+.sec .sub{border-top:1px solid var(--line);display:flex;align-items:baseline;gap:12px}
+.sec .sub b{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:var(--accent)}
 .sec.promo{background:transparent;border:1.5px dashed #cfc5b0}
 .sec.promo .k{color:#9a9f94}
 .sec.promo .t{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:#6b766e}
@@ -30,12 +32,13 @@ def sq():
 .badge{{font-size:12px;padding:6px 16px 5px}}
 h1{{font-size:64px;margin-top:16px}}
 .lede{{font-size:25px;margin:14px auto 0}}
-.stack{{display:flex;flex-direction:column;gap:16px;margin-top:28px}}
+.stack{{display:flex;flex-direction:column;gap:14px;margin-top:22px}}
 .sec{{padding:22px 32px 22px;flex:none}}
 .sec .cell{{padding:0 24px}} .sec .cell:first-child{{padding-left:0}} .sec .cell:last-child{{padding-right:0}}
 .sec .num{{font-size:50px}}
 .sec .num.sm{{font-size:38px;line-height:1.1}}
 .sec p.d{{font-size:19px;margin-top:10px}}
+.sec .sub{{margin-top:16px;padding-top:12px}} .sec .sub b{{font-size:28px}}
 .sec.promo{{padding:18px 30px}}
 .sec.promo .k{{font-size:10px;margin-bottom:8px}}
 .sec.promo .t{{font-size:22px}}
@@ -55,7 +58,7 @@ h1{{font-size:64px;margin-top:16px}}
       <div class="cell"><div class="num">A few visits</div><p class="d">given in full</p></div>
       <div class="cell"><div class="num">10+ goats</div><p class="d">taken in who needed a home</p></div>
       <div class="cell"><div class="num sm">Stead Talks<br>&amp; Stead Shouts</div><p class="d">offered along the way</p></div>
-    </div></div>
+    </div><div class="sub"><span class="k" style="margin:0">Co-sponsored &amp; sponsor-matched</span><b>2 visits</b></div></div>
     <div class="sec"><div class="k">Partial donations</div><div class="row">
       <div class="cell" style="flex:0 0 auto;padding-right:40px"><div class="num">19 visits</div></div>
       <div class="cell" style="display:flex;align-items:center;border-left:1px solid var(--line);padding-left:32px"><p class="d" style="margin:0;font-size:22px">for schools, churches &amp; nonprofits, at a reduced rate</p></div>
@@ -80,12 +83,13 @@ h1{{font-size:46px;margin-top:10px;line-height:1.05}}
 .qr img{{width:104px;height:104px;border-radius:4px;border:1px solid var(--line);padding:4px;background:#fff}}
 .go{{font-family:"Playfair Display",serif;font-weight:600;font-size:24px;color:var(--accent)}}
 .url{{font-size:13.5px;color:var(--sage);font-weight:600;margin-top:2px}}
-.two{{display:grid;grid-template-columns:2.25fr 1fr;gap:18px;margin-top:46px}}
-.sec{{padding:32px 26px}}
+.two{{display:grid;grid-template-columns:2.25fr 1fr;gap:18px;margin-top:26px}}
+.sec{{padding:22px 26px}}
+.sec .sub{{margin-top:12px;padding-top:9px}} .sec .sub b{{font-size:22px}}
 .sec .cell{{padding:0 16px}} .sec .cell:first-child{{padding-left:0}} .sec .cell:last-child{{padding-right:0}}
 .sec .num{{font-size:36px}} .sec .num.sm{{font-size:28px;line-height:1.1}}
 .sec p.d{{font-size:17px;margin-top:10px}}
-.sec.promo{{margin-top:28px;padding:20px 28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}}
+.sec.promo{{margin-top:18px;padding:20px 28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}}
 .sec.promo .k{{font-size:9px;margin:0}}
 .sec.promo .t{{font-size:21px}}
 .sec.promo p.d{{font-size:15.5px;margin:0}}
@@ -101,7 +105,7 @@ h1{{font-size:46px;margin-top:10px;line-height:1.05}}
       <div class="cell"><div class="num">A few visits</div><p class="d">given in full</p></div>
       <div class="cell"><div class="num">10+ goats</div><p class="d">taken in who needed a home</p></div>
       <div class="cell"><div class="num sm">Stead Talks<br>&amp; Stead Shouts</div><p class="d">offered along the way</p></div>
-    </div></div>
+    </div><div class="sub"><span class="k" style="margin:0">Co-sponsored &amp; sponsor-matched</span><b>2 visits</b></div></div>
     <div class="sec"><div class="k">Partial donations</div><div class="num">19 visits</div><p class="d">for schools, churches &amp; nonprofits, at a reduced rate</p></div>
   </div>
   <div class="sec promo"><div class="k">Separate</div><div class="t">Promotional giving, straight to families</div>
