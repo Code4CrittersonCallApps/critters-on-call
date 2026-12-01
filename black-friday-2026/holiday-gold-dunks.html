@@ -1,171 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Holiday GOLD dunk lists · Sheehan Homestead</title>
+<link rel="stylesheet" href="holiday-gold-ui.css?v=1130g">
 <style>
 :root{--bg:#0b1220;--card:#121a2b;--line:#1e2a44;--text:#e8eefc;--muted:#93a0b8;--ok:#3dd68c;--gold:#c9a227}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.4}
-header{padding:16px 20px 10px;border-bottom:1px solid var(--line);background:#0e1626}
-header .crumb{font-size:.78rem}
-header .crumb a{color:#c9a227;text-decoration:none;font-weight:700}
-header h1{margin:6px 0 4px;font-size:1.35rem}
-header p{margin:0;color:var(--muted);font-size:.88rem}
-.wrap{max-width:1400px;margin:0 auto;padding:14px 16px 80px}
-.banner{background:#1a3d2e;border:1px solid #3dd68c55;color:#c6f5dc;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.88rem}
-.banner b{color:#fff}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-input[type=search]{flex:1;min-width:200px;background:#0e1626;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-size:.9rem}
-table{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th{text-align:left;background:#0e1626;color:#c5d0e6;padding:8px 10px;font-weight:700;cursor:pointer;user-select:none;white-space:nowrap;border-bottom:1px solid var(--line)}
-th .arrow{color:var(--gold);margin-left:4px}
-td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr:hover td{background:#18233a}
-tr.done td{opacity:.45}
-tr.done td:last-child{opacity:1}
-tr.multi td{background:#1a2410}
-tr.multi:hover td{background:#243016}
-tr.multi td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
-a{color:#8fd4ff;text-decoration:none;font-weight:600}
-a:hover{text-decoration:underline}
-a.pdf{color:var(--gold)}
-.muted{color:var(--muted)}
-.check{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
-.stat{color:var(--muted);font-size:.8rem}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.badge{display:inline-block;background:var(--gold);color:#1f2a24;font-size:.7rem;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
-.subj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;white-space:pre-wrap;font-size:.88rem}
-.subj b{color:var(--gold)}
-footer{color:var(--muted);font-size:.8rem;margin-top:16px}
-.badge.sent{background:#3dd68c;color:#0b1220}
-.badge.org{background:#6b8aff;color:#0b1220}
-.badge.flag{background:#5a3d3d;color:#f3c0c0}
-tr.sent td{opacity:.62}
-tr.sent td:last-child{opacity:1}
-tr.sent td:first-child{box-shadow:inset 4px 0 0 #3dd68c}
-tr.section-head td, tr.section-split td{opacity:1 !important; box-shadow:none !important; cursor:default; user-select:none}
-tr.section-head td{background:#1a2740;color:#c5d0e6;font-size:.95rem;font-weight:800;letter-spacing:.06em;padding:12px 14px;text-transform:uppercase;border-bottom:2px solid #3d4f73}
-tr.section-split td{background:#143325;color:#3dd68c;font-size:1.05rem;font-weight:800;letter-spacing:.08em;padding:16px 14px;text-transform:uppercase;border-top:6px solid #3dd68c;border-bottom:2px solid #3dd68c55}
-tr.section-head:hover td, tr.section-split:hover td{background:inherit}
-.badge.warn{background:#e8b84a;color:#1a1400}
-input.check:disabled{cursor:not-allowed;opacity:1;accent-color:#3dd68c}
-header #headline b{color:#fff}
-header #headline b.sent-n{color:#3dd68c}
-header #headline b.unsent-n{color:#e8eefc}
-.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 14px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.tile .k{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-.tile .v{font-size:1.12rem;font-weight:800;color:var(--gold);margin:3px 0 2px;font-variant-numeric:tabular-nums}
-.tile .s{font-size:.76rem;color:var(--muted);line-height:1.35}
-.assumptions{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;color:var(--muted);font-size:.8rem;line-height:1.45}
-.assumptions b{color:var(--text)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.tabs a{background:#18233a;border:1px solid var(--line);color:var(--text);text-decoration:none;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700}
-.tabs a:hover{text-decoration:none;border-color:var(--gold);color:#fff}
-.tabs a.on{background:var(--gold);color:#0b1220}
-.held{margin-top:28px}
-.held h2{font-size:1rem;margin:0 0 8px;color:var(--gold)}
-.held p{color:var(--muted);font-size:.84rem;margin:0 0 10px}
-.held table{margin-top:0}
-.held td,.held th{cursor:default}
-@media (max-width:800px){th:nth-child(4),td:nth-child(4){display:none}}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;text-decoration:none;color:var(--text)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:inherit;text-decoration:none}
 a.card:hover{border-color:var(--gold);text-decoration:none}
-a.card .k{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-a.card .v{font-size:1.4rem;font-weight:800;color:var(--gold);margin:8px 0 6px}
-a.card .s{font-size:.86rem;color:var(--muted);font-weight:400;line-height:1.45}
-.campaign-stats{background:#121a2b;border:1px solid #3dd68c55;border-radius:12px;padding:12px 14px;margin:0 0 14px}
-.campaign-stats h2{margin:0 0 2px;font-size:.92rem;color:#fff}
-.campaign-stats .cs-asof{color:#93a0b8;font-size:.76rem;margin:0 0 10px}
-.campaign-stats .cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
-.campaign-stats .cs-tile{background:#0e1626;border:1px solid #1e2a44;border-radius:10px;padding:8px 10px}
-.campaign-stats .cs-k{font-size:.66rem;color:#93a0b8;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-.campaign-stats .cs-v{font-size:1.2rem;font-weight:800;color:#c9a227;font-variant-numeric:tabular-nums;margin:2px 0}
-.campaign-stats .cs-s{font-size:.72rem;color:#93a0b8;line-height:1.3}
-.campaign-stats .cs-foot{margin:10px 0 0;color:#93a0b8;font-size:.78rem;line-height:1.4}
-.campaign-stats table.cs-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0 0;background:transparent;border:0}
-.campaign-stats table.cs-table th{background:#0e1626;color:#c5d0e6;padding:7px 8px;cursor:default}
-.campaign-stats table.cs-table td{padding:7px 8px;border-bottom:1px solid #1e2a44}
-.campaign-stats table.cs-table tr.tot td{font-weight:800;color:#fff;border-top:2px solid #3dd68c55}
-.campaign-stats table.cs-table a{font-weight:700}
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap" style="padding-top:0;padding-bottom:0">
-    <div class="crumb">
-      <a href="cyber-week.html?v=1130j">Cyber Week hub</a>
-    </div>
-    <h1>Holiday GOLD dunk lists</h1>
-    <p>Seven lists · Gmail drafts only · nothing auto-sends · ?v=1130g</p>
-    <nav class="tabs" aria-label="Holiday GOLD dunk lists">
-    <a class="" href="mobile-gift-dunk.html?v=1130w">Mobile gift</a>
-    <a class="" href="farm-visit-dunk.html?v=1130e">Farm visits</a>
-    <a class="" href="mommy-me-dunk.html?v=1130e">Mommy &amp; Me</a>
-    <a class="" href="interest-form-dunk.html?v=1130f">Interest forms</a>
-    <a class="" href="stead-shout-dunk.html?v=1130b">&#x27;Stead Shouts</a>
-    <a class="" href="interview-dunk.html?v=1130b">Interviews</a>
-    <a class="" href="partner-dunk.html?v=1130a">Partners</a>
+a.card .k{font-weight:800;color:var(--gold);margin-bottom:4px}
+a.card .v{font-weight:700;margin-bottom:6px}
+a.card .s{color:var(--muted);font-size:.86rem}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.cs-tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.cs-k{font-size:.72rem;color:var(--muted);text-transform:uppercase}
+.cs-v{font-size:1.4rem;font-weight:800}
+.cs-s{font-size:.75rem;color:var(--muted)}
+.cs-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}
+.cs-table th,.cs-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.cs-asof,.assumptions{color:var(--muted)}
+.assumptions{font-size:.88rem;margin-top:16px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="cyber-week.html?v=1130j">Cyber Week hub</a></div>
+<h1>Holiday GOLD dunk lists</h1>
+<p>Gmail drafts only · nothing auto-sends · Gold for past buyers · BOGO for never-bought interest and $0 rows · Partners, Shouts, and Interviews have their own letters</p>
+<nav class="tabs" aria-label="Holiday GOLD dunk lists">
+<a href="mobile-gift-dunk.html?v=1130x">Mobile gift</a>
+    <a href="farm-visit-dunk.html?v=1130g">Farm visits</a>
+    <a href="mommy-me-dunk.html?v=1130g">Mommy &amp; Me</a>
+    <a href="interest-form-dunk.html?v=1130g">Interest forms</a>
+    <a href="stead-shout-dunk.html?v=1130g">&#x27;Stead Shouts</a>
+    <a href="interview-dunk.html?v=1130g">Interviews</a>
+    <a href="partner-dunk.html?v=1130g">Partners</a>
     <a class="on" href="holiday-gold-dunks.html?v=1130g">All lists</a>
-    </nav>
-  </div>
-</header>
+</nav>
+<div class="sticky-counts" id="sticky-counts"></div></div></header>
 <div class="wrap">
-  <div class="banner"><b>GMAIL DRAFTS ONLY · never auto-send.</b> Open a list, click a name or email, and a Gmail compose window opens with the subject and body filled in. Attach the Gold benefits one-pager yourself on the Gold lists. People already emailed Holiday GOLD stay locked in Sent. Helper / job applications, $0 contacts who are not a booked customer or a form submitter, and org rows are kept off the customer compose lists. 'Stead Shouts, Interviews, and Partners have their own drafts, not the Gold holiday letter.</div>
+<div class="banner"><b>GMAIL DRAFTS ONLY · never auto-send.</b> Open a list, tap Compose, and a Gmail window opens in a new tab with the subject and body filled in. Attach the flyer yourself. A Done box on any list greys that email out on every list.</div>
+<div class="section-h"><h2>Start here: next 10</h2><span class="stat">Highest priority unsent rows across all seven lists</span></div>
+<div class="next10" id="next10"></div>
 <div class="campaign-stats" id="campaign-stats">
-  <h2>Holiday GOLD campaign stats</h2>
-  <p class="cs-asof">As of Nov 30, 2026, 10:55 PM ET · sheehanhomestead@gmail.com Sent and Inbox, read-only · nothing sent from these pages</p>
-  <div class="cs-grid">
-    <div class="cs-tile"><div class="cs-k">Sent</div><div class="cs-v">59</div><div class="cs-s">locked in Sent (Gold lists)</div></div>
-    <div class="cs-tile"><div class="cs-k">Remaining</div><div class="cs-v">122</div><div class="cs-s">still to email (Gold lists)</div></div>
-    <div class="cs-tile"><div class="cs-k">Held</div><div class="cs-v">50</div><div class="cs-s">not in Unsent (Gold lists)</div></div>
-    <div class="cs-tile"><div class="cs-k">Replies</div><div class="cs-v">0</div><div class="cs-s">Holiday GOLD inbox</div></div>
-    <div class="cs-tile"><div class="cs-k">Bookings</div><div class="cs-v">0</div><div class="cs-s">$0 attributed</div></div>
-  </div>
-  <table class="cs-table">
-    <thead><tr><th>List</th><th>Rows</th><th>Sent</th><th>Remaining</th><th>Held</th><th>Replies</th><th>Bookings</th><th>$ attributed</th></tr></thead>
-    <tbody>
-      <tr><td><a href="mobile-gift-dunk.html?v=1130w">Mobile gift</a></td><td class="num">81</td><td class="num">37</td><td class="num">42</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr><tr><td><a href="farm-visit-dunk.html?v=1130e">Farm visits</a></td><td class="num">20</td><td class="num">6</td><td class="num">14</td><td class="num">14</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr><tr><td><a href="mommy-me-dunk.html?v=1130e">Mommy &amp; Me</a></td><td class="num">16</td><td class="num">16</td><td class="num">0</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr><tr><td><a href="interest-form-dunk.html?v=1130f">Interest forms</a></td><td class="num">66</td><td class="num">0</td><td class="num">66</td><td class="num">29</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr><tr><td><a href="stead-shout-dunk.html?v=1130b">'Stead Shouts</a></td><td class="num">16</td><td class="num">0</td><td class="num">16</td><td class="num">10</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr><tr><td><a href="interview-dunk.html?v=1130b">Interviews</a></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">8</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr><tr><td><a href="partner-dunk.html?v=1130a">Partners</a></td><td class="num">33</td><td class="num">0</td><td class="num">33</td><td class="num">11</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr><tr class="tot"><td>Four Gold lists</td><td class="num">183</td><td class="num">59</td><td class="num">122</td><td class="num">50</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td></tr>
-    </tbody>
-  </table>
-  <p class="cs-foot">Interest-form de-dupe as of Nov 30, 2026, 10:55 PM ET. Of 76 compose rows, 0 were in-list or cross-list duplicates. 10 already had a reply, a back-and-forth, or a booking and were moved to Already talked / answered (including Kathy McLearn, who booked a $528.94 mobile petting zoo on Oct 23, and Amyjo Means, who booked a Jul 2, 2024 farm visit). 66 never-answered form-fillers remain to email. Held stays at 29. No new Holiday GOLD mail in Sent since 8:53 PM ET. No Holiday GOLD replies and no new campaign bookings from these lists since 5:00 PM ET — $0 attributed. Shouts, Interviews, and Partners are their own lanes and are not included in the Sent / Remaining Gold totals above.</p>
+<h2>Holiday GOLD campaign stats</h2>
+<p class="cs-asof">As of Nov 30, 2026, 11:24 PM ET · sheehanhomestead@gmail.com Sent and Inbox, read-only · nothing sent from these pages</p>
+<div class="cs-grid">
+<div class="cs-tile"><div class="cs-k">Sent</div><div class="cs-v">70</div><div class="cs-s">locked in Sent (Gold lists)</div></div>
+<div class="cs-tile"><div class="cs-k">Remaining</div><div class="cs-v">115</div><div class="cs-s">still to email (Gold lists)</div></div>
+<div class="cs-tile"><div class="cs-k">Held</div><div class="cs-v">50</div><div class="cs-s">not in Unsent (Gold lists)</div></div>
+<div class="cs-tile"><div class="cs-k">Replies</div><div class="cs-v">0</div><div class="cs-s">Holiday GOLD inbox</div></div>
+<div class="cs-tile"><div class="cs-k">Bookings</div><div class="cs-v">0</div><div class="cs-s">$0 attributed</div></div>
 </div>
-  <div class="cards">
-    <a class="card" href="mobile-gift-dunk.html?v=1130w">
+<table class="cs-table"><thead><tr><th>List</th><th>Rows</th><th>Sent</th><th>Remaining</th><th>Held</th><th>Replies</th><th>Bookings</th><th>$ attributed</th></tr></thead><tbody>
+<tr><td>Mobile gift</td><td>80</td><td>43</td><td>37</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Farm visits</td><td>23</td><td>11</td><td>12</td><td>14</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Mommy &amp; Me</td><td>16</td><td>16</td><td>0</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Interest forms</td><td>66</td><td>0</td><td>66</td><td>29</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>TOTAL (four Gold lists)</td><td>185</td><td>70</td><td>115</td><td>50</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>'Stead Shouts</td><td>15</td><td>0</td><td>15</td><td>10</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Interviews</td><td>3</td><td>0</td><td>3</td><td>8</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Partners</td><td>32</td><td>0</td><td>32</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<div class="cards">
+    <a class="card" href="mobile-gift-dunk.html?v=1130x">
       <div class="k">Mobile gift</div>
-      <div class="v">81 rows · 37 sent · 42 remaining · 2 held</div>
-      <div class="s">Past mobile petting zoo buyers. New paying birthday / mobile bookings from Payments and Prior Customers were added this refresh.</div>
-    </a>    <a class="card" href="farm-visit-dunk.html?v=1130e">
+      <div class="v">80 rows · 43 sent · 37 remaining · 2 held</div>
+      <div class="s">Past mobile petting zoo customers get the Gold letter. Never-bought rows on this list get the BOGO flyer.</div>
+    </a>
+    <a class="card" href="farm-visit-dunk.html?v=1130g">
       <div class="k">Farm visits</div>
-      <div class="v">20 rows · 6 sent · 14 remaining · 14 held</div>
-      <div class="s">People who paid for a farm tour, a homestead visit, a homeschool lesson, or similar come-here programming. Mommy &amp; Me stays on its own list.</div>
-    </a>    <a class="card" href="mommy-me-dunk.html?v=1130e">
+      <div class="v">23 rows · 11 sent · 12 remaining · 14 held</div>
+      <div class="s">Paid farm tours, visits, and homestead lessons. Gold for past buyers, BOGO for never-bought.</div>
+    </a>
+    <a class="card" href="mommy-me-dunk.html?v=1130g">
       <div class="k">Mommy &amp; Me</div>
       <div class="v">16 rows · 16 sent · 0 remaining · 5 held</div>
-      <div class="s">People who booked or attended Mommy &amp; Me. 15 received Holiday GOLD 6:03–6:12 PM ET Nov 30. Treyleana stays Texted Nov 30.</div>
-    </a>    <a class="card" href="interest-form-dunk.html?v=1130f">
+      <div class="s">Mommy &amp; Me customers. All compose rows are already in Sent.</div>
+    </a>
+    <a class="card" href="interest-form-dunk.html?v=1130g">
       <div class="k">Interest forms</div>
       <div class="v">66 rows · 0 sent · 66 remaining · 29 held · 10 already answered</div>
-      <div class="s">Summer Camp Interest Google Form plus website / GoDaddy interest and booking-help forms. Helper and job applications, animal-placement asks, and org/school-event rows are held.</div>
-    </a>    <a class="card" href="stead-shout-dunk.html?v=1130b">
-      <div class="k">'Stead Shouts</div>
-      <div class="v">16 rows · 0 sent · 16 remaining · 10 held</div>
-      <div class="s">People and businesses who already got a 'Stead Shout or 'stead talk, or are feature / partner shout candidates. Draft is a thank-you or feature ask, not the Gold holiday letter.</div>
-    </a>    <a class="card" href="interview-dunk.html?v=1130b">
+      <div class="s">Never-booked form fillers get the BOGO flyer, not the Gold holiday letter. Already-talked people stay in a collapsed section.</div>
+    </a>
+    <a class="card" href="stead-shout-dunk.html?v=1130g">
+      <div class="k">&#x27;Stead Shouts</div>
+      <div class="v">15 rows · 0 sent · 15 remaining · 10 held</div>
+      <div class="s">Thank-you or feature-ask drafts, not the Gold letter. Duplicates of a higher-priority list have no compose link.</div>
+    </a>
+    <a class="card" href="interview-dunk.html?v=1130g">
       <div class="k">Interviews</div>
       <div class="v">3 rows · 0 sent · 3 remaining · 8 held</div>
-      <div class="s">Media and interview follow-ups. Draft is an interview or follow-up ask, not the Gold holiday letter.</div>
+      <div class="s">Media and interview follow-ups, not the Gold holiday letter.</div>
     </a>
-    <a class="card" href="partner-dunk.html?v=1130a">
+    <a class="card" href="partner-dunk.html?v=1130g">
       <div class="k">Partners</div>
-      <div class="v">33 rows · 0 sent · 33 remaining · 19 on another list · 11 held</div>
+      <div class="v">32 rows · 0 sent · 32 remaining · 0 held · 20 on another list</div>
       <div class="s">Org partners, 'Stead Talk people, and collaborators. Draft is a holiday thank-you and 2027 check-in, not the Gold holiday letter. People already on another compose list have no second Gmail link.</div>
     </a>
-  </div>
-  <div class="assumptions"><b>What this hub is.</b> Campaign stats as of Nov 30, 2026, 10:55 PM ET. Gold-list subject is “Holiday GOLD - Your Free Membership.” Shouts, Interviews, and Partners use their own short subjects. Booking link on Gold letters is only https://sheehanhomestead.com/services. No review ask and no Gold price. Gmail drafts only — nothing auto-sends.</div>
 </div>
-</body>
-</html>
+<div class="assumptions"><b>What this hub is.</b> Campaign stats as of Nov 30, 2026, 11:24 PM ET. Gold-list subject is “Holiday GOLD - Your Free Membership.” Never-bought interest and $0 compose rows use “Buy one, gift one — through Sunday, Dec 6” and the BOGO flyer. Shouts, Interviews, and Partners use their own short subjects. Booking link is only https://sheehanhomestead.com/services. No review ask and no Gold price. Gmail drafts only — nothing auto-sends. Done boxes share the holiday-dunk-shared-done-v1 key across all seven lists.</div>
+</div>
+<script src="holiday-gold-index.js?v=1130g"></script>
+<script src="holiday-gold-ui.js?v=1130g"></script>
+<script>HolidayGoldUI.mountHub({ mountId: 'next10', countsId: 'sticky-counts' });</script>
+</body></html>
