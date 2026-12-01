@@ -5,8 +5,8 @@ B="https://code4crittersoncallapps.github.io/critters-on-call"
 GT=f"{B}/giving-tuesday-2026/?v=1201gt2"
 IMG=f"{B}/giving-tuesday-2026/giving-2026-gifts-1200x627.png?v=1201gb5"
 IMG2=f"{B}/giving-tuesday-2026/giving-2026-gifts-1080.png?v=1201gb5"
-DECK="index.html?v=1201ws"
-TEASER=f"{B}/exec/demo-deck/?v=1201ws"
+DECK="index.html?v=1201ph"
+TEASER=f"{B}/exec/demo-deck/?v=1201ph"
 def gm(subject, body, to=""):
     return "https://mail.google.com/mail/?view=cm&fs=1&to="+up.quote(to)+"&su="+up.quote(subject)+"&body="+up.quote(body)
 
@@ -67,21 +67,21 @@ step(G,2,"Like it from your personal account, and ask Ann-Marie to like it",
  "Nothing to send.","None. Just do it.")
 step(G,12,"Nonprofit email batch (50) from the dunk list",
  "Each name opens a pre-filled Gmail draft with the nonprofit Giving Tuesday email. Read it, edit, send, then tick Done. All 50 are schools, churches and nonprofits.",
- [("Open the dunk list","gt-split-dunk.html?v=1201ws"),("Email text in the deck",DECK+"#emails")],
+ [("Open the dunk list","gt-split-dunk.html?v=1201ph"),("Email text in the deck",DECK+"#emails")],
  "Approve each message as you send it. Gmail sends it; nothing goes out from here.",
  "Do the batch now (4–6 PM is fine), or send the top 15 today and the rest at 9 AM tomorrow. Recommended: top 15 now.")
 step(G,4,"Catholic notes (9)",
  "Kind note: sorry to hear the insurance change rules out animals and bounce houses, but we still offer partial-donation visits and 5 donated memberships. It's in the dunk list under Catholic.",
- [("Dunk list → Catholic","gt-split-dunk.html?v=1201ws#Catholic")],
+ [("Dunk list → Catholic","gt-split-dunk.html?v=1201ph#Catholic")],
  "Send each one from its Gmail draft.","Send all 9 today. No fight with the upper ranks.")
 step(G,5,"Partner thank-yous (5)",
  "A thank-you plus one intro ask for each partner. Tomorrow at ~10 AM: the Brandy Carvalho thank-you post (text her first) and a reshare of Micah's Place's post.",
- [("Dunk list → Partners","gt-split-dunk.html?v=1201ws#Partners"),("Brandy + Micah's Place copy",DECK+"#today")],
+ [("Dunk list → Partners","gt-split-dunk.html?v=1201ph#Partners"),("Brandy + Micah's Place copy",DECK+"#today")],
  "Send the partner emails. Text Brandy before tagging her.","Partners today. The Brandy post goes out tomorrow from your personal account.")
 M="Money on the table"
 step(M,6,"Tributary / Lindy reply (Spring Break 2027 + Dec 18)",
  "The Nov 24 reply to Lindy Barillas (hello@tributaryliving.com) is still an unsent Gmail draft. Two offers conflict: the Nov 25 STEM-first week at $1,995, and Option A, animals-first for 5 days at $2,189.70 ($3,777.30 with STEM).",
- [("Find the draft in Gmail","https://mail.google.com/mail/u/0/#search/in%3Adraft+Lindy"),("Customer page","../tributary-spring-break-2027/?v=1201ws")],
+ [("Find the draft in Gmail","https://mail.google.com/mail/u/0/#search/in%3Adraft+Lindy"),("Customer page","../tributary-spring-break-2027/?v=1201ph")],
  "Pick one offer, update the draft and send it yourself.",
  "Lead with the $1,995 STEM-first week they've already seen (consistent), and mention Option A as the upgrade. Check Ann-Marie's farm-camp conflict for Mar 15–19 first.")
 P="The pitch: vision first, then the first step"
