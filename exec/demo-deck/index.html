@@ -701,6 +701,100 @@ body.rec .view.active{animation:none}
 .ctas .free{display:inline-block;margin-left:14px;padding:8px 18px 7px;border-radius:999px;background:var(--forest);color:var(--cream);font:700 19px/1 var(--sans);letter-spacing:.16em;vertical-align:middle;text-transform:uppercase}
 .ctas .chip{margin-top:38px;font-size:24px;padding:16px 28px}
 .ctawarm{margin-top:auto;font:italic 400 30px/1.35 var(--serif);color:#3e4f43;max-width:1500px}
+/* 1201d3 tiers, jobs, step two */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:auto;align-items:end;max-width:1660px}
+.tier{position:relative;background:#fff;border:1.5px solid #e0d4b0;border-radius:24px;padding:36px 36px 34px;box-shadow:0 10px 34px rgba(60,81,69,.12);display:flex;flex-direction:column}
+.tier.t1{min-height:440px}.tier.t2{min-height:510px}.tier.t3{min-height:580px;background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.tier .tn{font:600 84px/1 var(--serif);color:#d8c27a}
+.tier.t3 .tn{color:var(--gold2)}
+.tier .tb2{margin-top:14px}
+.tier .badge{display:inline-block;padding:8px 16px 7px;border-radius:999px;background:#f3e7bf;color:#7c620c;font:700 16px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.tier.t3 .badge{background:rgba(236,215,138,.18);color:var(--gold2)}
+.tier h3{font-size:44px;line-height:1.1;margin-top:18px}
+.tier p{font-size:25px;line-height:1.4;color:#3e4f43;margin:14px 0 0}
+.tier.t3 p{color:var(--cream2)}
+.tbtn{margin-top:auto;align-self:flex-start;display:inline-block;padding:16px 26px;border-radius:999px;background:var(--forest);color:var(--cream);font:700 22px/1 var(--sans);text-decoration:none}
+.tier .tbtn{margin-top:28px}
+.tier.t3 .tbtn{background:var(--gold);color:var(--forest3)}
+.jobs3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.jobs3 .card{padding:0 0 38px;overflow:hidden}
+.jobs3 .card>*:not(.jimg){margin-left:38px;margin-right:38px}
+.jobs3 .jimg{height:230px;background:#3c5145 center/cover;margin-bottom:-34px}
+.jobs3 .ji{position:relative;display:inline-block;background:var(--forest2);border-radius:14px;padding:10px 14px;opacity:1!important}
+.jobs3 .ji{font:600 44px/1 var(--serif);color:var(--gold2);margin-bottom:18px}
+.jobs3 h3{font-size:42px;line-height:1.1}
+.jobs3 .card p{font-size:27px}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.vt{display:block;text-decoration:none;color:inherit;border-radius:22px;overflow:hidden;background:rgba(245,239,224,.08);border:1.5px solid rgba(228,200,103,.3)}
+.vt.real{border-color:var(--gold)}
+.vimg{position:relative;height:300px;background:#3c5145 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.vt.ph2 .vimg{filter:saturate(.35) brightness(.75)}
+.play{width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--forest3);display:flex;align-items:center;justify-content:center;font-size:40px;padding-left:8px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.soon{padding:14px 26px;border-radius:999px;background:rgba(19,36,26,.82);color:var(--cream);font:700 20px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1.5px dashed rgba(236,215,138,.7)}
+.vcap{padding:22px 26px 24px;font:600 30px/1.2 var(--serif)}
+.vcap b{display:block;font:700 15px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+.vcap i{display:block;font:400 19px/1.3 var(--sans);color:var(--sage);margin-top:8px;font-style:normal}
+.nextbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:auto}
+.nb{display:flex;flex-direction:column;gap:8px;padding:24px 30px;border-radius:20px;text-decoration:none;background:rgba(245,239,224,.12);border:2px solid rgba(228,200,103,.55);color:var(--cream)}
+.nb b{font:600 36px/1.1 var(--serif)}
+.nb span{font:700 16px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.nb.gold{background:var(--gold);border-color:var(--gold);color:var(--forest3)}
+.nb.gold span{color:var(--forest3);opacity:.75}
+.nb:hover,.tbtn:hover{filter:brightness(1.08)}
+/* ---------- self-guided mode ---------- */
+#gnav{display:none}
+#guide{display:none}
+body.guided #bar{display:none}
+body.guided #gnav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px;border-radius:999px;background:rgba(38,51,43,.95);border:1px solid rgba(228,200,103,.4);z-index:40;box-shadow:0 10px 40px rgba(0,0,0,.4);max-width:calc(100vw - 16px)}
+#gnav button{white-space:nowrap;border:0;border-radius:999px;font:700 16px/1 var(--sans);padding:14px 22px;min-height:48px;background:transparent;color:var(--cream)}
+#gnav #gPrev{border:1.5px solid rgba(228,200,103,.5)}
+#gnav #gNext{background:var(--gold);color:var(--forest3);padding:14px 30px}
+#gnav #gNext[disabled],#gnav #gPrev[disabled]{opacity:.35;cursor:default}
+#gnav #gIdx{padding:14px 14px;font-size:18px}
+#gcount{color:var(--gold3);font:600 14px/1.2 var(--sans);min-width:120px;max-width:340px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+body.guided #guide.show{display:block;position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:39;max-width:min(860px,calc(100vw - 24px));background:rgba(246,235,196,.97);color:var(--forest3);border-radius:16px;padding:12px 18px;font:500 16px/1.4 var(--sans);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+body.guided #guide b{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-right:8px;color:#7c620c}
+body.guided.rec #gnav,body.guided.rec #guide{display:none!important}
+/* ---------- phone layout ---------- */
+html.m,html.m body{height:auto;overflow-x:hidden;overflow-y:auto}
+body.m{background:#25322a}
+body.m #stage{position:relative;left:auto;top:auto;width:760px;height:auto;transform:none!important;overflow:visible;box-shadow:none}
+body.m .view{position:relative;inset:auto;padding:64px 40px 170px!important;min-height:var(--vh,100vh)}
+body.m .view.active{animation:none}
+body.m h2{font-size:58px!important;line-height:1.06}
+body.m .lede{font-size:30px!important}
+body.m #reveal .num{font-size:280px}
+body.m .grid2,body.m .grid3,body.m .gates,body.m .give2,body.m .ctas,body.m .tiers,body.m .vids,body.m .search,body.m .paircharts,body.m .traction,body.m .tl,body.m .adrow,body.m .jobs3,body.m .nextbtns,body.m .who{grid-template-columns:1fr!important;height:auto!important}
+body.m .grid4,body.m .dr,body.m .whygrid{grid-template-columns:1fr 1fr!important;height:auto!important}
+body.m .whygrid{flex:none!important;grid-auto-rows:210px}
+body.m .whygrid .tile{height:210px}
+body.m .know{flex-direction:column}
+body.m .rules,body.m .tlchips,body.m .chips{flex-wrap:wrap}
+body.m .premium{flex-direction:column;align-items:flex-start}
+body.m .search a.q{height:auto;min-height:0}
+body.m .dr .d{min-height:300px}
+body.m .who .photo{height:460px}
+body.m .tier{min-height:0!important}
+body.m .tiers,body.m .nextbtns,body.m .adnote,body.m .give2line,body.m .ctawarm,body.m .honest{margin-top:40px}
+body.m .adbar{height:130px}
+body.m .adbar .seg{flex-basis:44%}
+body.m .receipt td{font-size:24px}
+body.m .vimg{height:340px}
+body.m .cutpill{display:none}
+body.m.guided #gnav{left:8px;right:8px;transform:none;max-width:none;justify-content:space-between;bottom:10px}
+body.m #gnav button{font-size:15px;padding:12px 16px}
+body.m #gnav #gNext{padding:12px 22px}
+body.m #gcount{min-width:0;flex:1;font-size:13px}
+body.m #hint{top:auto;bottom:84px;right:50%;transform:translateX(50%);white-space:nowrap}
+body.m.guided #guide.show{bottom:80px;left:8px;right:8px;transform:none;max-width:none;font-size:14px}
+html.mw,html.mw body{height:auto;overflow-x:hidden;overflow-y:auto}
+body.mw #stage{position:relative;left:auto;top:auto;transform:none!important;box-shadow:none;margin-bottom:76px}
+body.mw.guided #gnav{bottom:8px;padding:5px}
+body.mw #gnav button,body.mw #gnav #gNext,body.mw #gnav #gPrev{padding:8px 16px;min-height:36px;font-size:14px}
+body.mw #gcount{min-width:70px}
+body.mw #hint{display:none}
+body.m .cringe div{font-size:30px}
+body.m .whygrid{display:grid}
 </style>
 </head>
 <body>
@@ -781,18 +875,19 @@ body.rec .view.active{animation:none}
   <aside class="notes"><p class="cue"><b>Click cue:</b> Read the line, walk late 2023 then the launch, then the three bars. Do not name a dollar figure. Last bar is “six-figure year” only.</p><p><b>Line:</b> "And what if I told you the early returns are this? Started from zero, without taking any outside money. First customer, late 2023. Prototype launch, July and August 2024. Then the books: 2024, 2025, and 2026, still open, a six-figure year. I will share my tax returns under NDA. If it is good enough for the federal government, it is good enough for you."</p></aside>
 </section>
 
-<section class="view paper" id="wit-cta" data-title="Co-sponsor a visit, or nominate a family" data-group="main">
-  <div class="kicker">If you want in on the good part</div>
-  <h2 style="font-size:76px;max-width:1700px">Co-sponsor a visit, or simply <em>nominate a family.</em></h2>
-  <div class="lede" style="font-size:32px;margin-top:18px">Nominating is free. Either way, a family gets a day with the animals.</div>
-  <div class="ctas">
-    <div class="card"><div class="tag">Co-sponsor a visit</div><h3>Help cover a visit</h3><p>Pair up with us on a visit for a school, church, or nonprofit near you. We run the day.</p>
-      <a class="chip ext" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-tuesday-2026/?v=1201gt2" target="_blank" rel="noopener">Co-sponsor a visit</a></div>
-    <div class="card"><div class="tag">Nominate a family</div><h3>Tell us who <span class="free">Free</span></h3><p>Know a family, or a group, who could use a good day? Send us a name and a sentence. That&rsquo;s it.</p>
-      <a class="chip ext" href="mailto:sheehanhomestead@gmail.com?subject=Nominating%20a%20family">Nominate a family</a></div>
+<section class="view paper" id="wit-cta" data-title="Three ways to help" data-group="main">
+  <div class="kicker">Three ways to help</div>
+  <h2 style="font-size:72px;max-width:1700px">Thanks for wanting to help. <em>Pick your step.</em></h2>
+  <div class="lede" style="font-size:30px;margin-top:16px">Most people start with the free one. Every step puts a family first.</div>
+  <div class="tiers">
+    <div class="tier t1"><div class="tn">1</div><div class="tb2"><span class="badge">Free</span></div><h3>Nominate a family</h3><p>Send us a name and a sentence. We&rsquo;ll take it from there.</p>
+      <a class="tbtn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Nominating%20a%20family&amp;body=Hi%20Michael%20and%20Ann-Marie%2C%0A%0AI%20would%20like%20to%20nominate%20a%20family%20%28or%20group%29%20for%20a%20visit%3A%0A%0AName%3A%0AWhy%20they%20came%20to%20mind%3A%0ABest%20way%20to%20reach%20them%3A%0A%0AThanks%21" target="_blank" rel="noopener">Nominate a family</a></div>
+    <div class="tier t2"><div class="tn">2</div><div class="tb2"><span class="badge">A small amount</span></div><h3>Co-sponsor a real gift or visit</h3><p>Chip in on a visit for a school, church, or nonprofit. We run the day.</p>
+      <a class="tbtn" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-tuesday-2026/?v=1201gt2" target="_blank" rel="noopener">Co-sponsor a visit</a></div>
+    <div class="tier t3"><div class="tn">3</div><div class="tb2"><span class="badge">Above a giving threshold</span></div><h3>Open to talking equity</h3><p>Past a certain level of giving, we&rsquo;re glad to talk about a stake in what we&rsquo;re building.</p>
+      <a class="tbtn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Talking%20equity%3A%20Critters%20on%20Call&amp;body=Hi%20Michael%2C%0A%0AI%20went%20through%20the%20teaser%20and%20I%20am%20open%20to%20talking%20equity.%20A%20good%20time%20to%20talk%3A%0A%0A" target="_blank" rel="noopener">Talk equity</a></div>
   </div>
-  <div class="ctawarm">No strings. Just a good day for a family who could use one.</div>
-  <aside class="notes"><p class="cue"><b>Click cue:</b> Warm and low. Do not push. Pause after "it's free." Then move on.</p><p><b>Line:</b> "If any of that landed, here is the easy part. Co-sponsor a visit with us, or simply nominate a family. That one is free."</p></aside>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Warm. Assume they plan to help. Free first, then small, then equity. No numbers on the threshold.</p><p><b>Line:</b> "Thanks for wanting to help. Three steps. Nominate a family, that one's free. Co-sponsor a real gift or visit, for a small amount. And above a certain level of giving, we're open to talking equity."</p></aside>
 </section>
 
 <section class="view dark" id="hook-why" data-title="Why the bars grew" data-group="main">
@@ -841,9 +936,22 @@ body.rec .view.active{animation:none}
     <div class="card"><div class="tag">No jump scare</div><h3>No SAFE to talk.</h3><p>You do not have to sign a SAFE, or any investment paper, just to keep talking.</p></div>
   </div>
   <div class="chips" style="margin-top:auto">
-    <span class="chip int" data-go="doors">If that is interesting →</span>
+    <span class="chip int" data-go="step-two">Skip to step two</span>
   </div>
   <aside class="notes"><p class="cue"><b>Click cue:</b> Land the question, then the three gates. The chip goes to the doors. Do not open a SAFE term here.</p><p><b>Line:</b> "What if the reason those bars grew is something we can run again? That is a tech-enabled services company, and a playbook. If you want the next conversation, we need a deal space, and an NDA for the books. You do not have to sign a SAFE just to talk."</p></aside>
+</section>
+
+<section class="view dark" id="jobs" data-title="The jobs we'll create" data-group="main">
+  <div class="kicker">The part that matters most</div>
+  <h2 style="font-size:84px">The jobs we&rsquo;ll <em>create.</em></h2>
+  <div class="lede" style="font-size:32px;max-width:1600px;margin-top:18px">The plan: every new visit, kit, and location puts local people to work. Here&rsquo;s where those jobs come from.</div>
+  <div class="jobs3">
+    <div class="card"><div class="jimg" style="background-image:url(assets/photos/community-event.jpg)"></div><div class="ji">01</div><div class="tag">Local helpers</div><h3>Handlers &amp; event crew</h3><p>Hired close to each visit. Our starting point: 20+ paid helpers in 2026.</p></div>
+    <div class="card"><div class="jimg" style="background-image:url(assets/photos/kids-wagon.jpg)"></div><div class="ji">02</div><div class="tag">Guides</div><h3>Trained tour guides</h3><p>Taught on our curriculum, with a certification they can carry into a career.</p></div>
+    <div class="card"><div class="jimg" style="background-image:url(assets/photos/goat-herd.jpg)"></div><div class="ji">03</div><div class="tag">Vendor partners</div><h3>Neighbors we buy from</h3><p>Feed, transport, printing, food, and venues, sourced locally wherever we grow.</p></div>
+  </div>
+  <div class="adnote" style="font-size:28px">No projections here. Just the plan, and the people it&rsquo;s for.</div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Slow down. This is the emotional lever. No job counts beyond today's 20+ helpers.</p><p><b>Line:</b> "Here's the part that matters most to us: the jobs we'll create. Local helpers, trained guides with a real certification, and the vendor partners we buy from. That's the plan."</p></aside>
 </section>
 
 <section class="view dark" id="title" data-title="Title" data-group="main">
@@ -854,7 +962,7 @@ body.rec .view.active{animation:none}
   <aside class="notes"><p class="cue"><b>Click cue:</b> Deck full screen, controls hidden. Count two beats. Hands off.</p><p><b>Line:</b> "Three words in that title everybody here knows. One of them is jargon. Let us start with the jargon."</p><p>Do not name the company, the place, or the industry.</p></aside>
 </section>
 
-<section class="view dark" id="what" data-title="What the heck is tech-enabled?" data-group="main">
+<section class="view dark" id="what" data-title="What the heck is tech-enabled?" data-group="main" data-guide="Tap any card to open a definition. Back brings you here.">
   <div class="kicker">Definitions</div>
   <h2>What the heck is <em>“tech-enabled”?</em></h2>
   <div class="know">
@@ -884,7 +992,7 @@ body.rec .view.active{animation:none}
   <aside class="notes"><p class="cue"><b>Click cue:</b> Click to land. Optional: open the UK framing card, B, then point at the five tests once.</p><p><b>Line:</b> "Here is my claim: a bootstrapped MVP of a tech-enabled experiential services franchise. Everybody here knows what a franchise is. Everybody here has booked a service. The only jargon is tech-enabled. This is the definition I reach for: use technology to make the franchise run better. Five tests. Hold me to them."</p></aside>
 </section>
 
-<section class="view light" id="precedent" data-title="Precedent" data-group="main">
+<section class="view light" id="precedent" data-title="Precedent" data-group="main" data-guide="Tap a case to open it. Back brings you here.">
   <div class="kicker">Precedent</div>
   <h2>This has been done. <em>Many times.</em></h2>
   <div class="grid4" style="margin-top:44px">
@@ -927,7 +1035,7 @@ body.rec .view.active{animation:none}
   <aside class="notes"><p class="cue"><b>Click cue:</b> Read the list slowly, a little apologetic. Hard stop at 45 seconds, then advance.</p><p><b>Line:</b> "It is a little weird I have not told you who I am yet. I was a lit major before the Executive MBA, and any writer worth their salt will tell you: show, don't tell. So let me show you. First, a little benefit of the doubt. Two and a half years in. A small operation. Bootstrapped. An MVP. I did every gig myself at first. Up against operators with fifty years in the category. So you are thinking: here come the excuses. Fair. Let us run the test."</p><p>No company name, no industry, no place. Do not rescue it.</p></aside>
 </section>
 
-<section class="view light" id="experiment" data-title="Live demo: blind searches" data-group="main">
+<section class="view light" id="experiment" data-title="Live demo: blind searches" data-group="main" data-guide="When Michael presents, he runs these three searches live: incognito, no login, statewide then local. Tap Next to see what came back.">
   <div class="kicker">Live demo</div>
   <h2>Let's run an <em>experiment.</em></h2>
   <div class="rules"><span>3 blind searches</span><span>Incognito</span><span>No login</span><span>Statewide and local</span><span>Always the same pair of keywords</span></div>
@@ -1000,11 +1108,34 @@ body.rec .view.active{animation:none}
   </div>
   <div class="chips" style="margin-top:auto">
     <a class="chip ext" href="https://www.linkedin.com/in/michael-sheehan-51a19125" target="_blank" rel="noopener">LinkedIn</a>
-    <span class="chip int" data-go="doors">Your call →</span>
+    <span class="chip int" data-go="step-two">Step two</span>
   </div>
   <aside class="notes"><p class="cue"><b>Click cue:</b> Keep this short. The LinkedIn chip is on the slide; do not click it open unless they ask. Do not walk the sales career, the deals, or the logos here. That is the long deck.</p><p><b>Line:</b> "I am Michael. I built the systems around her. Executive MBA, twenty years in sales. There is a longer meeting for the work and the deal. Right now I just want to know if you are picking this up. My LinkedIn is on the slide if you want it."</p></aside>
 </section>
 
+
+<section class="view dark" id="step-two" data-title="Step two: choose your next step" data-group="main">
+  <div class="kicker">Step two</div>
+  <h2 style="font-size:76px;max-width:1700px">Liked what you saw? <em>Choose your next step.</em></h2>
+  <div class="vids">
+    <a class="vt real" href="https://www.youtube.com/watch?v=AHixY_g41HE" target="_blank" rel="noopener">
+      <div class="vimg" style="background-image:url(assets/photos/capstone-thumb.jpg)"><span class="play">▶</span></div>
+      <div class="vcap"><b>Watch</b>The capstone: Homestead Retreats<i>Michael&rsquo;s MBA capstone · YouTube</i></div></a>
+    <div class="vt ph2">
+      <div class="vimg" style="background-image:url(assets/photos/festival-kids.jpg)"><span class="soon">Video coming</span></div>
+      <div class="vcap"><b>Coming soon</b>A visit, start to finish<i>Placeholder</i></div></div>
+    <div class="vt ph2">
+      <div class="vimg" style="background-image:url(assets/photos/farm-field.jpg)"><span class="soon">Video coming</span></div>
+      <div class="vcap"><b>Coming soon</b>Meet Ann-Marie &amp; Michael<i>Placeholder</i></div></div>
+  </div>
+  <div class="nextbtns">
+    <a class="nb" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Nominating%20a%20family&amp;body=Hi%20Michael%20and%20Ann-Marie%2C%0A%0AI%20would%20like%20to%20nominate%20a%20family%20%28or%20group%29%20for%20a%20visit%3A%0A%0AName%3A%0AWhy%20they%20came%20to%20mind%3A%0ABest%20way%20to%20reach%20them%3A%0A%0AThanks%21" target="_blank" rel="noopener"><b>Nominate a family</b><span>Free</span></a>
+    <a class="nb" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-tuesday-2026/?v=1201gt2" target="_blank" rel="noopener"><b>Co-sponsor a visit</b><span>A small amount</span></a>
+    <a class="nb gold" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Talking%20equity%3A%20Critters%20on%20Call&amp;body=Hi%20Michael%2C%0A%0AI%20went%20through%20the%20teaser%20and%20I%20am%20open%20to%20talking%20equity.%20A%20good%20time%20to%20talk%3A%0A%0A" target="_blank" rel="noopener"><b>Talk equity</b><span>Above a giving threshold</span></a>
+  </div>
+  <div class="small" style="margin-top:22px">Want the deal or the second meeting? <span class="chip int" data-go="doors">Open the doors</span></div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> The last page. Let them choose. Videos 2 and 3 are placeholders until recorded.</p><p><b>Line:</b> "That's the teaser. If you liked what you saw, step two is yours: watch a video, nominate a family, co-sponsor a visit, or let's talk equity."</p></aside>
+</section>
 
 <section class="view dark" id="doors" data-title="Your call: pick a door" data-group="main">
   <div class="kicker">Your call</div>
@@ -1029,7 +1160,7 @@ body.rec .view.active{animation:none}
     <div class="card"><div class="n">4</div><h3>A deal you can say yes to</h3><p>A menu of real options, sized for a normal check.</p></div>
   </div>
   <div class="row2" style="display:flex;gap:18px;align-items:center;margin-top:auto;flex-wrap:wrap">
-    <a class="btn" href="mailto:sheehanhomestead@gmail.com?subject=Second%20meeting%3A%20the%20long%20deck">Book the second meeting →</a>
+    <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Second%20meeting%3A%20the%20long%20deck" target="_blank" rel="noopener">Book the second meeting →</a>
     <span class="chip int" data-go="ask">Or just tell me the ask</span><span class="chip int" data-go="doors">↺ Back to the doors</span>
   </div>
   <aside class="notes"><p class="cue"><b>Click cue:</b> This is the tease, not the long deck. Do not unpack the four pieces here.</p><p><b>Line:</b> "If we sit down again, there are four pieces: the market, what I have created, the traction, and a deal you can actually say yes to. That is the longer meeting. We can book it, or I can just tell you the ask now."</p></aside>
@@ -1041,14 +1172,14 @@ body.rec .view.active{animation:none}
   <div class="lede" style="margin-top:12px">Sized so a normal angel or operator can sign. No walk-away asking you to break your rules.</div>
   <div class="menu5">
     <div class="card warm"><div class="tag">1 · Start here</div><h3>Sponsor a kit or an event</h3><p>$100 or $1,000 for a kit. Or sponsor an event. For a business, there is advertising in the return.</p>
-      <a class="btn" href="mailto:sheehanhomestead@gmail.com?subject=Sponsor%20an%20event">Sponsor an event →</a></div>
+      <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Sponsor%20an%20event" target="_blank" rel="noopener">Sponsor an event →</a></div>
     <div class="card"><div class="tag">2</div><h3>License or revenue share</h3><p>Access to the playbook and the software. License now, franchise later. Fast to close.</p></div>
     <div class="card"><div class="tag">3</div><h3>A minority stake</h3><p>A SAFE, terms on request, up to 49%. An option to discuss, not a priced offer.</p></div>
     <div class="card"><div class="tag">4</div><h3>Hire Michael</h3><p>MBA on Call: a consulting retainer. You get the operator-architect, not a farm shift.</p></div>
     <div class="card"><div class="tag">5</div><h3>Buy the model house</h3><p>Seller-financed. The buyer pays over time. Terms on request.</p></div>
   </div>
   <div style="display:flex;gap:18px;align-items:center;margin-top:22px;flex-wrap:wrap">
-    <a class="btn" href="mailto:sheehanhomestead@gmail.com?subject=Sponsor%20an%20event">Sponsor an event →</a>
+    <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Sponsor%20an%20event" target="_blank" rel="noopener">Sponsor an event →</a>
      <span class="chip int" data-go="doors">↺ Back to the doors</span>
   </div>
   <aside class="notes"><p class="cue"><b>Click cue:</b> Point at the gold card first. Close warm on sponsor an event. Do not name a walk-away price or a SAFE dollar amount.</p><p><b>Line:</b> "Every rung is a yes. Start with a kit or an event. Or a license. Or a minority stake, SAFE, terms on request, up to forty-nine percent. Or hire me as MBA on Call. Or buy the model house, seller-financed, paid over time. If you just want to help tonight: sponsor an event."</p></aside>
@@ -1059,7 +1190,7 @@ body.rec .view.active{animation:none}
   <h2>Let's pick a date for <em>the second meeting.</em></h2>
   <div class="lede">The long deck is four pieces: the market, what I have created, the traction, and a deal you can say yes to. On a call or in person, 60 to 90 minutes.</div>
   <div style="display:flex;gap:18px;align-items:center;margin-top:auto;flex-wrap:wrap">
-    <a class="btn" href="mailto:sheehanhomestead@gmail.com?subject=Second%20meeting%3A%20pick%20a%20date">Pick a date →</a><span class="chip int" data-go="doors">↺ Back to the doors</span>
+    <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Second%20meeting%3A%20pick%20a%20date" target="_blank" rel="noopener">Pick a date →</a><span class="chip int" data-go="doors">↺ Back to the doors</span>
   </div>
   <aside class="notes"><p class="cue"><b>Click cue:</b> Get a date before you leave the room.</p><p><b>Line:</b> "Easy. Let us pick a date. Next time I will walk the market, what I have created, the traction, and a deal you can say yes to. What week works for you?"</p></aside>
 </section>
@@ -1069,9 +1200,9 @@ body.rec .view.active{animation:none}
   <h2>Thank you. <em>Two easy ways to stay close.</em></h2>
   <div class="eh">
     <div class="card"><div class="tag">Option 1</div><h3>Sponsor an event</h3><p>For a business, there is advertising in the return.</p>
-      <a class="btn" style="margin-top:auto;align-self:flex-start" href="mailto:sheehanhomestead@gmail.com?subject=Sponsor%20an%20event">Sponsor an event →</a></div>
+      <a class="btn" style="margin-top:auto;align-self:flex-start" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Sponsor%20an%20event" target="_blank" rel="noopener">Sponsor an event →</a></div>
     <div class="card"><div class="tag">Option 2</div><h3>Another day</h3><p>The long version, when it suits you.</p>
-      <a class="btn" style="margin-top:auto;align-self:flex-start" href="mailto:sheehanhomestead@gmail.com?subject=Second%20meeting">Book the second meeting →</a></div>
+      <a class="btn" style="margin-top:auto;align-self:flex-start" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sheehanhomestead@gmail.com&amp;su=Second%20meeting" target="_blank" rel="noopener">Book the second meeting →</a></div>
   </div>
   <div class="small" style="margin-top:20px">Changed your mind? <span class="chip int" data-go="doors">↺ Back to the doors</span></div>
   <aside class="notes"><p class="cue"><b>Click cue:</b> Point at the two cards. Hands off.</p><p><b>Line:</b> "Totally fair. Thank you for your time. Two easy ways to stay close: sponsor an event, or book a second meeting whenever it suits you."</p></aside>
@@ -1215,6 +1346,8 @@ body.rec .view.active{animation:none}
   <button id="bNotes" title="Speaker notes (N)">Notes</button>
   <button id="bFull" title="Fullscreen (F)">⛶</button>
 </div>
+<div id="gnav" role="toolbar" aria-label="Navigation"><button id="gPrev" aria-label="Back">◀ Back</button><button id="gIdx" aria-label="All slides">☰</button><span id="gcount"></span><button id="gNext" aria-label="Next">Next ▶</button></div>
+<div id="guide" aria-live="polite"></div>
 <div id="notes" aria-live="polite"></div>
 <div id="overlay"></div>
 <div id="lightbox"><img alt=""></div>
@@ -1227,10 +1360,10 @@ body.rec .view.active{animation:none}
   const views=[...stage.querySelectorAll('.view')];
   
   const CUTS={
-    3:['wit-ads','wit-giving','hook-zero','wit-cta','doors'],
-    7:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','title','who-heck','experiment','reveal','ann-marie','doors'],
-    10:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','title','what','who-heck','experiment','reveal','ann-marie','michael','doors'],
-    15:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','title','what','precedent','who-heck','experiment','reveal','ann-marie','michael','doors']
+    3:['wit-ads','wit-giving','hook-zero','wit-cta','jobs','step-two'],
+    7:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','jobs','title','who-heck','experiment','reveal','ann-marie','step-two'],
+    10:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','jobs','title','what','who-heck','experiment','reveal','ann-marie','michael','step-two'],
+    15:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','jobs','title','what','precedent','who-heck','experiment','reveal','ann-marie','michael','step-two']
   };
   const cutN=Math.abs(parseInt(new URLSearchParams(location.search).get('cut')||'15',10))||15;
   const cutFlow=CUTS[cutN]||CUTS[15];
@@ -1246,7 +1379,19 @@ body.rec .view.active{animation:none}
   const $=id=>document.getElementById(id);
   const notesEl=$('notes'), overlay=$('overlay'), lb=$('lightbox');
 
-  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  const guided=!/[?&]present\b/.test(location.search);
+  if(guided)document.body.classList.add('guided');
+  const isPhone=()=>Math.min(innerWidth,innerHeight)<600||(innerWidth<820&&innerHeight>innerWidth);
+  function fit(){
+    const ph=isPhone(),land=innerWidth>innerHeight,m=ph&&!land,mw=ph&&land;
+    document.documentElement.classList.toggle('m',m);document.body.classList.toggle('m',m);
+    document.documentElement.classList.toggle('mw',mw);document.body.classList.toggle('mw',mw);
+    if(m){const z=innerWidth/760;stage.style.zoom=z;stage.style.transform='';document.documentElement.style.setProperty('--vh',(innerHeight/z)+'px');return;}
+    if(mw){stage.style.zoom=innerWidth/1920;stage.style.transform='';return;}
+    stage.style.zoom='';
+    const g=guided&&!document.body.classList.contains('rec')?84:0;
+    const s=Math.min(innerWidth/1920,(innerHeight-g)/1080);
+    stage.style.transform='translate(-50%,calc(-50% - '+(g/2)+'px)) scale('+s+')';}
   addEventListener('resize',fit);fit();
 
   function show(id,mode){
@@ -1256,6 +1401,7 @@ body.rec .view.active{animation:none}
     if(mode==='nav')stack=[];
     views.forEach(x=>x.classList.toggle('active',x===v));
     cur=v;
+    if(document.body.classList.contains('m')||document.body.classList.contains('mw'))window.scrollTo(0,0);
     try{history.replaceState(null,'','#'+id);}catch(e){}
     chrome();
     return true;
@@ -1270,19 +1416,26 @@ body.rec .view.active{animation:none}
   function next(){
     if(isDetail(cur)){back();toast('Back. Press → again to continue');return;}
     if(stack.length){stack=[];}
-    const i=deckPath.indexOf(cur);if(i>=0&&i<deckPath.length-1)show(deckPath[i+1].id,'nav');else if(i<0){/* on a branch */}
+    const i=deckPath.indexOf(cur);if(i>=0&&i<deckPath.length-1)show(deckPath[i+1].id,'nav');else if(i<0&&guided&&$('step-two')){show('step-two','nav');}
   }
   function prev(){
     if(isDetail(cur)){back();return;}
-    const i=deckPath.indexOf(cur);if(i>0)show(deckPath[i-1].id,'nav');
+    const i=deckPath.indexOf(cur);if(i>0)show(deckPath[i-1].id,'nav');else if(i<0&&$('step-two'))show(cur.id==='doors'?'step-two':'doors','nav');
   }
   function chrome(){
     const i=deck.indexOf(cur);
     let label;
     if(isDetail(cur))label='Drill-down · '+cur.dataset.title;
     else if(cur.dataset.group==='appendix')label='Appendix · '+cur.dataset.title.replace(/^A\d · /,'');
+    else if(deckPath.indexOf(cur)<0)label=cur.dataset.title||'';
     else label=(deckPath.indexOf(cur)+1)+' / '+mainCount+(cutN!==15?' · '+cutN+' min':'')+' · '+(cur.dataset.title||'');
     $('count').textContent=label;
+    const di=deckPath.indexOf(cur);
+    $('gcount').textContent=isDetail(cur)?'Detail · tap Back':(di>=0?(di+1)+' of '+mainCount:(cur.dataset.title||''));
+    $('gPrev').disabled=(di===0&&!stack.length);
+    $('gNext').disabled=(di===deckPath.length-1);
+    $('gNext').textContent=isDetail(cur)?'Continue ▶':(di===deckPath.length-1?'Done':'Next ▶');
+    const gd=cur.dataset.guide;$('guide').innerHTML=gd?'<b>Self-guided</b>'+gd:'';$('guide').classList.toggle('show',!!gd);
     $('bBack').style.display=(isDetail(cur)||stack.length)?'':'none';
     $('progress').style.width=(isDetail(cur)?$('progress').style.width:((Math.max(deckPath.indexOf(cur),0)+1)/deckPath.length*100)+'%');
     const n=cur.querySelector('aside.notes');
@@ -1314,11 +1467,17 @@ body.rec .view.active{animation:none}
     const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return;}
     if(e.target.closest('[data-back]')){back();return;}
     if(e.target.closest('a,button,video,input,.card,.chip,.slot,figure'))return;
-    if(isDetail(cur)||(cur&&['doors','ask','more','endhere','schedule'].includes(cur.id)))return;
+    if(isDetail(cur)||(cur&&['doors','ask','more','endhere','schedule','step-two','wit-cta'].includes(cur.id)))return;
+    if(document.body.classList.contains('m')||document.body.classList.contains('mw'))return;
     if(window.getSelection&&String(window.getSelection()).length)return;
     next();
   });
   $('bPrev').onclick=prev;$('bNext').onclick=next;$('bBack').onclick=back;
+  $('gPrev').onclick=()=>{if(isDetail(cur)||stack.length)back();else prev();};$('gNext').onclick=next;$('gIdx').onclick=openIndex;
+  /* swipe */
+  let tx=0,ty=0,tt=0;
+  addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();},{passive:true});
+  addEventListener('touchend',e=>{if(overlay.classList.contains('show')||lb.classList.contains('show'))return;const t=e.changedTouches[0];const dx=t.clientX-tx,dy=t.clientY-ty;if(Date.now()-tt<700&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)next();else{if(isDetail(cur)||stack.length)back();else prev();}}},{passive:true});
   $('bIndex').onclick=openIndex;const _ba=$('bAppx'); if(_ba)_ba.onclick=()=>go('a-index');
   $('bNotes').onclick=toggleNotes;$('bFull').onclick=full;
   function toggleNotes(){notesEl.classList.toggle('show');$('bNotes').classList.toggle('on',notesEl.classList.contains('show'));}
@@ -1334,9 +1493,9 @@ body.rec .view.active{animation:none}
       case 'ArrowLeft':case 'PageUp':prev();break;
       case 'ArrowDown':next();break;case 'ArrowUp':prev();break;
       case 'Home':show(deck[0].id,'nav');break;
-      case 'End':show('doors','nav');break;
+      case 'End':show($('step-two')?'step-two':'doors','nav');break;
       case 'Escape':case 'Backspace':case 'b':case 'B':if(isDetail(cur)||stack.length)back();break;
-      case 'n':case 'N':toggleNotes();break;
+      case 'n':case 'N':if(!guided)toggleNotes();break;
       case 'm':case 'M':case '?':openIndex();break;
       case 'a':case 'A':go('a-index');break;
       case 'f':case 'F':full();break;
@@ -1353,6 +1512,7 @@ body.rec .view.active{animation:none}
   const bar=$('bar'),hint=$('hint');let idleT;
   function wake(){bar.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>bar.classList.add('idle'),2800);}
   addEventListener('mousemove',wake);wake();
+  if(guided){hint.textContent='Self-guided · Next, arrow keys, or swipe';}
   setTimeout(()=>hint.classList.add('hide'),7000);
 
   /* placeholder slots: show the asset if it exists, otherwise a labeled placeholder */
@@ -1360,7 +1520,7 @@ body.rec .view.active{animation:none}
     const src=s.dataset.src,label=s.dataset.label,what=s.dataset.what||'Recorded result screenshot';
     const ph=()=>{s.innerHTML='<div class="ph" style="height:100%">'+what+'<br><code>add assets/'+label+'</code></div>';};
     if(s.dataset.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.src=src;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:16px';v.onerror=ph;v.onloadeddata=()=>{s.innerHTML='';s.appendChild(v);};ph();return;}
-    const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1201d2';
+    const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1201d3';
   });
 
   if(/[?&](clean|rec)\b/.test(location.search))document.body.classList.add('rec');
