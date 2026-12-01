@@ -3,23 +3,25 @@
 import json, urllib.parse as up
 B="https://code4crittersoncallapps.github.io/critters-on-call"
 GT=f"{B}/giving-tuesday-2026/?v=1201gt2"
-IMG=f"{B}/giving-tuesday-2026/giving-2026-gifts-1200x627.png?v=1201gb5"
-IMG2=f"{B}/giving-tuesday-2026/giving-2026-gifts-1080.png?v=1201gb5"
-DECK="index.html?v=1201ph"
-TEASER=f"{B}/exec/demo-deck/?v=1201ph"
+IMG=f"{B}/giving-tuesday-2026/giving-2026-gifts-1200x627.png?v=1201ty"
+IMG2=f"{B}/giving-tuesday-2026/giving-2026-gifts-1080.png?v=1201ty"
+DECK="index.html?v=1201ty"
+TEASER=f"{B}/exec/demo-deck/?v=1201ty"
 def gm(subject, body, to=""):
     return "https://mail.google.com/mail/?view=cm&fs=1&to="+up.quote(to)+"&su="+up.quote(subject)+"&body="+up.quote(body)
 
-POST="""Giving Tuesday belongs to the nonprofits, so here's just our small part.
+POST="""Giving Tuesday belongs to the nonprofits, so here's just our small part, and a big thank-you.
 
-This year, from our small-acre homestead in Callahan:
-• Donations: a few visits given in full, 2 co-sponsored and sponsor-matched visits, and 10+ goats taken in who needed a home
-• Partial donations: 19 visits for schools, churches and nonprofits at a reduced rate
-• Promotional giving to families (prize wheels, Gold memberships). We count that as marketing, not charity.
+This year we gave more than $5,000 in promotional gifts straight to families (prize wheels, Gold memberships). We count that as marketing, not charity.
 
-If your business wants to co-sponsor a visit for a school, church or nonprofit, or you'd like to nominate a group, the link is in the comments.
+The heart of our giving was partnering with nonprofits, from our small-acre homestead in Callahan:
+• Partial donations: 19 visits for schools, churches and nonprofits at a reduced rate, often more than half the visit donated
+• Co-sponsored and sponsor-matched: 2 visits
+• Donations: a few visits given in full, 10+ goats taken in who needed a home, and Stead Shouts (free posts on our page for local causes)
 
-Thank you to every family, teacher and neighbor who made 2026 happen. 🐐 #GivingTuesday"""
+Thank you to the nonprofits who let us be part of their work, including Micah's Place, and to Brandy Carvalho with Nassau County for helping us learn to work with the county the right way.
+
+If your business wants to co-sponsor a visit for a school, church or nonprofit, or you'd like to nominate a group, the link is in the comments. 🐐 #GivingTuesday"""
 GERO_S="A thank-you, and a Signavio lesson I still use"
 GERO="""Hi Gero,
 
@@ -58,7 +60,7 @@ def step(sec,mins,title,what,links,approve,decision,copy=None):
 G="Giving Tuesday · today"
 step(G,5,"Post the Giving Tuesday page post",
  "Sheehan Homestead Facebook page: the graphic plus the copy below. Put the giving-page link in the first comment, not in the post. Then the same graphic on LinkedIn.",
- [("Graphic 1200×627 (gb5)",IMG),("Graphic 1080 square",IMG2),("Sheehan Homestead page","https://www.facebook.com/profile.php?id=61556795506312"),("Giving page (first comment)",GT)],
+ [("Graphic 1200×627 (ty)",IMG),("Graphic 1080 square",IMG2),("Sheehan Homestead page","https://www.facebook.com/profile.php?id=61556795506312"),("Giving page (first comment)",GT)],
  "Post it yourself. Download the graphic, paste the copy, and add the link as the first comment.",
  "Post now on Facebook and LinkedIn. Don't use “invite all followers”.",POST)
 step(G,2,"Like it from your personal account, and ask Ann-Marie to like it",
@@ -67,21 +69,21 @@ step(G,2,"Like it from your personal account, and ask Ann-Marie to like it",
  "Nothing to send.","None. Just do it.")
 step(G,12,"Nonprofit email batch (50) from the dunk list",
  "Each name opens a pre-filled Gmail draft with the nonprofit Giving Tuesday email. Read it, edit, send, then tick Done. All 50 are schools, churches and nonprofits.",
- [("Open the dunk list","gt-split-dunk.html?v=1201ph"),("Email text in the deck",DECK+"#emails")],
+ [("Open the dunk list","gt-split-dunk.html?v=1201ty"),("Email text in the deck",DECK+"#emails")],
  "Approve each message as you send it. Gmail sends it; nothing goes out from here.",
  "Do the batch now (4–6 PM is fine), or send the top 15 today and the rest at 9 AM tomorrow. Recommended: top 15 now.")
 step(G,4,"Catholic notes (9)",
  "Kind note: sorry to hear the insurance change rules out animals and bounce houses, but we still offer partial-donation visits and 5 donated memberships. It's in the dunk list under Catholic.",
- [("Dunk list → Catholic","gt-split-dunk.html?v=1201ph#Catholic")],
+ [("Dunk list → Catholic","gt-split-dunk.html?v=1201ty#Catholic")],
  "Send each one from its Gmail draft.","Send all 9 today. No fight with the upper ranks.")
 step(G,5,"Partner thank-yous (5)",
  "A thank-you plus one intro ask for each partner. Tomorrow at ~10 AM: the Brandy Carvalho thank-you post (text her first) and a reshare of Micah's Place's post.",
- [("Dunk list → Partners","gt-split-dunk.html?v=1201ph#Partners"),("Brandy + Micah's Place copy",DECK+"#today")],
+ [("Dunk list → Partners","gt-split-dunk.html?v=1201ty#Partners"),("Brandy + Micah's Place copy",DECK+"#today")],
  "Send the partner emails. Text Brandy before tagging her.","Partners today. The Brandy post goes out tomorrow from your personal account.")
 M="Money on the table"
 step(M,6,"Tributary / Lindy reply (Spring Break 2027 + Dec 18)",
  "The Nov 24 reply to Lindy Barillas (hello@tributaryliving.com) is still an unsent Gmail draft. Two offers conflict: the Nov 25 STEM-first week at $1,995, and Option A, animals-first for 5 days at $2,189.70 ($3,777.30 with STEM).",
- [("Find the draft in Gmail","https://mail.google.com/mail/u/0/#search/in%3Adraft+Lindy"),("Customer page","../tributary-spring-break-2027/?v=1201ph")],
+ [("Find the draft in Gmail","https://mail.google.com/mail/u/0/#search/in%3Adraft+Lindy"),("Customer page","../tributary-spring-break-2027/?v=1201ty")],
  "Pick one offer, update the draft and send it yourself.",
  "Lead with the $1,995 STEM-first week they've already seen (consistent), and mention Option A as the upgrade. Check Ann-Marie's farm-camp conflict for Mar 15–19 first.")
 P="The pitch: vision first, then the first step"
