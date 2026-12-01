@@ -13,7 +13,7 @@ DEC = {
   "Reach numbers are Michael-stated and conflict across files (4.8k / 7.5k / ~10k). Use them as a supporting stat only after one is verified."),
 "broken": ("Cash: what happens first?", [
   "Wait for the bridge loan / private money",
-  "Tomorrow AM: call Rocket (repayment plan, next due date, when a late payment is reported) and the auto lender (one-time deferral). Then push the conversations engine for cash this week",
+  "Tomorrow AM: call Rocket (repayment plan, next due date, when a late payment is reported) and the auto lender (one-time deferral). Then push the conversations engine for cash this week. Ann-Marie's retirement accounts stay off the table",
   "List more personal items to cover the gap"], 1,
   "The Nov 30 bridge-loan brief found a private loan can't clear arrears plus runway, and consumer loans on a homestead don't close in days."),
 "outreach": ("Who gets which email, and when?", [
@@ -49,7 +49,7 @@ DEC = {
   "Yes. 10 offers a day at ~$300 for 3 weeks (Dec 3–23), Michael runs it, then hands the script to a helper",
   "Hand it to a helper on day 1",
   "Wait until January"], 0,
-  "Michael closes best now. The script and tracker get written while he does it, so the hand-off is real."),
+  "His close rate (75–80% on qualified deals) isn't the constraint; qualified volume is. He runs it 3 weeks so the script and tracker get written, then helpers feed him qualified conversations and he only closes."),
 "linkedin": ("Run the LinkedIn case-study series?", [
   "Yes: 2 weeks, 5 posts a week, start Mon Dec 7, every post ends with one CTA",
   "One long post instead",
@@ -73,7 +73,7 @@ DEC.update({
   "Everywhere: run every conversation end-to-end",
   "70% top + bottom of funnel: product and pricing, evangelism (posts, LinkedIn, pitch), and closing the biggest deals like a free safety. Helpers + system run the middle (follow-ups, scheduling, reminders, invoices)",
   "Mostly investor work"], 1,
-  "The 3-week conversations engine is the one exception: Michael works the middle on purpose to write the script, then hands it off."),
+  "Closer + manager/people-builder with status and a voice. The 3-week conversations engine is the one exception: he works the middle on purpose to write the script, then hands it off."),
 "coworkers": ("Former coworkers as a warm sales / investor list?", [
   "Skip",
   "Connect the personal Gmail read-only (drafts only, nothing sends) so we can build the list from real threads; Michael picks who's in",

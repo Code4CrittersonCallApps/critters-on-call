@@ -71,7 +71,7 @@ JOURNEY = "".join(f'<div class="jn"><div class="je">{e}</div><b>{E(t)}</b><span>
 
 ROWS_DEC = [
  ("1", "Cash triage: mortgage + truck", "Home (~$2.5k/mo payment) + truck (repo moves faster than foreclosure)", "Call Rocket and the auto lender tomorrow AM; ask for repayment plan / one-time deferral", "#broken"),
- ("2", "Conversations engine: 10 small deals a day", "Est. $600–$900/day if 2–3 of 10 close at ~$300 (estimate)", "Start Thu Dec 3; Michael runs it 3 weeks, then hands it to a helper", "#engine"),
+ ("2", "Conversations engine: 10 small deals a day", "Michael closes 75–80% of what he qualifies: 10 qualified × ~$300 ≈ $2.2k–$2.4k/day; half qualified ≈ $1.1k–$1.2k (estimate)", "Start Thu Dec 3; Michael runs it 3 weeks, then hands it to a helper", "#engine"),
  ("2b", "Where Michael's time goes", "Multiplies every $ line: top + bottom of funnel only", "70% product / evangelism / big closes; helpers run the middle", "#role"),
  ("3", f"Giving Tuesday emails to {C.get('Nonprofits, schools & churches',0)+C.get('Catholic churches & schools',0)+C.get('Partners',0)} nonprofit / Catholic / partner contacts", "2027 partial-donation visits (~$400–$600 paid each) + co-sponsored full-price visits", "Send nonprofits + Catholic today 4–6 PM; partners tomorrow", "#outreach"),
  ("4", "BOGO / Holiday GOLD last call", "Gold at $50; offer ends Sun Dec 6", "One last-call batch Fri Dec 4, then stop", "#wins"),
