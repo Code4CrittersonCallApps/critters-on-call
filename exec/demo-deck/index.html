@@ -542,7 +542,7 @@ body.rec .view.active{animation:none}
 .facts div{font-size:31px;line-height:1.3;padding-left:28px;border-left:4px solid var(--gold)}
 
 
-/* 1128l sneak-attack + long four-piece */
+/* 1201b brag / hit notes + 1128l four-piece */
 .rec .cutpill{display:none}.cutpill{position:absolute;right:132px;top:40px;font:700 16px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);opacity:.7}
 .know{display:flex;gap:18px;margin-top:28px}
 .know>div{flex:1;border-radius:18px;padding:22px 26px;background:rgba(245,239,224,.10);border:1.5px solid rgba(228,200,103,.28);font-size:28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -594,6 +594,20 @@ body.rec .view.active{animation:none}
 .proofbar .stat{cursor:default}.proofbar .stat::after{content:none}.proofbar .stat{border-radius:20px;padding:28px 26px;background:var(--forest);color:var(--cream)}
 .proofbar .stat b{display:block;font-family:var(--serif);font-size:56px;line-height:1;color:var(--gold2)}
 .proofbar .stat span{display:block;font-size:22px;margin-top:10px;color:var(--cream2)}
+
+
+/* 1201b brag / hit notes */
+.hitnotes{margin-top:24px}
+.hitnotes .hn-label{font:700 16px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px}
+.light .hitnotes .hn-label,.paper .hitnotes .hn-label{color:#9a7a12}
+.hitnotes ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.hitnotes li{font-size:24px;line-height:1.35;color:var(--cream2);padding-left:22px;position:relative}
+.hitnotes li::before{content:'';position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.light .hitnotes li,.paper .hitnotes li{color:#3e4f43}
+.hitnotes.dense ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.hitnotes.dense li{font-size:22px;line-height:1.32}
+.hitnotes.dense li.span2{grid-column:1/-1}
+.li-link{margin-top:20px}
 
 </style>
 </head>
@@ -709,35 +723,54 @@ body.rec .view.active{animation:none}
   </aside>
 </section>
 
-<section class="view light" id="ann-marie" data-title="Who we are: Ann-Marie" data-group="main" style="padding:80px 110px 110px">
-  <div class="who">
+<section class="view light" id="ann-marie" data-title="Who we are: Ann-Marie" data-group="main" style="padding:64px 110px 100px">
+  <div class="who" style="gap:56px;grid-template-columns:620px 1fr">
     <figure class="photo" style="margin:0"><img src="assets/photos/kids-pen.jpg" alt="Kids crowding a chick and bunny pen at a festival"><figcaption>Kids at a festival pen. Real event photo.</figcaption></figure>
     <div style="display:flex;flex-direction:column;justify-content:center">
       <div class="kicker">Who we are</div>
-      <h2>Ann-Marie</h2>
-      <div class="lede" style="font-size:36px">An incredible educator. Middle school teacher. Mom. She built the curriculum.</div>
-      <div class="small" style="margin-top:40px;font-size:24px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9a7a12">She asked for three things</div>
-      <div class="three">
-        <div><b>1</b>A farm</div>
-        <div><b>2</b>A mobile petting zoo</div>
-        <div><b>3</b>Mommy &amp; Me</div>
+      <h2 style="font-size:96px;margin-top:10px">Ann-Marie</h2>
+      <div class="lede" style="font-size:28px;margin-top:14px">An incredible educator. Middle school teacher. Mom. She built the curriculum.</div>
+      <div class="hitnotes" style="margin-top:18px">
+        <div class="hn-label">Hit notes</div>
+        <ul>
+          <li>Co-founder of the farm. M.Ed. in STEM Education Leadership. BA in Geological &amp; Earth Sciences.</li>
+          <li>10+ years as a New Jersey public-school educator. Leads STEM on Call, Mommy &amp; Me, and homeschool programs.</li>
+        </ul>
       </div>
-      <div class="lede" style="font-family:var(--serif);font-style:italic;font-size:38px;margin-top:40px;color:var(--deep)">I built everything else around her.</div>
+      <div class="small" style="margin-top:18px;font-size:18px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9a7a12">She asked for three things</div>
+      <div class="three" style="margin-top:12px;gap:10px">
+        <div style="font-size:28px"><b style="width:48px;height:48px;font-size:22px">1</b>A farm</div>
+        <div style="font-size:28px"><b style="width:48px;height:48px;font-size:22px">2</b>A mobile petting zoo</div>
+        <div style="font-size:28px"><b style="width:48px;height:48px;font-size:22px">3</b>Mommy &amp; Me</div>
+      </div>
+      <div class="lede" style="font-family:var(--serif);font-style:italic;font-size:28px;margin-top:18px;color:var(--deep)">I built everything else around her.</div>
+      <div class="chips li-link"><a class="chip ext" href="https://www.linkedin.com/in/amsheehanhomestead" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
   </div>
   <aside class="notes">
-    <p>Folksy is fine here.</p>
-    <p>"Ann-Marie first, always. She's an incredible educator, a middle school teacher and a mom, and she built the curriculum. She asked me for three things: a farm, a mobile petting zoo, and Mommy and Me. I built everything else around her."</p>
-    <p>"The mobile petting zoo was her idea. I didn't believe in it. Now I'm a convert, and there's no better salesman than a convert."</p>
+    <p>Folksy is fine here. The LinkedIn chip is on the slide; do not click it open unless they ask. No pop-up.</p>
+    <p>"Ann-Marie first, always. She's an incredible educator, a middle school teacher and a mom, and she built the curriculum. M.Ed. in STEM Education Leadership, a BA in Geological and Earth Sciences, and more than ten years in New Jersey public schools. She leads STEM on Call, Mommy and Me, and our homeschool programs. She asked me for three things: a farm, a mobile petting zoo, and Mommy and Me. I built everything else around her."</p>
+    <p>"The mobile petting zoo was her idea. I didn't believe in it. Now I'm a convert, and there's no better salesman than a convert. Her LinkedIn is on the slide if you want it."</p>
   </aside>
 </section>
 
 <section class="view dark" id="michael" data-title="Who we are: Michael" data-group="main">
   <div class="kicker">And me</div>
   <h2>Michael.</h2>
-  <div class="lede" style="font-size:42px;max-width:1400px">I built the systems around her. The longer meeting is where I unpack the work. Tonight, I just want to know if you are picking this up.</div>
-  <div class="chips" style="margin-top:auto"><span class="chip int" data-go="doors">Your call →</span></div>
-  <aside class="notes"><p class="cue"><b>Click cue:</b> Keep this short. Do not walk the sales career, the deal, or the logos here. That is the long deck.</p><p><b>Line:</b> "I am Michael. I built the systems around her. There is a longer meeting for the work and the deal. Right now I just want to know if you are picking this up."</p></aside>
+  <div class="lede" style="font-size:38px;max-width:1400px">I built the systems around her. The longer meeting is where I unpack the work. Tonight, I just want to know if you are picking this up.</div>
+  <div class="hitnotes" style="margin-top:36px;max-width:1400px">
+    <div class="hn-label">Hit notes</div>
+    <ul>
+      <li>Executive MBA, Quantic School of Business and Technology. 20 years in sales.</li>
+      <li>First U.S. hire at Orbus Software. Later sold enterprise architecture, process, and compliance software.</li>
+      <li>The logos, the deals, and the record are in the longer meeting — not here.</li>
+    </ul>
+  </div>
+  <div class="chips" style="margin-top:auto">
+    <a class="chip ext" href="https://www.linkedin.com/in/michael-sheehan-51a19125" target="_blank" rel="noopener">LinkedIn</a>
+    <span class="chip int" data-go="doors">Your call →</span>
+  </div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Keep this short. The LinkedIn chip is on the slide; do not click it open unless they ask. Do not walk the sales career, the deals, or the logos here. That is the long deck.</p><p><b>Line:</b> "I am Michael. I built the systems around her. Executive MBA, twenty years in sales. There is a longer meeting for the work and the deal. Right now I just want to know if you are picking this up. My LinkedIn is on the slide if you want it."</p></aside>
 </section>
 
 <section class="view dark" id="doors" data-title="Your call: pick a door" data-group="main">
@@ -1094,7 +1127,7 @@ body.rec .view.active{animation:none}
     const src=s.dataset.src,label=s.dataset.label,what=s.dataset.what||'Recorded result screenshot';
     const ph=()=>{s.innerHTML='<div class="ph" style="height:100%">'+what+'<br><code>add assets/'+label+'</code></div>';};
     if(s.dataset.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.src=src;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:16px';v.onerror=ph;v.onloadeddata=()=>{s.innerHTML='';s.appendChild(v);};ph();return;}
-    const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1128l';
+    const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1201b';
   });
 
   if(/[?&](clean|rec)\b/.test(location.search))document.body.classList.add('rec');
