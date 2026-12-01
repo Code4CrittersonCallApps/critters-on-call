@@ -31,8 +31,8 @@ input[type=search]{flex:1;min-width:160px;min-height:var(--tap);background:#0e16
 .stat{color:var(--muted);font-size:.8rem}
 .card{display:grid;grid-template-columns:48px 1fr;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px}
 .card.done{opacity:.48;filter:grayscale(.35)}
-.card.locked{opacity:.72}
-.card.scheduled{opacity:.8;border-color:#f0c36a55}
+.card.locked{opacity:.55;filter:grayscale(.45)}
+.card.scheduled{opacity:.62;filter:grayscale(.25);border-color:#f0c36a55}
 .card.no-compose{opacity:.85}
 .rank{width:48px;height:48px;border-radius:14px;background:#0e1626;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:var(--gold)}
 .who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}

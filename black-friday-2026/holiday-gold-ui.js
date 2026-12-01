@@ -14,11 +14,25 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  function normEmail(e) { return String(e || "").trim().toLowerCase(); }
-  function keyOf(r) { return (r.email || "") + "|" + (r.name || ""); }
+  function normEmail(e) {
+    let s = String(e || "").trim().toLowerCase();
+    const angle = s.match(/<([^>]+)>/);
+    if (angle) s = angle[1].trim().toLowerCase();
+    s = s.replace(/^"+|"+$/g, "").trim();
+    const at = s.lastIndexOf("@");
+    if (at < 0) return s;
+    let local = s.slice(0, at).trim();
+    let domain = s.slice(at + 1).trim();
+    if (domain === "gmail.com" || domain === "googlemail.com") {
+      local = local.split("+")[0].replace(/\./g, "");
+      domain = "gmail.com";
+    }
+    return local + "@" + domain;
+  }
+  function keyOf(r) { return normEmail(r.email) + "|" + (r.name || ""); }
   function keysOf(r) {
     const ks = [keyOf(r)];
-    if (r.name_orig && r.name_orig !== r.name) ks.push((r.email || "") + "|" + r.name_orig);
+    if (r.name_orig && r.name_orig !== r.name) ks.push(normEmail(r.email) + "|" + r.name_orig);
     return ks;
   }
   function readKey(k) {
