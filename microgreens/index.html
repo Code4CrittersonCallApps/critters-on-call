@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microgreens plan · Sheehan Homestead</title>
+<meta name="description" content="Volume, price, Florida rules, and a two-week pilot for selling microgreens to Jacksonville-area restaurants. Nothing has been sent or posted.">
+<style>
+:root{
+  --bg:#f4efe4;
+  --paper:#fffaf1;
+  --ink:#1c2a1a;
+  --mute:#5c6558;
+  --line:#d7d0c0;
+  --green:#215c32;
+  --green-2:#2e7a43;
+  --gold:#b8892a;
+  --gold-soft:#f3e3bf;
+  --rust:#8b3a1e;
+  --ok:#1f6b3a;
+  --warn:#8a5a12;
+  --card:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;line-height:1.45}
+a{color:var(--green);font-weight:700}
+a:hover{color:var(--rust)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 72px}
+header{
+  background:linear-gradient(180deg,#16361e 0%,#215c32 70%,#274a2c 100%);
+  color:#f7f1e4;padding:28px 18px 32px;border-bottom:6px solid var(--gold);
+}
+header .inner{max-width:1080px;margin:0 auto}
+.kicker{font-family:Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:#e8c56a;margin:0 0 8px;font-weight:700}
+header h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:0 0 10px;font-weight:700}
+header .lede{margin:0;font-size:1.15rem;max-width:46rem;color:#efe6d2}
+header .meta{margin:14px 0 0;font-family:Inter,system-ui,sans-serif;font-size:.82rem;color:#c9d4c6}
+.banner{background:#3a2a10;color:#f3e2b5;border-radius:10px;padding:10px 14px;margin:18px 0 0;font-family:Inter,system-ui,sans-serif;font-size:.88rem}
+.banner b{color:#fff}
+.verdict{
+  display:grid;grid-template-columns:1.3fr .7fr;gap:16px;margin:-28px auto 28px;max-width:1080px;padding:0 18px;
+}
+@media (max-width:800px){.verdict{grid-template-columns:1fr;margin-top:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:0 8px 24px #1c2a1a14}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--green)}
+.big-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 4px}
+@media (max-width:800px){.big-row{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;text-align:center}
+.stat b{display:block;font-size:1.55rem;color:var(--green);line-height:1.1;font-family:Inter,system-ui,sans-serif}
+.stat span{display:block;margin-top:4px;font-family:Inter,system-ui,sans-serif;font-size:.75rem;color:var(--mute);letter-spacing:.02em}
+h2.sec{font-size:1.45rem;margin:32px 0 8px;color:var(--green);border-top:1px solid var(--line);padding-top:22px}
+p.lead{margin:0 0 12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef4ea;font-family:Inter,system-ui,sans-serif;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:#34553a}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:Inter,system-ui,sans-serif}
+.note{font-size:.86rem;color:var(--mute);margin:8px 0 0}
+.chart{width:100%;height:auto;display:block}
+.bars{display:grid;grid-template-columns:180px 1fr 110px;gap:8px 12px;align-items:center;margin:8px 0 4px}
+@media (max-width:640px){.bars{grid-template-columns:1fr 80px} .bars .lab{grid-column:1/-1}}
+.bars .lab{font-family:Inter,system-ui,sans-serif;font-size:.82rem}
+.track{background:#e6ecdf;border-radius:999px;height:22px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:999px}
+.amt{font-family:Inter,system-ui,sans-serif;font-weight:700;text-align:right;color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:800px){.grid2{grid-template-columns:1fr}}
+.regs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){.regs{grid-template-columns:1fr}}
+.tag{display:inline-block;font-family:Inter,system-ui,sans-serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:999px;margin-bottom:8px}
+.tag.req{background:#214c2c;color:#f3efe4}
+.tag.nice{background:var(--gold-soft);color:#6a4a10}
+.tag.call{background:#8b3a1e;color:#fff}
+ol.steps,ul.clean{margin:8px 0 0;padding-left:1.2rem}
+ol.steps li,ul.clean li{margin:0 0 8px}
+.script{background:#1c2a1a;color:#f4efe4;border-radius:14px;padding:16px 18px;font-size:1.02rem}
+.script p{margin:0}
+.kit td:nth-child(2){white-space:nowrap}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+@media (max-width:800px){.targets{grid-template-columns:1fr}}
+.target{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.target b{display:block}
+.target span{display:block;color:var(--mute);font-family:Inter,system-ui,sans-serif;font-size:.8rem}
+.rack{width:100%;max-width:460px;height:auto}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.84rem;font-family:Inter,system-ui,sans-serif}
+.sources details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sources ul{margin:8px 0 0;padding-left:1.2rem}
+.sources li{margin:0 0 6px}
+@media print{
+  header{border-bottom-width:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .banner{display:none}
+  .verdict{margin-top:12px}
+  a{color:inherit;text-decoration:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <p class="kicker">Sheehan Homestead · Callahan, FL · 1 Dec 2026</p>
+    <h1>Microgreens are a side lane you can actually run.</h1>
+    <p class="lede">Volume is not the blocker. A typical garnish account buys about 8 ounces a week — one 1020 tray. Ten accounts fit on one or two racks in a barn corner. The work is landing standing weekly orders, not growing enough.</p>
+    <p class="meta">Research brief for Michael Sheehan. America/New_York. Nothing has been sent or posted. Figures are sourced; arithmetic is labeled.</p>
+    <div class="banner"><b>Do this first:</b> call FDACS at 1-800-HELP-FLA or (850) 245-5520 and get a written answer on selling cut packs and live trays to restaurants, then sow one rack and sample the closest ten kitchens.</div>
+  </div>
+</header>
+
+<div class="verdict">
+  <div class="card">
+    <h2>The money, at Jacksonville’s $4/oz chef list</h2>
+    <p style="margin:0 0 8px;color:var(--mute);font-size:.92rem">Tasty Little Leaves in Jacksonville lists $4.00/oz for common greens, including pea and sunflower, fetched 1 Dec 2026. Planning account: 8 oz a week. Month = 4.33 weeks.</p>
+    <div class="bars">
+      <div class="lab">1 account</div><div class="track"><div class="fill" style="width:10%"></div></div><div class="amt">$139/mo</div>
+      <div class="lab">3 accounts</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="amt">$416/mo</div>
+      <div class="lab">5 accounts</div><div class="track"><div class="fill" style="width:50%"></div></div><div class="amt">$693/mo</div>
+      <div class="lab">10 accounts</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="amt">$1,386/mo</div>
+    </div>
+    <p class="note">After seed, soil, and 15 minutes of tray labor at $20/hour, 10 accounts leave about <b>$909 a month</b> before gas, power, and spoilage. Real recurring cash. Not a replacement for mobile petting zoos.</p>
+  </div>
+  <div class="card">
+    <h2>One rack does this</h2>
+    <svg class="rack" viewBox="0 0 420 260" role="img" aria-label="A 4-tier rack holding sixteen 1020 trays">
+      <rect x="40" y="20" width="340" height="220" rx="8" fill="#1c2a1a"/>
+      <rect x="54" y="34" width="312" height="44" fill="#f4efe4"/>
+      <rect x="54" y="86" width="312" height="44" fill="#f4efe4"/>
+      <rect x="54" y="138" width="312" height="44" fill="#f4efe4"/>
+      <rect x="54" y="190" width="312" height="44" fill="#f4efe4"/>
+      <g fill="#2e7a43">
+        <rect x="62" y="40" width="68" height="32" rx="3"/><rect x="136" y="40" width="68" height="32" rx="3"/><rect x="210" y="40" width="68" height="32" rx="3"/><rect x="284" y="40" width="68" height="32" rx="3"/>
+        <rect x="62" y="92" width="68" height="32" rx="3"/><rect x="136" y="92" width="68" height="32" rx="3"/><rect x="210" y="92" width="68" height="32" rx="3"/><rect x="284" y="92" width="68" height="32" rx="3"/>
+        <rect x="62" y="144" width="68" height="32" rx="3"/><rect x="136" y="144" width="68" height="32" rx="3"/><rect x="210" y="144" width="68" height="32" rx="3"/><rect x="284" y="144" width="68" height="32" rx="3"/>
+        <rect x="62" y="196" width="68" height="32" rx="3"/><rect x="136" y="196" width="68" height="32" rx="3"/><rect x="210" y="196" width="68" height="32" rx="3"/><rect x="284" y="196" width="68" height="32" rx="3"/>
+      </g>
+    </svg>
+    <p class="note" style="margin-top:8px">A 24×48, 4-tier rack holds <b>16 trays</b> (Missouri Extension G693, July 2024). That is enough for about 10 garnish accounts on a 10-day cycle, or 5–8 on a 14-day cycle.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="big-row">
+    <div class="stat"><b>8 oz</b><span>typical garnish account per week</span></div>
+    <div class="stat"><b>$4/oz</b><span>local Jacksonville chef list price</span></div>
+    <div class="stat"><b>$890–$1,000</b><span>priced core of a one-rack pilot kit</span></div>
+    <div class="stat"><b>2.5 hr</b><span>tray labor for 10 accounts, plus a route</span></div>
+  </div>
+
+  <h2 class="sec">1. Volume: the restaurant does not want a pallet</h2>
+  <p class="lead">The only published buyer-side measurement is a 2018 survey of gourmet restaurants in Hermosillo (Yanes-Molina et al., 2019): average use among those already buying was <b>214.29 g a week, or 7.56 oz</b>. Chef reports sit in the same band for garnish use, and jump only when shoots become a salad or sandwich ingredient.</p>
+  <table>
+    <thead><tr><th>Use</th><th class="n">Weekly volume</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Typical garnish, 60-seat restaurant</td><td class="n">4 oz typical, 24 oz peak</td><td>Chef, r/AskCulinary, 13 Jan 2020</td></tr>
+      <tr><td>Survey average, already-buying restaurants</td><td class="n">7.56 oz</td><td>Yanes-Molina et al. 2019, cited 12 Aug 2026</td></tr>
+      <tr><td>Small cafe, sunflower only</td><td class="n">4 oz</td><td>Grower, r/microgreens, 3 Mar 2022</td></tr>
+      <tr><td>Upscale creative restaurant</td><td class="n">1–3 lb</td><td>Same thread, 3 Mar 2022</td></tr>
+      <tr><td>Casual vegan (shoots as a dish)</td><td class="n">5–8 lb</td><td>Same grower, 3 Mar 2022</td></tr>
+      <tr><td>High-volume bagel shop, every sandwich</td><td class="n">35 lb</td><td>Area 2 Farms, DC — an outlier, not a plan</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Planning account for this farm: <b>8 oz a week, garnish use</b>. Do not build racks around a 5–8 lb account unless a chef tells you that is the order.</p>
+
+  <h2 class="sec">Yield per 1020 tray, and the account table</h2>
+  <div class="grid2">
+    <div>
+      <p class="lead">Piedmont Microgreens commercial yields, published 12 Jul 2024. Johnny’s 2017 trial (first true leaf) is in the brief and often runs higher on broccoli.</p>
+      <table>
+        <thead><tr><th>Crop</th><th class="n">Yield</th><th class="n">Seed</th><th class="n">Days</th></tr></thead>
+        <tbody>
+          <tr><td>Broccoli</td><td class="n">6.5 oz</td><td class="n">22 g</td><td class="n">10</td></tr>
+          <tr><td>Pea, basic</td><td class="n">16 oz</td><td class="n">300 g</td><td class="n">9</td></tr>
+          <tr><td>Radish, daikon or Rambo</td><td class="n">11 oz</td><td class="n">40 g</td><td class="n">8</td></tr>
+          <tr><td>Sunflower</td><td class="n">16 oz</td><td class="n">120 g</td><td class="n">9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="lead">Planning yield used here: <b>8 oz saleable per tray</b>, so one tray covers one garnish account. Labor is 15 minutes a tray (Missouri Extension G693, July 2024).</p>
+      <table>
+        <thead><tr><th class="n">Accts</th><th class="n">Trays / wk</th><th class="n">In grow, 10 day</th><th class="n">In grow, 14 day</th><th class="n">Labor</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td class="n">1</td><td class="n">1.4</td><td class="n">2</td><td class="n">15 min</td></tr>
+          <tr><td class="n">3</td><td class="n">3</td><td class="n">4.3</td><td class="n">6</td><td class="n">45 min</td></tr>
+          <tr><td class="n">5</td><td class="n">5</td><td class="n">7.1</td><td class="n">10</td><td class="n">1 hr 15 min</td></tr>
+          <tr><td class="n">10</td><td class="n">10</td><td class="n">14.3</td><td class="n">20</td><td class="n">2 hr 30 min</td></tr>
+        </tbody>
+      </table>
+      <p class="note">14-day production for 10 accounts is 20 trays, so two racks. Daily watering and the delivery loop sit on top of the 15-minute tray figure.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">2. Price and margin</h2>
+  <p class="lead">Open at or just under the local list. Lead with <b>live trays</b> ($20–$28 to start): they last longer in the walk-in, and they are still growing, roots in media. Offer cut packs if the kitchen wants them. National chef lists run lower ($1.75–$3.00/oz in Durham and Austin). Do not copy Durham just to win a first account.</p>
+  <table>
+    <thead><tr><th>Seller</th><th>Date</th><th>Offer</th></tr></thead>
+    <tbody>
+      <tr><td>Tasty Little Leaves, Jacksonville</td><td>Fetched 1 Dec 2026</td><td>$4.00/oz common greens, including pea and sunflower; $8.00/oz basil</td></tr>
+      <tr><td>Piedmont Microgreens, Durham, NC</td><td>11 Jul 2024</td><td>$14/8 oz pea and sunflower ($1.75/oz); $18/6 oz brassicas ($3.00/oz)</td></tr>
+      <tr><td>MicroFreshly, NW Arkansas</td><td>13 Sep 2026</td><td>$12 chef price on a 4 oz common pack ($3.00/oz)</td></tr>
+      <tr><td>Fresh Coast Greens, West Michigan</td><td>13 Sep 2026</td><td>$4.50 / 2 oz cut; $15 live 10×20 tray</td></tr>
+    </tbody>
+  </table>
+
+  <p class="lead" style="margin-top:16px">Input cost per 1020, using Johnny’s 1 lb seed prices fetched 1 Dec 2026, Piedmont sow rates, and Missouri’s $3.00/tray soil (July 2024):</p>
+  <table>
+    <thead><tr><th>Crop</th><th class="n">Seed / lb</th><th class="n">Seed / tray</th><th class="n">Seed cost</th><th class="n">Soil</th><th class="n">Inputs</th></tr></thead>
+    <tbody>
+      <tr><td>Broccoli</td><td class="n">$19.60</td><td class="n">22 g</td><td class="n">$0.95</td><td class="n">$3.00</td><td class="n">$3.95</td></tr>
+      <tr><td>Pea, field</td><td class="n">$7.30</td><td class="n">300 g</td><td class="n">$4.83</td><td class="n">$3.00</td><td class="n">$7.83</td></tr>
+      <tr><td>Sunflower</td><td class="n">$10.30</td><td class="n">120 g</td><td class="n">$2.72</td><td class="n">$3.00</td><td class="n">$5.72</td></tr>
+      <tr><td>Radish, Red Rambo</td><td class="n">$37.00</td><td class="n">40 g</td><td class="n">$3.26</td><td class="n">$3.00</td><td class="n">$6.26</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The money table below uses a blended <b>$6.00 input cost</b> and $5.00 of tray labor. Packaging for a live tray is the reusable 1020, not a $10 retail clamshell.</p>
+
+  <table style="margin-top:14px">
+    <thead>
+      <tr><th class="n">Accounts</th><th class="n">Weekly @ $4/oz</th><th class="n">Monthly revenue</th><th class="n">Monthly after inputs + labor</th><th class="n">Weekly @ $3/oz</th><th class="n">Monthly after inputs + labor</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="n">$32</td><td class="n">$139</td><td class="n">$91</td><td class="n">$24</td><td class="n">$56</td></tr>
+      <tr><td class="n">3</td><td class="n">$96</td><td class="n">$416</td><td class="n">$273</td><td class="n">$72</td><td class="n">$169</td></tr>
+      <tr><td class="n">5</td><td class="n">$160</td><td class="n">$693</td><td class="n">$455</td><td class="n">$120</td><td class="n">$281</td></tr>
+      <tr><td class="n">10</td><td class="n">$320</td><td class="n">$1,386</td><td class="n">$909</td><td class="n">$240</td><td class="n">$563</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Gross margin on inputs at $4/oz is about 81%, in the 75%+ band Piedmont targets (11 Jul 2024). The real cost is your time and the truck. One 2 lb shoot account at $4/oz is $128 a week, equal to four garnish accounts, from two pea or sunflower trays.</p>
+
+  <h2 class="sec">3. Florida rules, required vs nice-to-have</h2>
+  <div class="regs">
+    <div class="card">
+      <span class="tag call">Call first</span>
+      <h2>Get the wholesale question in writing</h2>
+      <p>Fla. Stat. 500.03(1)(p) (2025) carves farms that pack fruits and vegetables in their raw or natural state — including washed produce — out of the “food establishment” definition. Live trays are still raw produce. The statute does not draw a retail-versus-wholesale line in that carve-out.</p>
+      <p>An informal, undated FDACS consultant email published by Axiom Alpha says a wholesale / manufactured-food permit <i>is</i> required to sell to another business. That is not a rule, and it sits in tension with the statute. Call 1-800-HELP-FLA or the Food Permit Center at <b>(850) 245-5520</b> and ask, in writing, about cut packs and live trays sold to restaurants.</p>
+    </div>
+    <div class="card">
+      <span class="tag req">Required reading</span>
+      <h2>Cottage food does not apply</h2>
+      <p>Florida cottage food is for low-risk, non-TCS kitchen foods. Operators may not sell cottage food at wholesale. Microgreens are a raw agricultural commodity and are not on the <a href="https://www.fdacs.gov/Business-Services/Food/Food-Establishments/Cottage-Foods">FDACS cottage food list</a>. Do not put this business on the cottage-food path.</p>
+      <p>Cutting once at harvest is a harvest cut. Juicing, mixing into a manufactured food, or further processing changes the analysis. Rule 5K-4.004(7), F.A.C., also exempts raw-commodity harvesting and distribution from those general manufacturing rules (except hemp and tomato packinghouses).</p>
+    </div>
+    <div class="card">
+      <span class="tag req">Federal</span>
+      <h2>FSMA: small, and not sprouts</h2>
+      <p>Soil- or substrate-grown greens harvested without roots are <b>not sprouts</b>. Subpart M does not apply. That is 21 CFR 112.141.</p>
+      <p>A farm is not covered by the Produce Safety Rule if average produce sales over the prior three years are under the inflation-adjusted $25,000 line — <b>$34,324</b> for 2023–2025. A qualified exemption applies if all food sales average under <b>$686,476</b> and more than half go to consumers or to restaurants and retailers in-state or within 275 miles (FDA cutoffs, fetched 1 Dec 2026). Count every produce sale, not just microgreens. Jax, Fernandina, and St. Augustine kitchens are qualified end-users. FDACS Produce Safety: <a href="https://www.fdacs.gov/FSMA">fdacs.gov/FSMA</a>, (863) 578-1900.</p>
+    </div>
+    <div class="card">
+      <span class="tag nice">Nice-to-have until a buyer asks</span>
+      <h2>Tax, insurance, GAP, approved source</h2>
+      <ul class="clean">
+        <li><b>Sales tax:</b> food products for human consumption, including vegetables, are exempt under Fla. Stat. 212.08(1). Do not charge tax on raw greens. No resale certificate is needed for an already-exempt food.</li>
+        <li><b>GAP</b> is voluntary in Florida. Small restaurants rarely require it. Grocery and schools sometimes do.</li>
+        <li><b>Product liability</b> is not a state condition of sale. Check the farm policy and add it before a standing route. Some buyers will ask for a certificate.</li>
+        <li><b>Approved source:</b> an invoice with the farm name, Callahan address, date, crop, and weight or tray count is what a kitchen needs. Put the name and complete address on every pack.</li>
+        <li>No extra Nassau or Jacksonville food permit turned up on top of FDACS for packing your own raw produce. Confirm a county business tax receipt if you do not already have one.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">4. Who to sell to</h2>
+  <p class="lead">The market is not empty. Start with the short loop from Callahan — Fernandina, Yulee, North and West Jacksonville. St. Augustine already has Earth Flavors, St. Augustine Microgreens, and Ancient City Microgreens. Local price to beat: Tasty Little Leaves at $4/oz. Contacts below were confirmed on the restaurant’s own site or Visit Jacksonville on 1 Dec 2026. Nothing has been sent.</p>
+
+  <p style="margin:12px 0 6px;font-family:Inter,system-ui,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700">Competitors</p>
+  <table>
+    <thead><tr><th>Farm</th><th>Area</th><th>Public contact</th><th>Notes, 1 Dec 2026</th></tr></thead>
+    <tbody>
+      <tr><td>Tasty Little Leaves</td><td>Jacksonville 32246</td><td>904-469-0735 · <a href="https://www.tastylittleleaves.com/chefs-restaurants">tastylittleleaves.com</a></td><td>$4/oz common, $8/oz basil; free chef sample</td></tr>
+      <tr><td>Gypsy Greens</td><td>Yulee / Amelia</td><td>904-335-7040 · <a href="https://www.gypsygreensmicrogreens.com/index.html">gypsygreensmicrogreens.com</a></td><td>Wed. delivery; Fernandina market 1st &amp; 3rd Sat. Prices not listed</td></tr>
+      <tr><td>Rise Microgreens Co.</td><td>Fernandina pickup</td><td><a href="https://www.risemicrogreens.com/">risemicrogreens.com</a></td><td>Pogo’s, Sat 9–1. Green Riser $25, Rising Umami $35; pack weight not listed</td></tr>
+      <tr><td>St. Augustine Microgreens</td><td>St. Johns</td><td>904-377-4613 · <a href="https://www.staugmicros.com/">staugmicros.com</a></td><td>Weekly chef delivery, Ponte Vedra to Daytona</td></tr>
+      <tr><td>Earth Flavors</td><td>St. Augustine</td><td>904-466-3523 · <a href="https://www.earth-flavors.com/">earth-flavors.com</a></td><td>Thu. delivery; tagged accounts include Anchor 28, 17 King Street, Hangar One, Marsh Creek, Conch House</td></tr>
+      <tr><td>Ancient City Microgreens</td><td>St. Augustine</td><td><a href="https://www.ancientcitymicrogreens.com/contact-us">ancientcitymicrogreens.com</a></td><td>Named as a partner on The Floridian’s site</td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin:18px 0 8px;font-family:Inter,system-ui,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700">Fifteen kitchens, public phone or site</p>
+  <div class="targets">
+    <div class="target"><b>1. Indigo</b><span>Fernandina · 904-261-8100 · indigofernandina.com</span></div>
+    <div class="target"><b>2. Amelia Fresh Café</b><span>Fernandina, at Amelia Organic Market · 904-277-3158 · ameliaorganic.com</span></div>
+    <div class="target"><b>3. Matthew’s Restaurant</b><span>San Marco, Jacksonville · 904-396-9922 · matthewsrestaurant.com</span></div>
+    <div class="target"><b>4. Rue Saint-Marc</b><span>San Marco · 904-619-0861 · ruesaintmarc.com</span></div>
+    <div class="target"><b>5. Taverna</b><span>San Marco · 904-398-3005 · taverna.restaurant</span></div>
+    <div class="target"><b>6. Restaurant Orsay</b><span>Avondale · 904-381-0909 · restaurantorsay.com</span></div>
+    <div class="target"><b>7. 13 Gypsies</b><span>Jacksonville · 904-389-0330 · 13gypsies.com</span></div>
+    <div class="target"><b>8. 1748 Bakehouse</b><span>Jacksonville · 904-374-2541 · 1748bakehouse.com</span></div>
+    <div class="target"><b>9. Native Sun Kitchen + Market</b><span>Jacksonville Beach · 904-853-5497 · nativesunjax.com</span></div>
+    <div class="target"><b>10. Homespun Kitchen</b><span>Atlantic Beach · 904-372-4059 · homespunkitchen.com</span></div>
+    <div class="target"><b>11. Doro</b><span>Neptune Beach · 904-853-6943 · restaurantdoro.com</span></div>
+    <div class="target"><b>12. Congaree and Penn</b><span>West Jacksonville · congareeandpenn.com · they grow produce on site</span></div>
+    <div class="target"><b>13. The Floridian</b><span>St. Augustine · 904-829-0655 · already lists Ancient City Microgreens</span></div>
+    <div class="target"><b>14. Catch 27</b><span>St. Augustine · 904-650-7808 · catchtwentyseven.com</span></div>
+    <div class="target"><b>15. Casa Maya</b><span>St. Augustine · 904-823-0787 · casamayasta.com</span></div>
+  </div>
+
+  <h2 class="sec">5. Other recurring lanes</h2>
+  <ol class="steps">
+    <li><b>Critter Gold add-on.</b> A weekly or biweekly 2–4 oz mix at the sourced $2.50–$4.00/oz retail band ($5–$16 a box), picked up on the farm or routed with a drop you are already making. Higher price than wholesale, no new prospecting.</li>
+    <li><b>Farmers market.</b> One Saturday stall. Gypsy Greens already works Fernandina on the 1st and 3rd Saturdays, so try a Callahan, Yulee, or Jacksonville market first and follow that market’s vendor rules.</li>
+    <li><b>Grocery and co-ops</b> (Amelia Organic, Native Sun) after the restaurant routine is real. They are more likely to ask for insurance and consistent packs.</li>
+    <li><b>Kids’ grow kits, tied to STEM and eBay.</b> A 5×5 tray, seed, medium, and a grow card is a product, not a food sale, until someone grows and eats it. Complements the route; does not replace it.</li>
+  </ol>
+  <p class="note">Do not start a CSA just to move greens. Add them to something people already buy from you.</p>
+
+  <h2 class="sec">6. The two-week pilot</h2>
+  <p class="lead">Call FDACS this week. Buy one rack. In fourteen days, walk into the closest ten kitchens. Take standing orders only. Do not sow a second rack until three kitchens are on a weekly invoice.</p>
+  <div class="script">
+    <p>“Hey Chef, I’m Michael from Sheehan Homestead in Callahan. You might know us from the mobile petting zoos. We grow microgreens on the farm, and I brought you a sample of today’s pea, sunflower, radish, and broccoli. If they work on the line, I can do a standing weekly drop — cut the morning I come, or a live tray you cut as you go. Here’s a one-page price sheet. No minimum for the first two weeks while we get the mix right. If it’s not useful, no harm and no follow-up after this.”</p>
+  </div>
+  <p class="note">Go between 2 and 4 p.m. Ask for the chef or sous. Leave the sample even if they are slammed.</p>
+
+  <table class="kit" style="margin-top:16px">
+    <thead><tr><th>Day</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>Call FDACS. Check the liability policy for produce.</td></tr>
+      <tr><td>0–1</td><td>Order the kit below.</td></tr>
+      <tr><td>2</td><td>Soak pea and sunflower. Sow pea, sunflower, radish, and broccoli.</td></tr>
+      <tr><td>2–10</td><td>Water daily, bottom-water, keep air moving.</td></tr>
+      <tr><td>10–14</td><td>Weigh a tray of each crop so the price sheet is your yield, not Piedmont’s. Drop samples. No invoice on drop day.</td></tr>
+      <tr><td>15–21</td><td>Follow up once. If a chef says yes, lock one weekly delivery day. Sow only what is ordered, plus one backup tray.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="lead" style="margin-top:18px">What to buy. Prices fetched 1 Dec 2026 unless noted. Priced core of the kit: about <b>$890–$1,000</b>.</p>
+  <table class="kit">
+    <thead><tr><th>Item</th><th class="n">Listed price</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>4-tier 24×48 wire rack</td><td class="n">$150</td><td>Missouri Extension G693, July 2024. Buy a comparable 48×24 chrome unit locally.</td></tr>
+      <tr><td>4 × 48-inch LED strip grow lights</td><td class="n">$136.99 each, $547.96</td><td><a href="https://www.bootstrapfarmer.com/collections/led-lights">Bootstrap Farmer LED lights</a></td></tr>
+      <tr><td>1020 trays, 10 with holes + 10 without</td><td class="n">$5.99 each, about $120</td><td><a href="https://www.bootstrapfarmer.com/products/microgreen-trays">Bootstrap Farmer trays</a></td></tr>
+      <tr><td>Broccoli, pea, sunflower, and Red Rambo seed, 1 lb each</td><td class="n">$74.20</td><td>Johnny’s: $19.60, $7.30, $10.30, $37.00</td></tr>
+      <tr><td>Soilless mix</td><td class="n">Plan $3.00/tray</td><td>Missouri G693. A 3.8 cu ft Pro-Mix HP bale was listed at $57.99 out of area on 1 Dec 2026.</td></tr>
+      <tr><td>Fan, timer, scissors, gram scale, labels</td><td class="n">Buy locally</td><td>No reliable public quote pulled. You likely already have a cooler.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sources" style="margin-top:28px">
+    <details>
+      <summary>Sources opened or fetched 1 December 2026, plus the publication dates in the tables. No figure was invented.</summary>
+      <ul>
+        <li>Yanes-Molina et al. 2019, as restated by <a href="https://microgreensguru.com/selling-microgreens/guides/to-restaurants-and-chefs/">Microgreens Guru, 12 Aug 2026</a></li>
+        <li><a href="https://www.reddit.com/r/AskCulinary/comments/enpfvb/how_many_of_you_use_buy_microgreens_for_your/">r/AskCulinary, Jan 2020</a>; <a href="https://www.reddit.com/r/microgreens/comments/t5g190/how_much_do_restaurants_normally_buy/">r/microgreens, Mar 2022</a>; <a href="https://www.area2farms.com/wholesale-microgreens">Area 2 Farms</a></li>
+        <li><a href="https://microgreenmanager.com/blog/microgreens-yield-cheatsheet">Piedmont yields, 12 Jul 2024</a>; <a href="https://microgreenmanager.com/blog/microgreens-pricing-guide">pricing, 11 Jul 2024</a>; <a href="https://www.johnnyseeds.com/on/demandware.static/-/Library-Sites-JSSSharedLibrary/default/dw320cb0ff/assets/information/micro-greens-yield-trial-results-tech-sheet.pdf">Johnny’s 2017 yield trial (PDF)</a></li>
+        <li><a href="https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/agecon/g00693.pdf">Missouri Extension G693, July 2024 (PDF)</a>; <a href="https://microgreensguru.com/blog/how-much-do-restaurants-pay-for-microgreens/">restaurant prices, 16 Nov 2026</a></li>
+        <li><a href="https://www.tastylittleleaves.com/chefs-restaurants">Tasty Little Leaves</a>; competitor and restaurant sites listed above; <a href="https://www.visitflorida.com/travel-ideas/articles/eat-drink-northeast-florida-farm-to-table-dining/">VISIT FLORIDA farm-to-table</a></li>
+        <li><a href="https://flsenate.gov/Laws/Statutes/2025/500.03">Fla. Stat. 500.03 (2025)</a>; <a href="https://flsenate.gov/Laws/Statutes/2026/Chapter500/All">Ch. 500 (2026)</a>; <a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-5K-4-004">5K-4.004, F.A.C.</a>; <a href="https://www.flsenate.gov/Laws/Statutes/2026/0212.08">Fla. Stat. 212.08(1)</a></li>
+        <li><a href="https://www.fdacs.gov/Business-Services/Food/Food-Establishments/Cottage-Foods">FDACS Cottage Foods</a>; <a href="https://www.fdacs.gov/Divisions-Offices/Food-Safety">Food Safety</a>; <a href="https://www.fdacs.gov/FSMA">FSMA</a>; informal email via <a href="https://axiomalpha.com/do-you-need-a-license-to-sell-microgreens-in-florida/">Axiom Alpha</a></li>
+        <li><a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-inflation-adjusted-cut-offs">FDA inflation-adjusted cutoffs</a>; <a href="https://www.ecfr.gov/current/title-21/section-112.141">21 CFR 112.141</a></li>
+        <li>Johnny’s seed pages for broccoli, pea, sunflower, and Red Rambo; <a href="https://www.bootstrapfarmer.com/products/microgreen-trays">Bootstrap Farmer trays</a> and <a href="https://www.bootstrapfarmer.com/collections/led-lights">lights</a></li>
+      </ul>
+    </details>
+  </div>
+
+  <footer>
+    <p>Sheehan Homestead / Critters on Call · Callahan, FL · Full brief: keep the markdown at <code>exports/microgreens-2026-12-01/MICROGREENS_PLAN.md</code>. This page: <a href="index.html?v=1201mg">microgreens/?v=1201mg</a>. Nothing on this page was sent or posted.</p>
+  </footer>
+</div>
+</body>
+</html>
