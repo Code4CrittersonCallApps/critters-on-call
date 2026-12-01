@@ -542,7 +542,7 @@ body.rec .view.active{animation:none}
 .facts div{font-size:31px;line-height:1.3;padding-left:28px;border-left:4px solid var(--gold)}
 
 
-/* 1201c teaser trend + 1201b brag */
+/* 1201d 90-second opener + 1201c trend styles */
 .rec .cutpill{display:none}.cutpill{position:absolute;right:132px;top:40px;font:700 16px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);opacity:.7}
 .know{display:flex;gap:18px;margin-top:28px}
 .know>div{flex:1;border-radius:18px;padding:22px 26px;background:rgba(245,239,224,.10);border:1.5px solid rgba(228,200,103,.28);font-size:28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -611,7 +611,7 @@ body.rec .view.active{animation:none}
 .li-link{margin-top:20px}
 
 
-/* 1201c teaser trend (no dollar axis) */
+/* 1201c/1201d teaser trend (no dollar axis) */
 .trendwrap{display:flex;align-items:flex-end;gap:28px;height:340px;margin-top:28px;max-width:1500px}
 .trendwrap .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;max-width:300px}
 .trendwrap .bar{width:100%;border-radius:18px 18px 8px 8px;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 14px 36px rgba(201,162,39,.28);position:relative}
@@ -630,11 +630,120 @@ body.rec .view.active{animation:none}
 .honest p strong{color:var(--gold2);font-weight:600}
 .light .honest p strong,.paper .honest p strong{color:#8a6d10}
 
+
+/* 1201d 90-second opener */
+.tlchips{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.tlchips span{display:inline-flex;flex-direction:column;gap:4px;padding:12px 18px;border-radius:14px;background:rgba(245,239,224,.10);border:1.5px solid rgba(228,200,103,.35)}
+.tlchips b{font:700 14px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.tlchips i{font-style:normal;font-size:20px;color:var(--cream)}
+.trendwrap.short{height:260px;margin-top:18px;max-width:1400px;gap:22px}
+.trendwrap.short .bar em{font-size:22px;top:-34px}
+.paircharts{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:12px;align-items:end}
+.paircharts .pane{display:flex;flex-direction:column;min-height:0}
+.paircharts .plab{font:700 15px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.paircharts .trendwrap{height:240px;max-width:none;margin-top:8px;gap:16px}
+.paircharts .trendwrap .bar em{font-size:20px;top:-30px}
+.whygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;flex:1;min-height:0}
+.whygrid .tile{position:relative;border-radius:18px;overflow:hidden;min-height:0;background:#3c5145}
+.whygrid .tile img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.whygrid .tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 14px;font:700 20px/1.2 var(--sans);color:#f5efe0;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.whygrid .tile .big{font-family:var(--serif);font-size:36px;font-weight:600;display:block;margin-bottom:4px}
+.countstrip{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.countstrip .chipstat{flex:1;min-width:280px;border-radius:16px;padding:16px 22px;background:rgba(245,239,224,.10);border:1.5px solid rgba(228,200,103,.35)}
+.countstrip .chipstat b{display:block;font:700 14px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.countstrip .chipstat span{display:block;font-family:var(--serif);font-weight:600;font-size:32px;margin-top:6px;color:var(--cream)}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.gates .card h3{font-size:34px}
+.gates .card p{font-size:24px}
+.honest.foot{margin-top:22px;padding:20px 28px}
+.honest.foot p{font-size:26px}
+
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <div id="stage">
+
+<section class="view dark" id="hook-zero" data-title="Started from zero" data-group="main">
+  <div class="kicker">90 seconds</div>
+  <h2 style="font-size:68px;max-width:1700px">What if I told you a company started from <em>zero</em>… without taking any outside money.</h2>
+  <div class="tlchips">
+    <span><b>Late 2023</b><i>First customer</i></span>
+    <span><b>Jul–Aug 2024</b><i>Prototype launch</i></span>
+    <span><b>2024 → 2026</b><i>The books, as filed</i></span>
+  </div>
+  <div class="trendwrap short">
+    <div class="col">
+      <div class="bar" style="height:18%"></div>
+      <div class="yr">2024</div>
+    </div>
+    <div class="col">
+      <div class="bar" style="height:32%"></div>
+      <div class="yr">2025</div>
+    </div>
+    <div class="col">
+      <div class="bar" style="height:100%"><em>Six-figure year</em></div>
+      <div class="yr">2026</div>
+      <div class="sub">Year still open</div>
+    </div>
+  </div>
+  <div class="honest foot">
+    <p>I&rsquo;ll share my tax returns under NDA. If it&rsquo;s good enough for the federal government, it&rsquo;s good enough for you.</p>
+  </div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Read the line, walk late 2023 then the launch, then the three bars. Do not name a dollar figure. Last bar is “six-figure year” only.</p><p><b>Line:</b> "What if I told you a company started from zero, and did this, without taking any outside money? First customer, late 2023. Prototype launch, July and August 2024. Then the books: 2024, 2025, and 2026, still open, a six-figure year. I will share my tax returns under NDA. If it is good enough for the federal government, it is good enough for you."</p></aside>
+</section>
+
+<section class="view dark" id="hook-why" data-title="Why the bars grew" data-group="main">
+  <div class="kicker">Why the bars grew</div>
+  <h2 style="font-size:64px">Not just the books. <em>The operation grew up.</em></h2>
+  <div class="paircharts">
+    <div class="pane">
+      <div class="plab">The books · same trend, no dollars</div>
+      <div class="trendwrap">
+        <div class="col"><div class="bar" style="height:18%"></div><div class="yr">2024</div></div>
+        <div class="col"><div class="bar" style="height:32%"></div><div class="yr">2025</div></div>
+        <div class="col"><div class="bar" style="height:100%"><em>Six-figure year</em></div><div class="yr">2026</div></div>
+      </div>
+    </div>
+    <div class="pane">
+      <div class="plab">The bench · helpers added</div>
+      <div class="trendwrap">
+        <div class="col"><div class="bar" style="height:12%"></div><div class="yr">2024</div><div class="sub">Did it himself</div></div>
+        <div class="col"><div class="bar" style="height:30%"></div><div class="yr">2025</div><div class="sub">First hires</div></div>
+        <div class="col"><div class="bar" style="height:100%"><em>20+ paid helpers</em></div><div class="yr">2026</div><div class="sub">Peak 11 in one month</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="whygrid" style="height:280px">
+    <figure class="tile"><img src="assets/photos/festival-kids.jpg" alt="Kids at a festival with the animals"><figcaption><span class="big">27 → 121</span>Google reviews, Aug to Nov 30</figcaption></figure>
+    <figure class="tile"><img src="assets/photos/gold-card.jpg" alt="Membership card and app"><figcaption>Technology and apps</figcaption></figure>
+    <figure class="tile"><img src="assets/photos/community-event.jpg" alt="A community event in the field"><figcaption>Collateral and branding</figcaption></figure>
+    <figure class="tile"><img src="assets/photos/goat-yoga.jpg" alt="Goat yoga on the farm"><figcaption>A mature product set</figcaption></figure>
+    <figure class="tile"><img src="assets/photos/kids-wagon.jpg" alt="Kids in a wagon at the farm"><figcaption>A CRM, and a real book</figcaption></figure>
+    <figure class="tile"><img src="assets/photos/farm-field.jpg" alt="The homestead pasture"><figcaption>We learned the problem statements</figcaption></figure>
+  </div>
+  <div class="countstrip">
+    <div class="chipstat"><b>People met</b><span>~500,000</span></div>
+    <div class="chipstat"><b>Google reviews</b><span>27 → 121 in four months</span></div>
+  </div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Left chart first (same bars), then the helper bars, then sweep the pictures. People met is Michael’s stated figure, about 500,000. Do not name revenue dollars.</p><p><b>Line:</b> "Here is why the bars grew. Same books, and beside them, the bench: he did every gig himself, then the first hires, then more than twenty paid helpers, eleven in a single month. Reviews: twenty-seven in August, a hundred and twenty-one by November 30th. A CRM. The apps. The collateral and the branding. A mature product set. And a clear read on the problems we actually solve. About 500,000 people met, that's the number I stand behind."</p></aside>
+</section>
+
+<section class="view dark" id="hook-repeatable" data-title="What if the reason is repeatable?" data-group="main">
+  <div class="kicker">The ask behind the hook</div>
+  <h2 style="font-size:72px;max-width:1700px">What if the reason is <em>repeatable?</em></h2>
+  <div class="lede" style="font-size:34px;max-width:1500px">A tech-enabled services company. A playbook you can run again — not a one-person hustle that only works once.</div>
+  <div class="gates">
+    <div class="card"><div class="tag">The next conversation</div><h3>A deal space.</h3><p>If you want to go further, we agree we are in a real conversation about a deal.</p></div>
+    <div class="card"><div class="tag">The books</div><h3>Under NDA.</h3><p>Tax returns and the context sit behind a signature. Not on this slide.</p></div>
+    <div class="card"><div class="tag">No jump scare</div><h3>No SAFE to talk.</h3><p>You do not have to sign a SAFE, or any investment paper, just to keep talking.</p></div>
+  </div>
+  <div class="chips" style="margin-top:auto">
+    <span class="chip int" data-go="doors">If that is interesting →</span>
+  </div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Land the question, then the three gates. The chip goes to the doors. Do not open a SAFE term here.</p><p><b>Line:</b> "What if the reason those bars grew is something we can run again? That is a tech-enabled services company, and a playbook. If you want the next conversation, we need a deal space, and an NDA for the books. You do not have to sign a SAFE just to talk."</p></aside>
+</section>
+
 <section class="view dark" id="title" data-title="Title" data-group="main">
   <div class="kicker">Investor preview</div>
   <h2 style="font-size:120px;max-width:1600px">Tech-Enabled <em>Experiences</em> Franchise</h2>
@@ -794,32 +903,6 @@ body.rec .view.active{animation:none}
   <aside class="notes"><p class="cue"><b>Click cue:</b> Keep this short. The LinkedIn chip is on the slide; do not click it open unless they ask. Do not walk the sales career, the deals, or the logos here. That is the long deck.</p><p><b>Line:</b> "I am Michael. I built the systems around her. Executive MBA, twenty years in sales. There is a longer meeting for the work and the deal. Right now I just want to know if you are picking this up. My LinkedIn is on the slide if you want it."</p></aside>
 </section>
 
-
-<section class="view dark" id="trend" data-title="The trend" data-group="main">
-  <div class="kicker">The trend</div>
-  <h2 style="font-size:84px">Growing about <em>2× a year.</em></h2>
-  <div class="trendwrap">
-    <div class="col">
-      <div class="bar" style="height:25%"><em>1×</em></div>
-      <div class="yr">2024</div>
-    </div>
-    <div class="x">~2×</div>
-    <div class="col">
-      <div class="bar" style="height:50%"><em>~2×</em></div>
-      <div class="yr">2025</div>
-    </div>
-    <div class="x">~2×</div>
-    <div class="col">
-      <div class="bar" style="height:100%"><em>~4×</em></div>
-      <div class="yr">2026</div>
-      <div class="sub">Year still open</div>
-    </div>
-  </div>
-  <div class="honest">
-    <p>Early books were messy. I&rsquo;m telling you straight. <strong>My filed tax return is the number of record</strong> — good enough for the IRS, good enough for investors. Full context is available under NDA.</p>
-  </div>
-  <aside class="notes"><p class="cue"><b>Click cue:</b> Point at the three bars, then the line. Do not name a dollar figure. If they ask for a number: the filed return is the number of record, and the rest is under NDA.</p><p><b>Line:</b> "Here is the trend. About two times a year, 2024 to 2025 to 2026 — and 2026 is still open. I will tell you the truth: the early books were messy. The number of record is my filed tax return. If it is good enough for the IRS, it is good enough for investors. Sign an NDA, and I will walk the context."</p></aside>
-</section>
 
 <section class="view dark" id="doors" data-title="Your call: pick a door" data-group="main">
   <div class="kicker">Your call</div>
@@ -1042,10 +1125,10 @@ body.rec .view.active{animation:none}
   const views=[...stage.querySelectorAll('.view')];
   
   const CUTS={
-    3:['title','experiment','reveal','doors'],
-    7:['title','who-heck','experiment','reveal','ann-marie','trend','doors'],
-    10:['title','what','who-heck','experiment','reveal','ann-marie','michael','trend','doors'],
-    15:['title','what','precedent','who-heck','experiment','reveal','ann-marie','michael','trend','doors']
+    3:['hook-zero','hook-why','hook-repeatable','doors'],
+    7:['hook-zero','hook-why','hook-repeatable','title','who-heck','experiment','reveal','ann-marie','doors'],
+    10:['hook-zero','hook-why','hook-repeatable','title','what','who-heck','experiment','reveal','ann-marie','michael','doors'],
+    15:['hook-zero','hook-why','hook-repeatable','title','what','precedent','who-heck','experiment','reveal','ann-marie','michael','doors']
   };
   const cutN=Math.abs(parseInt(new URLSearchParams(location.search).get('cut')||'15',10))||15;
   const cutFlow=CUTS[cutN]||CUTS[15];
@@ -1175,7 +1258,7 @@ body.rec .view.active{animation:none}
     const src=s.dataset.src,label=s.dataset.label,what=s.dataset.what||'Recorded result screenshot';
     const ph=()=>{s.innerHTML='<div class="ph" style="height:100%">'+what+'<br><code>add assets/'+label+'</code></div>';};
     if(s.dataset.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.src=src;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:16px';v.onerror=ph;v.onloadeddata=()=>{s.innerHTML='';s.appendChild(v);};ph();return;}
-    const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1201c';
+    const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1201d';
   });
 
   if(/[?&](clean|rec)\b/.test(location.search))document.body.classList.add('rec');
