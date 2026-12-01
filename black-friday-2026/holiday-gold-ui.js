@@ -110,7 +110,7 @@
     return 1;
   }
   function isCompose(r) {
-    return !r.sent && !r.held && !r.no_compose && !!r.email;
+    return !r.sent && !r.scheduled && !r.held && !r.no_compose && !!r.email;
   }
   function sortPriority(a, b) {
     const ds = spendOf(b) - spendOf(a);
@@ -125,7 +125,7 @@
 
   function indexRows() {
     const idx = root.HOLIDAY_GOLD_INDEX || { rows: [] };
-    return (idx.rows || []).filter(r => !r.sent && !r.held && !r.no_compose && r.email);
+    return (idx.rows || []).filter(r => !r.sent && !r.scheduled && !r.held && !r.no_compose && r.email);
   }
   function remainingFromIndex(done, page) {
     const rows = indexRows();
@@ -155,12 +155,14 @@
   function renderCard(r, opts) {
     const { done, showRank } = opts;
     const locked = !!r.sent;
+    const scheduled = !!r.scheduled && !r.sent;
     const noCompose = !!r.no_compose || !!r.held;
-    const isDone = locked || isStoredDone(done || {}, r);
+    const isDone = locked || scheduled || isStoredDone(done || {}, r);
     const offer = offerOf(r);
     const cls = ["card"];
-    if (isDone && !locked) cls.push("done");
+    if (isDone && !locked && !scheduled) cls.push("done");
     if (locked) cls.push("locked");
+    if (scheduled) cls.push("scheduled");
     if (noCompose) cls.push("no-compose");
     const rankHtml = showRank && r.rank
       ? `<div class="rank" aria-label="Priority ${r.rank}">${esc(r.rank)}</div>`
@@ -172,7 +174,7 @@
     );
     const spin = (!noCompose && offer === "bogo")
       ? `<span class="badge spin">Next: 'Stead Spin</span>` : "";
-    const sentBadge = locked ? `<span class="badge sent">${esc(r.sent_label || "Sent")}</span>` : "";
+    const sentBadge = locked ? `<span class="badge sent">${esc(r.sent_label || "Sent")}</span>` : (scheduled ? `<span class="badge scheduled">${esc(r.scheduled_label || "Scheduled")}</span>` : "");
     const warn = (!locked && isDone)
       ? `<span class="badge warn">Done in this browser</span>` : "";
     const dup = r.dup_label ? `<span class="badge warn">${esc(r.dup_label)}</span>` : "";
@@ -180,13 +182,13 @@
     const phoneBtn = phone
       ? `<a class="tel-btn" href="${esc(phone)}">${esc(r.phone)}</a>`
       : "";
-    const canCompose = !noCompose && !locked && !isDone;
+    const canCompose = !noCompose && !locked && !scheduled && !isDone;
     const href = gmailCompose(r);
     const compose = noCompose
       ? `<span class="muted">${esc(r.dup_label || (r.held ? "Held — don't send" : "Don't send"))}</span>`
-      : `<a class="compose" ${canCompose ? `href="${esc(href)}" target="_blank" rel="noopener"` : `aria-disabled="true"`}>${locked ? "Already sent" : "Compose"}</a>`;
+      : `<a class="compose" ${canCompose ? `href="${esc(href)}" target="_blank" rel="noopener"` : `aria-disabled="true"`}>${locked ? "Already sent" : (scheduled ? "Scheduled" : "Compose")}</a>`;
     const k = keyOf(r);
-    const check = noCompose ? "" : (locked
+    const check = noCompose ? "" : ((locked || scheduled)
       ? `<label class="donebox"><input class="check" type="checkbox" data-k="${esc(k)}" data-email="${esc(normEmail(r.email))}" data-name="${esc(r.name || "")}" checked disabled> Done</label>`
       : `<label class="donebox"><input class="check" type="checkbox" data-k="${esc(k)}" data-email="${esc(normEmail(r.email))}" data-name="${esc(r.name || "")}" ${isDone ? "checked" : ""}> Done</label>`);
     const src = opts.srcLabel ? `<div class="src">${esc(opts.srcLabel)}</div>` : "";
@@ -228,10 +230,11 @@
       const rows = (data.rows || []).slice();
       const unsent = rows.filter(isCompose).sort(sortPriority);
       unsent.forEach((r, i) => { r.rank = i + 1; });
+      const scheduledRows = rows.filter(r => r.scheduled && !r.sent).sort((a, b) => String(a.scheduled_label || "").localeCompare(String(b.scheduled_label || "")) || String(a.name || "").localeCompare(String(b.name || "")));
       const sent = rows.filter(r => r.sent).sort((a, b) => String(b.sent_label || "").localeCompare(String(a.sent_label || "")));
-      const dups = rows.filter(r => r.no_compose && !r.sent);
-      const held = rows.filter(r => r.held && !r.sent && !r.no_compose);
-      return { unsent, sent, dups, held, all: rows };
+      const dups = rows.filter(r => r.no_compose && !r.sent && !r.scheduled);
+      const held = rows.filter(r => r.held && !r.sent && !r.scheduled && !r.no_compose);
+      return { unsent, scheduled: scheduledRows, sent, dups, held, all: rows };
     }
 
     function applyFilters(unsent) {
@@ -254,7 +257,7 @@
 
     function render() {
       const done = loadMergedDone(lsKey);
-      const { unsent, sent, dups, held } = rowsRanked();
+      const { unsent, scheduled, sent, dups, held } = rowsRanked();
       const leftPage = unsent.filter(r => !isStoredDone(done, r)).length;
       const leftAll = remainingFromIndex(done, null);
       const visible = applyFilters(unsent);
@@ -264,11 +267,14 @@
         countEl.innerHTML = `
           <div class="tile"><div class="k">Left on this page</div><div class="v">${leftPage}</div><div class="s">unsent, not marked Done</div></div>
           <div class="tile"><div class="k">Left on all lists</div><div class="v">${leftAll}</div><div class="s">shared Done box applies everywhere</div></div>
+          <div class="tile"><div class="k">Scheduled here</div><div class="v">${scheduled.length}</div><div class="s">will send, locked below</div></div>
           <div class="tile"><div class="k">Sent here</div><div class="v">${sent.length}</div><div class="s">locked below</div></div>`;
       }
       const headUnsent = document.querySelector(".unsent-n");
+      const headSched = document.querySelector(".scheduled-n");
       const headSent = document.querySelector(".sent-n");
       if (headUnsent) headUnsent.textContent = "Unsent (" + leftPage + ")";
+      if (headSched) headSched.textContent = "Scheduled (" + scheduled.length + ")";
       if (headSent) headSent.textContent = "Sent (" + sent.length + ")";
 
       const prev = document.getElementById("preview");
@@ -290,6 +296,10 @@
       if (!visible.length) html += `<p class="stat">Nothing matches these filters.</p>`;
       html += visible.map(r => renderCard(r, { done, showRank: true })).join("");
 
+      if (scheduled.length) {
+        html += `<div class="section-h"><h2>Scheduled — will send</h2><span class="stat">${scheduled.length}</span></div>`;
+        html += scheduled.map(r => renderCard(r, { done, showRank: false })).join("");
+      }
       if (sent.length) {
         html += `<div class="section-h"><h2>Sent — locked</h2><span class="stat">${sent.length}</span></div>`;
         html += sent.map(r => renderCard(r, { done, showRank: false })).join("");

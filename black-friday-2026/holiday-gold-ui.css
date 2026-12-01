@@ -32,6 +32,7 @@ input[type=search]{flex:1;min-width:160px;min-height:var(--tap);background:#0e16
 .card{display:grid;grid-template-columns:48px 1fr;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px}
 .card.done{opacity:.48;filter:grayscale(.35)}
 .card.locked{opacity:.72}
+.card.scheduled{opacity:.8;border-color:#f0c36a55}
 .card.no-compose{opacity:.85}
 .rank{width:48px;height:48px;border-radius:14px;background:#0e1626;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:var(--gold)}
 .who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -41,6 +42,7 @@ input[type=search]{flex:1;min-width:160px;min-height:var(--tap);background:#0e16
 .badge.bogo{background:var(--bogo);color:#0b1220}
 .badge.spin{background:#2a2440;color:#d7c6ff;border:1px solid #6d5b9c}
 .badge.sent{background:var(--ok);color:#0b1220}
+.badge.scheduled{background:#f0c36a;color:#1f2a24}
 .badge.warn{background:#5a3a12;color:#ffd89a}
 .why{margin:6px 0 0;color:#c5d0e6;font-size:.9rem}
 .why .muted{color:var(--muted)}
