@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview dunk list · Sheehan Homestead</title>
+<style>
+:root{--bg:#0b1220;--card:#121a2b;--line:#1e2a44;--text:#e8eefc;--muted:#93a0b8;--ok:#3dd68c;--gold:#c9a227}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.4}
+header{padding:16px 20px 10px;border-bottom:1px solid var(--line);background:#0e1626}
+header .crumb{font-size:.78rem}
+header .crumb a{color:#c9a227;text-decoration:none;font-weight:700}
+header h1{margin:6px 0 4px;font-size:1.35rem}
+header p{margin:0;color:var(--muted);font-size:.88rem}
+.wrap{max-width:1400px;margin:0 auto;padding:14px 16px 80px}
+.banner{background:#1a3d2e;border:1px solid #3dd68c55;color:#c6f5dc;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.88rem}
+.banner b{color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+input[type=search]{flex:1;min-width:200px;background:#0e1626;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{text-align:left;background:#0e1626;color:#c5d0e6;padding:8px 10px;font-weight:700;cursor:pointer;user-select:none;white-space:nowrap;border-bottom:1px solid var(--line)}
+th .arrow{color:var(--gold);margin-left:4px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#18233a}
+tr.done td{opacity:.45}
+tr.done td:last-child{opacity:1}
+tr.multi td{background:#1a2410}
+tr.multi:hover td{background:#243016}
+tr.multi td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+a{color:#8fd4ff;text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+a.pdf{color:var(--gold)}
+.muted{color:var(--muted)}
+.check{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+.stat{color:var(--muted);font-size:.8rem}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;background:var(--gold);color:#1f2a24;font-size:.7rem;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.subj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;white-space:pre-wrap;font-size:.88rem}
+.subj b{color:var(--gold)}
+footer{color:var(--muted);font-size:.8rem;margin-top:16px}
+.badge.sent{background:#3dd68c;color:#0b1220}
+.badge.org{background:#6b8aff;color:#0b1220}
+.badge.flag{background:#5a3d3d;color:#f3c0c0}
+tr.sent td{opacity:.62}
+tr.sent td:last-child{opacity:1}
+tr.sent td:first-child{box-shadow:inset 4px 0 0 #3dd68c}
+tr.section-head td, tr.section-split td{opacity:1 !important; box-shadow:none !important; cursor:default; user-select:none}
+tr.section-head td{background:#1a2740;color:#c5d0e6;font-size:.95rem;font-weight:800;letter-spacing:.06em;padding:12px 14px;text-transform:uppercase;border-bottom:2px solid #3d4f73}
+tr.section-split td{background:#143325;color:#3dd68c;font-size:1.05rem;font-weight:800;letter-spacing:.08em;padding:16px 14px;text-transform:uppercase;border-top:6px solid #3dd68c;border-bottom:2px solid #3dd68c55}
+tr.section-head:hover td, tr.section-split:hover td{background:inherit}
+.badge.warn{background:#e8b84a;color:#1a1400}
+input.check:disabled{cursor:not-allowed;opacity:1;accent-color:#3dd68c}
+header #headline b{color:#fff}
+header #headline b.sent-n{color:#3dd68c}
+header #headline b.unsent-n{color:#e8eefc}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile .k{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.tile .v{font-size:1.12rem;font-weight:800;color:var(--gold);margin:3px 0 2px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:.76rem;color:var(--muted);line-height:1.35}
+.assumptions{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;color:var(--muted);font-size:.8rem;line-height:1.45}
+.assumptions b{color:var(--text)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tabs a{background:#18233a;border:1px solid var(--line);color:var(--text);text-decoration:none;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700}
+.tabs a:hover{text-decoration:none;border-color:var(--gold);color:#fff}
+.tabs a.on{background:var(--gold);color:#0b1220}
+.held{margin-top:28px}
+.held h2{font-size:1rem;margin:0 0 8px;color:var(--gold)}
+.held p{color:var(--muted);font-size:.84rem;margin:0 0 10px}
+.held table{margin-top:0}
+.held td,.held th{cursor:default}
+@media (max-width:800px){th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-top:0;padding-bottom:0">
+    <div class="crumb">
+      <a href="holiday-gold-dunks.html?v=1130a">Holiday GOLD dunk lists</a>
+      &nbsp;·&nbsp;
+      <a href="cyber-week.html?v=1130j">Cyber Week hub</a>
+    </div>
+    <h1>Interview dunk list</h1>
+    <p id="headline"><b class="unsent-n">Unsent (3)</b> · <b class="sent-n">Sent (0)</b> · media and interview follow-ups · Gmail drafts only · nothing auto-sends · ?v=1130a</p>
+    <nav class="tabs" aria-label="Holiday GOLD dunk lists">
+    <a class="" href="mobile-gift-dunk.html?v=1130v">Mobile gift</a>
+    <a class="" href="farm-visit-dunk.html?v=1130d">Farm visits</a>
+    <a class="" href="mommy-me-dunk.html?v=1130d">Mommy &amp; Me</a>
+    <a class="" href="interest-form-dunk.html?v=1130d">Interest forms</a>
+    <a class="" href="stead-shout-dunk.html?v=1130a">&#x27;Stead Shouts</a>
+    <a class="on" href="interview-dunk.html?v=1130a">Interviews</a>
+    <a href="holiday-gold-dunks.html?v=1130a">All lists</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="banner"><b>GMAIL DRAFTS ONLY · never auto-send.</b> Click a name or email to open a prefilled Gmail draft (subject + body). Attach the Gold benefits one-pager yourself. Done boxes already checked in this browser are kept. The list is split into <b>Unsent</b> on top and <b>Sent</b> at the bottom. Sent rows are locked checked, dimmed, and always stay below the divider — sorting and this browser’s Done boxes cannot move them. A row checked only in this browser, with no matching Sent or texted tag, gets a <b>checked, but not in Sent</b> warning and stays in Unsent. Default sort is Total spent, highest first. This is not the Gold holiday letter. Click a name or email to open a Gmail draft that is an interview or follow-up ask. Subject is a simple “Interview follow-up” — write your own if you want a different one. Same-outlet extra addresses are held so they are not emailed twice. Nothing in Gmail Drafts was sent.</div>
+  <div class="panel" id="panel"></div>
+  <div class="assumptions" id="assumptions"></div>
+  <div class="subj" id="preview"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Filter name, email, or date">
+    <span class="stat" id="stat"></span>
+  </div>
+  <div style="overflow:auto">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  
+  <div class="held" id="held">
+    <h2>Held — not compose rows (3)</h2>
+    <p>These people were reviewed and kept off the Gmail-compose list. Reasons are for you only. Nothing here is a draft, and nothing was sent.</p>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Why held</th></tr></thead>
+        <tbody>
+          <tr><td>Voyage publishing desk</td><td>publishing@voyagecontentpartners.com</td><td>Same Voyage Jacksonville story as Jennifer Garcia. Nov 4 and Nov 30 reminders came from this address. Held so the questionnaire is not followed up twice; the compose row goes to Jennifer.</td></tr><tr><td>TV STUDIO (CF Media)</td><td>studio@cfmedia.net</td><td>Calendar invites for the same Buzz TV News bookings (Industry Champions, Finding Your Frequency). Same outlet as Morgan Allen / producer@buzztvnews.com. Held to avoid a double email.</td></tr><tr><td>Studio B (CF Media)</td><td>studiob@cfmedia.net</td><td>Invite for The Horse&#x27;s Mouth (Oct 8, 2026), same Buzz TV / CF Media bookings. Held to avoid a double email.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>Last touch is the most recent booking or correspondence date on file (YYYY-MM-DD), not a future event date. Total spent sums completed payments only — never invented. Offer through Sunday, Dec 6. PDF must be attached by hand. Booking link is only https://sheehanhomestead.com/services. No review ask and no Gold price are in the email.</footer>
+</div>
+<script>
+const DATA = {"subject1": "Interview follow-up", "body1": "Hi [Name],\n\nHappy holidays from Ann-Marie, Michael, and Violet at Sheehan Homestead.\n\nWe wanted to follow up on the interview and see where things stand. We are glad to finish anything still open, share an update, or set a time if you would like to talk again.\n\nJust reply with what would be most useful.\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "mobile-gold-gift.pdf", "pdf_url": "https://code4crittersoncallapps.github.io/critters-on-call/black-friday-2026/mobile-gold-gift.pdf?v=1130m", "book": "https://sheehanhomestead.com/services", "rows": [{"name": "Action News Jax", "email": "news@actionnewsjax.com", "bought": "Media pitch (Gmail draft, never sent): STEM Petting Zoo — local biz Facebook shout", "date": "2026-09-23", "last_touch": "2026-09-23", "spent": null, "spent_label": "—", "events": 1, "subject1": "Interview follow-up", "body1": "Hi there,\n\nHappy holidays from Ann-Marie, Michael, and Violet at Sheehan Homestead.\n\nWe follow the local work you do highlighting businesses here in Jacksonville, including agritourism. We would like to be considered for a future story. We run Jacksonville's #1 mobile petting zoos and would be glad to help with whatever you need for a segment.\n\nIf a conversation would be useful, just reply.\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "", "pdf_url": "", "multi": false, "first_name": "there", "greet": "there", "booked": true, "notes": "A draft already exists in Gmail (Sep 22, 2026 evening) with the subject 'STEM Petting Zoo - Local Biz FB Shoutout?' and was never sent. This compose row is a follow-up / first ask, not a second copy of that draft. Source: Gmail Drafts, read-only — nothing was sent."}, {"name": "Jennifer Garcia", "email": "jennifer@voyagejacksonville.com", "bought": "Voyage Jacksonville Magazine interview (written questionnaire still open)", "date": "2026-10-16", "last_touch": "2026-11-30", "spent": null, "spent_label": "—", "events": 1, "subject1": "Interview follow-up", "body1": "Hi Jennifer,\n\nHappy holidays from Ann-Marie, Michael, and Violet at Sheehan Homestead.\n\nWe have your Voyage Jacksonville written questionnaire still in front of us, and we saw the reminder that went out today. We would like to get our answers to you so the story can go live.\n\nIf you would like anything else from us besides the questionnaire, just reply and we will send it.\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "", "pdf_url": "", "multi": false, "first_name": "Jennifer", "greet": "Jennifer", "booked": true, "notes": "Gmail: VoyageJacksonville Magazine Interview Oct 16, 2026 from jennifer@voyagejacksonville.com; Michael replied Oct 16. Jennifer sent the written-questionnaire process Oct 17 (still unread). Reminders from publishing@voyagecontentpartners.com on Nov 4 and Nov 30, 2026 (4:15 AM ET) asking for the answers so the story can go live. One compose row, to Jennifer. Source: Gmail Inbox, read-only."}, {"name": "Morgan Allen", "email": "producer@buzztvnews.com", "bought": "Buzz TV News / Industry Champions (live) plus missed or cancelled later bookings", "date": "2026-09-22", "last_touch": "2026-10-09", "spent": null, "spent_label": "—", "events": 1, "subject1": "Interview follow-up", "body1": "Hi Morgan,\n\nHappy holidays from Ann-Marie, Michael, and Violet at Sheehan Homestead.\n\nThank you again for having Ann-Marie on Industry Champions, and for sending the link once it was live. We also saw that some of the other booked segments were missed or cancelled, including Finding Your Frequency and The Horse's Mouth.\n\nIf you would like us back for a later date, or if anything from the live segment still needs a follow-up from us, just reply.\n\nCheers,\nAnn-Marie, Michael & Violet\nSheehan Homestead | Critters on Call\nHelp us hit 10k on Facebook! https://www.facebook.com/sheehan.homestead", "pdf": "", "pdf_url": "", "multi": false, "first_name": "Morgan", "greet": "Morgan", "booked": true, "notes": "Gmail from Morgan Allen / Buzz TV News and TV STUDIO (studio@cfmedia.net, studiob@cfmedia.net). Industry Champions with Chris Budihas was booked for Oct 1, 2026, a thank-you went out, and 'Your TV Interview is Live!' arrived Oct 5. Other bookings were missed or cancelled (Legacy of Leaders; The Horse's Mouth Oct 8; Finding Your Frequency with Brian Sexton Nov 3, later 'Your TV Show has been cancelled' Oct 9). Studio addresses are held as the same outlet so they are not emailed twice. Source: Gmail."}]};
+const STATS = {"n": 3, "n_sent": 0, "n_unsent": 3, "n_held": 3, "sum_spend": 0, "n_with_spend": 0};
+const LS_KEY = "interview-dunk-done-v1130a";
+const COLS = ["Name","Email","What they bought","Date","Last touch","Total spent","# events","Attach PDF","Done"];
+let sortKey = "Total spent", sortDir = -1, q = "";
+function loadDone(){ try { return JSON.parse(localStorage.getItem(LS_KEY)||"{}"); } catch(e){ return {}; } }
+function saveDone(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+function keyOf(r){ return (r.email||"") + "|" + (r.name||""); }
+function keysOf(r){
+  const ks = [keyOf(r)];
+  if(r.name_orig && r.name_orig!==r.name) ks.push((r.email||"") + "|" + r.name_orig);
+  return ks;
+}
+function isStoredDone(done, r){ return keysOf(r).some(k => !!done[k]); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function mailto(r){
+  if(!r.email) return "";
+  return "https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(r.email)+"&su="+encodeURIComponent(r.subject1||"")+"&body="+encodeURIComponent(r.body1||"");
+}
+function field(r, key, done){
+  if(key==="Name") return r.name||"";
+  if(key==="Email") return r.email||"";
+  if(key==="What they bought") return r.bought||"";
+  if(key==="Date") return r.date||"";
+  if(key==="Last touch") return r.last_touch||"";
+  if(key==="Total spent") return (r.spent==null ? null : Number(r.spent));
+  if(key==="# events") return Number(r.events||0);
+  if(key==="Attach PDF") return r.pdf||"";
+  if(key==="Done") return done[keyOf(r)]?1:0;
+  return "";
+}
+function rowsFor(){
+  let rows = DATA.rows.slice();
+  if(q){
+    const qq = q.toLowerCase();
+    rows = rows.filter(r => (r.name+" "+(r.email||"")+" "+(r.bought||"")+" "+(r.date||"")+" "+(r.last_touch||"")+" "+(r.notes||"")).toLowerCase().includes(qq));
+  }
+  const done = loadDone();
+  rows.sort((a,b)=>{
+    let av = field(a, sortKey, done), bv = field(b, sortKey, done);
+    const unkA = (av===null || av==="");
+    const unkB = (bv===null || bv==="");
+    if(unkA && unkB) return 0;
+    if(unkA) return 1;
+    if(unkB) return -1;
+    if(typeof av==="string") av=av.toLowerCase();
+    if(typeof bv==="string") bv=bv.toLowerCase();
+    if(av<bv) return -sortDir; if(av>bv) return sortDir; return 0;
+  });
+  const unsent = rows.filter(r => !r.sent);
+  const sent = rows.filter(r => r.sent);
+  return unsent.concat(sent);
+}
+function renderHead(){
+  document.getElementById("head").innerHTML = COLS.map(c =>
+    `<th data-k="${esc(c)}">${esc(c)}${sortKey===c?`<span class="arrow">${sortDir>0?"▲":"▼"}</span>`:""}</th>`
+  ).join("");
+  document.querySelectorAll("#head th").forEach(th => th.onclick = () => {
+    const k = th.dataset.k;
+    if(sortKey===k) sortDir*=-1; else { sortKey=k; sortDir = (k==="Last touch" || k==="Total spent" || k==="# events") ? -1 : 1; }
+    render();
+  });
+}
+function nameCell(r, href, tags){
+  const label = esc(r.name);
+  if(href){
+    return `<a href="${esc(href)}" target="_blank" rel="noopener" style="font-weight:700">${label}</a>${tags}`;
+  }
+  return `<span style="font-weight:700">${label}</span>${tags}`;
+}
+function emailCell(r, href){
+  if(href && r.email){
+    return `<a href="${esc(href)}" target="_blank" rel="noopener" title="Opens a Gmail draft — attach the PDF yourself">${esc(r.email)}</a>`;
+  }
+  if(r.email) return esc(r.email);
+  return `<span class="muted">no email on file</span>`;
+}
+function renderBody(){
+  const rows = rowsFor();
+  const done = loadDone();
+  const multi = DATA.rows.filter(r => r.multi).length;
+  const sentAll = DATA.rows.filter(r => r.sent).length;
+  const unsentAll = DATA.rows.length - sentAll;
+  const sentView = rows.filter(r => r.sent);
+  const unsentView = rows.filter(r => !r.sent);
+  const phantomN = unsentView.filter(r => isStoredDone(done, r)).length;
+  const headline = document.getElementById("headline");
+  if(headline){
+    const base = headline.dataset.base || headline.textContent;
+    if(!headline.dataset.base) headline.dataset.base = base;
+    headline.innerHTML = `<b class="unsent-n">Unsent (${unsentAll})</b> · <b class="sent-n">Sent (${sentAll})</b> · media and interview follow-ups · Gmail drafts only · nothing auto-sends · ?v=1130a`;
+  }
+  let stat = `Unsent (${unsentView.length}) · Sent (${sentView.length})` + (multi?` · ${multi} multi-event buyers`:"");
+  if(q) stat = `Showing ${unsentView.length} unsent and ${sentView.length} sent in this filter · ` + stat;
+  if(phantomN) stat += ` · ${phantomN} checked in this browser but not in Sent`;
+  document.getElementById("stat").textContent = stat;
+  function rowHTML(r){
+    const k = keyOf(r);
+    const stored = isStoredDone(done, r);
+    const locked = !!r.sent;
+    const isDone = locked || stored;
+    const phantom = !locked && stored;
+    const href = mailto(r);
+    const check = locked
+      ? `<input class="check" type="checkbox" data-k="${esc(k)}" checked disabled title="Already emailed or texted — this box is locked">`
+      : `<input class="check" type="checkbox" data-k="${esc(k)}" ${isDone?"checked":""} title="Mark done in this browser only. This does not mean a Sent email exists.">`;
+    const evLabel = r.multi ? `${r.events}<span class="badge">multi</span>` : String(r.events);
+    const sentTitle = r.sent_note ? esc(r.sent_note) : "";
+    const tags = (r.sent?`<span class="badge sent" title="${sentTitle}">${esc(r.sent_label||"Sent")}</span>`:"")
+      + (phantom?`<span class="badge warn" title="This box was checked in this browser, but there is no matching email in Sent. Uncheck it if you have not emailed them.">checked, but not in Sent</span>`:"")
+      + (r.notes?`<span class="badge flag" title="${esc(r.notes)}">note</span>`:"");
+    const cls = [(isDone?"done":""), (r.sent?"sent":""), (phantom?"phantom":""), (r.multi?"multi":"")].filter(Boolean).join(" ");
+    return `<tr class="${cls}"><td>${nameCell(r, href, tags)}</td><td>${emailCell(r, href)}</td><td>${esc(r.bought||"")}</td><td>${esc(r.date||"")}</td><td>${esc(r.last_touch||"—")}</td><td class="num">${esc(r.spent_label)}</td><td class="num">${evLabel}</td><td><a class="pdf" href="${esc(r.pdf_url)}" target="_blank" rel="noopener">${esc(r.pdf)}</a></td><td>${check}</td></tr>`;
+  }
+  const parts = [];
+  parts.push(`<tr class="section-head unsent"><td colspan="9">Unsent (${unsentView.length}) — still to email</td></tr>`);
+  parts.push(unsentView.map(rowHTML).join("") || `<tr><td colspan="9" class="muted">No unsent rows</td></tr>`);
+  parts.push(`<tr class="section-split"><td colspan="9">Sent (${sentView.length}) — already emailed or texted, do not send again</td></tr>`);
+  parts.push(sentView.map(rowHTML).join("") || `<tr><td colspan="9" class="muted">No sent rows</td></tr>`);
+  document.getElementById("body").innerHTML = parts.join("");
+  document.querySelectorAll("input.check").forEach(ch => {
+    if(ch.disabled) return;
+    ch.onchange = () => {
+      const d = loadDone();
+      if(ch.checked) d[ch.dataset.k]=1; else delete d[ch.dataset.k];
+      saveDone(d);
+      render();
+    };
+  });
+}
+function renderPreview(){
+  const el = document.getElementById("preview");
+  if(!el) return;
+  el.innerHTML = "<b>Subject.</b> " + esc(DATA.subject1) + "\n\n<b>Body.</b>\n" + esc(DATA.body1) + "\n\n<b>Attach.</b> <a class=\"pdf\" href=\"" + esc(DATA.pdf_url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(DATA.pdf) + "</a>";
+}
+function money2(n){ return "$" + (Number(n)||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function renderPanel(){
+  const S = STATS;
+  const tiles = [
+    ["Compose rows", String(S.n), S.n_unsent + " unsent · " + S.n_sent + " sent / texted"],
+    ["Recorded spend", money2(S.sum_spend), S.n_with_spend + " rows have a completed payment on file"],
+    ["Held off the list", String(S.n_held), "See the Held section at the bottom — not compose rows"],
+    ["Unsent still to email", String(S.n_unsent), "Sent or texted rows stay locked at the bottom"]
+  ];
+  document.getElementById("panel").innerHTML = tiles.map(([k,v,s]) =>
+    `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`
+  ).join("");
+  document.getElementById("assumptions").innerHTML = "Sources: Gmail only, read-only (Voyage Jacksonville, Buzz TV News / CF Media, and a never-sent Action News Jax draft). Live Google Calendar could not be listed this pass.";
+}
+function render(){ renderPanel(); renderPreview(); renderHead(); renderBody(); }
+document.getElementById("q").addEventListener("input", ev => { q=ev.target.value.trim(); render(); });
+render();
+</script>
+</body>
+</html>
