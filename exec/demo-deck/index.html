@@ -658,28 +658,116 @@ body.rec .view.active{animation:none}
 .honest.foot{margin-top:22px;padding:20px 28px}
 .honest.foot p{font-size:26px}
 
+/* 1201d2 "What if I told you…" giving opener */
+.adcmp{display:flex;flex-direction:column;gap:44px;margin-top:84px;max-width:1660px}
+.adrow{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:34px}
+.adrow .adwho{font:700 26px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cream2)}
+.adrow .adwho i{display:block;font:italic 400 20px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--sage);margin-top:6px}
+.adbar{display:flex;height:170px;border-radius:20px;overflow:hidden;border:1.5px solid rgba(228,200,103,.3);background:rgba(245,239,224,.08)}
+.adbar .rest{flex:1;display:flex;align-items:center;padding-left:34px;font:600 28px/1 var(--sans);color:var(--sage);letter-spacing:.04em}
+.adbar .seg{flex:0 0 26%;display:flex;flex-direction:column;justify-content:center;padding:0 26px;gap:8px}
+.adbar .seg b{font:600 54px/1 var(--serif)}
+.adbar .seg span{font:700 19px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.adbar .seg.ads{background:repeating-linear-gradient(135deg,rgba(19,36,26,.55) 0 14px,rgba(19,36,26,.38) 14px 28px);color:var(--cream2)}
+.adbar .seg.give{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--forest3)}
+.adrow.ours .adwho{color:var(--gold2)}
+.adnote{margin-top:auto;font:italic 400 30px/1.35 var(--serif);color:var(--cream2);max-width:1500px}
+.adnote b{color:var(--gold2);font-style:normal;font-weight:600}
+.give2{display:grid;grid-template-columns:1fr 1fr 700px;gap:28px;margin-top:40px;align-items:stretch}
+.give2 .card h3{font-size:46px;line-height:1.1}
+.give2 .card .to{font:italic 400 25px/1.3 var(--serif);color:var(--sage);margin-top:8px}
+.give2 .card ul{margin:30px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:20px}
+.give2 .card li{font-size:30px;line-height:1.3;color:var(--cream2);padding-left:26px;position:relative}
+.give2 .card li::before{content:'';position:absolute;left:0;top:15px;width:10px;height:10px;border-radius:50%;background:var(--gold2)}
+.give2 .card.char{border-color:var(--gold);background:rgba(228,200,103,.12)}
+.receipt{background:#fbf8f0;color:var(--ink);border-radius:6px 6px 0 0;padding:30px 34px 40px;box-shadow:0 18px 40px rgba(19,36,26,.35);position:relative;font-family:var(--sans);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 14px) no-repeat,radial-gradient(circle 10px at 12px 100%,transparent 98%,#000) bottom left/24px 14px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 14px) no-repeat,radial-gradient(circle 10px at 12px 100%,transparent 98%,#000) bottom left/24px 14px repeat-x}
+.receipt .rh{text-align:center;font:700 18px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#4e6558;border-bottom:2px dashed #cdbf9a;padding-bottom:14px}
+.receipt .rh i{display:block;font:italic 400 18px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--muted);margin-top:4px}
+.receipt table{width:100%;border-collapse:collapse;margin-top:8px}
+.receipt th{text-align:left;font:700 15px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#9a7a12;padding:20px 0 8px}
+.receipt td{font-size:23px;line-height:1.25;padding:10px 0;border-bottom:1px dotted #d8ccaa;vertical-align:bottom}
+.receipt td.q{text-align:right;font:700 23px/1.2 'DM Mono',ui-monospace,Menlo,Consolas,monospace;color:var(--forest3);white-space:nowrap;padding-left:14px}
+.receipt tr.tot td{border-bottom:none;border-top:2px dashed #cdbf9a;padding-top:12px;font-weight:700}
+.receipt tr.tot td.q{color:#9a7a12}
+.give2line{margin-top:auto;font:italic 400 32px/1.35 var(--serif);color:var(--cream)}
+.give2line b{color:var(--gold2);font-weight:600;font-style:normal}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:64px;max-width:1660px}
+.ctas .card{padding:56px 56px 50px}
+.ctas .card .tag{font-size:19px}
+.ctas .card h3{font-size:60px;line-height:1.1;margin-top:20px}
+.ctas .card p{font-size:32px;margin-top:22px}
+.ctas .free{display:inline-block;margin-left:14px;padding:8px 18px 7px;border-radius:999px;background:var(--forest);color:var(--cream);font:700 19px/1 var(--sans);letter-spacing:.16em;vertical-align:middle;text-transform:uppercase}
+.ctas .chip{margin-top:38px;font-size:24px;padding:16px 28px}
+.ctawarm{margin-top:auto;font:italic 400 30px/1.35 var(--serif);color:#3e4f43;max-width:1500px}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <div id="stage">
 
-<section class="view dark" id="hook-zero" data-title="Started from zero" data-group="main">
-  <div class="kicker">90 seconds</div>
-  <h2 style="font-size:68px;max-width:1700px">What if I told you a company started from <em>zero</em>… without taking any outside money.</h2>
+<section class="view dark" id="wit-ads" data-title="What if I told you… ads became giving" data-group="main">
+  <div class="kicker">What if I told you…</div>
+  <h2 style="font-size:64px;max-width:1700px">Most companies budget <em>7–12.5%</em> of revenue for advertising.</h2>
+  <div class="lede" style="font-size:34px;max-width:1600px;margin-top:20px">We decided to do our best not to pay for ads, and replace that budget with <span class="gold" style="font-weight:600">giving</span>.</div>
+  <div class="adcmp">
+    <div class="adrow"><div class="adwho">Typical company<i>the ad budget</i></div>
+      <div class="adbar"><div class="rest">Revenue</div><div class="seg ads"><b>7–12.5%</b><span>Paid ads</span></div></div></div>
+    <div class="adrow ours"><div class="adwho">Us<i>same slice, new job</i></div>
+      <div class="adbar"><div class="rest">Revenue</div><div class="seg give"><b>Giving</b><span>Instead of ads</span></div></div></div>
+  </div>
+  <div class="adnote">Same slice of the pie. It just goes to <b>families</b> and the <b>nonprofits who serve them</b>.</div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Open cold. Read the headline, pause, then point at the two bars. No dollar figures.</p><p><b>Line:</b> "What if I told you most companies budget seven to twelve and a half percent of revenue for advertising? We decided to do our best not to pay for ads, and to replace that budget with giving."</p></aside>
+</section>
+
+<section class="view dark" id="wit-giving" data-title="Two kinds of giving" data-group="main" style="padding:80px 120px 96px">
+  <div class="kicker">What if I told you… · two kinds of giving</div>
+  <h2 style="font-size:60px;max-width:1700px">We give to <em>families</em>, and with the <em>nonprofits</em> who serve them.</h2>
+  <div class="give2">
+    <div class="card"><div class="tag">Promotional giving</div><h3>To families</h3><div class="to">How people find us, without ads</div>
+      <ul><li>Discounts</li><li>Giveaways</li><li>Prize wheels</li><li>Gold memberships</li></ul></div>
+    <div class="card char"><div class="tag">Charitable giving</div><h3>With the nonprofits</h3><div class="to">Schools, churches &amp; nonprofits</div>
+      <ul><li>Visits donated in full</li><li>Visits partially donated</li><li>Goats taken in who needed a home</li><li>Stead Talks &amp; Stead Shouts</li></ul></div>
+    <div class="receipt">
+      <div class="rh">Receipt · what we gave<i>Counts only. Through 2026.</i></div>
+      <table>
+        <tr><th colspan="2">Promotional · to families</th></tr>
+        <tr><td>Discounts &amp; giveaways</td><td class="q">Ongoing</td></tr>
+        <tr><td>Prize-wheel spins &amp; prizes</td><td class="q">At our events</td></tr>
+        <tr><td>Gold memberships</td><td class="q">Given away</td></tr>
+        <tr><th colspan="2">Charitable · with nonprofits</th></tr>
+        <tr><td>Visits donated in full</td><td class="q">A few</td></tr>
+        <tr><td>Partially donated visits</td><td class="q">19</td></tr>
+        <tr><td>Goats taken in, needing a home</td><td class="q">10+</td></tr>
+        <tr><td>Stead Talks &amp; Stead Shouts</td><td class="q">Along the way</td></tr>
+        <tr class="tot"><td>Paid advertising</td><td class="q">As little as we can</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="give2line">Here&rsquo;s what we give them today. <b>One day we hope to be big enough to give much more.</b></div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Left card, then the gold card, then let the receipt sit. Counts only, never dollars. Partially donated visits are for schools, churches and nonprofits.</p><p><b>Line:</b> "Two kinds of giving. Promotional giving goes straight to families: discounts, giveaways, prize wheels, Gold memberships. Charitable giving is with the nonprofits who serve those families: a few visits donated in full, nineteen partially donated visits for schools, churches and nonprofits, more than ten goats taken in who needed a home, and our Stead Talks and Stead Shouts. Here's what we give them today. One day we hope to be big enough to give much more."</p></aside>
+</section>
+
+<section class="view dark" id="hook-zero" data-title="Early returns: started from zero" data-group="main">
+  <div class="kicker">What if I told you…</div>
+  <h2 style="font-size:68px;max-width:1700px">What if I told you the early returns are <em>this?</em></h2>
+  <div class="lede" style="font-size:30px;margin-top:14px;max-width:1600px">Started from zero. No outside money.</div>
   <div class="tlchips">
     <span><b>Late 2023</b><i>First customer</i></span>
     <span><b>Jul–Aug 2024</b><i>Prototype launch</i></span>
     <span><b>2024 → 2026</b><i>The books, as filed</i></span>
   </div>
-  <div class="trendwrap short">
+  <div class="trendwrap short" style="height:380px;margin-top:64px">
     <div class="col">
       <div class="bar" style="height:18%"></div>
       <div class="yr">2024</div>
+      <div class="sub">&nbsp;</div>
     </div>
     <div class="col">
       <div class="bar" style="height:32%"></div>
       <div class="yr">2025</div>
+      <div class="sub">&nbsp;</div>
     </div>
     <div class="col">
       <div class="bar" style="height:100%"><em>Six-figure year</em></div>
@@ -687,10 +775,24 @@ body.rec .view.active{animation:none}
       <div class="sub">Year still open</div>
     </div>
   </div>
-  <div class="honest foot">
+  <div class="honest foot" style="margin-top:auto">
     <p>I&rsquo;ll share my tax returns under NDA. If it&rsquo;s good enough for the federal government, it&rsquo;s good enough for you.</p>
   </div>
-  <aside class="notes"><p class="cue"><b>Click cue:</b> Read the line, walk late 2023 then the launch, then the three bars. Do not name a dollar figure. Last bar is “six-figure year” only.</p><p><b>Line:</b> "What if I told you a company started from zero, and did this, without taking any outside money? First customer, late 2023. Prototype launch, July and August 2024. Then the books: 2024, 2025, and 2026, still open, a six-figure year. I will share my tax returns under NDA. If it is good enough for the federal government, it is good enough for you."</p></aside>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Read the line, walk late 2023 then the launch, then the three bars. Do not name a dollar figure. Last bar is “six-figure year” only.</p><p><b>Line:</b> "And what if I told you the early returns are this? Started from zero, without taking any outside money. First customer, late 2023. Prototype launch, July and August 2024. Then the books: 2024, 2025, and 2026, still open, a six-figure year. I will share my tax returns under NDA. If it is good enough for the federal government, it is good enough for you."</p></aside>
+</section>
+
+<section class="view paper" id="wit-cta" data-title="Co-sponsor a visit, or nominate a family" data-group="main">
+  <div class="kicker">If you want in on the good part</div>
+  <h2 style="font-size:76px;max-width:1700px">Co-sponsor a visit, or simply <em>nominate a family.</em></h2>
+  <div class="lede" style="font-size:32px;margin-top:18px">Nominating is free. Either way, a family gets a day with the animals.</div>
+  <div class="ctas">
+    <div class="card"><div class="tag">Co-sponsor a visit</div><h3>Help cover a visit</h3><p>Pair up with us on a visit for a school, church, or nonprofit near you. We run the day.</p>
+      <a class="chip ext" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-tuesday-2026/?v=1201gt2" target="_blank" rel="noopener">Co-sponsor a visit</a></div>
+    <div class="card"><div class="tag">Nominate a family</div><h3>Tell us who <span class="free">Free</span></h3><p>Know a family, or a group, who could use a good day? Send us a name and a sentence. That&rsquo;s it.</p>
+      <a class="chip ext" href="mailto:sheehanhomestead@gmail.com?subject=Nominating%20a%20family">Nominate a family</a></div>
+  </div>
+  <div class="ctawarm">No strings. Just a good day for a family who could use one.</div>
+  <aside class="notes"><p class="cue"><b>Click cue:</b> Warm and low. Do not push. Pause after "it's free." Then move on.</p><p><b>Line:</b> "If any of that landed, here is the easy part. Co-sponsor a visit with us, or simply nominate a family. That one is free."</p></aside>
 </section>
 
 <section class="view dark" id="hook-why" data-title="Why the bars grew" data-group="main">
@@ -1125,10 +1227,10 @@ body.rec .view.active{animation:none}
   const views=[...stage.querySelectorAll('.view')];
   
   const CUTS={
-    3:['hook-zero','hook-why','hook-repeatable','doors'],
-    7:['hook-zero','hook-why','hook-repeatable','title','who-heck','experiment','reveal','ann-marie','doors'],
-    10:['hook-zero','hook-why','hook-repeatable','title','what','who-heck','experiment','reveal','ann-marie','michael','doors'],
-    15:['hook-zero','hook-why','hook-repeatable','title','what','precedent','who-heck','experiment','reveal','ann-marie','michael','doors']
+    3:['wit-ads','wit-giving','hook-zero','wit-cta','doors'],
+    7:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','title','who-heck','experiment','reveal','ann-marie','doors'],
+    10:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','title','what','who-heck','experiment','reveal','ann-marie','michael','doors'],
+    15:['wit-ads','wit-giving','hook-zero','wit-cta','hook-why','hook-repeatable','title','what','precedent','who-heck','experiment','reveal','ann-marie','michael','doors']
   };
   const cutN=Math.abs(parseInt(new URLSearchParams(location.search).get('cut')||'15',10))||15;
   const cutFlow=CUTS[cutN]||CUTS[15];
@@ -1258,7 +1360,7 @@ body.rec .view.active{animation:none}
     const src=s.dataset.src,label=s.dataset.label,what=s.dataset.what||'Recorded result screenshot';
     const ph=()=>{s.innerHTML='<div class="ph" style="height:100%">'+what+'<br><code>add assets/'+label+'</code></div>';};
     if(s.dataset.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.src=src;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:16px';v.onerror=ph;v.onloadeddata=()=>{s.innerHTML='';s.appendChild(v);};ph();return;}
-    const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1201d';
+    const img=new Image();img.onload=()=>{s.innerHTML='';img.alt=what;s.appendChild(img);};img.onerror=ph;ph();img.src=src+'?v=1201d2';
   });
 
   if(/[?&](clean|rec)\b/.test(location.search))document.body.classList.add('rec');
