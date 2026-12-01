@@ -1,180 +1,173 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Farm Ed Game Prototype · Sheehan Homestead / Critters on Call</title>
+<title>Games that build little brains · Sheehan Homestead / Critters on Call</title>
 <style>
 @font-face{font-family:PF;src:url(assets/PlayfairDisplay-Variable.ttf);font-weight:400 900}
 @font-face{font-family:SS;src:url(assets/SourceSans3-Variable.ttf);font-weight:200 900}
 @font-face{font-family:CZ;src:url(assets/Cinzel-Variable.ttf);font-weight:400 900}
 @page{size:11in 8.5in;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#fff}
 body{font-family:SS,sans-serif;color:#1a241c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:inherit;text-decoration:none}
-.page{width:11in;height:8.5in;display:flex;overflow:hidden;page-break-after:always;position:relative}
-.panel{width:3.6667in;height:8.5in;padding:.4in .36in .34in;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.page{width:11in;height:8.5in;display:flex;overflow:hidden;page-break-after:always}
+.panel{width:3.6667in;height:8.5in;padding:.5in .42in .42in;display:flex;flex-direction:column;overflow:hidden}
 .cream{background:#F3EEE4}
-.forest{background:linear-gradient(170deg,#4C6458,#3A4F45)}
 .deep{background:radial-gradient(120% 80% at 50% 0%,#4C6458 0%,#3A4F45 55%,#2b3b33 100%);color:#F3EEE4}
-.cz{font-family:CZ,serif;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.pf{font-family:PF,serif}
-.gold{color:#c9a227}
-.eyebrow{font-family:CZ;font-size:8.5pt;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#9b7d17;margin-bottom:.07in}
-.forest .eyebrow,.deep .eyebrow{color:#E8D48C}
-h2{font-family:PF;font-weight:800;font-size:22pt;line-height:1.05;color:#3A4F45;margin-bottom:.12in}
-.forest h2,.deep h2{color:#fff}
-p{font-size:10.4pt;line-height:1.42}
-.rule{width:.7in;height:3px;background:#c9a227;margin:.1in 0 .16in;border-radius:2px}
-/* ---------- cover ---------- */
-.cover .brand{text-align:center;font-family:CZ;font-size:8.6pt;letter-spacing:.22em;color:#E8D48C;font-weight:600;line-height:1.5}
-.cover .brand b{display:block;font-size:10pt;color:#fff}
-.cover h1{font-family:PF;font-weight:900;font-size:35pt;line-height:.98;text-align:center;margin:.2in 0 .08in;
-  background:linear-gradient(180deg,#fff3c0,#e8c85a 55%,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
-.cover .sub{text-align:center;font-size:11.5pt;line-height:1.35;color:#F3EEE4;padding:0 .08in}
-.cover .stage{flex:1;position:relative;margin-top:.1in}
-.cover .phone{position:absolute;left:50%;top:.02in;width:1.78in;transform:translateX(-50%) rotate(-4deg)}
-.dog{position:absolute;width:1.02in;height:1.02in;border-radius:50%;border:3px solid #E8D48C;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.4);background:#fff}
-.burst{position:absolute;right:.02in;top:.18in;width:1.12in;height:1.12in;transform:rotate(10deg);z-index:3}
-.burst svg{position:absolute;inset:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
-.burst span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:PF;font-weight:900;font-size:10.5pt;line-height:1.05;color:#2b3b33}
-.cover .from{text-align:center;font-family:PF;font-style:italic;font-size:10.5pt;line-height:1.35;color:#F3EEE4;border-top:1px solid rgba(232,212,140,.5);padding-top:.12in}
-.cover .from b{font-style:normal;color:#E8D48C}
-/* phone frame */
-.phone{background:#101512;border-radius:.22in;padding:.055in;box-shadow:0 10px 22px rgba(0,0,0,.45),0 0 0 1.5px #c9a227}
-.phone img{display:block;width:100%;border-radius:.17in}
-/* ---------- flap ---------- */
-.flap .quote{margin-top:auto;background:#3A4F45;color:#fff;border-radius:.12in;padding:.17in .18in;border:2px solid #c9a227}
-.flap .quote p{font-family:PF;font-weight:700;font-size:13.5pt;line-height:1.22}
-.flap .quote em{color:#E8D48C;font-style:normal}
-.ticks{list-style:none;margin:.1in 0 .16in}
-.ticks li{font-size:10.4pt;line-height:1.35;padding:.075in 0 .075in .3in;position:relative;border-bottom:1px dotted rgba(58,79,69,.35)}
-.ticks li:last-child{border:0}
-.ticks li:before{content:"";position:absolute;left:0;top:.115in;width:.17in;height:.17in;border-radius:50%;background:#c9a227;box-shadow:inset 0 0 0 3px #F3EEE4,0 0 0 1.5px #c9a227}
-.ticks b{color:#3A4F45}
-/* ---------- back ---------- */
+.eyebrow{font-family:CZ;font-size:8.5pt;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#9b7d17;margin-bottom:.1in}
+.deep .eyebrow{color:#E8D48C}
+h2{font-family:PF;font-weight:800;font-size:23pt;line-height:1.05;color:#3A4F45;margin-bottom:.16in}
+.deep h2{color:#fff}
+p{font-size:11pt;line-height:1.45}
+.gold{color:#E8D48C}
+.btn{display:block;text-align:center;background:linear-gradient(180deg,#ecd27a,#c9a227);color:#2b3b33;font-weight:800;font-size:11pt;border-radius:99px;padding:.1in .2in;box-shadow:0 3px 0 #8f7414}
+
+/* cover */
+.cover{align-items:center;text-align:center}
+.brand{font-family:CZ;font-size:8.6pt;letter-spacing:.22em;color:#E8D48C;font-weight:600;line-height:1.5}
+.brand b{display:block;font-size:10pt;color:#fff}
+.cover h1{font-family:PF;font-weight:900;font-size:31pt;line-height:1;margin:.22in 0 .1in;
+  background:linear-gradient(180deg,#fff3c0,#e8c85a 55%,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.cover .sub{font-size:12pt;line-height:1.35}
+.pups{display:flex;justify-content:center;margin:.2in 0 .14in}
+.pups img{width:1.15in;height:1.15in;border-radius:50%;border:3px solid #E8D48C;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.4);background:#fff}
+.pups img+img{margin-left:-.18in}
+.hero{margin-top:auto;width:100%;background:#F3EEE4;color:#1a241c;border-radius:.16in;padding:.16in .16in .14in;border:3px solid #c9a227;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.hero .tag{font-family:CZ;font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:#9b7d17;font-weight:700}
+.hero b.big{display:block;font-family:PF;font-weight:900;font-size:16pt;line-height:1.05;color:#3A4F45;margin:.04in 0 .08in}
+.hero img{width:1.6in;height:1.6in;display:block;margin:0 auto;border-radius:.06in}
+.hero .scan{font-weight:800;font-size:11pt;color:#3A4F45;margin-top:.06in}
+.from{font-family:PF;font-style:italic;font-size:10pt;line-height:1.3;margin-top:.12in;color:#F3EEE4}
+.from b{font-style:normal;color:#E8D48C}
+
+/* trust flap */
+.trust{list-style:none;margin-top:.1in}
+.trust li{padding:.24in 0;border-bottom:1px solid rgba(58,79,69,.25)}
+.trust li:last-child{border:0}
+.trust b{display:block;font-family:PF;font-size:15.5pt;color:#3A4F45;line-height:1.1;margin-bottom:.03in}
+.trust span{font-size:11.2pt;line-height:1.35;display:block}
+.flapnote{margin-top:auto;font-family:PF;font-style:italic;font-size:11pt;line-height:1.35;color:#3A4F45;border-top:2px solid #c9a227;padding-top:.12in}
+
+/* back */
 .back{text-align:center;align-items:center}
-.back .bunny{width:100%;height:2.4in;object-fit:cover;border-radius:.12in;border:2px solid #c9a227;margin:.04in 0 .16in;object-position:50% 40%}
-.back h3{font-family:PF;font-weight:800;font-size:16pt;line-height:1.1;color:#fff}
-.back h3 em{color:#E8D48C;font-style:italic}
-.btn{display:block;margin:.14in 0 .08in;background:linear-gradient(180deg,#ecd27a,#c9a227);color:#2b3b33;font-weight:800;font-size:11pt;border-radius:99px;padding:.095in .22in;box-shadow:0 3px 0 #8f7414}
-.small{font-size:9.2pt;line-height:1.4;color:#F3EEE4}
-.fb{margin-top:.2in;width:100%;border:2px dashed #E8D48C;border-radius:.12in;padding:.13in .12in}
-.fb b{font-family:PF;font-size:14.5pt;color:#E8D48C;display:block;margin-bottom:.03in}
-.contact{margin-top:auto;font-size:8.8pt;line-height:1.5;color:#dfe8e1}
-.contact b{color:#E8D48C}
-/* ---------- inside ---------- */
-.games{list-style:none}
-.games li{display:flex;gap:.13in;align-items:center;padding:.09in 0;border-bottom:1px dotted rgba(58,79,69,.35)}
-.games li:last-child{border:0}
-.games img{width:.9in;height:.9in;border-radius:.1in;object-fit:cover;border:2px solid #3A4F45;flex:none;background:#10150f}
-.games h4{font-family:PF;font-size:12.2pt;font-weight:800;color:#3A4F45;line-height:1.1}
-.games span{font-size:9.2pt;line-height:1.28;display:block;margin-top:.02in}
-.fact{margin-top:auto;font-size:9.6pt;line-height:1.35;background:#fff;border-left:4px solid #c9a227;border-radius:.06in;padding:.1in .12in}
-.calm .phone{width:1.95in;margin:.02in auto .1in;transform:rotate(2deg)}
-.calm .row{display:flex;gap:.16in;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:.06in;justify-content:center;margin:.02in 0 .1in}
-.chip{font-size:8.6pt;font-weight:700;color:#2b3b33;background:#E8D48C;border-radius:99px;padding:.035in .1in}
-.calm .qrbox{display:flex;gap:.12in;align-items:center;background:rgba(255,255,255,.1);border:1.5px solid #E8D48C;border-radius:.1in;padding:.08in;margin-top:auto}
-.calm .qrbox img{width:.82in;height:.82in;border-radius:.05in;background:#fff;padding:.03in}
-.calm .qrbox p{font-size:9pt;line-height:1.3}
-.calm .qrbox b{color:#E8D48C}
-.disc{font-size:8.6pt;line-height:1.3;color:#dfe8e1;margin:.1in 0 .1in;font-style:italic}
-.steps{list-style:none;counter-reset:s;margin:.02in 0 .1in}
-.steps li{counter-increment:s;position:relative;padding:.06in 0 .06in .4in;font-size:10.4pt;line-height:1.33}
-.steps li:before{content:counter(s);position:absolute;left:0;top:.055in;width:.3in;height:.3in;border-radius:50%;background:#3A4F45;color:#E8D48C;font-family:PF;font-weight:800;font-size:12pt;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #c9a227}
-.steps b{color:#3A4F45}
-.qrmain{margin-top:auto;display:flex;flex-direction:column;gap:.08in;align-items:center;text-align:center;background:#3A4F45;border-radius:.13in;padding:.13in;border:2px solid #c9a227;color:#fff}
-.qrmain img{width:1.55in;height:1.55in;border-radius:.07in;background:#fff;padding:.045in;flex:none}
-.qrmain b{font-family:PF;font-size:13pt;color:#E8D48C;display:block;line-height:1.1;margin-bottom:.04in}
-.qrmain p{font-size:8.4pt;line-height:1.3}
-.thanks{font-family:PF;font-style:italic;font-size:9.8pt;line-height:1.3;text-align:center;margin-top:.12in;color:#3A4F45}
-.guides{position:absolute;top:0;bottom:0;width:0;border-left:0 solid transparent}
+.mission{font-family:PF;font-style:italic;font-size:12.5pt;line-height:1.4;color:#fff;margin:.04in 0 .05in}
+.mission:before{content:"Our mission";display:block;font-family:CZ;font-style:normal;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:#E8D48C;margin-bottom:.08in}
+.strip{margin:.3in 0 .1in;width:100%;border-top:1px solid rgba(232,212,140,.5);border-bottom:1px solid rgba(232,212,140,.5);padding:.16in 0}
+.strip b{display:block;font-family:PF;font-size:14pt;color:#E8D48C;line-height:1.15;margin-bottom:.05in}
+.strip span{font-size:10.2pt;line-height:1.4;display:block}
+.camp{font-family:PF;font-weight:800;font-size:15pt;line-height:1.15;color:#fff;margin-top:.22in}
+.camp em{color:#E8D48C}
+.back .btn{margin-top:.14in;width:100%}
+.fb{margin-top:.22in;font-size:10.4pt;line-height:1.4}
+.fb b{font-family:PF;font-size:13pt;color:#E8D48C;display:block}
+.contact{margin-top:auto;font-size:9pt;line-height:1.5;color:#dfe8e1}
+
+/* inside */
+.phone{background:#101512;border-radius:.2in;padding:.05in;box-shadow:0 8px 18px rgba(0,0,0,.3),0 0 0 1.5px #c9a227}
+.phone img{display:block;width:100%;border-radius:.15in}
+.g{display:flex;gap:.16in;align-items:flex-start}
+.g .phone{width:1.28in;flex:none}
+.g h3{font-family:PF;font-size:15pt;font-weight:800;color:#3A4F45;line-height:1.05;margin-bottom:.05in}
+.g p{font-size:10.4pt;line-height:1.38}
+.sep{height:1px;background:rgba(58,79,69,.25);margin:.22in 0}
+.calm{align-items:center;text-align:center}
+.calm .phone{width:2.2in;margin:.05in 0 .22in}
+.calm h2{margin-bottom:.1in}
+.calm p{color:#F3EEE4}
+.note{font-size:9.4pt;font-style:italic;color:#dfe8e1;margin-top:.14in}
+.mini{display:flex;gap:.12in;align-items:center;margin-top:auto;text-align:left;font-size:9.4pt;line-height:1.3;border-top:1px solid rgba(232,212,140,.5);padding-top:.14in;width:100%}
+.mini img{width:.8in;height:.8in;background:#fff;padding:.03in;border-radius:.05in;flex:none}
+.mini b{color:#E8D48C}
+.also{margin-top:auto;font-size:10pt;line-height:1.35;color:#3A4F45;border-top:2px solid #c9a227;padding-top:.12in}
+.steps{list-style:none;counter-reset:s;margin:.1in 0 .2in}
+.steps li{counter-increment:s;position:relative;padding:.07in 0 .07in .42in;font-size:11pt;line-height:1.35}
+.steps li:before{content:counter(s);position:absolute;left:0;top:.06in;width:.3in;height:.3in;border-radius:50%;background:#3A4F45;color:#E8D48C;font-family:PF;font-weight:800;font-size:12pt;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #c9a227}
+.bigqr{background:#3A4F45;border:3px solid #c9a227;border-radius:.15in;padding:.16in;text-align:center;color:#fff}
+.bigqr img{width:1.95in;height:1.95in;background:#fff;border-radius:.06in;display:block;margin:0 auto .08in}
+.bigqr b{font-family:PF;font-size:14pt;color:#E8D48C;line-height:1.1;display:block}
+.bigqr span{font-size:9.4pt;display:block;margin-top:.03in}
+.play{margin-top:.2in;display:flex;gap:.12in;align-items:center;font-size:9.8pt;line-height:1.3}
+.play img{width:.78in;height:.78in;flex:none;border-radius:.05in;border:2px solid #3A4F45;padding:.02in;background:#fff}
 </style></head><body>
 
-<!-- ================= PAGE 1 : OUTSIDE (flap | back | front cover) ================= -->
-<section class="page" id="outside">
+<!-- ======== PAGE 1 : OUTSIDE (flap | back | cover) ======== -->
+<section class="page">
 
-  <!-- inside flap -->
-  <div class="panel cream flap">
-    <div class="eyebrow">Our aim</div>
-    <h2>Games that build little brains.</h2>
-    <p>Hi! We're a small working farm, and we love watching kids light up around animals. So we asked ourselves: what if a phone game could be <b>brain-building, never brain-draining</b>?</p>
-    <div class="rule"></div>
-    <ul class="ticks">
-      <li><b>Learn a little first.</b> Every game opens with a short, real farm fact.</li>
-      <li><b>Safe by design.</b> No ads, no sign-up, nothing to buy.</li>
-      <li><b>Short and sweet.</b> A few plays a day, then go outside!</li>
-      <li><b>The only “ads” we want:</b> a nudge to put the phone down and spend time together.</li>
+  <div class="panel cream">
+    <div class="eyebrow">Why parents say yes</div>
+    <h2>Made to be trusted.</h2>
+    <ul class="trust">
+      <li><b>No brain-rot.</b><span>A real farm fact first. Short rounds that end.</span></li>
+      <li><b>Squeaky clean.</b><span>Cartoon farm animals only. No chat, no strangers.</span></li>
+      <li><b>No ads. No surprise buys.</b><span>Nothing to purchase, nothing sneaky.</span></li>
+      <li><b>Safe and checked.</b><span>Built and tested by a real farm, one barnyard at a time.</span></li>
     </ul>
-    <div class="quote"><p>This is a <em>prototype</em>. We're aiming for games that help kids grow, and we need real parents to tell us if we're getting there.</p></div>
+    <div class="flapnote">A prototype, made with love. We're still learning from the grown-ups who try it.</div>
   </div>
 
-  <!-- back panel -->
   <div class="panel deep back">
-    <div class="eyebrow">Meanwhile, back at the barn</div>
-    <img class="bunny" src="assets/bunnies.jpg" alt="">
-    <h3>Thinking about<br><em>summer camp?</em><br>We hope you'll think of us.</h3>
-    <p class="small" style="margin-top:.08in">Torn between a few camps? Come meet the goats first. We're also the folks behind <b>mobile petting zoos</b> that come right to you.</p>
-    <a class="btn" href="https://sheehanhomestead.com/services">sheehanhomestead.com/services</a>
-    <div class="fb">
-      <b>Help us hit 10k on Facebook!</b>
-      <span class="small"><a href="https://www.facebook.com/sheehan.homestead">facebook.com/sheehan.homestead</a><br>Follow along for goat antics and game news.</span>
+    <p class="mission">“to provide unique experiences and learning opportunities while spreading joy and wellness in the community.”</p>
+    <div class="strip">
+      <b>Jacksonville's go-to mobile petting zoo and goat yoga.</b>
+      <span>Known for special occasions. Now also homeschool, tutoring and Mommy &amp; Me. Unicorn parties someday… we're saving up for the horse.</span>
     </div>
-    <div class="contact"><b>Sheehan Homestead · Critters on Call</b><br>44065 Cushman Road, Callahan, FL<br>914-263-1311 · sheehanhomestead@gmail.com</div>
+    <div class="camp">Thinking about<br><em>summer camp?</em><br>We hope you'll think of us.</div>
+    <a class="btn" href="https://sheehanhomestead.com/services">sheehanhomestead.com/services</a>
+    <div class="fb"><b>Help us hit 10k on Facebook!</b><a href="https://www.facebook.com/sheehan.homestead">facebook.com/sheehan.homestead</a><br>Almost 10,000 followers and counting.</div>
+    <div class="contact">Sheehan Homestead · Critters on Call<br>44065 Cushman Road, Callahan, FL<br>914-263-1311</div>
   </div>
 
-  <!-- front cover -->
   <div class="panel deep cover">
     <div class="brand"><b>Sheehan Homestead</b>Critters on Call</div>
-    <h1>Farm Ed<br>Game<br>Prototype</h1>
-    <div class="sub">Calm, cute, brain-building farm games, made by a real farm. <b class="gold" style="color:#E8D48C">Parents wanted as first testers!</b></div>
-    <div class="stage">
-      <div class="phone"><img src="assets/shot-barn-calm.jpg" alt="Barncat Defender calm mode on a phone"></div>
-      <img class="dog" src="assets/real-gus.png" style="left:-.02in;top:1.6in;" alt="">
-      <img class="dog" src="assets/real-betty.png" style="right:-.02in;top:2.4in;width:.92in;height:.92in" alt="">
-      <div class="burst"><svg viewBox="0 0 100 100"><polygon fill="#E8D48C" stroke="#c9a227" stroke-width="2" points="50,2 58,16 72,6 74,22 90,20 84,35 98,42 86,52 96,66 80,68 80,84 65,80 58,95 50,84 42,95 35,80 20,84 20,68 4,66 14,52 2,42 16,35 10,20 26,22 28,6 42,16"/></svg><span>Free<br>to play<br>No ads</span></div>
-    </div>
-    <div class="from">With love from <b>Ann-Marie, Michael &amp; Violet</b><br>and the whole critter crew</div>
+    <h1>Games that build little brains.</h1>
+    <div class="sub">Calm, cute farm games made with love for the families we serve.</div>
+    <div class="pups"><img src="assets/real-gus.png" alt="Gus"><img src="assets/real-betty.png" alt="Betty"></div>
+    <a class="hero" href="mailto:sheehanhomestead@gmail.com?subject=Play%20tester%20list&body=Add%20me%20to%20the%20Google%20Play%20tester%20list%21%0AName%3A%0AGmail%3A">
+      <div class="tag">Coming to Google Play</div>
+      <b class="big">Be one of our first testers!</b>
+      <img src="assets/qr-signup.png" alt="">
+      <div class="scan">Scan to join the list</div>
+    </a>
+    <div class="from">With love, <b>Ann-Marie, Michael &amp; Violet</b><br>and the critter crew</div>
   </div>
 </section>
 
-<!-- ================= PAGE 2 : INSIDE (three panels) ================= -->
-<section class="page" id="inside">
+<!-- ======== PAGE 2 : INSIDE ======== -->
+<section class="page">
 
-  <div class="panel cream">
-    <div class="eyebrow">Inside the barn</div>
-    <h2>Meet the games</h2>
-    <ul class="games">
-      <li><img src="assets/cv-guard.jpg" style="object-position:50% 70%" alt=""><div><h4>Pyrenees Guard</h4><span>Sophie, Gus &amp; Betty defend the red barn under the live oak.</span></div></li>
-      <li><img src="assets/cv-elon.jpg" alt=""><div><h4>Evade Elon</h4><span>Feed the crew. Don't let Elon Muscovy steal the grain!</span></div></li>
-      <li><img src="assets/cv-barn.jpg" style="object-position:50% 40%" alt=""><div><h4>Barncat Defender</h4><span>Tap the mice and snakes popping up from the hay. Has a calm mode, see next panel.</span></div></li>
-      <li><img src="assets/cv-ducks.jpg" style="object-position:50% 25%" alt=""><div><h4>Ducks to Bed</h4><span>Steer the cha-cha train into the barn, shut the door, treat the wild ducks.</span></div></li>
-      <li><img src="assets/cv-match.jpg" style="object-position:50% 20%" alt=""><div><h4>Critter Match</h4><span>Match each critter to its name and its fun fact.</span></div></li>
-    </ul>
-    <div class="fact"><b>Real farm facts in every game.</b> Like: <i>“Muscovy ducks hiss more than they quack.”</i> (It's true. Come hear them.)</div>
+  <div class="panel deep calm">
+    <div class="eyebrow">Our calm game</div>
+    <h2>Barn Cat Defender</h2>
+    <p>Easy and slow, with calm classical piano to help settle little ones.</p>
+    <div class="phone" style="margin-top:.2in"><img src="assets/shot-barn-calm.jpg" alt="Barn Cat Defender in calm mode"></div>
+    <p class="note">Not a tantrum cure, just a gentle place to land.</p>
+    <div class="mini"><img src="assets/qr-calm.png" alt=""><span><b>Try calm mode</b><br>Scan to open it with calm switched on.</span></div>
   </div>
 
-  <div class="panel forest calm">
-    <div class="eyebrow">For big-feelings moments</div>
-    <h2>The calm barn cat.</h2>
-    <p style="color:#F3EEE4">Tiny human having a Very Big Feeling? We made Barncat Defender an easy, slow, no-pressure mode.</p>
-    <div class="phone" style="margin-top:.14in"><img src="assets/shot-barn-calm.jpg" alt="Barncat Defender in calm mode: Calm mode, slow and easy, Music on"></div>
-    <div class="chips"><span class="chip">Slower mice</span><span class="chip">8 lives</span><span class="chip">Soft, gentle music</span><span class="chip">Take a slow breath</span></div>
-    <p class="disc">We're a farm, not a pediatrician. We can't promise it ends a tantrum, but we hope it helps. Tell us if it does!</p>
-    <div class="qrbox"><img src="assets/qr-calm.png" alt=""><p><b>Scan for calm mode</b><br>Opens the barn cat with the calm switch already on.</p></div>
+  <div class="panel cream">
+    <div class="eyebrow">More barnyard fun</div>
+    <h2>Guard, dodge &amp; win.</h2>
+    <div class="g">
+      <div class="phone"><img src="assets/shot-guard.jpg" alt="Pyrenees Guard"></div>
+      <div><h3>Pyrenees Guard</h3><p>Guard the barn. Unlock Gus &amp; Betty, chase high scores and earn a spin on our prize wheel.</p></div>
+    </div>
+    <div class="sep"></div>
+    <div class="g">
+      <div class="phone"><img src="assets/shot-elon.jpg" alt="Evade Elon"></div>
+      <div><h3>Evade Elon</h3><p>A quick focus game. Feed the crew and dodge that sneaky duck.</p></div>
+    </div>
+    <div class="also">Also in the barn: <b>Ducks to Bed</b> and <b>Critter Match</b>.</div>
   </div>
 
   <div class="panel cream">
     <div class="eyebrow">Join the barn crew</div>
-    <h2>Be one of our first testers.</h2>
-    <p>Real parents and real kids are the best testers there are. Here's all it takes:</p>
+    <h2>Get on the Google Play tester list.</h2>
     <ol class="steps">
-      <li><b>Scan &amp; play.</b> It runs right in your phone's browser. Nothing to download.</li>
-      <li><b>Try a few rounds</b> with your little one. Pick any game.</li>
-      <li><b>Tell us what you think.</b> Email <b>sheehanhomestead@gmail.com</b>. Did they stay interested? Did anything confuse or frustrate? Which game did they ask for again?</li>
+      <li><b>Scan</b> the code.</li>
+      <li><b>Send</b> the email. It's already written, just add your name and Gmail.</li>
+      <li><b>We'll add you</b> and send your invite.</li>
     </ol>
-    <div class="qrmain"><img src="assets/qr-play.png" alt=""><div><b>Scan to play</b><p><a href="https://code4crittersoncallapps.github.io/critters-play/">code4crittersoncallapps<wbr>.github.io/critters-play</a></p></div></div>
-    <div class="thanks">Thank you from Ann-Marie, Michael &amp; Violet,<br>and Sophie, Gus, Betty &amp; the whole critter crew!</div>
+    <div class="bigqr"><img src="assets/qr-signup.png" alt=""><b>Scan to join the list</b><span>Or email sheehanhomestead@gmail.com. Android phone + Gmail needed.</span></div>
+    <div class="play"><img src="assets/qr-play.png" alt=""><span><b>No Android?</b> Play the prototype right now in any phone browser.</span></div>
   </div>
 </section>
 </body></html>
