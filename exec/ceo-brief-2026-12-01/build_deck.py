@@ -71,16 +71,17 @@ JOURNEY = "".join(f'<div class="jn"><div class="je">{e}</div><b>{E(t)}</b><span>
 
 ROWS_DEC = [
  ("1", "Cash triage: mortgage + truck", "Home (~$2.5k/mo payment) + truck (repo moves faster than foreclosure)", "Call Rocket and the auto lender tomorrow AM; ask for repayment plan / one-time deferral", "#broken"),
- ("2", "Conversations engine: 10 small deals a day", "Michael closes 75–80% of what he qualifies: 10 qualified × ~$300 ≈ $2.2k–$2.4k/day; half qualified ≈ $1.1k–$1.2k (estimate)", "Start Thu Dec 3; Michael runs it 3 weeks, then hands it to a helper", "#engine"),
- ("2b", "Where Michael's time goes", "Multiplies every $ line: top + bottom of funnel only", "70% product / evangelism / big closes; helpers run the middle", "#role"),
- ("3", f"Giving Tuesday emails to {C.get('Nonprofits, schools & churches',0)+C.get('Catholic churches & schools',0)+C.get('Partners',0)} nonprofit / Catholic / partner contacts", "2027 partial-donation visits (~$400–$600 paid each) + co-sponsored full-price visits", "Send nonprofits + Catholic today 4–6 PM; partners tomorrow", "#outreach"),
- ("4", "BOGO / Holiday GOLD last call", "Gold at $50; offer ends Sun Dec 6", "One last-call batch Fri Dec 4, then stop", "#wins"),
- ("5", "LinkedIn case-study series + former-coworker list", "Largest ceiling, slowest money", "Start Mon Dec 7; connect personal Gmail read-only for the coworker list", "#linkedin"),
- ("6", "Today's post + who sees it", "Indirect: reviews, followers, nominations", "Page post ~3 PM; personal likes; no invite-all today", "#today"),
- ("7", "Relist Facebook Marketplace", "A few hundred $ so far; also feeds #2", "Relist 10 items this week", "#wins"),
- ("8", "Nonprofit one-pager refresh", "Supports #3 and every 2027 school/church pitch", "Use the new one-pager (built)", "#collateral"),
- ("9", "Claims counting rule", "Protects credibility in the pitch", "Adopt the 4-stage rule", "#claims"),
- ("10", "Helper app QA · partner app", "Capacity to deliver #2 and #3", "QA this week; partner app scope only", "#wins"),
+ ("2", "Deal structure: giving door · SAFE investor door · franchise silent partner", "$10k–$50k SAFE checks; first franchise unit partner", "Three separate doors; $2M post-money cap, no discount, $10k min; attorney review before signing", "#deal"),
+ ("3", "Conversations engine: 10 small deals a day", "Michael closes 75–80% of what he qualifies: 10 qualified × ~$300 ≈ $2.2k–$2.4k/day; half qualified ≈ $1.1k–$1.2k (estimate)", "Start Thu Dec 3; Michael runs it 3 weeks, then hands it to a helper", "#engine"),
+ ("4", "Where Michael's time goes", "Multiplies every $ line: top + bottom of funnel only", "70% product / evangelism / big closes; helpers run the middle", "#role"),
+ ("5", f"Giving Tuesday emails to {C.get('Nonprofits, schools & churches',0)+C.get('Catholic churches & schools',0)+C.get('Partners',0)} nonprofit / Catholic / partner contacts", "2027 partial-donation visits (~$400–$600 paid each) + co-sponsored full-price visits", "Send nonprofits + Catholic today 4–6 PM; partners tomorrow", "#outreach"),
+ ("6", "BOGO / Holiday GOLD last call", "Gold at $50; offer ends Sun Dec 6", "One last-call batch Fri Dec 4, then stop", "#wins"),
+ ("7", "LinkedIn case-study series + former-coworker list", "Largest ceiling, slowest money", "Start Mon Dec 7; connect personal Gmail read-only for the coworker list", "#linkedin"),
+ ("8", "Today's post + who sees it", "Indirect: reviews, followers, nominations", "Page post ~3 PM; personal likes; no invite-all today", "#today"),
+ ("9", "Relist Facebook Marketplace", "A few hundred $ so far; also feeds #2", "Relist 10 items this week", "#wins"),
+ ("10", "Nonprofit one-pager refresh", "Supports #5 and every 2027 school/church pitch", "Use the new one-pager (built)", "#collateral"),
+ ("11", "Claims counting rule", "Protects credibility in the pitch", "Adopt the 4-stage rule", "#claims"),
+ ("12", "Helper app QA · partner app", "Capacity to deliver #3 and #5", "QA this week; partner app scope only", "#wins"),
 ]
 DECTABLE = "".join(f'<tr><td class="rk">{a}</td><td><b>{E(b)}</b><div class="sm">{E(c)}</div></td><td>{E(dd)}</td><td><a href="{h}">open</a></td></tr>' for a, b, c, dd, h in ROWS_DEC)
 

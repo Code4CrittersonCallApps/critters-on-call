@@ -80,3 +80,20 @@ DEC.update({
   "Build it from memory"], 1,
   "The personal Gmail connector shows “needs sign-in”. Michael has to connect it himself. Without it we'd be guessing at addresses, which we won't do."),
 })
+DEC.update({
+"doors": ("Lock the deal structure?", [
+  "One “give and get a stake” offer",
+  "Three separate doors: Giving (never tied to equity) · Investor (SAFE, separate documents) · Franchise silent partner (a slice of the first unit's own LLC only). Nothing signed until a Florida business attorney reviews it",
+  "Investors only, drop the giving door"], 1,
+  "A payment that buys equity is an investment, not a donation. Keep the money, the paperwork and the links apart from day one."),
+"safe": ("SAFE terms: cap, discount, minimum check", [
+  "$2M post-money cap · no discount · $10k minimum ($10k–$50k checks)",
+  "$3M post-money cap · 20% discount · $10k minimum",
+  "Uncapped with MFN (most-favored-nation) · $25k minimum"], 0,
+  "The Oct 21 valuation memo put the base at $2.15M pre-money and the floor at $1.05M. It assumed a $250k pace; 2026 is $60–80k, so a $2M post-money cap is the honest number. The attorney confirms the entity first: the YC SAFE is written for a Delaware C-corp, not a Florida LLC."),
+"franchise": ("First franchise: silent partner structure", [
+  "The partner buys into Sheehan Homestead LLC",
+  "The first unit is its own LLC. The silent partner owns a non-voting slice of that unit only. The unit has its own insurance, bank account and contracts. The brand and IP are licensed to it, not transferred, and Michael signs as manager, never personally",
+  "Wait until a full FDD is ready"], 1,
+  "This ring-fences the home, the animals and Sheehan Homestead LLC from the unit's liability. The partner's slice is also a security, so the same exemption work applies."),
+})
