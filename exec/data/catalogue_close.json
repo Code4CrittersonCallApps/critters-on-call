@@ -1,11 +1,11 @@
 {
   "as_of": "2026-09-20",
   "source": "SHARE_Consumer_Menu 2026-09-16 LOCK + Rapid_Liquidation_Price_Board hard rules",
-  "banner": "TEXT GOAT · 914-263-1311 · sheehanhomestead.com · Callahan FL",
+  "banner": "Call or text 914-263-1311 · sheehanhomestead.com · Callahan FL",
   "close_rules": {
     "consumer_lock": "Pay-ahead link before animals roll",
     "b2b_lock": "50% deposit",
-    "cta": "Text GOAT",
+    "cta": "Call or text 914-263-1311",
     "no_groupon": true,
     "protect": ["Saturday", "Sunday", "fall fest", "premium Standard+"],
     "fill": ["Tue-Thu", "off-peak Visit Us", "weekday Bunny", "Mommy & Me", "homeschool"]
@@ -32,22 +32,22 @@
     {
       "id": "visit",
       "label": "Come to the farm",
-      "steps": ["Pick tour / car / field trip", "Pay-ahead link", "Waiver + on time", "Text GOAT if stuck"]
+      "steps": ["Pick tour / car / field trip", "Pay-ahead link", "Waiver + on time", "Call or text 914-263-1311 if stuck"]
     },
     {
       "id": "mobile-fill",
       "label": "Fill a weekday hole",
-      "steps": ["Offer Bunny WD $150 or Mini WD $299", "Private channel only (not public slash)", "Pay-ahead", "Text GOAT to lock"]
+      "steps": ["Offer Bunny WD $150 or Mini WD $299", "Private channel only (not public slash)", "Pay-ahead", "Call or text 914-263-1311 to lock"]
     },
     {
       "id": "mobile-protect",
       "label": "Book a weekend / birthday",
-      "steps": ["Quote Standard WE $549 (or Mini WE $359)", "Do not discount into danger", "Pay-ahead / 50% if B2B", "Calendar lock + text GOAT confirm"]
+      "steps": ["Quote Standard WE $549 (or Mini WE $359)", "Do not discount into danger", "Pay-ahead / 50% if B2B", "Calendar lock + call or text 914-263-1311 confirm"]
     },
     {
       "id": "b2b",
       "label": "CDD / HOA / festival",
-      "steps": ["Use business / Vesta menu — not consumer slash", "50% deposit", "Protect Sat list", "Text GOAT + invoice"]
+      "steps": ["Use business / Vesta menu — not consumer slash", "50% deposit", "Protect Sat list", "Call or text 914-263-1311 + invoice"]
     }
   ]
 }
