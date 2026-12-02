@@ -24,9 +24,9 @@ h1{font-family:"Fraunces",Georgia,serif;font-size:38px;line-height:1.04;margin-t
 .c h2{font-family:"Fraunces",Georgia,serif;font-size:25px;line-height:1.08;color:var(--deep)}
 .c .sub{font-size:15px;color:#33403a;margin:.06in 0 .1in;line-height:1.3}
 .c ul{list-style:none;font-size:15px;line-height:1.5}
-.c li:before{content:"★";color:var(--gold);margin-right:8px}
+.c li:before{content:"★";color:var(--gold);margin-right:8px}.c ul.v li{display:flex}.c ul.v li b{margin-left:auto;font-family:"Fraunces",serif;color:var(--deep)}.c ul.v li:before{flex:none}.val{display:flex;justify-content:space-between;gap:8px;margin-top:.08in;background:var(--deep);color:#fff;border-radius:8px;padding:6px 12px;font-size:14px;align-items:baseline;white-space:nowrap}.val b{font-family:"Fraunces",serif;color:var(--gold-lt);font-size:17px}
 .stem{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:.12in}
-.stem i{display:block;height:1.1in;border-radius:6px;background:center/cover}
+.stem i{display:block;height:.95in;border-radius:6px;background:center/cover}
 .stem-cap{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.3}
 .col{display:flex;flex-direction:column;gap:.15in}.col>div{flex:1;display:flex;flex-direction:column;justify-content:center}
 .c.d h2{color:var(--green)}
@@ -36,7 +36,7 @@ h1{font-family:"Fraunces",Georgia,serif;font-size:38px;line-height:1.04;margin-t
 .proof{background:var(--deep);color:#fff;border-radius:12px;padding:.16in .2in;border-bottom:3px solid var(--gold);text-align:center}
 .proof b{display:block;font-family:"Fraunces",serif;font-size:27px;color:var(--gold-lt);line-height:1.1}
 .proof .stars{color:var(--gold);font-size:22px;letter-spacing:3px}
-.proof span{font-size:14px}
+.proof span{font-size:14px;display:block}.proof .sm2{font-size:12.5px;color:var(--gold-lt);margin-top:4px}
 .claim{display:grid;grid-template-columns:1fr auto;gap:.2in;align-items:center;background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;padding:.14in .2in}
 .claim h3{font-family:"Fraunces",serif;font-size:22px;color:var(--deep)}
 .claim p{font-size:16px;line-height:1.35;margin-top:3px}
@@ -60,7 +60,8 @@ h1{font-family:"Fraunces",Georgia,serif;font-size:38px;line-height:1.04;margin-t
   <div class="c g"><span class="tag">Donated to your group</span>
    <h2>Five Gold memberships for your silent auction or raffle</h2>
    <p class="sub">Prizes families love to bid on. Every dollar raised stays with you.</p>
-   <ul><li>Two-person farm tour ticket ($25 value)</li><li>STEM kit</li><li>Farm gift</li><li>Thrift gift</li><li>About 40% off camps &amp; mobile petting zoos</li></ul>
+   <ul class="v"><li>Two-person farm tour ticket<b>$25</b></li><li>STEM kit<b>$25</b></li><li>Farm gift<b>$25</b></li><li>Thrift gift<b>$25</b></li><li>About 40% off camps &amp; mobile petting zoos</li></ul>
+   <div class="val"><span><b>$100+</b> in gifts each</span><span>Sells for <b>$49.99</b></span></div>
    <div class="stem"><i style="background-image:url(assets/stem-straw.jpg)"></i><i style="background-image:url(assets/stem-craft-stick.jpg)"></i><i style="background-image:url(assets/stem-toothpick-playdough.jpg)"></i></div>
    <div class="stem-cap">STEM kits: straw rockets &amp; bridges, craft-stick puzzles, toothpick &amp; Play-Doh shapes. Virtual tutoring with a certified STEM teacher included.</div>
   </div>
@@ -68,7 +69,7 @@ h1{font-family:"Fraunces",Georgia,serif;font-size:38px;line-height:1.04;margin-t
    <div class="c d"><span class="tag">Mobile events</span><h2>Partial donation</h2>
     <div class="pct" style="margin-top:.08in">~60%<small>gift</small></div>
     <p>We start from around a 60% partial gift/donation for qualifying schools, churches and nonprofits.</p></div>
-   <div class="proof"><b>More than $25,000</b><span>in donations, gifts &amp; memberships given back to our community in 2026</span>
+   <div class="proof"><b>More than $50,000</b><span>given back to our community in 2026</span><span class="sm2">$25,000+ in Gold memberships &amp; prizes for local families</span>
     <div class="stars" style="margin-top:.1in">★★★★★</div><span>121 Google reviews</span></div>
   </div>
  </div>
