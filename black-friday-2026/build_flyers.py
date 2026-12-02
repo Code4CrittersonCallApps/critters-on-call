@@ -29,7 +29,7 @@ QR_TARGETS = {
     "qr-mommy-me.png": "https://sheehanhomestead.com/services",
     "qr-homeschool.png": "https://sheehanhomestead.com/services",
     "qr-camps.png": "https://sheehanhomestead.com/services",
-    "qr-field-trip.png": "https://sheehanhomestead.com/services",
+    "qr-field-trip.png": "https://sheehanhomestead.com/booking-help",
     "qr-goat-yoga.png": "https://sheehanhomestead.com/services",
 }
 
@@ -516,7 +516,7 @@ FLYERS = [
         "On-farm field trips ($179.40 / $299.40 w/ Gold) or Violet 50% off mobile petting zoos & STEM Enrichment at your co-op or school.",
         body_field_trips,
         "qr-field-trip.png",
-        "https://sheehanhomestead.com/services",
+        "https://sheehanhomestead.com/booking-help",
         "Scan to book your group",
         "Call or text 914-263-1311 for dates, Violet rates or Step Up.",
     ),

@@ -73,7 +73,7 @@ def table(rows=ROWS,desc=True):
     return t+'</tbody></table>'
 LEG='<div class="legend"><span class="ck" style="width:12px;height:12px;line-height:12px;font-size:8px">&#10003;</span> we can show it &nbsp;&middot;&nbsp; <span class="q" style="width:12px;height:12px;line-height:10px;font-size:8px">?</span> worth asking any vendor to show it in writing</div>'
 def foot(sz=1.0):
-    return '''<footer class="foot"><div style="display:flex;align-items:center;gap:8px"><img src="assets/sophie-logo.png" alt="Sophie"><div><div class="ft">Sheehan Homestead &middot; Critters on Call &middot; STEM on Call</div><div class="fs">Small-acre homestead in Callahan, FL &middot; Serving NE Florida CDDs, schools &amp; senior centers</div></div></div><div class="fr"><b>Book: <a href="https://sheehanhomestead.com/services">sheehanhomestead.com/services</a></b><br>914-263-1311 &middot; sheehanhomestead@gmail.com</div></footer>'''
+    return '''<footer class="foot"><div style="display:flex;align-items:center;gap:8px"><img src="assets/sophie-logo.png" alt="Sophie"><div><div class="ft">Sheehan Homestead &middot; Critters on Call &middot; STEM on Call</div><div class="fs">Small-acre homestead in Callahan, FL &middot; Serving NE Florida CDDs, schools &amp; senior centers</div></div></div><div class="fr"><b>Book: <a href="https://sheehanhomestead.com/booking-help">sheehanhomestead.com/booking-help</a></b><br><a href="tel:+19142631311" style="color:inherit;text-decoration:none">Call or text 914-263-1311</a> &middot; sheehanhomestead@gmail.com</div></footer>'''
 
 # ---- letter
 LETTER_CSS="""
