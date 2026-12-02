@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Membership Donation Package · Sheehan Homestead</title>
+<meta name="description" content="Sheehan Homestead donates up to 5 Gold memberships to qualifying churches, schools and nonprofits in Metro Jax for silent auctions and raffles.">
+<style>
+@font-face{font-family:"Playfair Display";src:url("assets/fonts/PlayfairDisplay-Variable.ttf") format("truetype");font-weight:400 900}
+@font-face{font-family:"Source Sans 3";src:url("assets/fonts/SourceSans3-Variable.ttf") format("truetype");font-weight:200 900}
+@font-face{font-family:"Cinzel";src:url("assets/fonts/Cinzel-Variable.ttf") format("truetype");font-weight:400 900}
+:root{--cream:#F7F3EB;--forest:#2F4F3E;--forest-d:#243F31;--sage:#4F6559;--gold:#D4B45A;--gold-deep:#A9822F;--gold-light:#E8D48C;--ink:#1a241c;--muted:rgba(26,36,28,.66);--line:rgba(47,79,62,.16);--card:#FFFCF7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E9E2D3;color:var(--ink);font-family:"Source Sans 3","Liberation Sans",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:Letter;margin:0}
+a{color:inherit;text-decoration:none}
+.stage{display:flex;justify-content:center;padding:16px 0;overflow:hidden}
+.page{width:8.5in;height:11in;flex:none;transform-origin:top left;
+ background:radial-gradient(ellipse at 88% 8%,rgba(212,180,90,.24) 0%,transparent 40%),radial-gradient(ellipse at 6% 92%,rgba(47,79,62,.09) 0%,transparent 42%),linear-gradient(180deg,#FAF6EE 0%,var(--cream) 50%,#EFE8DA 100%);
+ display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.page::before,.page::after,.corner-bl,.corner-br{content:"";position:absolute;width:.5in;height:.5in;border:1.5px solid rgba(212,180,90,.6);pointer-events:none;z-index:2}
+.page::before{top:.5in;left:.26in;border-right:none;border-bottom:none}
+.page::after{top:.5in;right:.26in;border-left:none;border-bottom:none}
+.corner-bl{bottom:1.72in;left:.26in;border-right:none;border-top:none}
+.corner-br{bottom:1.72in;right:.26in;border-left:none;border-top:none}
+.banner{flex:0 0 auto;background:var(--forest);padding:.11in .45in;border-bottom:2.5px solid var(--gold);display:flex;justify-content:space-between;align-items:center;font-size:9pt;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.banner .phone{letter-spacing:.06em;color:#fff;text-transform:none;font-weight:700}
+.main{flex:1 1 auto;padding:.34in .55in .22in;display:flex;flex-direction:column;gap:.2in;justify-content:space-between}
+.header{display:grid;grid-template-columns:1.12fr .88fr;gap:.3in;align-items:center}
+.kicker{font-family:"Cinzel",serif;font-size:8.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:.08in}
+h1{font-family:"Playfair Display",serif;font-size:31pt;font-weight:700;line-height:1.04;color:var(--forest);letter-spacing:-.02em;margin-bottom:.14in}
+h1 .g{color:var(--gold-deep)}
+.soft{font-size:12.5pt;line-height:1.4;color:var(--muted);max-width:4.2in}
+.soft strong{color:var(--forest);font-weight:750}
+.proof{margin-top:.14in;white-space:nowrap;display:inline-flex;align-items:center;gap:.08in;background:#fff;border:1px solid var(--line);border-left:3.5px solid var(--gold);border-radius:8px;padding:.07in .14in;font-size:10pt;font-weight:700;color:var(--forest)}
+.proof .stars{color:var(--gold-deep);letter-spacing:.06em}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.16in .16in .18in;box-shadow:0 8px 22px rgba(26,36,28,.10);display:flex;flex-direction:column;align-items:center;gap:.1in}
+.hero .word{width:1.9in;height:auto;display:block}
+.hero .card{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 6px 14px rgba(26,36,28,.28),0 0 0 1px rgba(169,130,47,.5)}
+.block-label{font-family:"Cinzel",serif;font-size:8.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:.1in;display:flex;justify-content:space-between}
+.block-label span{font-family:"Source Sans 3",sans-serif;letter-spacing:.04em;text-transform:none;font-weight:600;color:var(--muted);font-size:9.5pt}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:.12in}
+.b{background:#fff;border:1px solid var(--line);border-top:3.5px solid var(--gold);border-radius:10px;padding:.16in .1in;text-align:center;min-height:1.3in;display:flex;flex-direction:column;justify-content:center;gap:.04in;box-shadow:0 3px 10px rgba(26,36,28,.05)}
+.b .val{font-family:"Playfair Display",serif;font-size:23pt;font-weight:700;color:var(--gold-deep);line-height:1}
+.b .t{font-size:11.5pt;font-weight:750;color:var(--forest);line-height:1.2}
+.b .d{font-size:9pt;color:var(--muted);line-height:1.25}
+.keep{display:flex;align-items:center;justify-content:center;gap:.1in;margin-top:.1in;font-size:10pt;color:var(--muted)}
+.keep b{color:var(--forest)}
+.keep .goat{width:.3in;height:.3in;border-radius:999px;background:linear-gradient(145deg,var(--gold-light),var(--gold));border:1.5px solid var(--gold-deep);display:inline-flex;align-items:center;justify-content:center;font-size:11pt}
+.savings{background:linear-gradient(135deg,var(--forest) 0%,var(--forest-d) 100%);color:#fff;border-radius:12px;border:1.5px solid var(--gold);padding:.18in .24in;display:flex;align-items:center;justify-content:space-between;gap:.2in}
+.savings .lbl{font-size:8pt;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.05in}
+.savings .big{font-family:"Playfair Display",serif;font-size:27pt;font-weight:700;line-height:1;color:#fff}
+.savings .big em{font-style:normal;color:var(--gold-light)}
+.savings .right{font-size:11.5pt;line-height:1.4;color:rgba(255,255,255,.92);text-align:right;max-width:4.4in}
+.savings .right strong{color:var(--gold-light);font-weight:750}
+.redeem{background:rgba(47,79,62,.07);border:1px solid rgba(47,79,62,.14);border-radius:12px;padding:.15in .2in;text-align:center;font-size:13pt;line-height:1.4}
+.redeem strong{color:var(--forest);font-weight:750}
+.footer{flex:0 0 auto;background:var(--forest);color:#fff;padding:.18in .55in;display:grid;grid-template-columns:1fr auto;gap:.22in;align-items:center;border-top:2.5px solid var(--gold)}
+.footer .cta{font-size:8pt;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--gold);margin-bottom:.05in}
+.footer .phone-lg{font-family:"Playfair Display",serif;font-size:22pt;font-weight:600;line-height:1.1}
+.footer .contacts{font-size:10.5pt;margin-top:.05in;color:rgba(255,255,255,.88)}
+.qr-link{display:flex;flex-direction:column;align-items:center;gap:.05in;background:#fff;border-radius:10px;padding:.08in .08in .07in;width:1.2in;border:1.5px solid var(--gold)}
+.qr-link img{width:1.02in;height:1.02in;display:block}
+.qr-link .cap{font-size:7.5pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--forest);text-align:center}
+.qr-link .url{font-size:5.2pt;white-space:nowrap;font-weight:600;color:var(--sage);text-align:center;line-height:1.1}
+@media print{html,body{background:none}.stage{padding:0;display:block}.page{box-shadow:none;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="page" id="page">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="banner"><span>Sheehan Homestead · Critters on Call · Metro Jax</span><a class="phone" href="tel:+19142631311">Call or text 914-263-1311</a></div>
+
+  <div class="main">
+    <div class="header">
+      <div>
+        <div class="kicker">Silent auction · Raffle · Fundraiser</div>
+        <h1><span class="g">Gold</span> Membership<br>donation package</h1>
+        <p class="soft">We donate <strong>up to 5 Gold memberships</strong> to qualifying churches, schools and nonprofits. Your bidders win big, and every dollar raised stays with you.</p>
+        <div class="proof"><span class="stars">★★★★★</span> Tens of thousands given back to our community</div>
+      </div>
+      <div class="hero">
+        <img class="word" src="assets/logo-wordmark-gold.png" alt="Sheehan Homestead">
+        <img class="card" src="assets/gold-card.jpg" alt="Critter Gold membership card">
+      </div>
+    </div>
+
+    <div>
+      <div class="block-label">What each winner gets <span>One Gold to keep, one to gift</span></div>
+      <div class="benefits">
+        <div class="b"><div class="val">$50</div><div class="t">Farm tours for two</div><div class="d">2 tickets · $25 each</div></div>
+        <div class="b"><div class="val">$50</div><div class="t">STEM kits</div><div class="d">2 kits · $25 each</div></div>
+        <div class="b"><div class="val">$50</div><div class="t">Farm gifts</div><div class="d">2 gifts · $25 each</div></div>
+        <div class="b"><div class="val">$50</div><div class="t">Thrift gifts</div><div class="d">2 gifts · $25 each</div></div>
+      </div>
+      <div class="keep"><span class="goat" aria-hidden="true">🐐</span><span>Plus a <b>3D-printed goat statue</b> keepsake and early access to new animals and the app.</span></div>
+    </div>
+
+    <div class="savings">
+      <div class="left">
+        <div class="lbl">Gold, all in</div>
+        <div class="big"><em>$200+</em> in gifts</div>
+      </div>
+      <div class="right">Plus <strong>about 40% off</strong> mobile visits, camps and tutoring.<br>Gold retails at <strong>$49.99</strong>.</div>
+    </div>
+
+    <div class="redeem"><strong>How winners redeem:</strong> call or text <strong>914-263-1311</strong>, or scan the QR. We handle the rest.</div>
+  </div>
+
+  <div class="footer">
+    <div>
+      <div class="cta">Claim your donated Golds</div>
+      <a class="phone-lg" href="tel:+19142631311">Call or text 914-263-1311</a>
+      <div class="contacts">sheehanhomestead.com · Metro Jax, FL</div>
+    </div>
+    <a class="qr-link" href="https://sheehanhomestead.com/booking-help">
+      <img src="assets/qr-booking-help.png" alt="Scan to claim">
+      <div class="cap">Scan to claim</div>
+      <div class="url">sheehanhomestead.com/booking-help</div>
+    </a>
+  </div>
+</div>
+</div>
+<script>
+(function(){var p=document.getElementById('page'),s=document.getElementById('stage');
+function fit(){if(matchMedia('print').matches)return;var W=p.offsetWidth,H=p.offsetHeight,avail=Math.min(window.innerWidth-16,W);var k=avail/W;p.style.transform=k<1?'scale('+k+')':'';s.style.height=k<1?(H*k+32)+'px':'';s.style.justifyContent=k<1?'flex-start':'center';s.style.paddingLeft=k<1?'8px':''}
+fit();addEventListener('resize',fit);addEventListener('beforeprint',function(){p.style.transform=''});})();
+</script>
+</body>
+</html>
