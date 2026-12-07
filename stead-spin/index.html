@@ -281,9 +281,115 @@
     font-weight: 700;
   }
   .at-event-tag[hidden] { display: none !important; }
+
+  /* ===== Holiday / winter reskin (Dec 2026) — visual only; prizes, odds, spin limits, rules and claim logic unchanged ===== */
+  :root {
+    --winter-night: #0b1d13;
+    --winter-pine: #1f4d2b;
+    --winter-pine-soft: #2a5d38;
+    --snow: #fbfaf6;
+    --ice: #d9e8f2;
+    --ice-line: rgba(217, 232, 242, 0.38);
+    --cream: #f6f0e1;
+  }
+  html, body {
+    background-color: var(--winter-night);
+    background-image:
+      radial-gradient(120% 70% at 50% -10%, rgba(217, 232, 242, 0.10) 0%, rgba(217, 232, 242, 0) 60%),
+      radial-gradient(90% 60% at 50% 38%, rgba(31, 77, 43, 0.55) 0%, rgba(31, 77, 43, 0) 70%),
+      linear-gradient(180deg, #0e2418 0%, #0b1d13 55%, #081710 100%);
+    background-attachment: scroll;
+  }
+  .app { position: relative; z-index: 1; }
+  .site-header {
+    background: rgba(11, 29, 19, 0.92);
+    border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+  }
+  .event-badge {
+    border-color: rgba(217, 232, 242, 0.45);
+    background: rgba(31, 77, 43, 0.55);
+    color: var(--snow);
+  }
+  .event-details {
+    border-color: rgba(201, 162, 39, 0.45);
+    background: linear-gradient(160deg, rgba(31, 77, 43, 0.62), rgba(11, 29, 19, 0.85));
+    box-shadow: inset 0 1px 0 rgba(251, 250, 246, 0.08);
+  }
+  .at-event-tag.is-holiday {
+    border-color: rgba(201, 162, 39, 0.7);
+    background: linear-gradient(180deg, rgba(31, 77, 43, 0.85), rgba(20, 53, 30, 0.9));
+    color: #f0d878;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    padding: 0.26rem 0.8rem;
+    box-shadow: 0 0 0 1px rgba(217, 232, 242, 0.12), 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  .at-event-tag.is-holiday::before,
+  .at-event-tag.is-holiday::after {
+    content: "";
+    display: inline-block;
+    width: 0.8rem; height: 0.8rem;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d9e8f2%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%202v20M3.3%207l17.4%2010M3.3%2017L20.7%207M12%205.2l-2.2-2M12%205.2l2.2-2M12%2018.8l-2.2%202M12%2018.8l2.2%202M6.1%208.6L3.1%208.3M6.1%208.6l.6-3M17.9%2015.4l3%20.3M17.9%2015.4l-.6%203M6.1%2015.4l-3%20.3M6.1%2015.4l.6%203M17.9%208.6l3-.3M17.9%208.6l-.6-3%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    opacity: 0.9;
+    margin: 0 0.45rem;
+  }
+  .at-event-tag.is-holiday::before { margin-left: 0; }
+  .at-event-tag.is-holiday::after { margin-right: 0; }
+
+  /* Wheel rim: gold ring with a thin frosty outer halo */
+  .prize-wheel.dc-wheel {
+    box-shadow:
+      0 0 0 3px rgba(217, 232, 242, 0.55),
+      0 0 0 6px rgba(31, 77, 43, 0.9),
+      0 0 0 7px rgba(201, 162, 39, 0.55),
+      0 0 34px rgba(201, 162, 39, 0.32),
+      0 10px 30px rgba(0, 0, 0, 0.45),
+      inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+  }
+  .claim-panel {
+    background: linear-gradient(160deg, rgba(31, 77, 43, 0.6), rgba(8, 23, 16, 0.92));
+  }
+  .win-card {
+    border-color: rgba(201, 162, 39, 0.55);
+    background: linear-gradient(160deg, rgba(31, 77, 43, 0.35), rgba(14, 30, 20, 0.95));
+  }
+
+  /* Snowfall: two fixed layers, transform-only animation, pointer-events none. Static + faint for reduced motion. */
+  .snowfall {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none; overflow: hidden;
+  }
+  .snowfall span {
+    position: absolute; left: 0; right: 0; top: -120vh; height: 220vh;
+    background-repeat: repeat;
+    will-change: transform;
+  }
+  .snowfall .s1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22420%22 viewBox=%220 0 420 420%22%3E%3Ccircle cx=%22136.0%22 cy=%2263.4%22 r=%223.57%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%22136.0%22 cy=%2263.4%22 r=%221.88%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22344.9%22 cy=%2239.5%22 r=%223.42%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22344.9%22 cy=%2239.5%22 r=%221.80%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%2290.2%22 cy=%2236.1%22 r=%223.04%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%2290.2%22 cy=%2236.1%22 r=%221.60%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%2238.1%22 cy=%22178.3%22 r=%223.98%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%2238.1%22 cy=%22178.3%22 r=%222.09%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22397.9%22 cy=%22264.9%22 r=%223.42%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%22397.9%22 cy=%22264.9%22 r=%221.80%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22242.4%22 cy=%22166.6%22 r=%224.32%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%22242.4%22 cy=%22166.6%22 r=%222.27%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22233.8%22 cy=%2255.9%22 r=%223.05%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22233.8%22 cy=%2255.9%22 r=%221.60%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%2249.5%22 cy=%22129.6%22 r=%223.95%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%2249.5%22 cy=%22129.6%22 r=%222.08%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%2243.3%22 cy=%22239.9%22 r=%222.52%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%2243.3%22 cy=%22239.9%22 r=%221.33%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22230.1%22 cy=%2226.4%22 r=%222.23%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%22230.1%22 cy=%2226.4%22 r=%221.17%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22208.5%22 cy=%22223.3%22 r=%223.86%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22208.5%22 cy=%22223.3%22 r=%222.03%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%22245.9%22 cy=%22190.3%22 r=%222.77%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%22245.9%22 cy=%22190.3%22 r=%221.46%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22293.6%22 cy=%22102.5%22 r=%223.40%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22293.6%22 cy=%22102.5%22 r=%221.79%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%22207.9%22 cy=%22144.3%22 r=%223.11%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22207.9%22 cy=%22144.3%22 r=%221.64%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%22411.7%22 cy=%2249.6%22 r=%223.04%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22411.7%22 cy=%2249.6%22 r=%221.60%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%2263.8%22 cy=%22205.4%22 r=%222.18%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%2263.8%22 cy=%22205.4%22 r=%221.15%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%2232.6%22 cy=%22234.4%22 r=%223.89%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%2232.6%22 cy=%22234.4%22 r=%222.05%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%22142.9%22 cy=%22147.1%22 r=%223.22%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22142.9%22 cy=%22147.1%22 r=%221.70%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%2228.9%22 cy=%2239.3%22 r=%222.71%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%2228.9%22 cy=%2239.3%22 r=%221.42%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%22278.9%22 cy=%2225.5%22 r=%223.69%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22278.9%22 cy=%2225.5%22 r=%221.94%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%22242.7%22 cy=%22286.1%22 r=%223.11%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22242.7%22 cy=%22286.1%22 r=%221.63%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%22162.0%22 cy=%22280.8%22 r=%222.14%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22162.0%22 cy=%22280.8%22 r=%221.13%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%22149.3%22 cy=%22256.6%22 r=%223.22%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%22149.3%22 cy=%22256.6%22 r=%221.69%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22322.7%22 cy=%2254.3%22 r=%222.65%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22322.7%22 cy=%2254.3%22 r=%221.40%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%22385.1%22 cy=%22208.5%22 r=%222.47%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22385.1%22 cy=%22208.5%22 r=%221.30%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%22230.8%22 cy=%22371.0%22 r=%223.96%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22230.8%22 cy=%22371.0%22 r=%222.08%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%22116.9%22 cy=%22174.4%22 r=%222.91%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22116.9%22 cy=%22174.4%22 r=%221.53%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%22402.2%22 cy=%2263.4%22 r=%222.49%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%22402.2%22 cy=%2263.4%22 r=%221.31%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22276.6%22 cy=%225.1%22 r=%223.98%22 fill=%22%23fbfaf6%22 opacity=%220.15%22/%3E%3Ccircle cx=%22276.6%22 cy=%225.1%22 r=%222.10%22 fill=%22%23fbfaf6%22 opacity=%220.85%22/%3E%3Ccircle cx=%22110.4%22 cy=%221.7%22 r=%223.05%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22110.4%22 cy=%221.7%22 r=%221.60%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%22256.1%22 cy=%22133.8%22 r=%222.38%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22256.1%22 cy=%22133.8%22 r=%221.25%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%22399.1%22 cy=%22275.1%22 r=%223.78%22 fill=%22%23fbfaf6%22 opacity=%220.13%22/%3E%3Ccircle cx=%22399.1%22 cy=%22275.1%22 r=%221.99%22 fill=%22%23fbfaf6%22 opacity=%220.70%22/%3E%3Ccircle cx=%22377.8%22 cy=%22327.6%22 r=%224.08%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22377.8%22 cy=%22327.6%22 r=%222.15%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3Ccircle cx=%22164.8%22 cy=%22167.6%22 r=%222.33%22 fill=%22%23d9e8f2%22 opacity=%220.14%22/%3E%3Ccircle cx=%22164.8%22 cy=%22167.6%22 r=%221.22%22 fill=%22%23d9e8f2%22 opacity=%220.75%22/%3E%3C/svg%3E");
+    background-size: 420px 420px;
+    animation: snowfall-near 26s linear infinite;
+  }
+  .snowfall .s2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%22520%22 viewBox=%220 0 520 520%22%3E%3Ccircle cx=%22352.1%22 cy=%22408.2%22 r=%221.83%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22352.1%22 cy=%22408.2%22 r=%220.96%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22103.7%22 cy=%22180.5%22 r=%221.84%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22103.7%22 cy=%22180.5%22 r=%220.97%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%2277.1%22 cy=%22135.8%22 r=%221.49%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%2277.1%22 cy=%22135.8%22 r=%220.78%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22503.4%22 cy=%22433.9%22 r=%222.17%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22503.4%22 cy=%22433.9%22 r=%221.14%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%2211.9%22 cy=%22321.2%22 r=%222.31%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%2211.9%22 cy=%22321.2%22 r=%221.22%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%2259.2%22 cy=%22236.9%22 r=%222.29%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%2259.2%22 cy=%22236.9%22 r=%221.21%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22417.6%22 cy=%22215.5%22 r=%221.27%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22417.6%22 cy=%22215.5%22 r=%220.67%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22220.1%22 cy=%22443.5%22 r=%221.73%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22220.1%22 cy=%22443.5%22 r=%220.91%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22296.8%22 cy=%22261.2%22 r=%221.35%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22296.8%22 cy=%22261.2%22 r=%220.71%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22496.0%22 cy=%22121.1%22 r=%221.87%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22496.0%22 cy=%22121.1%22 r=%220.98%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%2256.0%22 cy=%22107.8%22 r=%221.39%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%2256.0%22 cy=%22107.8%22 r=%220.73%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22325.7%22 cy=%2254.4%22 r=%222.08%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22325.7%22 cy=%2254.4%22 r=%221.09%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22497.6%22 cy=%22471.1%22 r=%221.93%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22497.6%22 cy=%22471.1%22 r=%221.02%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22249.7%22 cy=%22260.0%22 r=%221.63%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22249.7%22 cy=%22260.0%22 r=%220.86%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22450.4%22 cy=%22463.1%22 r=%221.47%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22450.4%22 cy=%22463.1%22 r=%220.77%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22242.3%22 cy=%22234.9%22 r=%222.04%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22242.3%22 cy=%22234.9%22 r=%221.07%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22136.7%22 cy=%2266.8%22 r=%221.52%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22136.7%22 cy=%2266.8%22 r=%220.80%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22152.4%22 cy=%2288.9%22 r=%221.72%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22152.4%22 cy=%2288.9%22 r=%220.91%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22352.2%22 cy=%2223.6%22 r=%221.42%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22352.2%22 cy=%2223.6%22 r=%220.75%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22501.8%22 cy=%22218.7%22 r=%221.76%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22501.8%22 cy=%22218.7%22 r=%220.92%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22263.0%22 cy=%22341.4%22 r=%221.16%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22263.0%22 cy=%22341.4%22 r=%220.61%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22337.5%22 cy=%2239.2%22 r=%221.31%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22337.5%22 cy=%2239.2%22 r=%220.69%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22148.6%22 cy=%22242.9%22 r=%221.29%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22148.6%22 cy=%22242.9%22 r=%220.68%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22244.2%22 cy=%22519.0%22 r=%222.22%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22244.2%22 cy=%22519.0%22 r=%221.17%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22337.2%22 cy=%22329.6%22 r=%221.15%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22337.2%22 cy=%22329.6%22 r=%220.61%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22322.8%22 cy=%22150.7%22 r=%221.99%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22322.8%22 cy=%22150.7%22 r=%221.05%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22296.2%22 cy=%22306.2%22 r=%222.41%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22296.2%22 cy=%22306.2%22 r=%221.27%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22137.4%22 cy=%22165.1%22 r=%221.17%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22137.4%22 cy=%22165.1%22 r=%220.62%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22339.9%22 cy=%22109.5%22 r=%221.40%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22339.9%22 cy=%22109.5%22 r=%220.74%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22242.3%22 cy=%22261.5%22 r=%222.45%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22242.3%22 cy=%22261.5%22 r=%221.29%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22417.8%22 cy=%22292.3%22 r=%222.09%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22417.8%22 cy=%22292.3%22 r=%221.10%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22496.8%22 cy=%22333.3%22 r=%222.05%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22496.8%22 cy=%22333.3%22 r=%221.08%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22335.9%22 cy=%22296.0%22 r=%222.24%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22335.9%22 cy=%22296.0%22 r=%221.18%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22453.3%22 cy=%22116.3%22 r=%221.19%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22453.3%22 cy=%22116.3%22 r=%220.63%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22266.7%22 cy=%22451.6%22 r=%221.49%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22266.7%22 cy=%22451.6%22 r=%220.78%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22361.9%22 cy=%22356.8%22 r=%221.58%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22361.9%22 cy=%22356.8%22 r=%220.83%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22231.5%22 cy=%22437.7%22 r=%222.43%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22231.5%22 cy=%22437.7%22 r=%221.28%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22330.7%22 cy=%22342.8%22 r=%221.74%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%22330.7%22 cy=%22342.8%22 r=%220.91%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%2221.2%22 cy=%22188.2%22 r=%221.56%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%2221.2%22 cy=%22188.2%22 r=%220.82%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22238.1%22 cy=%22380.1%22 r=%221.20%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22238.1%22 cy=%22380.1%22 r=%220.63%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%22142.6%22 cy=%22508.2%22 r=%221.66%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22142.6%22 cy=%22508.2%22 r=%220.87%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%2286.1%22 cy=%22345.2%22 r=%221.88%22 fill=%22%23fbfaf6%22 opacity=%220.07%22/%3E%3Ccircle cx=%2286.1%22 cy=%22345.2%22 r=%220.99%22 fill=%22%23fbfaf6%22 opacity=%220.40%22/%3E%3Ccircle cx=%22310.2%22 cy=%2247.3%22 r=%221.19%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%22310.2%22 cy=%2247.3%22 r=%220.63%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3Ccircle cx=%2224.3%22 cy=%22355.0%22 r=%221.96%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%2224.3%22 cy=%22355.0%22 r=%221.03%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%22281.8%22 cy=%22283.7%22 r=%221.18%22 fill=%22%23fbfaf6%22 opacity=%220.09%22/%3E%3Ccircle cx=%22281.8%22 cy=%22283.7%22 r=%220.62%22 fill=%22%23fbfaf6%22 opacity=%220.50%22/%3E%3Ccircle cx=%2277.2%22 cy=%22150.3%22 r=%221.92%22 fill=%22%23d9e8f2%22 opacity=%220.09%22/%3E%3Ccircle cx=%2277.2%22 cy=%22150.3%22 r=%221.01%22 fill=%22%23d9e8f2%22 opacity=%220.50%22/%3E%3C/svg%3E");
+    background-size: 520px 520px;
+    animation: snowfall-far 44s linear infinite;
+  }
+  @keyframes snowfall-near {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-18px, 110vh, 0); }
+  }
+  @keyframes snowfall-far {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(14px, 110vh, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snowfall span, .snowfall .s1, .snowfall .s2 { animation: none; top: 0; height: 100%; opacity: 0.6; will-change: auto; }
+  }
 </style>
 </head>
 <body>
+<div class="snowfall" aria-hidden="true"><span class="s1"></span><span class="s2"></span></div>
 <div class="app">
   <header class="site-header">
     <div class="site-header-inner">
@@ -302,7 +408,7 @@
     <div class="stack" style="gap:1.1rem">
       <div style="text-align:center">
         <p class="tracker-kicker" style="margin:0">Sheehan Homestead · Stead Spin</p>
-        <h1 class="event-title"><span>Stead Spin</span><span class="at-event-tag" id="at-event-tag" hidden></span></h1>
+        <h1 class="event-title"><span>Stead Spin</span><span class="at-event-tag is-holiday" id="at-event-tag">Holiday Giving Wheel</span></h1>
         <p class="event-sub">16 chances to win · two spins a month</p>
         <p class="soft-expiry" id="soft-expiry">Spins reset on the 1st · prizes valid through the end of the month won</p>
 
@@ -456,7 +562,15 @@
     "celebration": 'Celebration',
     "golf-club-amelia": 'Golf Club of Amelia',
     "alex-birthday": 'Alex Birthday',
+    /* Holiday season (Dec 2026): the Black Friday pop-up link now shows the Holiday Giving Wheel. */
+    "black-friday-2026": 'Holiday Giving Wheel',
+    "black-friday": 'Holiday Giving Wheel',
+    "holiday-2026": 'Holiday Giving Wheel',
+    "holiday": 'Holiday Giving Wheel',
   };
+  function isHolidayEvent(slug) {
+    return EVENT_NAMES[slug] === 'Holiday Giving Wheel';
+  }
   function sanitizeEventSlug(raw) {
     raw = String(raw || "").trim();
     if (!raw || raw.length > 80) return "";
@@ -484,6 +598,7 @@
   }
   function withEventClaim(text) {
     if (!EVENT_NAME || !text) return text;
+    if (isHolidayEvent(EVENT_SLUG)) return text; /* seasonal label only; no "Won at" suffix */
     if (text.indexOf(EVENT_NAME) !== -1) return text;
     return String(text).replace(/\s*$/, "") + " Won at " + EVENT_NAME + ".";
   }
@@ -491,6 +606,12 @@
     var tag = document.getElementById("at-event-tag");
     if (!tag || !EVENT_NAME) return;
     tag.hidden = false;
+    if (isHolidayEvent(EVENT_SLUG)) {
+      tag.textContent = "Holiday Giving Wheel";
+      tag.classList.add("is-holiday");
+      return;
+    }
+    tag.classList.remove("is-holiday");
     tag.textContent = "at " + EVENT_NAME;
   }
 
@@ -822,7 +943,7 @@
   function fillClaimContacts() {
     if (claimContactRow) {
       claimContactRow.innerHTML =
-        '<ol class="claim-steps" id="claim-steps"><li><strong>Screenshot</strong> this win screen.</li><li><strong>Tap Claim your prize</strong> to open our booking page, or <strong>show the screen to our staff</strong> at Sheehan Homestead or at a Critters on Call event' + (EVENT_NAME ? ' (' + EVENT_NAME + ')' : '') + '.</li><li>We confirm your prize and set up pickup. No purchase or review needed.</li></ol>' +
+        '<ol class="claim-steps" id="claim-steps"><li><strong>Screenshot</strong> this win screen.</li><li><strong>Tap Claim your prize</strong> to open our booking page, or <strong>show the screen to our staff</strong> at Sheehan Homestead or at a Critters on Call event' + (EVENT_NAME && !isHolidayEvent(EVENT_SLUG) ? ' (' + EVENT_NAME + ')' : '') + '.</li><li>We confirm your prize and set up pickup. No purchase or review needed.</li></ol>' +
         '<a class="btn btn-primary btn-block" href="' + claimBookingUrl() + '" id="claim-book-cta" target="_blank" rel="noopener"><span>Claim your prize</span></a>';
     }
   }
