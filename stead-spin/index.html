@@ -13,7 +13,7 @@
 <title>Stead Spin · Critters on Call</title>
 <link rel="icon" type="image/png" href="assets/brand-chicken.png?v=1125a" />
 <link rel="stylesheet" href="../css/fonts.css?v=1125a" />
-<link rel="stylesheet" href="../css/styles.css?v=1125a" />
+<link rel="stylesheet" href="../css/styles.css?v=1212a" />
 <style>
   /* Forest greens from farm brand; hub uses Gold Membership card art. */
   :root {
@@ -386,6 +386,8 @@
   @media (prefers-reduced-motion: reduce) {
     .snowfall span, .snowfall .s1, .snowfall .s2 { animation: none; top: 0; height: 100%; opacity: 0.6; will-change: auto; }
   }
+  /* QA 12/12: no sideways scroll on phones (rotated wheel labels / snow layer). */
+  html, body { overflow-x: clip; }
 </style>
 </head>
 <body>

@@ -688,8 +688,9 @@ p { margin: 0; }
   bottom: calc(5rem + var(--safe-b));
   transform: translateX(-50%) translateY(1rem);
   z-index: 60;
-  max-width: calc(var(--max) - 2rem);
+  max-width: min(calc(var(--max) - 2rem), calc(100vw - 2rem));
   width: max-content;
+  text-align: center;
   padding: 0.65rem 1rem;
   border-radius: 0.75rem;
   background: var(--surface-2);
