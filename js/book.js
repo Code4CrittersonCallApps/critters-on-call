@@ -99,7 +99,7 @@
   dateInput.value = C.defaultDate();
   timeInput.value = C.defaultTime(selectedServiceId);
   guestsInput.value = C.defaultGuests(selectedServiceId, selectedOfferId);
-  cityInput.value = "Callahan, FL";
+  cityInput.value = "Jacksonville, FL";
 
   renderPackages();
   renderOffers();
