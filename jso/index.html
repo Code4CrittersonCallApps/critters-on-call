@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* ===== Les's LinkedIn profile URL: paste it between the quotes on the next line. Buttons stay hidden until it is set. ===== */
+const LES_LINKEDIN_URL = "";
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102252">
+<meta name="description" content="JSO Career Jumpstart: pay, open roles, CJBAT practice and an applicant checklist for Jacksonville Sheriff's Office police and corrections careers. Independent prep resource, not an official JSO site.">
+<title>JSO Career Jumpstart</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JSO Jumpstart">
+<style>
+
+:root{--navy:#102252;--navy2:#0b1a3d;--blue:#2e4377;--gold:#ffe24d;--gold2:#f7e56c;--ink:#0e121d;--mut:#586179;--bg:#eef1f7;--card:#fff;--line:#dbe1ee;--good:#17824a;--bad:#b3261e;--r:16px;--hd:Arial,"Helvetica Neue",Helvetica,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,"Helvetica Neue",Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--hd);margin:0;line-height:1.12;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(8,16,40,.35)}
+.top .row1{display:flex;align-items:center;gap:10px;padding:9px 18px 4px;max-width:760px;margin:0 auto}
+.mark{background:var(--gold);color:var(--navy);font:900 15px/1 var(--hd);letter-spacing:.06em;padding:6px 8px;border-radius:6px}
+.brand{font:800 12px/1.1 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.brand small{display:block;font-weight:600;letter-spacing:.12em;color:#b9c4e6;font-size:9.5px;margin-top:2px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 10px;max-width:760px;margin:0 auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:1 0 auto;text-align:center;text-decoration:none;color:#c9d3f0;font:700 12.5px/1 var(--hd);letter-spacing:.04em;padding:11px 12px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a.on{color:var(--gold);border-color:var(--gold)}
+/* hero */
+.hero{background:radial-gradient(900px 380px at 85% -10%,rgba(255,226,77,.16),transparent 60%),linear-gradient(165deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:34px 0 30px}
+.eyebrow{display:inline-block;font:800 11px/1 var(--hd);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.hero h1{font-size:34px;font-weight:900;text-transform:none}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{color:#d3dbf3;font-size:16.5px;margin:14px 0 22px}
+.cta{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:12px;padding:12px 20px;font:800 16px/1 var(--hd);letter-spacing:.02em;text-decoration:none;border:2px solid transparent;transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 6px 18px rgba(255,226,77,.28)}
+.btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 8px;text-align:center}
+.stat b{display:block;font:900 19px/1.1 var(--hd);color:var(--gold)}
+.stat span{display:block;font-size:11px;color:#c3cdea;margin-top:4px;line-height:1.25}
+.micro{font-size:12px;color:#aebbe0;margin:18px 0 0}
+/* sections */
+.sec{padding:40px 0 8px;scroll-margin-top:92px}
+.sec .tag{font:800 11px/1 var(--hd);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.sec h2{font-size:28px;font-weight:900;margin:8px 0 8px;color:var(--navy)}
+.sec h2::after{content:"";display:block;width:46px;height:4px;background:var(--gold);border-radius:3px;margin-top:10px}
+.sec .intro{color:var(--mut);margin:0 0 18px}
+.sub{font:800 13px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:28px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 2px 10px rgba(16,34,82,.05)}
+.grid{display:grid;gap:12px}
+.ben{display:flex;gap:14px}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center;font-size:21px}
+.ben h3{font-size:17px;margin-bottom:4px;color:var(--navy)}
+.ben p{margin:0;color:#3b4459;font-size:15px}
+.pill{display:inline-block;background:#fff6c2;color:#5b4a00;font:800 11px/1 var(--hd);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;margin-top:8px}
+/* pay bars */
+.seg{display:flex;background:#dfe5f3;border-radius:12px;padding:4px;gap:4px;margin:0 0 14px}
+.seg button{flex:1;border:0;border-radius:9px;background:transparent;color:var(--navy);font:800 14px/1 var(--hd);padding:12px 6px;min-height:44px}
+.seg button.on{background:var(--navy);color:var(--gold)}
+.bar{margin:10px 0}.bar .lb{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--navy)}
+.bar .tr{height:14px;background:#e7ecf7;border-radius:8px;overflow:hidden;margin-top:5px}
+.bar .fl{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));border-radius:8px;transition:width .5s}
+.bar:last-child .fl{background:linear-gradient(90deg,#e9c91c,var(--gold))}
+.note{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+/* compare */
+.cmp{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.cmp .hd{display:grid;grid-template-columns:1fr 1fr;background:var(--navy);color:#fff;text-align:center}
+.cmp .hd div{padding:14px 6px;font:900 15px/1.1 var(--hd)}.cmp .hd div:last-child{background:var(--blue)}
+.cmp .hd small{display:block;font-weight:600;font-size:11px;color:var(--gold);margin-top:3px;letter-spacing:.06em}
+.cmp .r{border-top:1px solid var(--line)}
+.cmp .r .k{background:#f4f6fb;font:800 11px/1.2 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:8px 12px 7px;text-align:center}
+.cmp .r .v{display:grid;grid-template-columns:1fr 1fr}
+.cmp .r .v div{padding:11px 10px;text-align:center;font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.3}
+.cmp .r .v div+div{border-left:1px solid var(--line)}
+.cmp .r .v div.sm{font-size:13px;font-weight:600;color:#3b4459}
+details.dd{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+details.dd summary{padding:14px 0;font:800 14px/1.2 var(--hd);color:var(--navy);cursor:pointer;min-height:44px}
+details.dd ul{margin:0 0 12px;padding-left:18px;color:#3b4459;font-size:14.5px}
+/* roles */
+.role{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.role:first-child{border-top:0}
+.role h4{font-size:16px;color:var(--navy)}.role p{margin:3px 0 0;font-size:13px;color:var(--mut)}
+.pay{flex:none;text-align:right;max-width:46%;font:900 14px/1.25 var(--hd);color:var(--navy)}
+.pay small{display:block;font-weight:600;font-size:11.5px;color:var(--mut);margin-top:2px}
+.pay.see{font-weight:700;color:var(--mut);font-size:13px}
+/* ladder */
+.ladder{position:relative;margin:4px 0 0 4px}
+.rung{position:relative;padding:0 0 18px 46px}
+.rung::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:3px;background:linear-gradient(var(--gold),#cdd5ea)}
+.rung:last-child::before{display:none}
+.rung .n{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:900 15px/1 var(--hd);border:3px solid var(--bg)}
+.rung .bx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rung h4{font-size:16px;color:var(--navy)}.rung p{margin:4px 0 0;font-size:14px;color:#3b4459}
+.rung .optn{font:800 10.5px/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#7a6500;background:#fff3b0;border-radius:6px;padding:3px 6px;margin-left:6px;vertical-align:middle}
+/* exam explainer */
+.tl{display:grid;gap:10px}.tl .it{display:flex;gap:12px;align-items:flex-start}
+.tl .nm{flex:none;min-width:58px;text-align:center;background:var(--navy);color:var(--gold);border-radius:10px;padding:8px 4px;font:900 12px/1.15 var(--hd)}
+.tl .tx{font-size:14.5px;color:#3b4459}.tl .tx b{color:var(--navy)}
+.pass{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:var(--r);padding:16px;margin-top:12px}
+.pass b{color:var(--gold)}.pass p{margin:0;font-size:14.5px}
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 24px rgba(16,34,82,.09)}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.qs div{background:#f1f4fb;border-radius:12px;padding:8px 4px;text-align:center}
+.qs b{display:block;font:900 20px/1 var(--hd);color:var(--navy)}.qs span{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.04em}
+.prog{height:8px;background:#e4e9f5;border-radius:6px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;font:800 11.5px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.qmeta .sk{color:var(--blue)}
+.passage{background:#f6f8fd;border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;margin:14px 0 8px;font-size:15px;color:#2a3246}
+.scene{background:var(--navy);color:#fff;border-radius:12px;padding:14px;margin:14px 0 8px;font-size:15px}
+.scene .cd{height:5px;background:rgba(255,255,255,.2);border-radius:4px;margin-top:12px;overflow:hidden}.scene .cd i{display:block;height:100%;background:var(--gold);width:100%}
+.q{font:800 17px/1.3 var(--hd);color:var(--navy);margin:12px 0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 14px;margin:8px 0;font-size:15.5px;line-height:1.3;color:var(--ink);min-height:52px}
+.opt:active{background:#f1f4fb}.opt.ok{border-color:var(--good);background:#e8f6ee}.opt.no{border-color:var(--bad);background:#fdecea}.opt[disabled]{cursor:default}
+.fb{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14.5px}.fb.ok{background:#e8f6ee;color:#0f5a32}.fb.no{background:#fdecea;color:#7a1c16}
+.end{text-align:center;padding:10px 0}.end .big{font:900 56px/1 var(--hd);color:var(--navy)}.end .big small{font-size:22px;color:var(--mut)}
+/* checklist */
+.ov{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;margin-bottom:14px}
+.ov .t{display:flex;justify-content:space-between;align-items:baseline}.ov b{font:900 26px/1 var(--hd);color:var(--gold)}.ov span{font-size:13px;color:#c9d3f0}
+.ov .prog{background:rgba(255,255,255,.18);margin:12px 0 0}
+.grp{margin:20px 0 0}.grp h3{font-size:17px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.grp h3 span{font:800 12px/1 var(--hd);color:var(--mut);letter-spacing:.06em}
+.ck{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px;margin:7px 0;min-height:56px;color:var(--ink)}
+.ck .bx{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #aab5d2;display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;margin-top:1px}
+.ck .tx{flex:1;font-size:14.5px;line-height:1.35}.ck .tx b{display:block;color:var(--navy);font-size:15px}
+.ck .st{flex:none;font:900 10.5px/1 var(--hd);letter-spacing:.08em;padding:5px 7px;border-radius:6px;background:#fff3b0;color:#6a5600;margin-top:2px}
+.ck.done{border-color:#9fd5b6;background:#f2faf5}.ck.done .bx{background:var(--good);border-color:var(--good)}.ck.done .st{background:#d2efdd;color:#0f5a32}
+.info{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:7px 0;font-size:14.5px;color:#3b4459}.info b{color:var(--navy);display:block}
+.wk{margin:0 0 4px;position:relative}
+.wkc{display:flex;gap:12px}
+.wkc .n{flex:none;width:38px;height:38px;border-radius:50%;background:#dfe5f3;color:var(--navy);display:grid;place-items:center;font:900 14px/1 var(--hd);border:3px solid var(--bg);z-index:1}
+.wk.cur .n{background:var(--gold)}.wk.fin .n{background:var(--good);color:#fff}
+.wkc .bx{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.wk.cur .bx{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,226,77,.35)}
+.wkc h4{font-size:15px;color:var(--navy);margin-bottom:2px}.wkc .g{font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.day{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;padding:8px 2px;min-height:44px;color:var(--ink);font-size:14px;line-height:1.3;border-top:1px dashed var(--line)}
+.day .b{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #aab5d2;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;margin-top:1px}
+.day.done .b{background:var(--good);border-color:var(--good)}.day.done span{color:var(--mut);text-decoration:line-through}
+.small{font-size:12.5px;color:var(--mut)}
+.reset{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;padding:12px 4px;min-height:44px}
+/* end cta + footer */
+.endcta{margin:44px 0 0;background:linear-gradient(165deg,var(--navy),var(--navy2));color:#fff;padding:34px 0}
+.endcta h2{font-size:26px;font-weight:900;margin-bottom:8px}.endcta p{color:#cbd5f1;margin:0 0 18px}
+footer{background:var(--navy2);color:#aebbe0;padding:22px 0 34px;font-size:12.5px}
+footer .f{display:flex;gap:14px;align-items:center}
+footer img{width:34px;height:auto;flex:none;opacity:.95}
+footer b{color:#fff}
+footer .inst{background:none;border:0;color:var(--gold2);text-decoration:underline;padding:10px 0 0;font-size:12.5px;display:none;min-height:40px}
+footer .hint{margin:6px 0 0;display:none}
+@media(min-width:640px){.cta{flex-direction:row}.cta .btn{flex:1}.hero h1{font-size:44px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="row1"><span class="mark">JSO</span><span class="brand">Career Jumpstart<small>Recruitment prep guide</small></span></div>
+  <nav class="nav" aria-label="Sections"><a href="#why">Why JSO</a><a href="#jobs">Jobs &amp; Pay</a><a href="#prep">Test Prep</a><a href="#check">Checklist</a></nav>
+</header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Jacksonville Sheriff's Office careers</span>
+  <h1>JSO Recruitment: <em>Your Career Jumpstart</em></h1>
+  <p class="lead">Pay, open roles, CJBAT practice and an applicant checklist, all in one place and built from the career information JSO publishes.</p>
+  <div class="cta">
+    <a class="btn btn-gold" href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">Apply Now &rarr;</a>
+    <a class="btn btn-line js-li" href="#" target="_blank" rel="noopener" hidden>Questions? Connect with Les on LinkedIn</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>$71,892</b><span>Police recruit starting pay</span></div>
+    <div class="stat"><b>$67,236</b><span>Corrections recruit starting pay</span></div>
+    <div class="stat"><b>Paid</b><span>Salaried academy, tuition covered</span></div>
+  </div>
+  <p class="micro">Independent applicant prep resource, not an official JSO site.</p>
+</div></section>
+
+<main class="wrap">
+
+<section class="sec" id="why">
+  <span class="tag">A &middot; Why JSO</span>
+  <h2>A career with purpose and a paycheck from day one</h2>
+  <p class="intro">"Law enforcement is a calling for ethical and honorable individuals." That is how JSO opens its careers page. Here is what it publishes for new recruits.</p>
+  <div class="grid">
+    <div class="card ben"><div class="ico">&#128181;</div><div><h3>Paid from the first day</h3><p>Recruits earn a salary through the academy and field training: $71,892 for police and $67,236 for corrections.</p></div></div>
+    <div class="card ben"><div class="ico">&#127891;</div><div><h3>Sponsored, salaried, tuition paid</h3><p>JSO sponsors recruit training for non-certified police and corrections at the Northeast Florida Criminal Justice Center. Recruits receive a salary and tuition is paid for candidates selected for the class. Classes run throughout the year.</p></div></div>
+    <div class="card ben"><div class="ico">&#127941;</div><div><h3>$5,000 state incentive</h3><p>The State of Florida is offering a $5,000 incentive for newly certified police officers, as noted on JSO's police page.</p></div></div>
+    <div class="card ben"><div class="ico">&#127958;</div><div><h3>Real time off</h3><p>Police annual leave starts at 168 hours a year and rises every five years, topping out at 288 hours, with 13 paid holidays. Corrections starts at 200 hours, tops out at 350, with 12 paid holidays and 1 personal leave day. Both list 240 hours a year of military leave.</p></div></div>
+    <div class="card ben"><div class="ico">&#129658;</div><div><h3>Health and family</h3><p>Medical, dental and vision plans, employee life insurance and paid parental leave. JSO notes benefits are available after 90 days of employment.</p></div></div>
+    <div class="card ben"><div class="ico">&#127974;</div><div><h3>Retirement that matches you</h3><p>A Defined Contribution Plan: you put in 10% and the City adds 25% (a 250% match). JSO estimates $23,965 a year in total contributions for police and $21,991 for corrections. You are vested at three years and can withdraw at age 50 without penalty. JSO's police page also notes a Florida Retirement System plan coming in fiscal year 2027.</p></div></div>
+    <div class="card ben"><div class="ico">&#128663;</div><div><h3>Take-home vehicle</h3><p>Police officers get equipment provided and a take-home vehicle, permitted to residences in Duval County and adjacent counties.</p></div></div>
+    <div class="card ben"><div class="ico">&#128200;</div><div><h3>Room to grow</h3><p>Specialty units, promotion tests, overtime, and civil service protection after the probationary period. Police also list secondary employment assignments.</p></div></div>
+    <div class="card ben"><div class="ico">&#127750;</div><div><h3>Serve Jacksonville</h3><p>Police patrol the city. JSO's corrections department has more than 750 officers and civilian staff across three correctional facilities in Duval County.</p></div></div>
+  </div>
+
+  <h3 class="sub">What the pay steps look like</h3>
+  <div class="seg" id="paySeg"><button class="on" data-t="police">Police</button><button data-t="corrections">Corrections</button></div>
+  <div class="card"><div id="paybars"></div><p class="note">Annual base pay as JSO publishes it, before taxes. Certified officers with three years of experience may start higher. JSO says pay changes under its collective bargaining agreements, so check the posting.</p></div>
+</section>
+
+<section class="sec" id="jobs">
+  <span class="tag">B &middot; Jobs &amp; Pay</span>
+  <h2>Pick your track</h2>
+  <p class="intro">Police and corrections are the two main sworn paths. Here they are side by side.</p>
+  <div class="cmp">
+    <div class="hd"><div>POLICE<small>Law enforcement</small></div><div>CORRECTIONS<small>Detention</small></div></div>
+    <div class="r"><div class="k">Starting pay (academy + field training)</div><div class="v"><div>$71,892</div><div>$67,236</div></div></div>
+    <div class="r"><div class="k">After one year</div><div class="v"><div>$73,536</div><div>$72,046</div></div></div>
+    <div class="r"><div class="k">After six years</div><div class="v"><div>$93,936</div><div>$82,467</div></div></div>
+    <div class="r"><div class="k">Certified with 3 years experience, may start at</div><div class="v"><div>$76,140</div><div>$69,684</div></div></div>
+    <div class="r"><div class="k">Minimum age</div><div class="v"><div>21</div><div>18</div></div></div>
+    <div class="r"><div class="k">Education</div><div class="v"><div class="sm">HS/GED plus a degree or experience path</div><div class="sm">HS diploma or GED</div></div></div>
+    <div class="r"><div class="k">Annual leave starts at</div><div class="v"><div>168 hrs</div><div>200 hrs</div></div></div>
+    <div class="r"><div class="k">Paid holidays</div><div class="v"><div>13</div><div>12 + 1 personal day</div></div></div>
+    <div class="r"><div class="k">Take-home vehicle</div><div class="v"><div class="sm">Yes, Duval and adjacent counties</div><div class="sm">Not listed on JSO's corrections page</div></div></div>
+    <div class="r"><div class="k">$5,000 state incentive</div><div class="v"><div class="sm">Newly certified officers</div><div class="sm">Not listed</div></div></div>
+    <div class="r"><div class="k">Academy length, not yet certified</div><div class="v"><div>About 12 months</div><div>About 3&frac12; months</div></div></div>
+    <div class="r"><div class="k">Academy length, already certified</div><div class="v"><div>About 10 weeks</div><div>About 2 weeks</div></div></div>
+    <div class="r"><div class="k">Basic abilities test</div><div class="v"><div class="sm">CJBAT, law enforcement version</div><div class="sm">CJBAT, corrections version (JSO lists 70% or better)</div></div></div>
+    <div class="r"><div class="k">Physical</div><div class="v"><div class="sm">Mile under 12:00 plus a 250-yard police course</div><div class="sm">Mile under 12:00 plus a corrections course</div></div></div>
+  </div>
+  <details class="dd"><summary>Police education paths JSO lists</summary><ul>
+    <li>Bachelor's degree, or</li>
+    <li>Associate's degree (60 semester or 90 quarter hours) plus one of: 2 years full-time law enforcement; 2 years as a JSO corrections officer, CSO, certified bailiff or judicial officer; 4 years in the military reserves; 4 years as a full-time JSO civilian; or 5 years of continuous full-time employment, or</li>
+    <li>Edward Waters University 3+1 Criminal Justice program, or</li>
+    <li>3 years of continuous active military service (DD 214), or</li>
+    <li>3 years of full-time law enforcement experience, or</li>
+    <li>4 years as a JSO corrections officer, CSO, certified bailiff or judicial officer.</li></ul></details>
+
+  <h3 class="sub">Roles on JSO's job board</h3>
+  <div class="card" style="padding:4px 16px">
+    <div class="role"><div><h4>Police Recruit</h4><p>Certified and non-certified</p></div><div class="pay">$71,892<small>$73,536 after 1 year</small></div></div>
+    <div class="role"><div><h4>Corrections Officer Recruit</h4><p>Certified and non-certified</p></div><div class="pay">$67,236<small>$72,046 after 1 year</small></div></div>
+    <div class="role"><div><h4>Police Dispatcher Trainee</h4><p>First voice on the line in an emergency. Type 30+ words per minute.</p></div><div class="pay">$60,255<small>$66,431 after probation, $71,745 after 3 years</small></div></div>
+    <div class="role"><div><h4>Community Service Officer</h4><p>Stepping stone to the academy. Not on the board when this page was prepared, so confirm it is open.</p></div><div class="pay">$48,000<small>$50,400 after probation</small></div></div>
+    <div class="role"><div><h4>Judicial Officer</h4><p>Certified, plus a non-certified recruit role</p></div><div class="pay see">See posting</div></div>
+    <div class="role"><div><h4>Temp Sworn Bailiff</h4><p>Court security</p></div><div class="pay see">See posting</div></div>
+    <div class="role"><div><h4>Auxiliary Officer</h4><p>JSO describes this as a volunteer program for community members.</p></div><div class="pay see">Volunteer</div></div>
+    <div class="role"><div><h4>Civilian roles</h4><p>Clerical assistant, recreation activities coordinator, part-time recreation leader, part-time security guard, seasonal school crossing guard, senior HVAC technician</p></div><div class="pay see">See posting</div></div>
+  </div>
+  <p class="note">Openings change often. The job board is the source of truth for current roles and pay.</p>
+
+  <h3 class="sub">Your career ladder</h3>
+  <div class="seg" id="ladSeg"><button class="on" data-t="police">Police</button><button data-t="corrections">Corrections</button></div>
+  <div class="ladder" id="ladder"></div>
+</section>
+
+<section class="sec" id="prep">
+  <span class="tag">C &middot; Test Prep</span>
+  <h2>Practice for the CJBAT</h2>
+  <p class="intro">Non-certified applicants take the Florida Criminal Justice Basic Abilities Test. There are separate versions for law enforcement and corrections.</p>
+  <h3 class="sub" style="margin-top:6px">What is on the exam</h3>
+  <div class="card"><div class="tl">
+    <div class="it"><div class="nm">Part 1<br>20 min</div><div class="tx"><b>Behavioral attributes.</b> 47 items about job-related behavior and judgment.</div></div>
+    <div class="it"><div class="nm">Part 2<br>Memory</div><div class="tx"><b>Memorization.</b> 10 items. You study a picture for 1 minute, then answer questions in 1&frac12; minutes.</div></div>
+    <div class="it"><div class="nm">Part 3<br>60 min</div><div class="tx"><b>Reasoning and writing.</b> 40 items on written comprehension, written expression, deductive reasoning and inductive reasoning.</div></div>
+  </div></div>
+  <div class="pass"><p><b>97 questions in 90 minutes.</b> To pass you need a score of 70 or higher, and at least 30 of the 50 questions in Parts 2 and 3 correct. It is pass or fail only. The questions use only the material you are given, so no outside knowledge is needed. Law enforcement questions involve police situations, and corrections questions involve incidents inside facilities.</p></div>
+  <p class="note">Details from the FDLE and Pearson VUE exam description. Candidates register through Pearson VUE, and the handbook lists a $39 fee and no more than three attempts per discipline in 12 months. JSO notes that police candidates with an associate's degree or higher, or veterans discharged under honorable conditions, are exempt from the police test. The exemption does not apply to corrections.</p>
+
+  <h3 class="sub">Practice round</h3>
+  <div class="seg" id="qSeg"><button class="on" data-t="police">Police version</button><button data-t="corrections">Corrections version</button></div>
+  <div class="quiz">
+    <div class="qs"><div><b id="qBest">0/10</b><span>BEST SCORE</span></div><div><b id="qStreak">0</b><span>STREAK</span></div><div><b id="qRounds">0</b><span>ROUNDS</span></div></div>
+    <div id="qbody"></div>
+  </div>
+  <p class="note">Original practice questions written in the CJBAT style. They are not real exam items. Your scores stay on this phone.</p>
+</section>
+
+<section class="sec" id="check">
+  <span class="tag">D &middot; Checklist &amp; Standards</span>
+  <h2>Your applicant checklist</h2>
+  <p class="intro">Tap each item to mark it met. Everything saves on this phone.</p>
+  <div class="ov"><div class="t"><b id="ckPct">0%</b><span id="ckCnt"></span></div><div class="prog"><i id="ckBar"></i></div></div>
+  <div class="seg" id="ckSeg"><button class="on" data-t="all">All</button><button data-t="police">Police</button><button data-t="corrections">Corrections</button></div>
+  <div id="ckList"></div>
+
+  <h3 class="sub">Know the standards</h3>
+  <div class="info"><b>Mile run</b>Under 12 minutes. JSO lists it for police, corrections, CSO and auxiliary applicants.</div>
+  <div class="info"><b>Police physical abilities test</b>A continuous outdoor course totaling 250 yards. JSO publishes the event minimum times in a video on its police careers page.</div>
+  <div class="info"><b>Corrections physical abilities test</b>A continuous course of events related to the job. JSO shows the details in a video on its corrections careers page.</div>
+  <div class="info"><b>CSO lift</b>Community Service Officer applicants must be able to lift up to 50 pounds.</div>
+  <div class="info"><b>In the academy</b>Running, push-ups, sit-ups, pull-ups and defensive tactics. Recruits keep an 80% pass rate and need at least 80% on the state exam to graduate.</div>
+  <p class="note">Confirm current standards with JSO before test day.</p>
+
+  <h3 class="sub">8-week mile ladder</h3>
+  <p class="small" style="margin:-4px 0 12px">Built for the under-12-minute mile. Three sessions a week. Check with your doctor before starting a new program, and stop if something hurts.</p>
+  <div class="ov"><div class="t"><b id="mileCnt">0 of 24 sessions</b><span>Goal: under 12:00</span></div><div class="prog"><i id="mileBar"></i></div></div>
+  <div id="miles"></div>
+  <p class="note">Pace guide: a 12:00 mile is about 3:00 per quarter mile. Aim for 11:00 on test day to leave a cushion.</p>
+  <button class="reset" id="ckReset">Reset checklist and ladder</button>
+</section>
+</main>
+
+<section class="endcta"><div class="wrap">
+  <h2>Ready to take the next step?</h2>
+  <p>Apply through JSO's careers page, then come back here to practice and check off your list.</p>
+  <div class="cta">
+    <a class="btn btn-gold" href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">Apply Now &rarr;</a>
+    <a class="btn btn-line js-li" href="#" target="_blank" rel="noopener" hidden>Questions? Connect with Les on LinkedIn</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="f"><img src="assets/logo-wordmark-gold-tight.png" alt="Sheehan Homestead" width="34" height="44" loading="lazy"><div><b>Independent applicant prep resource, not an official JSO site.</b> Prepared by Sheehan Homestead.</div></div>
+  <p style="margin:12px 0 0">Pay, benefits and requirements come from JSO's published careers pages and the FDLE exam description. They can change, so confirm on the posting.</p>
+  <button class="inst" id="inst" type="button">Add this to your home screen</button>
+  <p class="hint" id="ihint">On iPhone, tap the Share button, then Add to Home Screen. On Android, open the browser menu and choose Install app.</p>
+</div></footer>
+
+<script>
+
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function LS(k,d){try{var v=localStorage.getItem("jso:"+k);return v?JSON.parse(v):d}catch(e){return d}}
+function SV(k,v){try{localStorage.setItem("jso:"+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* LinkedIn buttons: hidden until LES_LINKEDIN_URL is set */
+if(typeof LES_LINKEDIN_URL==="string"&&/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(LES_LINKEDIN_URL)){
+  $$(".js-li").forEach(function(a){a.href=LES_LINKEDIN_URL;a.hidden=false});
+}
+
+/* sticky nav scroll-spy */
+var links=$$(".nav a"),secs=links.map(function(a){return $(a.getAttribute("href"))});
+function spy(){var y=window.scrollY+130,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle("on",i===cur);if(i===cur&&a.scrollIntoView&&a.parentNode.scrollWidth>a.parentNode.clientWidth){var p=a.parentNode;p.scrollLeft=a.offsetLeft-p.clientWidth/2+a.clientWidth/2}})}
+window.addEventListener("scroll",function(){window.requestAnimationFrame(spy)},{passive:true});spy();
+
+/* ---------- pay bars ---------- */
+var PAY={police:[["Recruit (academy + field training)",71892],["After 1 year",73536],["After 6 years",93936],["After 17 years (automatic steps)",107256]],
+ corrections:[["Recruit (academy + field training)",67236],["After 1 year",72046],["After 6 years",82467],["After 17 years (automatic steps)",96654]]};
+function usd(n){return "$"+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function drawPay(t){$("#paybars").innerHTML=PAY[t].map(function(r){return '<div class="bar"><div class="lb"><span>'+r[0]+'</span><span>'+usd(r[1])+'</span></div><div class="tr"><div class="fl" style="width:'+Math.round(r[1]/110000*100)+'%"></div></div></div>'}).join("")}
+$$("#paySeg button").forEach(function(b){b.onclick=function(){$$("#paySeg button").forEach(function(x){x.classList.toggle("on",x===b)});drawPay(b.dataset.t)}});drawPay("police");
+
+/* ---------- career ladder ---------- */
+var LAD={police:[
+ ["CSO","optional","Community Service Officer: a salaried stepping stone while you meet academy requirements. $48,000 in academy and field training, $50,400 after probation. JSO also counts four years as a CSO toward the police education path. Confirm it is open, since it was not on the job board when this page was prepared."],
+ ["Police Recruit","","Sponsored academy and field training with a salary: $71,892. Tuition is paid for candidates selected for the class."],
+ ["Police Officer","","$73,536 after one year, $93,936 after six, and automatic steps to $107,256 after 17 years."],
+ ["Specialty units","","After the required time in patrol: Aviation, Digital Forensics, Canine, Marine, Mounted, Narcotics, SWAT and more."],
+ ["Sergeant","","Advancement test after the required years of service. Pay is 20% above officer pay: $103,464 to $128,700."],
+ ["Lieutenant","","20% above sergeant pay: $135,264 to $154,440, after the required years of service."]],
+ corrections:[
+ ["Corrections Recruit","","Sponsored academy and field training with a salary: $67,236. Tuition is paid for candidates selected for the class."],
+ ["Corrections Officer","","$72,046 after one year, $82,467 after six, and automatic steps to $96,654 after 17 years."],
+ ["Specialty assignments","","After the required time: Fugitive Unit, ICE, Transportation, Electronic Monitoring, Security Unit, Training Unit and Recruiting."],
+ ["Sergeant","","Advancement test after the required years of service and education. Pay is 20% above officer pay: $90,528 to $124,097."],
+ ["Lieutenant","","20% above sergeant pay: $108,636 to $148,919."],
+ ["Bridge to police","optional","JSO's police page counts time as a JSO corrections officer toward its education path: two years with an associate's degree, or four years on its own."]]};
+function drawLad(t){$("#ladder").innerHTML=LAD[t].map(function(r,i){return '<div class="rung"><div class="n">'+(i+1)+'</div><div class="bx"><h4>'+esc(r[0])+(r[1]?'<span class="optn">'+r[1]+'</span>':'')+'</h4><p>'+esc(r[2])+'</p></div></div>'}).join("")}
+$$("#ladSeg button").forEach(function(b){b.onclick=function(){$$("#ladSeg button").forEach(function(x){x.classList.toggle("on",x===b)});drawLad(b.dataset.t)}});drawLad("police");
+
+/* ---------- CJBAT practice (original questions) ---------- */
+var Q={police:[
+ {s:"Comprehension",p:"Officer Reyes arrived at 9:40 p.m. after a report of a loud party. Two neighbors said the noise began around 8:30. The host promised the guests would leave by 10:00. At 10:15 Reyes returned, found the party still going, and gave the host a written warning.",q:"What did Officer Reyes do at 10:15 p.m.?",o:["Gave the host a written warning","Arrested the host","Asked the neighbors to leave","Left without speaking to anyone"],a:0,w:"The passage says he gave the host a written warning at 10:15."},
+ {s:"Comprehension",p:"A good report states what the officer saw and heard. Opinions must be labeled as opinions. Information from other people must name its source.",q:"According to the passage, what must a report do with information from other people?",o:["Leave it out","Name the source","Label it as an opinion","Rewrite it in the officer's words only"],a:1,w:"The passage requires that information from others name its source."},
+ {s:"Comprehension",p:"Before leaving a scene, an officer checks that evidence is bagged, each bag is sealed, and each bag is labeled with the date and the officer's initials.",q:"Which item is NOT on the officer's check before leaving the scene?",o:["Bags are sealed","Bags are labeled with the date","Bags are weighed","Bags carry the officer's initials"],a:2,w:"Weighing is never mentioned. The other three are named."},
+ {s:"Written expression",q:"Which sentence is written most clearly and correctly for an incident report?",o:["The driver he exited the vehicle and was walking toward me quick.","The driver exited the vehicle and walked quickly toward me.","Exiting the vehicle, the walking toward me was done by the driver.","The driver, exited the vehicle and, walked quickly towards me."],a:1,w:"It is complete, in order and free of extra words and misplaced commas."},
+ {s:"Written expression",q:"Which sentence has NO error?",o:["Neither of the officers were ready for the briefing.","Each officer turned in their report before noon, then left.","The sergeant and I reviewed the report together.","Me and the sergeant reviewed the report together."],a:2,w:"'The sergeant and I' is the correct subject form. The others have agreement or pronoun errors."},
+ {s:"Written expression",q:"Which version best combines these into one clear sentence? 'The witness saw the car. It was blue. It stopped at the corner.'",o:["The witness saw the blue car it stopped at the corner.","The witness saw the blue car stop at the corner.","The witness, saw the car, blue, stop at the corner.","The blue witness saw the car stop at the corner."],a:1,w:"It keeps every fact in one smooth, correct sentence."},
+ {s:"Deductive reasoning",q:"Every patrol car is inspected at the start of a shift. Car 12 is a patrol car. Which statement must be true?",o:["Car 12 is the newest car","Car 12 is inspected at the start of a shift","Car 12 is never used at night","Only Car 12 is inspected"],a:1,w:"Car 12 belongs to the group that is inspected at the start of a shift."},
+ {s:"Deductive reasoning",q:"Every bag that left the scene was sealed. Bag 4 left the scene. Which statement must be true?",o:["Bag 4 was sealed","Bag 4 held a weapon","Bag 4 was the first bag out","Bag 4 was not labeled"],a:0,w:"Bag 4 is in the group of bags that left the scene, and all of those were sealed."},
+ {s:"Deductive reasoning",q:"Dana arrived before Eli. Eli arrived before Frank. Gina arrived after Dana but before Eli. Who arrived second?",o:["Dana","Eli","Frank","Gina"],a:3,w:"The order is Dana, Gina, Eli, Frank. Gina is second."},
+ {s:"Deductive reasoning",q:"Everyone who enters the lot after 6 p.m. shows a pass. Mr. Hale entered the lot at 7 p.m. Which statement must be true?",o:["Mr. Hale showed a pass","Mr. Hale works nights","Mr. Hale arrived with a guest","Mr. Hale parked near the gate"],a:0,w:"A 7 p.m. entry is after 6 p.m., so he showed a pass."},
+ {s:"Inductive reasoning",q:"What number comes next? 4, 8, 7, 14, 13, 26, ?",o:["25","52","27","39"],a:0,w:"The pattern is double, then subtract 1, repeating. 26 minus 1 is 25."},
+ {s:"Inductive reasoning",q:"What letter comes next? B, D, G, K, ?",o:["N","O","P","Q"],a:2,w:"The gaps grow by one each time: +2, +3, +4, +5. K plus 5 is P."},
+ {s:"Inductive reasoning",q:"Three burglaries took place on the same street: Tuesday 2 p.m., the next Tuesday 2 p.m., and the Tuesday after that at 2 p.m. Which conclusion is best supported?",o:["Another one is likely the following Tuesday around 2 p.m.","The next one will be on a Friday","The burglar lives on that street","Nothing can be concluded from three events"],a:0,w:"A repeating day and time points to the next Tuesday around 2 p.m. It does not tell us where the person lives."},
+ {s:"Memorization",m:"A blue sedan with a plate ending in 47 is parked facing east in front of 212 Oak Street. A man in a green cap stands at the passenger door. A brown dog sits on the porch.",q:"What color was the cap of the man at the passenger door?",o:["Red","Green","Black","Blue"],a:1,w:"The man wore a green cap."},
+ {s:"Memorization",m:"A gray van is parked behind a bakery. Its rear door is open. Two boxes sit on the ground beside a woman in a yellow raincoat. The bakery sign reads OPEN.",q:"Where was the gray van parked?",o:["In front of the bakery","Behind the bakery","Beside a school","Across the street"],a:1,w:"The van was parked behind the bakery."}],
+ corrections:[
+ {s:"Comprehension",p:"Officer Tran counted 48 inmates in Unit B at 10:00 p.m. The roster listed 49. One inmate was at an evening medical appointment and signed back in at 10:20. Tran counted again at 10:30.",q:"Why did the 10:00 p.m. count differ from the roster?",o:["One inmate was at a medical appointment","One inmate was released","The roster was out of date by a week","Tran counted the wrong unit"],a:0,w:"The passage says one inmate was at a medical appointment until 10:20."},
+ {s:"Comprehension",p:"Contraband must be logged with the date, the time, the place it was found, and the name of the officer who found it. The item is then placed in a sealed bag.",q:"Which item is NOT required in the contraband log?",o:["The date","The place it was found","The officer's name","The inmate's sentence length"],a:3,w:"Sentence length is never mentioned. The other three are required."},
+ {s:"Comprehension",p:"Radio messages should be short and clear. State where you are, what the problem is, and what help you need.",q:"Which radio message follows the passage best?",o:["Hey, something is going on over here, come see.","Day room, two inmates fighting, send two officers.","I think there may possibly be a situation somewhere.","Unit B is a mess, send someone sometime."],a:1,w:"It gives the location, the problem and the help needed in one short line."},
+ {s:"Written expression",q:"Which sentence is written most clearly for an incident report?",o:["Inmate Cole refused the order twice, so I called for a supervisor.","Inmate Cole he was refusing the order, twice, I called supervisor.","Refusing twice the order, a supervisor was called by Cole.","Cole refused. Twice. The order. Supervisor called me."],a:0,w:"It is complete, in order, and states who did what."},
+ {s:"Written expression",q:"Which sentence has NO error?",o:["Their were three officers on the unit.","The officers who worked the night shift writes the log.","Three officers were assigned to the unit.","Three officer was assigned to the unit."],a:2,w:"'Three officers were assigned' agrees in number and uses the right verb."},
+ {s:"Written expression",q:"Which version best combines these into one clear sentence? 'The officer checked the door. It was locked. He then moved to the next cell.'",o:["The officer checked the locked door then moving to the next cell.","The officer checked the door, found it locked, and moved to the next cell.","The locked officer checked the door and the next cell.","The officer, checked the door, it was locked, moved to the next cell."],a:1,w:"It keeps every fact in a smooth, parallel sentence."},
+ {s:"Deductive reasoning",q:"Trays are collected only after every inmate in the unit is seated. Trays in Unit C were collected. Which statement must be true?",o:["Every inmate in Unit C was seated","Unit C ate last","No inmate in Unit C was seated","Unit C had the most inmates"],a:0,w:"Collection happens only after everyone is seated, so everyone in Unit C was seated."},
+ {s:"Deductive reasoning",q:"Posts rotate in this order: Post 1, Post 2, Post 3, Post 4, then back to Post 1. Lena is at Post 3 now. Where was she two rotations ago?",o:["Post 4","Post 3","Post 2","Post 1"],a:3,w:"One rotation ago she was at Post 2. Two rotations ago she was at Post 1."},
+ {s:"Deductive reasoning",q:"No one who is not signed in may enter the visiting room. Mr. Park entered the visiting room. Which statement must be true?",o:["Mr. Park was signed in","Mr. Park came alone","Mr. Park was an employee","Mr. Park left early"],a:0,w:"Only signed-in people may enter, and Mr. Park entered."},
+ {s:"Deductive reasoning",q:"All cell checks are written in the log. A check of Cell 9 was done at noon. Which statement must be true?",o:["The Cell 9 check was written in the log","Cell 9 was empty","Cell 9 was checked twice","Noon checks are not logged"],a:0,w:"All checks are logged, and the noon check of Cell 9 was a check."},
+ {s:"Inductive reasoning",q:"What number comes next? 2, 5, 11, 23, ?",o:["35","46","47","49"],a:2,w:"Each number is double the last plus 1. 23 doubled is 46, plus 1 is 47."},
+ {s:"Inductive reasoning",q:"What letter comes next? Z, X, U, Q, ?",o:["N","L","M","K"],a:1,w:"The steps back grow by one each time: 2, 3, 4, 5. Q is 17, and 17 minus 5 is 12, which is L."},
+ {s:"Inductive reasoning",q:"Three disturbances in the dining hall happened on commissary days during the second meal seating. Which action is best supported?",o:["Add an officer to the second seating on commissary days","Close the dining hall every Monday","Move all meals to the cells","Cancel commissary day for good"],a:0,w:"The pattern points to one time and place. A targeted, proportionate response fits it."},
+ {s:"Memorization",m:"The day room has three tables. A blue chair with a torn seat sits at the east table. The wall clock reads 4:15. A gray door marked MEDICAL is on the north wall. A red mop bucket stands by the door.",q:"What time did the wall clock show?",o:["3:45","4:15","4:50","5:15"],a:1,w:"The clock read 4:15."},
+ {s:"Memorization",m:"Officer Webb's keys hang on a hook beside Door 6. A clipboard with a yellow sheet lies on the desk. A tall man in an orange uniform waits by the east wall. A clock shows 7:10.",q:"What color was the uniform of the man by the east wall?",o:["Orange","Gray","White","Green"],a:0,w:"He wore an orange uniform."}]};
+var qs={track:"police",items:[],i:0,score:0,streak:0,locked:false,timer:null};
+function stats(){var s=LS("quiz",{best:{police:0,corrections:0},rounds:0,bestStreak:0,tot:0,ok:0});return s}
+function drawStats(){var s=stats();$("#qBest").textContent=(s.best[qs.track]||0)+"/10";$("#qStreak").textContent=qs.streak+" (best "+s.bestStreak+")";$("#qRounds").textContent=s.rounds}
+function startRound(){qs.items=shuffle(Q[qs.track]).slice(0,10);qs.i=0;qs.score=0;qs.streak=0;drawStats();showQ()}
+function clearT(){if(qs.timer){clearInterval(qs.timer);qs.timer=null}}
+function showQ(){clearT();var it=qs.items[qs.i];if(!it)return endRound();qs.locked=false;
+ var h='<div class="qmeta"><span>Question '+(qs.i+1)+' of 10</span><span class="sk">'+it.s+'</span></div><div class="prog"><i style="width:'+(qs.i/10*100)+'%"></i></div>';
+ if(it.p)h+='<div class="passage">'+esc(it.p)+'</div>';
+ if(it.m){h+='<div class="scene" id="scene"><b>Memorize this scene.</b><div style="margin-top:6px">'+esc(it.m)+'</div><div class="cd"><i id="cd"></i></div><button class="btn btn-gold" id="ready" style="margin-top:12px;min-height:46px;width:100%">I am ready</button></div><div id="mq" hidden>'+qBlock(it)+'</div>'}else h+=qBlock(it);
+ h+='<div id="fb"></div>';$("#qbody").innerHTML=h;
+ if(it.m){var t=15,cd=$("#cd");cd.style.transition="width 15s linear";setTimeout(function(){cd.style.width="0"},30);var go=function(){clearT();$("#scene").hidden=true;$("#mq").hidden=false;bind()};qs.timer=setInterval(function(){t--;if(t<=0)go()},1000);$("#ready").onclick=go}else bind();
+}
+function toQuiz(){var q=$(".quiz");if(q&&q.getBoundingClientRect().top<96)window.scrollTo({top:q.getBoundingClientRect().top+window.scrollY-110})}
+function qBlock(it){var order=shuffle([0,1,2,3]);it._o=order;return '<div class="q">'+esc(it.q)+'</div>'+order.map(function(k,n){return '<button class="opt" data-k="'+k+'">'+"ABCD".charAt(n)+".&nbsp; "+esc(it.o[k])+'</button>'}).join("")}
+function bind(){$$("#qbody .opt").forEach(function(b){b.onclick=function(){answer(+b.dataset.k)}})}
+function answer(k){if(qs.locked)return;qs.locked=true;var it=qs.items[qs.i],ok=k===it.a,st=stats();
+ $$("#qbody .opt").forEach(function(b){b.disabled=true;var kk=+b.dataset.k;if(kk===it.a)b.classList.add("ok");else if(kk===k)b.classList.add("no")});
+ st.tot++;if(ok){qs.score++;qs.streak++;st.ok++;if(qs.streak>st.bestStreak)st.bestStreak=qs.streak}else qs.streak=0;SV("quiz",st);drawStats();
+ $("#fb").innerHTML='<div class="fb '+(ok?"ok":"no")+'"><b>'+(ok?"Correct. ":"Not quite. ")+'</b>'+esc(it.w)+'</div><button class="btn btn-navy" id="nx" style="width:100%;margin-top:6px;min-height:50px">'+(qs.i>=9?"See my score":"Next question")+'</button>';
+ $("#nx").onclick=function(){qs.i++;showQ();toQuiz()};$("#nx").focus({preventScroll:true})}
+function endRound(){var st=stats();st.rounds++;if(qs.score>(st.best[qs.track]||0))st.best[qs.track]=qs.score;SV("quiz",st);drawStats();var pct=qs.score*10;
+ var msg=pct>=70?"Above the 70 line. Keep a few rounds a week and watch the Memorization items.":"Below the 70 line. Replay a round and read each explanation.";
+ $("#qbody").innerHTML='<div class="end"><div class="big">'+qs.score+'<small>/10</small></div><p style="margin:6px 0 4px;font-weight:800;color:var(--navy)">'+pct+'% on this practice round</p><p class="small" style="margin:0 0 16px">'+msg+' This is practice only. The real exam reports pass or fail.</p><button class="btn btn-gold" id="again" style="width:100%">Play another round</button></div>';
+ $("#again").onclick=function(){startRound();toQuiz()}}
+$$("#qSeg button").forEach(function(b){b.onclick=function(){$$("#qSeg button").forEach(function(x){x.classList.toggle("on",x===b)});qs.track=b.dataset.t;startRound()}});
+startRound();
+
+/* ---------- checklist ---------- */
+var CK=[
+ {g:"Eligibility",items:[
+  ["age","Age: 21+ for police, 18+ for corrections","both"],
+  ["cit","U.S. citizen","both"],
+  ["dl","Valid driver's license in your state of residence","both"],
+  ["hs","High school diploma or GED (official transcripts required)","both"],
+  ["edu","Police only: one education path, such as a bachelor's degree, an associate's degree plus qualifying experience, 3 years active military (DD 214), or 3 years full-time law enforcement","police"],
+  ["fel","No felony conviction, and no misdemeanor for false statement, perjury or domestic violence","both"],
+  ["dis","No dishonorable discharge from the armed forces","both"]]},
+ {g:"Documents to gather",items:[
+  ["d1","Official high school or GED transcripts","both"],
+  ["d2","Official college transcripts, if you are using a degree path","police"],
+  ["d3","DD 214, if you are using a military path or the veteran exemption from the police basic abilities test","police"],
+  ["d4","Copy of your degree plus transcripts showing it was conferred, if you are claiming the education exemption from the police basic abilities test","police"],
+  ["d5","Already certified? Your Florida certification and a copy of your state exam score","both"]]},
+ {g:"Physical standards",items:[
+  ["p1","Run a mile in under 12 minutes (use the 8-week ladder below)","both"],
+  ["p2","Prepare for the police physical abilities test: a continuous outdoor course of 250 yards","police"],
+  ["p3","Prepare for the corrections physical abilities test: a continuous course of job-related events","corrections"]]},
+ {g:"Background basics (as JSO publishes them)",items:[
+  ["b1","Tattoos: none on the face or neck; one visible tattoo per hand (one inch or less each way); one ring-band tattoo per hand; behind the ear, one inch or less and not forward of the earlobe","both"],
+  ["b2","Be ready to discuss areas that may pause an application: credit history including bankruptcy and collections, past drug use, social media, driving history, work history, and criminal associations","both"],
+  ["b3","Good moral character","both"]]},
+ {g:"Test and apply",items:[
+  ["t1","Not certified? Register for and pass the Florida basic abilities test (CJBAT), unless an exemption applies","both"],
+  ["a1","Apply on JSO's careers page","both"],
+  ["a2","If invited, attend a screening event: physical abilities test, mile run, polygraph questionnaire and written skills test","both"],
+  ["a3","Selected for the class? JSO sponsors the academy at the Northeast Florida Criminal Justice Center with a salary and paid tuition","both"]]}];
+var ckS={track:"all",done:LS("ck",{})};
+function vis(it){return ckS.track==="all"||it[2]==="both"||it[2]===ckS.track}
+function drawCk(){var all=0,dn=0,h="";CK.forEach(function(g){var its=g.items.filter(vis),d=its.filter(function(i){return ckS.done[i[0]]}).length;all+=its.length;dn+=d;
+  h+='<div class="grp"><h3>'+g.g+'<span>'+d+' / '+its.length+'</span></h3>'+its.map(function(i){var on=!!ckS.done[i[0]];return '<button class="ck'+(on?" done":"")+'" data-id="'+i[0]+'" aria-pressed="'+on+'"><span class="bx">'+(on?"&#10003;":"")+'</span><span class="tx">'+esc(i[1])+(i[2]==="police"?' <span class="small">(Police)</span>':i[2]==="corrections"?' <span class="small">(Corrections)</span>':"")+'</span><span class="st">'+(on?"MET":"TO DO")+'</span></button>'}).join("")+'</div>'});
+ $("#ckList").innerHTML=h;var pct=all?Math.round(dn/all*100):0;$("#ckPct").textContent=pct+"%";$("#ckCnt").textContent=dn+" of "+all+" items met";$("#ckBar").style.width=pct+"%";
+ $$("#ckList .ck").forEach(function(b){b.onclick=function(){var id=b.dataset.id;ckS.done[id]=!ckS.done[id];SV("ck",ckS.done);drawCk()}})}
+$$("#ckSeg button").forEach(function(b){b.onclick=function(){$$("#ckSeg button").forEach(function(x){x.classList.toggle("on",x===b)});ckS.track=b.dataset.t;drawCk()}});
+$("#ckReset").onclick=function(){if(confirm("Clear every checked item?")){ckS.done={};SV("ck",{});drawCk();ladS.d={};SV("lad",{});drawLadder()}};
+drawCk();
+
+/* ---------- mile ladder ---------- */
+var WK=[
+ ["Week 1","Build the habit","Jog 1 minute, walk 2 minutes, repeat 6 times (18 min)","Same session, 6 rounds","Same session, and add a 5 minute easy walk after"],
+ ["Week 2","Longer jogs","Jog 2 minutes, walk 2 minutes, repeat 5 times","Jog 2 minutes, walk 1 minute, repeat 6 times","Benchmark: one mile, run or walk as needed. Log your time"],
+ ["Week 3","Stretch the jog","Jog 3 minutes, walk 90 seconds, repeat 5 times","Jog 4 minutes, walk 90 seconds, repeat 4 times","Jog 5 minutes, walk 1 minute, repeat 3 times"],
+ ["Week 4","First big step","Jog 6 minutes, walk 1 minute, repeat 3 times","Jog 8 minutes, walk 2 minutes, repeat 2 times","Benchmark: one mile. Aim to run most of it"],
+ ["Week 5","Run continuously","Jog 12 minutes without stopping","Jog 10 minutes easy, then 4 x 30 second faster strides","Jog 15 minutes without stopping"],
+ ["Week 6","Add pace","Jog 15 minutes easy","Quarter mile (400 m) at goal pace, jog 2 minutes, repeat 3 times","Benchmark: one mile. Target 13:00 or better"],
+ ["Week 7","Goal pace","Jog 20 minutes easy","400 m at goal pace (about 2:45), jog 2 minutes, repeat 4 times","Jog 15 minutes easy, then one mile at steady effort"],
+ ["Week 8","Test day","Easy 15 minute jog","Rest day, hydrate, sleep, lay out your gear","Benchmark: one mile. Standard: under 12:00. Cushion: 11:00"]];
+var ladS={d:LS("lad",{})};
+function drawLadder(){var cur=-1,h="";WK.forEach(function(w,i){var n=0;for(var d=0;d<3;d++)if(ladS.d[i+"-"+d])n++;if(cur<0&&n<3)cur=i});
+ WK.forEach(function(w,i){var n=0;for(var d=0;d<3;d++)if(ladS.d[i+"-"+d])n++;var cls=n===3?" fin":i===cur?" cur":"";
+  h+='<div class="wk'+cls+'"><div class="wkc"><div class="n">'+(i+1)+'</div><div class="bx"><h4>'+w[0]+': '+w[1]+'</h4><div class="g">'+n+' of 3 days done</div>'+[2,3,4].map(function(c,d){var on=!!ladS.d[i+"-"+d];return '<button class="day'+(on?" done":"")+'" data-k="'+i+"-"+d+'" aria-pressed="'+on+'"><span class="b">'+(on?"&#10003;":"")+'</span><span>Day '+(d+1)+': '+esc(w[c])+'</span></button>'}).join("")+'</div></div></div>'});
+ $("#miles").innerHTML=h;var tot=Object.keys(ladS.d).filter(function(k){return ladS.d[k]}).length;$("#mileBar").style.width=Math.round(tot/24*100)+"%";$("#mileCnt").textContent=tot+" of 24 sessions";
+ $$("#miles .day").forEach(function(b){b.onclick=function(){var k=b.dataset.k;ladS.d[k]=!ladS.d[k];SV("lad",ladS.d);drawLadder()}})}
+drawLadder();
+
+/* ---------- install hint (unobtrusive, footer only) ---------- */
+var dp=null,ib=$("#inst"),ih=$("#ihint");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;ib.style.display="inline-block"});
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
+if(ios&&!sa){ib.style.display="inline-block"}
+ib.onclick=function(){if(dp){dp.prompt();dp=null;ib.style.display="none"}else{ih.style.display="block"}};
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})})}
+})();
+
+</script>
+</body>
+</html>
