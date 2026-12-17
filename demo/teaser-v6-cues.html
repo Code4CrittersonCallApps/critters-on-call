@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Presenter Cue Cards · Teaser Deck v6 · Sheehan Homestead</title>
+<style>
+:root{--bg:#0f251b;--bg2:#163828;--card:#1b4430;--cream:#f5efe0;--cream2:#e9e0cc;--gold:#d9b84a;--goldl:#f0d67a;--muted:#b9c9bd;--scale:1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
+body.scroll{overflow:auto}
+header{display:flex;align-items:center;gap:14px;padding:5px 18px;background:#0b1d14;border-bottom:2px solid rgba(217,184,74,.35);flex:0 0 auto}
+header img{height:34px}
+header .t{font-family:Georgia,"Times New Roman",serif;font-size:18px;color:var(--goldl);letter-spacing:.04em;white-space:nowrap}
+.jump{display:flex;gap:6px;margin-left:auto}
+.jump button,.ctl button{background:var(--bg2);color:var(--cream);border:1.5px solid rgba(217,184,74,.55);border-radius:8px;font-weight:700;cursor:pointer;font-size:16px;min-width:36px;height:36px;padding:0 10px}
+.jump button.on{background:var(--gold);color:#14281c;border-color:var(--gold)}
+.ctl{display:flex;gap:6px}
+main{flex:1 1 auto;min-height:0;position:relative}
+.card{display:none;height:100%;padding:10px 34px 6px;flex-direction:column;gap:8px}
+.card.on{display:flex}
+body.scroll main{height:auto}
+body.scroll .card{display:flex;height:auto;min-height:calc(100vh - 60px);border-bottom:4px solid var(--gold);padding-bottom:26px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:nowrap}
+.num{font-family:Georgia,serif;font-weight:700;color:var(--gold);font-size:calc(28px*var(--scale));letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex:0 0 auto}
+.pace{margin-left:auto;white-space:nowrap;flex:0 0 auto;font-weight:800;font-size:calc(20px*var(--scale));color:#14281c;background:var(--gold);padding:6px 14px;border-radius:999px;letter-spacing:.04em}
+h1.title{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:calc(38px*var(--scale));line-height:1.05;color:var(--cream);flex:1 1 auto;min-width:0}
+.getin{background:rgba(217,184,74,.13);border-left:8px solid var(--gold);border-radius:10px;padding:8px 20px 10px}
+.lbl{font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--goldl);font-size:calc(17px*var(--scale));margin-bottom:2px}
+.getin ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.getin li{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:calc(30px*var(--scale));line-height:1.2;color:var(--goldl)}
+.getin li::before{content:"? ";font-style:normal;font-weight:700;color:var(--gold)}
+.beats{flex:1 1 auto;min-height:0}
+.beats ul{margin:0;padding:0;list-style:none;display:grid;gap:calc(6px*var(--scale))}
+.beats li{position:relative;padding-left:calc(40px*var(--scale));font-size:calc(31px*var(--scale));line-height:1.22;color:var(--cream)}
+.beats li::before{content:"";position:absolute;left:6px;top:.42em;width:calc(16px*var(--scale));height:calc(16px*var(--scale));border-radius:50%;background:var(--gold)}
+.beats li b{color:var(--goldl)}
+.beats li.sub{padding-left:calc(76px*var(--scale));font-size:calc(27px*var(--scale));color:var(--cream2)}
+.beats li.sub::before{left:calc(46px*var(--scale));width:calc(11px*var(--scale));height:calc(11px*var(--scale));background:transparent;border:3px solid var(--gold);border-radius:50%}
+.beats li.focus{background:rgba(217,184,74,.12);border-radius:8px}
+.beats li.subs{display:grid;grid-template-columns:1fr 1.25fr;gap:calc(4px*var(--scale)) 28px;padding:calc(6px*var(--scale)) 14px calc(6px*var(--scale)) calc(40px*var(--scale));background:rgba(245,239,224,.05);border-radius:10px}
+.beats li.subs::before{display:none}
+.beats li.subs span{position:relative;padding-left:26px;font-size:.92em;color:var(--cream2)}
+.beats li.subs span::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:11px;border-radius:50%;border:3px solid var(--gold)}
+.beats li.subs span i{font-style:normal;color:var(--muted)}
+.beats li.subs span.wide{grid-column:1 / -1}
+.exit{display:flex;align-items:center;gap:18px;background:var(--bg2);border:2px solid rgba(217,184,74,.45);border-radius:12px;padding:8px 18px;flex:0 0 auto}
+.exit .x{flex:1;font-size:calc(27px*var(--scale));line-height:1.2}
+.exit .x b{color:var(--goldl)}
+.breath{flex:0 0 auto;text-align:center;border:2px dashed var(--gold);border-radius:10px;padding:5px 14px;color:var(--goldl);font-weight:800;font-size:calc(17px*var(--scale));letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
+.breath span{display:block;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--cream2);font-size:calc(16px*var(--scale))}
+footer{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:4px 18px;background:#0b1d14;border-top:2px solid rgba(217,184,74,.35)}
+footer .nav{background:var(--gold);color:#14281c;border:0;border-radius:10px;font-weight:800;font-size:20px;padding:8px 22px;cursor:pointer}
+footer .hint{color:var(--muted);font-size:15px;margin:0 auto}
+footer .brand{color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:900px){header .t{display:none}.card{padding:10px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" alt="Sheehan Homestead">
+  <div class="t">Presenter Cue Cards · Teaser v6</div>
+  <div class="jump" id="jump"></div>
+  <div class="ctl">
+    <button id="minus" title="Smaller text">A−</button>
+    <button id="plus" title="Bigger text">A+</button>
+    <button id="view" title="Toggle scroll view">All 11 (Scroll)</button>
+  </div>
+</header>
+<main id="stage"></main>
+<footer>
+  <button class="nav" id="prev">← Prev</button>
+  <div class="hint">← → or Space to move · keys 1–9, 0 = 10 · A+ / A− text size · V scroll view</div>
+  <span class="brand">Sheehan Homestead · On Call Brands · 2027</span>
+  <button class="nav" id="next">Next →</button>
+</footer>
+<script>
+const S = [
+{t:"Hook · A tech-enabled community services platform", pace:"OPEN",
+ q:["Who are you, and how do you self-identify?","What is this really: a small business, or something bigger?"],
+ b:["Hi, I'm Michael. <b>Critters on Call</b> and <b>STEM on Call</b>, provided through Sheehan Homestead LLC, Metro Jacksonville.",
+    "We've been operating a few years in this market as a small business and a local provider.",
+    "<b>\"However, that's not how we self-identify.\"</b> We fancy ourselves a bootstrap <b>MVP of a tech-enabled community services platform.</b>"],
+ x:"Land \"tech-enabled community services platform.\"", n:"\"So it bears defining: what the heck is tech-enabled?\""},
+{t:"Definitions · What the heck is “tech-enabled”?", pace:"",
+ q:["What the heck is tech-enabled?","Which definition do you like, and what's yours?"],
+ b:["People know licensing, franchising, membership, SaaS. Tech-enabled is a little jargony, <b>\"but I certainly didn't invent it.\"</b> It's a way to organize, a way to go to market.",
+    "Credible quotes: <b>Franchise Brands</b> (the one we most want to emulate: tech enhances their operations) and <b>Glacier Lake</b> (efficiency and accuracy manual providers can't compete with).",
+    "Your definition: the organizing management principles from the science of business, the things you learn in graduate programs.",
+    "Those principles worked for hundreds of years. The difference now: <b>wrap them in technology</b>, with an engineering level of rigor, <b>and you punch way above your weight.</b>",
+    "Bridge (Lit major): show, not tell. And there's no J.D. Power, Consumer Reports or Gartner for this category yet."],
+ x:"Land \"punch way above your weight.\"", n:"\"Show, not tell\" sets up the search, but first: the setup."},
+{t:"Okay, so… why do you think you're that?", pace:"MISDIRECTION SETUP",
+ q:["What's the misdirection before the search?","Why aren't these excuses? Why is it project scope?"],
+ b:["\"Before I run this search, I do want to set proper expectations.\" Just being funny: <b>\"oh boy, here come the excuses, right? They're not excuses. It's project scope.\"</b>",
+    "Historically entrenched farms, decades if not generations, dozens if not hundreds of acres, horses, bovine, some exotics.",
+    "Us: a little four-acre homestead, two usable. No big animals yet, no exotics yet. Under two grand on ads. Bootstrapped, no outside money.",
+    "The service we're searching, Critters on Call (mobile goat yoga + mobile petting zoos), was a prototype in the summer of '24. First revenues that fall.",
+    "<b>David versus Goliath:</b> more resource, more land, more of just about everything."],
+ x:"Land \"That said, let's try this search.\"", n:"Go to the blind search. Let it breathe."},
+{t:"Show, don't tell · Blind search, logged out", pace:"LIVE DEMO · 5+ MIN, OR LONGER · LET IT BREATHE",
+ q:["Why blind, logged out?","What happens when you make the search harder?"],
+ b:["\"I am a big believer in show, don't tell.\" GPT, Google and Bing, <b>not logged in</b>. Refresh to prove incognito.",
+    "Query: best mobile petting zoo and mobile goat yoga in Metro Jacksonville. <b>#1.</b> Stacked complimentary keywords, category leader on each.",
+    "Make it harder: statewide Florida. <b>#1 in the state too.</b>",
+    "Harder again: drop goat yoga, Jacksonville only, where we operate. <b>Still #1.</b>",
+    "Usually one, two or three in the organic too. Invite them: run it yourself."],
+ x:"Land \"Little bit of a surprising result, right?\"", n:"\"Okay, so that's a weird result.\""},
+{t:"Okay, so that's a weird result", pace:"PROOF · MEDIA APPEARANCES",
+ q:["Why is this newcomer punching above its weight?","Who is vouching for us?"],
+ b:["Little brand new service, moved here in 2022. Farms in business since before I was born, 80 acres, local brand recognition.",
+    "<b>Decades of head start, passed in under 30 months.</b> <b>123 Google reviews at 5.0</b> vs 22 and 57.",
+    "\"I don't think we're a local provider. I think we're a tech-enabled platform.\" <b>Critters on Call is the first ever tech-enabled agritainment company.</b>",
+    "Digital footprint: monetized Facebook, 200K+ reached a month, 1M+ views. Under $2,000 on ads, ever.",
+    "<b>Media appearances, Daily News Network:</b> The Jacksonville Buzz · Buzzworthy Businesses · Finding Your Frequency · Industry Champions.",
+    "Reviews from institutions, not friends and cousins: CDDs, schools, nonprofits. Sysco (Fortune 500), the State of Florida, Jacksonville University, Brooks Rehabilitation."],
+ x:"Land \"not because we have more land, because of how it is run.\"", n:"\"Everything is wrapped in technology.\""},
+{t:"Guiding management principles, wrapped in technology", pace:"THREE PILLARS",
+ q:["What does tech-enabled look like in practice?","Did you invent this?"],
+ b:["<b>Acquisition:</b> free prize wheel at events (free samples, thank you Red Bull), segmented lists of 67,000+ contacts, SEO blogs written and scheduled.",
+    "<b>Operations:</b> helper training app (standards, SLAs, situation training), the family games app, safe and parent-gated.",
+    "<b>Continuous improvement:</b> dashboards. Are we operating? Are we winning? What are we doing to keep winning?",
+    "\"This isn't something I invented.\" <b>Rover</b>: the trust oracle for dog walking. <b>Franchise Brands</b>: hundreds of franchise brands in a single CRM, the one we most want to emulate.",
+    "Precedent strip along the bottom: Neighborly · Franchise Brands · Rover · Long Lake."],
+ x:"Land \"an established, recognized model.\"", n:"\"Okay, cool. Maybe I buy all that. Is the market worth it?\""},
+{t:"Is this market worth it?", pace:"NORTH STAR: UNDENIABLE MARKET MASTERY",
+ q:["Is the market fragmented or neglected because it's just not worth it?","Can even a hater see you did your research?","Which problem is the Critters on Call focus?"],
+ b:["\"Is maybe the market fragmented? Is maybe the market neglected? Because it's just not worth it.\" Show the depth: you did the research.",
+    "<b>Left · Problem 1 · Parents.</b> Underneath:",
+    "SUBS::<span>Good parents to GOAT parents</span><span>Animals need a place to go</span><span>Local talented people need work <i>(macro: the exodus from corporate, talented people reinventing themselves)</i></span><span>Local business owners want to give more, market &amp; operate better</span><span class=\"wide\">Good, usable stuff ends up in the landfill instead of in the hands of people who need it</span>",
+    "<b>Pivot right · Problem 2 · The professional programmer. Our main Critters on Call focus.</b> CDDs, country clubs, senior centers, schools, VPK, PPEC, corporate wellness: professional budgets, vendors who are mostly side hustlers and volunteers.",
+    "<b>3,000–4,000</b> Jacksonville-area organizations with event budgets · <b>$1B+</b> US category with no national brand. Yet."],
+ x:"Land \"Critters on Call is where we have the traction.\"", n:"\"…but it is just one brand under management.\""},
+{t:"One CRM · multiple brands", pace:"WORLD'S FIRST",
+ q:["Is Critters on Call the whole company?","What else can sit underneath?"],
+ b:["<b>\"Critters on Call is the world's first tech-enabled agritainment company.\"</b>",
+    "\"…but it is just one brand under management underneath a tech-enabled community services platform.\"",
+    "Demo it: point at the other brands on the board (STEM on Call, Sheehan Homestead, Local &amp; Community GOAT, Bouncy House on Call).",
+    "Many potential brands: Magic on Call, Music on Call, Trivia on Call, balloon twister, even CFO or tax on call.",
+    "Steps: Local GOAT (free / name your price) → Gold GOAT (giving retainer + % of bookings) → On Call brands (in active discussions). Like a franchisor: one CRM, multiple brands."],
+ x:"Land \"one CRM, multiple brands.\"", n:"\"If you took all of our opportunity for next year…\""},
+{t:"2027 weighted forecast · $280K to $1M", pace:"NUMBERS",
+ q:["What's the range, and why is it wide?","Who built this?"],
+ b:["\"Close to <b>$4 million</b> in total pipeline\" for our brands. <b>$3.8M+ total pipeline · 67,000+ contacts.</b>",
+    "Weighted forecast: <b>\"just over a quarter mil, to half, to a mil.\"</b> Low <b>$280K</b> · Mid <b>$520K</b> · Stretch <b>$1M</b>.",
+    "\"Why is it such a wide range?\" We're bootstrapped. Introduce the team.",
+    "<b>Ann-Marie:</b> master's credentialed educator; the mobile petting zoo and Mommy &amp; Me were her ideas. <b>You:</b> EMBA, ~20 years go-to-market, enterprise compliance software sales.",
+    "Building the car as we're driving it: dashboards, contacts, games, prize wheels, helper training."],
+ x:"Land the range: $280K / $520K / $1M.", n:"\"Every single thing we claim, we pretty much have a link for.\""},
+{t:"The case file · Every claim, one click away", pace:"CLICKABLE",
+ q:["Can they check every claim?","Which exhibit would you open live?"],
+ b:["\"Got no problem showing you my work.\" Years of research went into this concept.",
+    "14 exhibits, A–N: monetized Facebook, 123 reviews, blind search, speed, lists, tech stack, founders, traction, organic.",
+    "Every tile opens in a new tab; close it and the deck is where you left it. Click one live if it fits."],
+ x:"Land \"click anything.\"", n:"\"This isn't a risky thing. This is inevitable.\""},
+{t:"A foregone conclusion + the ask", pace:"CLOSE",
+ q:["Why is this inevitable?","Who are you looking for?"],
+ b:["\"This isn't a risky thing. This is inevitable.\" A small-acre farm beating multi-generation farms in under three years.",
+    "<b>Jax</b> owned, #1 today → <b>Florida</b> next, same playbook → <b>US</b>, one CRM, app and booking stack.",
+    "\"This is not a small business. This is a minimum viable product… of an enterprise. It's been done before.\"",
+    "<b>The investment is not the farm. It is the operating company.</b>",
+    "The ask: \"We are looking for sponsors, investors. We're looking for people to get involved.\" Signing up more brands, and the talented people reinventing themselves."],
+ x:"Deliver the close and stop. Thank them.", n:"End of deck."}
+];
+const stage=document.getElementById('stage'), jump=document.getElementById('jump');
+let cur=0, scrollMode=false, scale=parseFloat(localStorage.getItem('cueScale')||'1');
+function esc(x){return x}
+S.forEach((s,i)=>{
+  const d=document.createElement('section'); d.className='card'; d.id='c'+(i+1);
+  const beats=s.b.map(b=>b.indexOf('SUBS::')===0?'<li class="subs">'+b.slice(6)+'</li>':'<li'+(b.indexOf('Pivot right')===0?' class="focus"':'')+'>'+b+'</li>').join('');
+  d.innerHTML='<div class="top"><div class="num">Slide '+(i+1)+' / '+S.length+'</div><h1 class="title">'+s.t+'</h1>'+(s.pace?'<div class="pace">'+s.pace+'</div>':'')+'</div>'
+   +'<div class="getin"><div class="lbl">Get in · leading questions</div><ul>'+s.q.map(q=>'<li>'+q+'</li>').join('')+'</ul></div>'
+   +'<div class="beats"><div class="lbl">Stay on track · hit your beats</div><ul>'+beats+'</ul></div>'
+   +'<div class="exit"><div class="x"><b>Land it &amp; click →</b> '+s.x+' <span style="color:var(--muted)">Next:</span> '+s.n+'</div>'
+   +'<div class="breath">⏸ Pause / Reset breath<span>Clean stop here if you stitch takes</span></div></div>';
+  stage.appendChild(d);
+  const jb=document.createElement('button'); jb.textContent=i+1; jb.onclick=()=>go(i); jump.appendChild(jb);
+});
+function S_isSub(i,b){return i===6 && /^(Good parents|Animals need|Local talented|Local business|Good, usable)/.test(b)}
+function applyScale(){document.documentElement.style.setProperty('--scale',scale.toFixed(2)); try{localStorage.setItem('cueScale',scale)}catch(e){}}
+function fit(){
+  if(scrollMode){document.querySelectorAll('.beats li,.getin li').forEach(e=>e.style.fontSize='');return}
+  const c=document.querySelector('.card.on'); if(!c) return;
+  const bt=c.querySelector('.beats');
+  document.querySelectorAll('.beats li,.getin li').forEach(e=>e.style.fontSize='');
+  let k=1;
+  while((c.scrollHeight>c.clientHeight+1 || bt.scrollHeight>bt.clientHeight+1) && k>0.5){k-=0.03;
+    c.querySelectorAll('.beats li').forEach(e=>{e.style.fontSize='calc('+(e.classList.contains('sub')?27:31)*scale*k+'px)'});
+    c.querySelectorAll('.getin li').forEach(e=>{e.style.fontSize='calc('+30*scale*k+'px)'});}
+}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));
+  document.querySelectorAll('.card').forEach((c,j)=>c.classList.toggle('on',j===cur));
+  [...jump.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
+  if(scrollMode){document.getElementById('c'+(cur+1)).scrollIntoView({behavior:'smooth'})}
+  else{history.replaceState(null,'','#'+(cur+1)); fit();}
+}
+function setScroll(v){scrollMode=v; document.body.classList.toggle('scroll',v);
+  document.getElementById('view').textContent=v?'Slide view':'All 11 (Scroll)'; fit(); if(v) document.getElementById('c'+(cur+1)).scrollIntoView();}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('plus').onclick=()=>{scale=Math.min(1.8,scale+0.1);applyScale();fit()};
+document.getElementById('minus').onclick=()=>{scale=Math.max(0.6,scale-0.1);applyScale();fit()};
+document.getElementById('view').onclick=()=>setScroll(!scrollMode);
+stage.addEventListener('click',e=>{if(!scrollMode && !e.target.closest('button,a')) go(cur+1)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='Backspace'){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(S.length-1)}
+  else if(/^[1-9]$/.test(e.key)){go(+e.key-1)} else if(e.key==='0'){go(9)}
+  else if(e.key==='+'||e.key==='='){scale=Math.min(1.8,scale+0.1);applyScale();fit()}
+  else if(e.key==='-'||e.key==='_'){scale=Math.max(0.6,scale-0.1);applyScale();fit()}
+  else if(e.key==='v'||e.key==='V'){setScroll(!scrollMode)}
+});
+window.addEventListener('resize',fit);
+applyScale();
+const h=parseInt((location.hash||'').slice(1),10); go(h>=1&&h<=S.length?h-1:0);
+if(location.hash==='#all') setScroll(true);
+setTimeout(fit,200);
+</script>
+</body>
+</html>
