@@ -56,6 +56,21 @@ const LES_LINKEDIN_URL = "";
     <button class="tile" data-go="facts"><span class="ic">&#11088;</span><b>Why JSO</b><span>Key facts, benefits, leadership</span></button>
     <button class="tile" data-go="check"><span class="ic">&#9989;</span><b>Checklist</b><span>Are you ready to apply?</span></button>
     <button class="tile" data-go="apply"><span class="ic">&#128222;</span><b>Apply &amp; events</b><span>Recruiter, screening dates</span></button>
+    <button class="tile tile-faq" data-go="faq"><span class="ic">&#10067;</span><b>FAQ quick taps</b><span>Pay, requirements, CJBAT, the mile, dates, how to apply</span></button>
+  </div>
+
+  <div class="sec-h"><h2>Quick answers</h2><a href="#faq" data-go="faq" class="small">All FAQ</a></div>
+  <div class="faq-keys home-keys" aria-label="FAQ hot keys">
+    <a class="fk" href="#faq-pay"><b>$</b>Pay</a>
+    <a class="fk" href="#faq-req"><b>&#10003;</b>Requirements</a>
+    <a class="fk" href="#faq-cjbat"><b>&#129504;</b>CJBAT</a>
+    <a class="fk" href="#faq-mile"><b>&#127939;</b>The mile</a>
+    <a class="fk" href="#faq-dates"><b>&#128197;</b>Screening dates</a>
+    <a class="fk" href="#faq-apply"><b>&#9993;</b>How to apply</a>
+    <a class="fk" href="#faq-vets"><b>&#127894;</b>Veterans</a>
+    <a class="fk" href="#faq-bg"><b>&#128269;</b>Background</a>
+    <a class="fk" href="#faq-roles"><b>&#129517;</b>Other roles</a>
+    <a class="fk" href="#faq-academy"><b>&#127891;</b>Academy</a>
   </div>
 
   <div class="sec-h"><h2>Badges</h2><a href="#" data-go="progress" class="small">Progress</a></div>
@@ -154,6 +169,155 @@ const LES_LINKEDIN_URL = "";
   </div>
 </section>
 
+<!-- ================= FAQ (quick taps) ================= -->
+<section class="view" id="v-faq" data-view="faq">
+  <div class="sec-h"><h2>FAQ: quick taps</h2></div>
+  <p class="small muted">Tap a key to jump to a question, or tap a question to open the answer. Every answer uses JSO's published information and links to the matching screen and JSO's own page. Checked December 23, 2026.</p>
+  <div class="faq-keys" id="faqKeys" aria-label="FAQ hot keys">
+    <button class="fk" data-faq="pay"><b>$</b>Pay</button>
+    <button class="fk" data-faq="req"><b>&#10003;</b>Requirements</button>
+    <button class="fk" data-faq="cjbat"><b>&#129504;</b>CJBAT</button>
+    <button class="fk" data-faq="mile"><b>&#127939;</b>The mile</button>
+    <button class="fk" data-faq="dates"><b>&#128197;</b>Screening dates</button>
+    <button class="fk" data-faq="apply"><b>&#9993;</b>How to apply</button>
+    <button class="fk" data-faq="vets"><b>&#127894;</b>Veterans</button>
+    <button class="fk" data-faq="bg"><b>&#128269;</b>Background</button>
+    <button class="fk" data-faq="roles"><b>&#129517;</b>Other roles</button>
+    <button class="fk" data-faq="academy"><b>&#127891;</b>Academy</button>
+  </div>
+  <div class="faq-tools"><input type="search" id="faqSearch" placeholder="Search questions" aria-label="Search FAQ"><button class="btn btn-ghost btn-sm" id="faqAll" type="button">Open all</button></div>
+  <p class="small muted" id="faqNone" hidden>No question matches that search. Try another word, or email <a href="mailto:JSORecruiter@jaxsheriff.org">JSORecruiter@jaxsheriff.org</a>.</p>
+  <div id="faqList">
+
+  <h3 class="faq-grp">Pay and benefits</h3>
+  <details class="fq" id="faq-pay" data-keys="pay salary money benefits bonus incentive retirement">
+    <summary>How much does each JSO job pay?</summary>
+    <div class="fa">
+      <div class="payrow"><span>Police Recruit (academy and field training)</span><b>$71,892</b></div>
+      <div class="payrow"><span>Corrections Recruit (academy and field training)</span><b>$67,236</b></div>
+      <div class="payrow"><span>Police Dispatcher, starting</span><b>$60,255</b></div>
+      <div class="payrow"><span>Community Service Officer</span><b>$48,000</b></div>
+      <div class="payrow"><span>Clerical Assistant (Records), starting</span><b>$44,791</b></div>
+      <div class="payrow"><span>Judicial Officer, Non-Certified Recruit</span><b>$53,088*</b></div>
+      <div class="payrow"><span>School Crossing Guard (part time)</span><b>$19.86/hr</b></div>
+      <div class="payrow"><span>Auxiliary Officer</span><b>Volunteer, unpaid</b></div>
+      <p class="small">Police: $73,536 after one year, $93,936 after six, automatic steps to $107,256 after 17. Corrections: $72,046 after one year, $82,467 after six, automatic steps to $96,654 after 17. Pay is effective October 2026 unless noted.</p>
+      <p class="small">*Judicial Officer pay comes from the posting shared on UF's career hub (listing runs to Dec 31, 2026), not from a JSO page. Confirm with a recruiter.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="roles">See roles &amp; pay</button><a class="src" href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">JSO careers &#8599;</a></div>
+    </div>
+  </details>
+  <details class="fq" data-keys="pay salary academy benefits paid">
+    <summary>Do you get a salary and benefits while attending the Academy?</summary>
+    <div class="fa"><p class="small">Yes. JSO's FAQ says the JSO program is a full-time position that pays a salary while you obtain your state certification, and benefits are available after 90 days of employment. The FSCJ program is a state college course that is non-paid and lets you obtain state certification on your own time.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="facts">Why JSO: benefits</button><a class="src" href="https://www.jaxsheriff.org/Careers/FAQ.aspx" target="_blank" rel="noopener">JSO FAQ &#8599;</a></div></div>
+  </details>
+  <details class="fq" data-keys="bonus incentive 5000 state sign-on">
+    <summary>Is there a state incentive for new police officers?</summary>
+    <div class="fa"><p class="small">JSO's police page says the State of Florida offers a $5,000 incentive for newly certified police officers. The state program pays $5,000 after taxes to eligible newly employed certified officers who have never been employed as a law enforcement officer in Florida, and requires two years of continuous full-time employment.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="facts">Why JSO: key facts</button><a class="src" href="https://floridajobs.org/military-defense/law-enforcement-recruitment-bonus-payment-program" target="_blank" rel="noopener">FloridaCommerce program &#8599;</a></div></div>
+  </details>
+
+  <h3 class="faq-grp">Requirements</h3>
+  <details class="fq" id="faq-req" data-keys="requirements qualifications age education degree police corrections">
+    <summary>What are the qualifications for a police officer or corrections officer?</summary>
+    <div class="fa">
+      <p class="small"><b>Police Officer:</b> at least 21; U.S. citizen; valid driver's license in your state of residence; high school diploma or GED (official transcripts required); one of JSO's education or experience paths; good physical condition, mile in under 12 minutes, and pass the Police Physical Abilities Test; good moral character.</p>
+      <p class="small"><b>Education or experience paths for police:</b> a bachelor's degree; an associate's degree plus qualifying experience (for example two years of full-time law enforcement, or five years of continuous full-time employment); the Edward Waters University 3+1 Criminal Justice program; three years of continuous active military service with a DD 214; three years of full-time law enforcement experience; or four years as a JSO Correctional Officer, Community Service Officer, Certified Bailiff or Judicial Officer.</p>
+      <p class="small"><b>Corrections Officer:</b> at least 18; U.S. citizen; valid driver's license; high school diploma or GED; good physical condition, mile in under 12 minutes, and pass the Corrections Physical Abilities Test; pass the basic abilities test; good moral character.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="check">Open the readiness checklist</button><button class="btn btn-ghost btn-sm" data-go="roles">Roles &amp; requirements</button><a class="src" href="https://www.jaxsheriff.org/Careers/Police-Officer.aspx" target="_blank" rel="noopener">JSO police page &#8599;</a> <a class="src" href="https://www.jaxsheriff.org/Careers/Corrections-Officer.aspx" target="_blank" rel="noopener">JSO corrections page &#8599;</a></div></div>
+  </details>
+  <details class="fq" data-keys="requirements dispatcher typing civilian cso records crossing guard">
+    <summary>What do dispatcher and civilian roles require?</summary>
+    <div class="fa"><ul class="clean small">
+      <li><b>Police Dispatcher:</b> at least 18, type at least 30 words per minute, able to work all shifts including weekends and holidays, high school diploma or GED preferred.</li>
+      <li><b>Community Service Officer:</b> at least 18, valid driver's license, high school diploma or GED, mile in under 12 minutes, able to lift up to 50 lbs.</li>
+      <li><b>Clerical Assistant (Records):</b> at least 18, U.S. citizen, knowledge of filing, office practices and computer applications.</li>
+      <li><b>School Crossing Guard:</b> living near the assigned school is preferred; background check, drug screening, eight hours of training, then written and practical exams.</li>
+      <li><b>Judicial Officer:</b> postings list at least 19, U.S. citizen, high school diploma or GED, and a background investigation.</li></ul>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="roles">See every role</button><a class="src" href="one-pagers/civilian.html">Civilian one-pager</a></div></div>
+  </details>
+
+  <h3 class="faq-grp">Tests and physical</h3>
+  <details class="fq" id="faq-cjbat" data-keys="cjbat cobat test abilities exam basic pearson exemption">
+    <summary>What is the CJBAT, and do I have to take it?</summary>
+    <div class="fa"><p class="small">The Florida Criminal Justice Basic Abilities Test has 97 questions in 90 minutes across three timed sections. To pass you need 70 or higher overall and at least 30 of the 50 questions in sections II and III correct. You may take it up to three times per discipline in 12 months. Pearson VUE's August 2025 handbook lists a $39 fee.</p>
+      <p class="small">Police: as of July 1, 2022, a candidate entering a law enforcement academy who is a veteran as classified in Florida law, or who holds an associate degree or higher, is not required to take the Law Enforcement Basic Abilities Test. The exemption does not apply to corrections.</p>
+      <p class="small"><span class="tag warn">Confirm</span> JSO's corrections page asks for the "Correctional Officers Basic Ability Test (COBAT)" with 70% or better, and the same page sends non-certified applicants to register for the CJBAT. Ask a recruiter which test applies to you.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="prep">Practice test prep games</button><a class="src" href="https://www.pearsonvue.com/us/en/fdle/bat.html" target="_blank" rel="noopener">FDLE / Pearson VUE &#8599;</a></div></div>
+  </details>
+  <details class="fq" id="faq-mile" data-keys="mile run physical pat abilities test push-ups">
+    <summary>Are there physical requirements? What about the mile?</summary>
+    <div class="fa"><p class="small">JSO's FAQ says applicants are required to successfully pass a physical ability test. Police, corrections, CSO and auxiliary applicants must be able to run a mile in under 12 minutes. The Police Physical Abilities Test is a continuous outdoor course of 250 yards; the Corrections Physical Abilities Test is a continuous course of events related to the corrections job. JSO links a video for each.</p>
+      <p class="small"><span class="tag warn">Confirm</span> The police PAT passing time's unit is not clear in the video captions, so confirm the standard with JSO. No mile run is listed on JSO's dispatcher page.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="physical">Open physical prep</button><a class="src" href="https://www.youtube.com/watch?v=_kiOuNJ1Jeg" target="_blank" rel="noopener">Police PAT video &#8599;</a> <a class="src" href="https://www.youtube.com/watch?v=Qpnxn8wt7iw" target="_blank" rel="noopener">Corrections PAT video &#8599;</a></div></div>
+  </details>
+
+  <h3 class="faq-grp">Applying and screening</h3>
+  <details class="fq" id="faq-apply" data-keys="apply application unavailable email online icims how">
+    <summary>How do I apply while the online application is unavailable?</summary>
+    <div class="fa"><p class="small">JSO's careers pages say its online application system is temporarily unavailable, and ask people interested in jobs to email <a href="mailto:JSORecruiter@jaxsheriff.org">JSORecruiter@jaxsheriff.org</a> to connect with the recruitment team. You can also call <a href="tel:9046305711">904.630.5711</a>. The recruitment office is open 7 a.m. to 4:30 p.m., Monday through Friday.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="apply">Apply &amp; events</button><a class="btn btn-ghost btn-sm" href="mailto:JSORecruiter@jaxsheriff.org?subject=Interested%20in%20a%20JSO%20career">Email a recruiter</a></div></div>
+  </details>
+  <details class="fq" id="faq-dates" data-keys="screening dates events january class classes begin when">
+    <summary>When are the next screening events? When do classes begin?</summary>
+    <div class="fa"><ul class="clean small"><li>Wednesday, January 6, 2027, 4:30 p.m.</li><li>Saturday, January 23, 2027, 7:00 a.m.</li><li>Wednesday, January 27, 2027, 4:30 p.m.</li></ul>
+      <p class="small">Screening events are at the Northeast Florida Criminal Justice Center, 4715 Capper Road, Jacksonville, FL 32218. To register, apply for a job as a Corrections or Police Recruit. The event is closed to the public. JSO's FAQ says police and corrections classes are ongoing throughout the year. Virtual event: Tuesday, January 26, 2027, 11 a.m., learn more about becoming a Crime Scene Technician.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="apply">See events &amp; hiring steps</button><a class="src" href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">JSO careers &#8599;</a></div></div>
+  </details>
+  <details class="fq" id="faq-bg" data-keys="background disqualifier disqualifiers felony tattoo tattoos polygraph drug credit discharge misdemeanor">
+    <summary>What can disqualify me, and what does the background check include?</summary>
+    <div class="fa"><ul class="clean small">
+      <li>Disqualifiers JSO lists: a dishonorable discharge from any of the Armed Forces, any felony conviction, or a misdemeanor involving false statement, perjury or domestic violence.</li>
+      <li>Areas that may result in an applicant being suspended from the hiring process: credit history including bankruptcy and collections, past drug use, inappropriate social media, driving history, work history, criminal activity and associations with known criminals, and inappropriate tattoos.</li>
+      <li>Tattoos: none on the face or neck. One visible tattoo per hand up to one inch, one ring-band tattoo per hand, and behind the ear up to one inch and not forward of the earlobe.</li>
+      <li>The City's Police Officer class specification lists a thorough background investigation including polygraph and psychological testing, a medical exam and drug testing.</li>
+      <li>Be honest everywhere. Hiding something is usually worse than the thing itself.</li></ul>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="real">Background expectations</button><a class="src" href="https://www.jaxsheriff.org/Careers/Police-Officer.aspx" target="_blank" rel="noopener">JSO police page &#8599;</a></div></div>
+  </details>
+  <details class="fq" id="faq-vets" data-keys="veteran veterans military dd214 skillbridge reserves">
+    <summary>I'm a veteran. What applies to me?</summary>
+    <div class="fa"><p class="small">JSO's veterans page says that if you have four or more years of active duty service, you qualify to apply for a job as a police officer. Under veteran qualifications it lists 2.5 years of continuous active military service documented with a DD 214, or four years of service in the military reserves and an associate's degree or equivalent. The police page lists three years of continuous active military service documented with a DD 214.</p>
+      <p class="small"><span class="tag warn">Confirm</span> JSO's pages give different years of service, so confirm your path with JSO's Military / Veteran Recruiter, Derrick Holsey, at <a href="tel:9044966315">904.496.6315</a>.</p>
+      <p class="small">JSO is a DoD SkillBridge partner. Eligible service members must have 180 days or fewer remaining before separation and must have served at least 180 consecutive days on active duty. Veterans discharged or released under honorable conditions may qualify for the police test exemption.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="roles">Roles &amp; veterans note</button><a class="src" href="https://www.jaxsheriff.org/Careers/Veterans.aspx" target="_blank" rel="noopener">JSO Veterans &#8599;</a></div></div>
+  </details>
+
+  <h3 class="faq-grp">Roles and academy</h3>
+  <details class="fq" id="faq-roles" data-keys="other roles civilian cso dispatcher records crossing auxiliary internship explorers bailiff">
+    <summary>What other JSO roles are there besides police and corrections?</summary>
+    <div class="fa"><p class="small">JSO's careers pages list Police Dispatcher, Community Service Officer, Clerical Assistant (Records), School Crossing Guard, Auxiliary Officer (volunteer), the Internship Program and the Police Explorers Program, and JSO's recruiter form also lists Court Bailiff Officer and Judicial Officer. JSO's police page encourages people who don't meet police requirements to explore the other opportunities available at JSO.</p>
+      <p class="small"><span class="tag warn">Confirm</span> Ask a recruiter whether a CSO class is open now. JSO's job board could not be opened on Dec 23, 2026.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="roles">Find my role</button><a class="src" href="one-pagers/">One-pagers by job type</a></div></div>
+  </details>
+  <details class="fq" id="faq-academy" data-keys="academy length long fscj certified orientation bailiff eot">
+    <summary>How long is the Academy?</summary>
+    <div class="fa"><ul class="clean small">
+      <li><b>Police Officer:</b> if already a certified police officer, the JSO Police Orientation Training class runs approximately 10 weeks. If not certified, the Academy program is approximately 12 months.</li>
+      <li><b>Corrections Officer:</b> if already a certified corrections officer, the Academy class runs approximately two weeks. If not certified, approximately three and a half months.</li>
+      <li><b>Court Bailiff:</b> bailiffs must possess FDLE certification for Basic Law Enforcement or Corrections.</li></ul>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="real">The real job</button><a class="src" href="https://www.jaxsheriff.org/Careers/FAQ.aspx" target="_blank" rel="noopener">JSO FAQ &#8599;</a></div></div>
+  </details>
+  <details class="fq" data-keys="academy fscj difference college">
+    <summary>What is the difference between the JSO Academy program and the FSCJ program?</summary>
+    <div class="fa"><p class="small">JSO's FAQ: the Jacksonville Sheriff's Office program is a full-time position that pays a salary while you obtain your state certification. The FSCJ program is a community college course that is non-paid and allows you to obtain state certification on your own time.</p>
+      <div class="fa-links"><a class="src" href="https://www.jaxsheriff.org/Careers/FAQ.aspx" target="_blank" rel="noopener">JSO FAQ &#8599;</a></div></div>
+  </details>
+  <details class="fq" data-keys="academy physical academic 80 percent expectations">
+    <summary>What are the physical and academic expectations at the Academy?</summary>
+    <div class="fa"><p class="small">JSO's FAQ: physical training is required throughout the training process, including running, push-ups, sit-ups, pull-ups and defensive tactics. Each recruit must maintain an 80-percent pass rate to graduate, then pass the state exam with a minimum score of 80 percent.</p>
+      <div class="fa-links"><button class="btn btn-navy btn-sm" data-go="physical">Physical prep &amp; self-talk</button><a class="src" href="https://www.jaxsheriff.org/Careers/FAQ.aspx" target="_blank" rel="noopener">JSO FAQ &#8599;</a></div></div>
+  </details>
+  <details class="fq" data-keys="eot equivalency training out of state certified">
+    <summary>Does JSO offer Equivalency of Training (EOT)?</summary>
+    <div class="fa"><p class="small">JSO's FAQ: FSCJ, in conjunction with JSO, offers Equivalency of Training for applicants who meet the minimum requirements and wish to work for JSO. EOT courses are held at the Northeast Florida Criminal Justice Center three to four times a year. For EOT questions, JSO lists Daniel Kenney with FSCJ at <a href="mailto:daniel.kenney@fscj.edu">daniel.kenney@fscj.edu</a>; for employment questions after EOT, email <a href="mailto:JSORecruiter@jaxsheriff.org">JSORecruiter@jaxsheriff.org</a>.</p>
+      <div class="fa-links"><a class="src" href="https://www.jaxsheriff.org/Careers/FAQ.aspx" target="_blank" rel="noopener">JSO FAQ &#8599;</a></div></div>
+  </details>
+  </div>
+
+  <div class="card small" style="margin-top:14px"><b>Printable one-pagers:</b> one page per job type, with pay, requirements, steps, screening dates, recruiter contact and a QR code to this app. <a href="one-pagers/">Open the one-pagers</a>.</div>
+  <p class="small muted">Independent prep tool, not affiliated with or endorsed by the Jacksonville Sheriff's Office. Answers summarize JSO's pages; JSO's pages and recruiters are the source of truth.</p>
+</section>
+
 <!-- ================= CHECKLIST ================= -->
 <section class="view" id="v-check" data-view="check">
   <div class="sec-h"><h2>Application readiness</h2></div>
@@ -213,7 +377,7 @@ const LES_LINKEDIN_URL = "";
 <footer class="foot">
   <div><img src="assets/logo-wordmark-gold-tight.png" alt="Sheehan Homestead" loading="lazy"><b>Independent prep tool, not affiliated with or endorsed by the Jacksonville Sheriff's Office unless JSO adopts it.</b> Prepared by Sheehan Homestead.</div>
   <p>Pay, benefits, requirements and dates come from the Jacksonville Sheriff's Office careers pages, the City of Jacksonville class specification, and FDLE / Pearson VUE exam materials, checked December 23, 2026. They can change, so confirm with JSO. Practice questions are original practice material, not real exam items. Training plans and self-talk are our own suggestions, not JSO programs. Check with your doctor before starting a new exercise program.</p>
-  <p><a href="what-it-is/">What this app is and isn't</a> &middot; <a href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">JSO careers</a> &middot; <button class="btn btn-ghost btn-sm" id="inst" style="display:none">Add to home screen</button></p>
+  <p><a href="what-it-is/">What this app is and isn't</a> &middot; <a href="#faq" data-go="faq">FAQ quick taps</a> &middot; <a href="one-pagers/">Printable one-pagers</a> &middot; <a href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">JSO careers</a> &middot; <button class="btn btn-ghost btn-sm" id="inst" style="display:none">Add to home screen</button></p>
   <p class="hint" id="ihint" hidden>On iPhone, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app.</p>
 </footer>
 </main>

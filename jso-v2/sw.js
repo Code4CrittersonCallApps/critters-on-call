@@ -1,6 +1,6 @@
 /* JSO Career Prep v2 service worker. Scope: this folder only. Bump VERSION when files change. */
-var VERSION="jso-v2-2026-12-23b", SHELL=VERSION+"-shell";
-var URLS=["./","./index.html","app.css","app.js","data.js","questions.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","assets/logo-wordmark-gold-tight.png","what-it-is/"];
+var VERSION="jso-v2-2026-12-23c", SHELL=VERSION+"-shell";
+var URLS=["./","./index.html","app.css","app.js","data.js","questions.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","assets/logo-wordmark-gold-tight.png","what-it-is/","one-pagers/"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(SHELL).then(function(c){return Promise.all(URLS.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("jso-v2-")===0&&x!==SHELL}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);var base=new URL("./",self.location.href).pathname;if(u.origin!==location.origin||u.pathname.indexOf(base)!==0)return;

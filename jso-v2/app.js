@@ -35,7 +35,7 @@ function badgeHTML(){return BADGES.map(function(b){var on=false;try{on=b.f()}cat
 function checkBadges(){var got=LS("badges",{});var newly=[];BADGES.forEach(function(b){var on=false;try{on=b.f()}catch(e){}if(on&&!got[b.id]){got[b.id]=1;newly.push(b.n)}});SV("badges",got);if(newly.length)toast("Badge earned: "+newly[0])}
 
 /* ---------- navigation ---------- */
-var VIEWS=["home","roles","facts","prep","physical","scenarios","real","check","apply","progress"];
+var VIEWS=["home","roles","facts","prep","physical","scenarios","real","check","apply","progress","faq"];
 function go(v,sub){
   if(v==="daily"){show("prep");startDaily();window.scrollTo(0,0);return}
   if(VIEWS.indexOf(v)<0)v="home";
@@ -49,7 +49,7 @@ function show(v){
   if(v==="home")drawHome(); if(v==="progress")drawProgress();
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
-window.addEventListener("hashchange",function(){var v=location.hash.slice(1);if(v==="daily"){go("daily")}else show(VIEWS.indexOf(v)>=0?v:"home")});
+window.addEventListener("hashchange",function(){var v=location.hash.slice(1);if(v==="daily"){go("daily")}else if(v.indexOf("faq-")===0){faqOpen(v)}else show(VIEWS.indexOf(v)>=0?v:"home")});
 
 /* LinkedIn buttons hidden until LES_LINKEDIN_URL is set */
 if(typeof LES_LINKEDIN_URL==="string"&&/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(LES_LINKEDIN_URL)){
@@ -435,10 +435,32 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
 if(ios&&!sa){ib.style.display="inline-block"}
 ib.onclick=function(){if(dp){dp.prompt();dp=null;ib.style.display="none"}else{ih.hidden=false}};
+
+/* ---------- FAQ quick taps ---------- */
+function faqScroll(el){if(!el)return;var top=document.querySelector(".top");var off=(top?top.offsetHeight:0)+10;var y=el.getBoundingClientRect().top+window.pageYOffset-off;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}
+function faqOpen(id){
+  show("faq");
+  var d=document.getElementById(id);
+  if(d&&d.tagName==="DETAILS"){$$("#faqList details.fq").forEach(function(x){x.hidden=false});var fs=$("#faqSearch");if(fs&&fs.value){fs.value="";faqFilter("")}d.open=true;$$("#faqKeys .fk").forEach(function(b){b.classList.toggle("on",b.dataset.faq===id.slice(4))});setTimeout(function(){faqScroll(d)},30)}
+  else window.scrollTo(0,0);
+}
+function faqFilter(q){
+  q=(q||"").trim().toLowerCase();var n=0;
+  $$("#faqList details.fq").forEach(function(d){var t=(d.textContent+" "+(d.dataset.keys||"")).toLowerCase();var hit=!q||q.split(/\s+/).every(function(w){return t.indexOf(w)>=0});d.hidden=!hit;if(hit)n++;if(q&&hit)d.open=true});
+  $$("#faqList .faq-grp").forEach(function(g){var any=false,e=g.nextElementSibling;while(e&&!e.classList.contains("faq-grp")){if(e.classList.contains("fq")&&!e.hidden)any=true;e=e.nextElementSibling}g.hidden=!any});
+  var nn=$("#faqNone");if(nn)nn.hidden=n>0;
+}
+(function(){
+  var keys=$("#faqKeys");if(!keys)return;
+  keys.addEventListener("click",function(e){var b=e.target.closest(".fk");if(!b)return;var id="faq-"+b.dataset.faq;if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);faqOpen(id)});
+  $$("#faqList details.fq").forEach(function(d){d.addEventListener("toggle",function(){if(d.open&&d.id&&location.hash!=="#"+d.id)history.replaceState(null,"","#"+d.id)})});
+  var fs=$("#faqSearch");if(fs)fs.addEventListener("input",function(){faqFilter(fs.value)});
+  var all=$("#faqAll"),openAll=false;if(all)all.addEventListener("click",function(){openAll=!openAll;$$("#faqList details.fq").forEach(function(d){d.open=openAll});all.textContent=openAll?"Close all":"Open all"});
+})();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})})}
 
 /* start */
 var hv=location.hash.slice(1);
-if(hv==="daily")go("daily"); else show(VIEWS.indexOf(hv)>=0?hv:"home");
+if(hv==="daily")go("daily"); else if(hv.indexOf("faq-")===0)faqOpen(hv); else show(VIEWS.indexOf(hv)>=0?hv:"home");
 drawHome();
 })();
