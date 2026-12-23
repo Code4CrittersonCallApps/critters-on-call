@@ -160,7 +160,7 @@ function drawPrepHub(){
   h+='<div class="card"><h3>Practice by skill</h3><p class="small muted">Short rounds of 5 with explanations after every answer.</p><div class="tiles">'+SKILLS.map(function(s){var k=prepTrack+"|"+s;return '<button class="tile" data-skill="'+esc(s)+'"><b>'+esc(SKILL_LABEL[s]||s)+'</b><span>'+(best[k]?'Best '+best[k]:'Not tried yet')+'</span></button>'}).join("")+'</div></div>';
   h+='<div class="card"><h3>Mixed round</h3><p class="small muted">10 questions across all skills.</p><button class="btn btn-ghost" id="goMixed">Start mixed round'+(best[prepTrack+"|mixed"]?' (best '+best[prepTrack+"|mixed"]+')':'')+'</button></div>';
   h+='<div class="card"><h3>Timed mock exam</h3><p class="small muted">20 questions in 18 minutes, weighted like the real test: behavioral attributes, memory, reading, writing and reasoning. At the end you see a practice estimate against the 70% line. The real CJBAT is 97 questions in 90 minutes and reports pass or fail only.</p><button class="btn btn-ghost" id="goMock">Start mock exam'+(best[prepTrack+"|mock"]?' (best '+best[prepTrack+"|mock"]+')':'')+'</button></div>';
-  h+='<div class="card"><h3>Memory flash</h3><p class="small muted">Study a scene, then answer from memory. Beat your best.</p><button class="btn btn-ghost" id="goMem">Start memory flash'+(best.mem?' (best '+best.mem+')':'')+'</button></div>';
+  h+='<div class="card"><h3>Memory flash</h3><p class="small muted">Study a scene, then answer from memory. Beat your best.</p><button class="btn btn-ghost" id="goMem">Start memory flash'+(best.mem!=null?' (best '+best.mem+')':'')+'</button></div>';
   $("#prepBody").innerHTML=h;
   $("#goDaily").onclick=startDaily; $("#goMixed").onclick=function(){startRound("mixed")}; $("#goMock").onclick=function(){startRound("mock")}; $("#goMem").onclick=startMemory;
   $$("#prepBody [data-skill]").forEach(function(b){b.onclick=function(){startRound("skill",b.dataset.skill)}});
@@ -288,7 +288,7 @@ function renderMemQ(){
     $("#memNext").onclick=function(){MEM.i++;if(MEM.i<MEM.all.length)renderMemQ();else finishMem()}}});
 }
 function finishMem(){
-  var n=MEM.all.length,s=MEM.score;P.best=P.best||{};if((P.best.mem||0)<s)P.best.mem=s;
+  var n=MEM.all.length,s=MEM.score;P.best=P.best||{};if(P.best.mem==null||P.best.mem<s)P.best.mem=s;
   P.rounds.push({d:todayKey(),label:"Memory flash",s:s,n:n,k:"mem"});addXP(s*10);markDay();save();
   $("#prepBody").innerHTML='<div class="card result"><div class="big">'+s+' / '+n+'</div><p class="small muted">Best: '+P.best.mem+'</p><div class="two"><button class="btn btn-navy" id="memAgain">New scene</button><button class="btn btn-ghost" id="memHub">Test prep menu</button></div></div>';
   $("#memAgain").onclick=startMemory;$("#memHub").onclick=drawPrepHub;checkBadges();
