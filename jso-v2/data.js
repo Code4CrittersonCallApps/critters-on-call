@@ -1,0 +1,188 @@
+/* JSO Career Prep v2 content. Facts checked against JSO's live pages on Dec 23, 2026. */
+window.JSO_DATA = {
+checked: "December 23, 2026",
+links: {
+  careers: "https://www.jaxsheriff.org/Careers.aspx",
+  police: "https://www.jaxsheriff.org/Careers/Police-Officer.aspx",
+  corrections: "https://www.jaxsheriff.org/Careers/Corrections-Officer.aspx",
+  dispatcher: "https://www.jaxsheriff.org/Careers/Dispatcher.aspx",
+  cso: "https://www.jaxsheriff.org/Careers/Community-Service-Officer.aspx",
+  civilian: "https://www.jaxsheriff.org/Careers/Civilian.aspx",
+  records: "https://www.jaxsheriff.org/Careers/Records.aspx",
+  auxiliary: "https://www.jaxsheriff.org/Careers/Auxiliary-Officer.aspx",
+  crossing: "https://www.jaxsheriff.org/Careers/School-Crossing-Guard.aspx",
+  internship: "https://www.jaxsheriff.org/Careers/Internship.aspx",
+  veterans: "https://www.jaxsheriff.org/Careers/Veterans.aspx",
+  recruiters: "https://www.jaxsheriff.org/Careers/Recruiters.aspx",
+  faq: "https://www.jaxsheriff.org/Careers/FAQ.aspx",
+  explorers: "https://www.jaxsheriff.org/Sheriffs-Office/community-engagement/police-explorers.aspx",
+  office: "https://www.jaxsheriff.org/Sheriffs-Office.aspx",
+  jobs: "https://careers-jaxsheriff.icims.com/jobs/",
+  pearson: "https://www.pearsonvue.com/us/en/fdle/bat.html",
+  patPolice: "https://www.youtube.com/watch?v=_kiOuNJ1Jeg",
+  patCorr: "https://www.youtube.com/watch?v=Qpnxn8wt7iw",
+  stateBonus: "https://floridajobs.org/military-defense/law-enforcement-recruitment-bonus-payment-program",
+  policeSpec: "https://www.governmentjobs.com/careers/jacksonvillefl/classspecs/newprint/871630",
+  annual2024: "https://www.jaxsheriff.org/Sheriffs-Office/docs/2024-JSO-Annual-Report.aspx"
+},
+
+/* Application status as shown on every JSO careers page on Dec 23, 2026 */
+applyNotice: "JSO's careers pages say its online application system is temporarily unavailable, and ask people interested in jobs to email JSORecruiter@jaxsheriff.org to connect with the recruitment team.",
+
+events: [
+  {d: "Wednesday, January 6, 2027", t: "4:30 p.m.", iso: "2027-01-06T16:30:00-05:00"},
+  {d: "Saturday, January 23, 2027", t: "7:00 a.m.", iso: "2027-01-23T07:00:00-05:00"},
+  {d: "Wednesday, January 27, 2027", t: "4:30 p.m.", iso: "2027-01-27T16:30:00-05:00"}
+],
+virtualEvents: [
+  {d: "Tuesday, January 26, 2027", t: "11 a.m.", what: "Virtual career event: learn more about becoming a Crime Scene Technician. Register by emailing JSORecruiter@jaxsheriff.org."}
+],
+
+roles: [
+ {id:"police", name:"Police Officer", posting:"Police Recruit (certified and non-certified)", cat:"Sworn",
+  pay:"$71,892", payNote:"as a Police Recruit in the academy and field training",
+  steps:[["Police Recruit (academy and field training)","$71,892"],["After one year of continuous service","$73,536"],["After six consecutive years","$93,936"],["After 17 years (automatic steps)","$107,256"],["Certified with 3 years of experience may start at","$76,140"]],
+  req:["At least 21 years old","U.S. citizen","Valid driver's license in your state of residence","High school diploma or GED (official transcripts required)","One of JSO's education or experience paths (see checklist)","Good physical condition; mile in under 12 minutes; pass the Police Physical Abilities Test","Good moral character"],
+  tests:"CJBAT law enforcement version, unless you hold an associate degree or higher or are an exempt veteran. Screening events cover the physical abilities test, mile run, polygraph questionnaire and written skills test.",
+  academy:"About 12 months if not certified; about 10 weeks of orientation if already certified.",
+  link:"police", fit:{sworn:2, people:2, active:2, indoor:0, minAge:21, degree:"police"}},
+ {id:"corrections", name:"Corrections Officer", posting:"Corrections Officer Recruit (certified and non-certified)", cat:"Sworn",
+  pay:"$67,236", payNote:"as a Corrections Recruit in the academy and field training",
+  steps:[["Corrections Recruit (academy and field training)","$67,236"],["After one year of continuous service","$72,046"],["After six years of continuous service","$82,467"],["After 17 years (automatic steps)","$96,654"],["Certified with 3 years of experience may start at","$69,684"]],
+  req:["At least 18 years old","U.S. citizen","Valid driver's license in your state of residence","High school diploma or GED (official transcripts required)","Good physical condition; mile in under 12 minutes; pass the Corrections Physical Abilities Test","Pass the Correctional Officers Basic Ability Test (COBAT) with 70% or better","Good moral character"],
+  tests:"JSO's corrections page asks for the COBAT with 70% or better, and the same page sends non-certified applicants to register for the CJBAT. Ask a recruiter which test applies to you. The police test exemption does not apply to corrections.",
+  academy:"About three and a half months if not certified; about two weeks if already certified.",
+  link:"corrections", fit:{sworn:2, people:2, active:1, indoor:2, minAge:18}},
+ {id:"dispatcher", name:"Police Dispatcher", posting:"Police Dispatcher Trainee", cat:"Civilian, public safety",
+  pay:"$60,255", payNote:"starting salary",
+  steps:[["Starting salary","$60,255"],["After probation","$66,431"],["After three years","$71,745"],["Midnight shift differential","6%"]],
+  req:["At least 18 years old","Type at least 30 words per minute","Able to work all shifts, including weekends and holidays","High school diploma or GED preferred","Dispatcher postings list a pre-employment skills test"],
+  tests:"Typing and a pre-employment skills test, per the posting. No mile run is listed on JSO's dispatcher page.",
+  academy:"Training takes place at the dispatching center near Cecil Field; dispatchers work from JSO Headquarters in Riverside.",
+  link:"dispatcher", fit:{sworn:0, people:2, active:0, indoor:2, minAge:18}},
+ {id:"cso", name:"Community Service Officer", posting:"Community Service Officer", cat:"Civilian, stepping stone",
+  pay:"$48,000", payNote:"while in the academy and field training",
+  steps:[["Academy and field training","$48,000"],["After probation","$50,400"]],
+  req:["At least 18 years old","Valid driver's license in your state of residence","High school diploma or GED (official transcripts required)","Mile in under 12 minutes","Able to lift up to 50 lbs","Good physical condition and good moral character"],
+  tests:"Mile run under 12 minutes and a 50 lb lift.",
+  academy:"JSO describes CSOs as people heading toward law enforcement who are waiting to meet academy requirements. In 2024 JSO hired and placed 23 CSOs in its academy.",
+  open:"Ask a recruiter whether a CSO class is open now. JSO's job board could not be opened on Dec 23, 2026.",
+  link:"cso", fit:{sworn:0, people:1, active:2, indoor:0, minAge:18}},
+ {id:"judicial", name:"Judicial Officer", posting:"Judicial Officer (certified) and Non-Certified Judicial Recruit", cat:"Courthouse security",
+  pay:"$53,088", payNote:"Non-Certified Judicial Recruit, from the posting shared on UF's career hub (listing runs to Dec 31, 2026)",
+  steps:[["Non-Certified Judicial Recruit (UF career hub listing)","$53,088"]],
+  req:["Postings list at least 19 years old","U.S. citizen, high school diploma or GED","Background investigation including polygraph and psychological testing, medical exam and drug test, per the posting"],
+  tests:"See the posting. JSO's FAQ says bailiffs must hold FDLE certification for Basic Law Enforcement or Corrections.",
+  academy:"Ask a recruiter.",
+  open:"JSO links its Judicial Officer button to the job board.",
+  link:"jobs", fit:{sworn:1, people:1, active:1, indoor:2, minAge:19}},
+ {id:"records", name:"Clerical Assistant (Records)", posting:"Clerical Assistant", cat:"Civilian",
+  pay:"$44,791", payNote:"starting salary",
+  steps:[["Starting salary","$44,791"]],
+  req:["At least 18 years old","U.S. citizen","Knowledge of filing, office practices and computer applications"],
+  tests:"No physical test is listed on JSO's records page.",
+  academy:"On the job.",
+  link:"records", fit:{sworn:0, people:1, active:0, indoor:2, minAge:18}},
+ {id:"crossing", name:"School Crossing Guard", posting:"School Crossing Guard (seasonal, part time)", cat:"Civilian, part time",
+  pay:"$19.86/hr", payNote:"two hours a day, one in the morning and one in the afternoon",
+  steps:[["Hourly pay","$19.86"]],
+  req:["Living near the assigned school is preferred","Background check and drug screening","Eight hours of classroom and field training, then a written and a practical exam"],
+  tests:"Written and practical exam after training.",
+  academy:"Eight hours of training.",
+  link:"crossing", fit:{sworn:0, people:1, active:1, indoor:0, minAge:0, part:1}},
+ {id:"auxiliary", name:"Auxiliary Officer (Volunteer)", posting:"Auxiliary Officer", cat:"Volunteer reserve",
+  pay:"Unpaid", payNote:"volunteer position; uniforms and equipment provided",
+  steps:[["Pay","Volunteer, unpaid"]],
+  req:["Law Enforcement Officer Certificate or Auxiliary Officer Certificate","At least 21 years old","U.S. citizen, valid driver's license, high school diploma or GED","Mile in under 12 minutes","Academy five nights a week, 6 p.m. to 10 p.m., for 23 weeks (360 hours)","Three assignments a month and a monthly unit meeting after the academy"],
+  tests:"Mile run under 12 minutes.",
+  academy:"23 weeks, evenings.",
+  link:"auxiliary", fit:{sworn:1, people:1, active:1, indoor:0, minAge:21, volunteer:1}},
+ {id:"intern", name:"Internship Program", posting:"Unpaid internship for college students", cat:"Student",
+  pay:"Unpaid", payNote:"for academic credit",
+  steps:[["Pay","Unpaid"]],
+  req:["At least 18, U.S. citizen","Enrolled in an accredited college, criminal justice or related degree","GPA 2.75 or higher, eligible for academic credit","At least 10 hours a week","Nationwide criminal history screening and drug test"],
+  tests:"Phone interview.",
+  academy:"Placements can include Communications, Corrections, Patrol, Crime Scene and Recruitment.",
+  link:"internship", fit:{sworn:0, people:1, active:0, indoor:1, minAge:18, student:1}},
+ {id:"explorers", name:"Police Explorers Program", posting:"Post #948, ages 14 to 18 to join", cat:"Youth program",
+  pay:"Program", payNote:"not a job",
+  steps:[["Type","Youth program"]],
+  req:["Ages 14 to 18 to apply; members may stay until 21","Parent approval and liability release","GPA of at least 2.0","New candidate Explorer Academy each Spring"],
+  tests:"Explorers complete a Physical Agility Test.",
+  academy:"64-hour class, Tuesdays and Thursdays for eight weeks.",
+  link:"explorers", fit:{youth:1}}
+],
+
+facts: [
+ {t:"Paid from day one of the academy", d:"Police Recruit $71,892 and Corrections Recruit $67,236 while in the academy and field training. JSO sponsors the training and pays tuition for candidates selected for the class.", src:"police"},
+ {t:"Pay keeps stepping up", d:"Police: $73,536 after one year, $93,936 after six, automatic steps to $107,256 after 17. Corrections: $72,046 after one year, $82,467 after six, automatic steps to $96,654 after 17.", src:"police"},
+ {t:"State $5,000 incentive", d:"JSO's police page says the State of Florida offers a $5,000 incentive for newly certified police officers. The state program pays $5,000 after taxes to eligible newly employed certified officers who have never been employed as a law enforcement officer in Florida, and requires two years of continuous full-time employment.", src:"stateBonus"},
+ {t:"Retirement match", d:"Defined Contribution Plan: police and corrections put in 10% and the City adds 25%. JSO estimates $23,965 a year in total contributions for police and $21,991 for corrections. Vested at three years. JSO's police page says a Florida Retirement System plan is coming in fiscal year 2027.", src:"police"},
+ {t:"Time off", d:"Police annual leave starts at 168 hours a year with 13 paid holidays. Corrections starts at 200 hours, with 12 paid holidays and 1 personal leave day. Both list 240 hours a year of military leave.", src:"police"},
+ {t:"Health and family", d:"Medical, dental and vision plans, employee life insurance and paid parental leave. Benefits are available after 90 days of employment.", src:"faq"},
+ {t:"Take-home vehicle", d:"Police officers get equipment and a take-home vehicle, allowed to homes in Duval County and adjacent counties.", src:"police"},
+ {t:"Room to grow", d:"Police can move to Aviation, Digital Forensics, Canine, Marine, Mounted, Narcotics and SWAT after required patrol time. Corrections can move to the Fugitive Unit, ICE, Transportation, Electronic Monitoring, Security, Training and Recruiting. Both can test for sergeant, then lieutenant.", src:"police"},
+ {t:"Classes run all year", d:"Police and corrections classes are ongoing throughout the year.", src:"faq"},
+ {t:"Veteran friendly", d:"JSO is a DoD SkillBridge partner and a Military Spouse Employment Partnership partner, and was named a 5-Star Employer in the 2025 VETS Indexes Employer Awards.", src:"veterans"},
+ {t:"Accredited agency", d:"JSO describes itself as an accredited agency of about 3,500 employees. Its 2024 annual report says CALEA assessors found it 100% compliant with the standards examined in a remote assessment.", src:"office"}
+],
+
+leadership: [
+ {t:"Sheriff T.K. Waters", d:"Elected in November 2022 and sworn in on November 20, 2022. He joined JSO as a Corrections Officer in 1991 and graduated from the Police Academy in 1993. As of December 2026 he is still the sheriff and has filed for reelection."},
+ {t:"What he said he would focus on", d:"JSO's site lists his plans: increase staffing levels, focus on violent criminals and gangs for prosecution, build trust through community outreach, use taxpayer dollars efficiently, and use new technology."},
+ {t:"What he said in December 2026", d:"In a December 22, 2026 interview, Sheriff Waters said he is most proud of JSO's transparency and of lowering violent crime."},
+ {t:"JSO's vision", d:"\"To serve the citizens of Duval County by approaching our work with a service-oriented mindset, enforcing the law, promoting public safety, being transparent, and fostering a safer and more secure Jacksonville for all.\""}
+],
+
+daylife: {
+ police: {title:"Police Officer: what you're signing up for", items:[
+  "About 12 months of academy for non-certified recruits, then field training with a training officer.",
+  "JSO lists about 15 work days a month on a patrol schedule. Shift work, nights, weekends and holidays are part of patrol.",
+  "The City's Police Officer job description says work happens in uncontrolled settings where risks can be substantial and unpredictable.",
+  "Reports matter: officers write clear, factual reports and testify in court.",
+  "Physical training in the academy includes running, push-ups, sit-ups, pull-ups and defensive tactics. Recruits must keep an 80% pass rate and score at least 80% on the state exam.",
+  "Your background is checked closely, including a polygraph and psychological testing, a medical exam and drug testing, per the City's class specification."]},
+ corrections: {title:"Corrections Officer: what you're signing up for", items:[
+  "About three and a half months of academy for non-certified recruits, then field training alongside a veteran officer.",
+  "JSO's corrections department has more than 750 officers and civilian staff across three facilities in Duval County.",
+  "The work is mostly indoors, supervising and interacting with incarcerated people every day. JSO describes the daily interaction as a chance to help people prepare for release.",
+  "Corrections annual leave starts higher than police, at 200 hours. JSO notes annual salary increases if assigned to a facility with 12-hour shifts.",
+  "Counts, logs, searches and clear radio calls are daily routines. Accuracy and calm under pressure matter.",
+  "Many corrections officers later move to police. JSO counts corrections time toward its police education paths."]},
+ dispatcher: {title:"Police Dispatcher: what you're signing up for", items:[
+  "Dispatchers are often the first voice a person hears in an emergency, and they relay information to officers.",
+  "All dispatchers are cross-trained in call taking and dispatching.",
+  "You must be able to work all shifts, including weekends and holidays. Midnight shifts get a 6% differential.",
+  "Promotions go through Civil Service exams, with paths to training coordinator and shift or squad manager."]},
+ cso: {title:"Community Service Officer: what you're signing up for", items:[
+  "CSOs help with traffic crashes, abandoned vehicles, parking issues, stranded motorists, crossing guard duty and special events.",
+  "It is a salaried way to gain experience while you work toward academy requirements.",
+  "Four years as a JSO CSO counts toward the police education path."]}
+},
+
+talk: {
+ mile: {title:"Mile run self-talk", lines:[
+  "I trained for this. My legs know the pace.",
+  "Relax my shoulders. Breathe in for three steps, out for three.",
+  "The first lap is for control. The last lap is for heart.",
+  "Under 12:00 is the standard. I am aiming for 11:00.",
+  "One more quarter. I can do anything for one more quarter."]},
+ pat: {title:"Physical abilities test self-talk", lines:[
+  "Smooth is fast. Hit every station clean.",
+  "Drive the sled with my legs, not my back.",
+  "Stairs: quick feet, use the rail if I need it.",
+  "Lift with my legs, set the weight down, go.",
+  "Finish through the line, not at the line."]},
+ tough: {title:"Tough moment self-talk", lines:[
+  "Slow my breathing. Slow is smooth.",
+  "I can listen first, then decide.",
+  "Stay respectful, stay firm, stay safe.",
+  "Facts first. I will write down what I saw and heard.",
+  "I don't have to win the argument. I have to handle the situation."]},
+ academy: {title:"Academy mindset", lines:[
+  "Show up early, prepared, and ready to learn.",
+  "Mistakes are reps. Fix it on the next one.",
+  "80% is the line. I am training past it.",
+  "My class gets through this together."]}
+ }
+};

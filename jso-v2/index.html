@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* ===== Les's LinkedIn profile URL: paste it between the quotes on the next line. Buttons stay hidden until it is set. ===== */
+const LES_LINKEDIN_URL = "";
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102252">
+<meta name="description" content="JSO Career Prep: role finder, pay and requirements, CJBAT-style practice games, physical training, scenario practice and an applicant checklist for Jacksonville Sheriff's Office careers. Independent prep tool, not affiliated with or endorsed by the Jacksonville Sheriff's Office.">
+<title>JSO Career Prep | Jacksonville Sheriff's Office careers prep</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JSO Career Prep">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><div class="row">
+  <div class="mono" aria-hidden="true">JSO</div>
+  <div class="wm"><b>Jacksonville</b><span>Sheriff's Office</span><small>Career Prep &middot; JoinJSO.com careers</small></div>
+  <div class="indep">Independent prep tool.<br>Not an official JSO app.</div>
+</div></header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<section class="view on" id="v-home" data-view="home">
+  <div class="hero">
+    <span class="eyebrow">Jacksonville Sheriff's Office careers</span>
+    <h1>Prepare for a JSO career, <em>one day at a time</em></h1>
+    <p>"Law enforcement is a calling for ethical and honorable individuals." Practice the test, train for the mile, see what the job really involves, and find the JSO role that fits you.</p>
+    <div class="stack">
+      <button class="btn btn-gold" data-go="daily">Start today's challenge &rarr;</button>
+      <button class="btn btn-line" data-go="roles">Find my role</button>
+    </div>
+    <div class="motto">To Serve And Protect<small>In Partnership With Our Community</small></div>
+  </div>
+
+  <div class="notice" id="applyNotice"></div>
+
+  <div class="stats" id="homeStats"></div>
+
+  <div class="card" id="dailyCard" style="margin-top:12px"></div>
+
+  <div class="sec-h"><h2>Train</h2></div>
+  <div class="tiles">
+    <button class="tile" data-go="prep"><span class="ic">&#129504;</span><b>Test prep games</b><span>CJBAT-style rounds by skill</span></button>
+    <button class="tile" data-go="physical"><span class="ic">&#127939;</span><b>Physical prep</b><span>Mile ladder, PAT, self-talk</span></button>
+    <button class="tile" data-go="scenarios"><span class="ic">&#9878;&#65039;</span><b>Tough scenarios</b><span>Decide, then see why</span></button>
+    <button class="tile" data-go="real"><span class="ic">&#128270;</span><b>The real job</b><span>What you're signing up for</span></button>
+    <button class="tile" data-go="roles"><span class="ic">&#129517;</span><b>Roles &amp; pay</b><span>Every JSO career path</span></button>
+    <button class="tile" data-go="facts"><span class="ic">&#11088;</span><b>Why JSO</b><span>Key facts, benefits, leadership</span></button>
+    <button class="tile" data-go="check"><span class="ic">&#9989;</span><b>Checklist</b><span>Are you ready to apply?</span></button>
+    <button class="tile" data-go="apply"><span class="ic">&#128222;</span><b>Apply &amp; events</b><span>Recruiter, screening dates</span></button>
+  </div>
+
+  <div class="sec-h"><h2>Badges</h2><a href="#" data-go="progress" class="small">Progress</a></div>
+  <div class="badges" id="homeBadges"></div>
+</section>
+
+<!-- ================= ROLES ================= -->
+<section class="view" id="v-roles" data-view="roles">
+  <div class="sec-h"><h2>Find your JSO role</h2></div>
+  <div class="card" id="finder"></div>
+
+  <div class="sec-h"><h2>Police vs Corrections</h2></div>
+  <div class="card">
+    <table class="cmp">
+      <tr><th></th><th>Police Officer</th><th>Corrections Officer</th></tr>
+      <tr><td>Recruit pay</td><td>$71,892</td><td>$67,236</td></tr>
+      <tr><td>After one year</td><td>$73,536</td><td>$72,046</td></tr>
+      <tr><td>After six years</td><td>$93,936</td><td>$82,467</td></tr>
+      <tr><td>Minimum age</td><td>21</td><td>18</td></tr>
+      <tr><td>Education</td><td>HS/GED plus a degree or experience path</td><td>HS diploma or GED</td></tr>
+      <tr><td>Annual leave starts</td><td>168 hrs</td><td>200 hrs</td></tr>
+      <tr><td>Take-home vehicle</td><td>Yes, Duval and adjacent counties</td><td>Not listed</td></tr>
+      <tr><td>Academy, not certified</td><td>About 12 months</td><td>About 3&frac12; months</td></tr>
+      <tr><td>Academy, certified</td><td>About 10 weeks</td><td>About 2 weeks</td></tr>
+      <tr><td>Mile run</td><td>Under 12:00</td><td>Under 12:00</td></tr>
+    </table>
+    <a class="src" href="https://www.jaxsheriff.org/Careers/Police-Officer.aspx" target="_blank" rel="noopener">Source: JSO Police Officer page</a> &middot;
+    <a class="src" href="https://www.jaxsheriff.org/Careers/Corrections-Officer.aspx" target="_blank" rel="noopener">JSO Corrections Officer page</a> &middot;
+    <a class="src" href="https://www.jaxsheriff.org/Careers/FAQ.aspx" target="_blank" rel="noopener">JSO FAQ</a>
+  </div>
+
+  <div class="sec-h"><h2>All JSO paths</h2></div>
+  <p class="small muted">Pay is JSO's published figure, effective October 2026 unless noted. Openings change, and JSO's job board is the source of truth. Tap a role for requirements.</p>
+  <div id="roleList"></div>
+  <div class="card small">
+    <b>Veterans:</b> JSO's veterans page says people with four or more years of active duty qualify to apply as a police officer, and lists 2.5 years of continuous active service with a DD 214, or four years of reserves plus an associate's degree, under veteran qualifications. The police page lists three years of active service. If you are a veteran, confirm your path with JSO's Military / Veteran Recruiter at 904.496.6315.
+    <a class="src" href="https://www.jaxsheriff.org/Careers/Veterans.aspx" target="_blank" rel="noopener">Source: JSO Veterans page</a>
+  </div>
+</section>
+
+<!-- ================= FACTS ================= -->
+<section class="view" id="v-facts" data-view="facts">
+  <div class="sec-h"><h2>Why JSO: key facts</h2></div>
+  <div id="factList"></div>
+  <div class="sec-h"><h2>Leadership and what JSO says matters</h2></div>
+  <div id="leaderList"></div>
+  <p class="small muted">Sources: <a href="https://www.jaxsheriff.org/Sheriffs-Office.aspx" target="_blank" rel="noopener">JSO Sheriff's Office page</a>. Checked December 23, 2026.</p>
+</section>
+
+<!-- ================= PREP ================= -->
+<section class="view" id="v-prep" data-view="prep">
+  <div class="sec-h"><h2>Test prep games</h2></div>
+  <div class="card small">
+    <b>About the CJBAT.</b> Non-certified applicants take the Florida Criminal Justice Basic Abilities Test, with separate law enforcement and corrections versions. It has 97 questions in 90 minutes across three timed sections: behavioral attributes (47 items, 20 minutes), memorization (10 items; 1 minute to study a picture, 1&frac12; minutes to answer), and written comprehension, written expression, deductive and inductive reasoning (40 items, 60 minutes). To pass you need 70 or higher overall and at least 30 of the 50 questions in sections II and III correct. Results are pass or fail. You may take it up to three times per discipline in 12 months. Pearson VUE's August 2025 handbook lists a $39 fee.
+    <br>JSO notes police candidates with an associate's degree or higher, or qualifying veterans, are exempt from the police test. The exemption does not apply to corrections.
+    <br><a class="src" href="https://www.pearsonvue.com/us/en/fdle/bat.html" target="_blank" rel="noopener">Register and read more: FDLE / Pearson VUE</a> &middot; <a class="src" href="https://www.jaxsheriff.org/Careers/Police-Officer.aspx" target="_blank" rel="noopener">JSO police page</a>
+  </div>
+  <div class="seg" id="prepTrack"><button data-t="police" class="on">Police version</button><button data-t="corrections">Corrections version</button></div>
+  <div id="prepBody"></div>
+  <p class="small muted">Original practice questions written in the CJBAT style. They are not real exam items, and a practice score does not predict your official result.</p>
+</section>
+
+<!-- ================= PHYSICAL ================= -->
+<section class="view" id="v-physical" data-view="physical">
+  <div class="sec-h"><h2>Physical prep</h2></div>
+  <div class="seg" id="physSeg"><button data-t="mile" class="on">Mile ladder</button><button data-t="pat">Abilities test</button><button data-t="talk">Self-talk</button><button data-t="log">Mile log</button></div>
+  <div id="physBody"></div>
+</section>
+
+<!-- ================= SCENARIOS ================= -->
+<section class="view" id="v-scenarios" data-view="scenarios">
+  <div class="sec-h"><h2>Tough scenarios</h2></div>
+  <p class="small muted">Practice decisions you could face on the job. Pick an answer, see why, and learn what the work really involves.</p>
+  <div class="seg" id="scenTrack"><button data-t="police" class="on">Police</button><button data-t="corrections">Corrections</button><button data-t="dispatcher">Dispatcher</button></div>
+  <div id="scenBody"></div>
+</section>
+
+<!-- ================= REAL JOB ================= -->
+<section class="view" id="v-real" data-view="real">
+  <div class="sec-h"><h2>What you're really signing up for</h2></div>
+  <div class="seg" id="realTrack"><button data-t="police" class="on">Police</button><button data-t="corrections">Corrections</button><button data-t="dispatcher">Dispatcher</button><button data-t="cso">CSO</button></div>
+  <div id="realBody"></div>
+  <div class="card">
+    <h3>Background expectations</h3>
+    <ul class="clean small">
+      <li>Disqualifiers JSO lists: a dishonorable discharge, any felony conviction, or a misdemeanor involving false statement, perjury or domestic violence.</li>
+      <li>Areas that may pause an application: credit history including bankruptcy and collections, past drug use, inappropriate social media, driving history, work history, criminal activity and associations with known criminals, and inappropriate tattoos.</li>
+      <li>Tattoos: none on the face or neck. One visible tattoo per hand up to one inch, one ring-band tattoo per hand, and behind the ear up to one inch and not forward of the earlobe.</li>
+      <li>The City's Police Officer class specification lists fingerprints on file, a medical exam (including cardio-pulmonary stress test, back X-ray, hearing, EKG and vision), a thorough background investigation including polygraph and psychological testing, and drug testing.</li>
+      <li>Screening events cover the physical abilities test, mile run, polygraph questionnaire and written skills test.</li>
+    </ul>
+    <p class="small"><b>Be honest everywhere.</b> Hiding something is usually worse than the thing itself.</p>
+    <a class="src" href="https://www.jaxsheriff.org/Careers/Police-Officer.aspx" target="_blank" rel="noopener">Source: JSO Police Officer page</a> &middot;
+    <a class="src" href="https://www.governmentjobs.com/careers/jacksonvillefl/classspecs/newprint/871630" target="_blank" rel="noopener">City of Jacksonville Police Officer class specification</a> &middot;
+    <a class="src" href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">JSO careers: screening events</a>
+  </div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section class="view" id="v-check" data-view="check">
+  <div class="sec-h"><h2>Application readiness</h2></div>
+  <div class="seg" id="ckSeg"><button data-t="police" class="on">Police</button><button data-t="corrections">Corrections</button><button data-t="dispatcher">Dispatcher</button><button data-t="cso">CSO</button></div>
+  <div class="card"><div style="display:flex;justify-content:space-between"><b id="ckCnt"></b><b id="ckPct"></b></div><div class="bar" style="margin-top:6px"><i id="ckBar"></i></div></div>
+  <div id="ckList"></div>
+  <button class="btn btn-ghost" id="ckReset" style="margin-top:10px">Reset checklist</button>
+</section>
+
+<!-- ================= APPLY ================= -->
+<section class="view" id="v-apply" data-view="apply">
+  <div class="sec-h"><h2>Apply and connect</h2></div>
+  <div class="notice" id="applyNotice2"></div>
+  <div class="card">
+    <h3>JSO Recruitment and Selection</h3>
+    <p class="small">Email <a href="mailto:JSORecruiter@jaxsheriff.org">JSORecruiter@jaxsheriff.org</a> or call <a href="tel:9046305711">904.630.5711</a>. The recruitment office is open 7 a.m. to 4:30 p.m., Monday through Friday.</p>
+    <div class="stack">
+      <a class="btn btn-navy" href="mailto:JSORecruiter@jaxsheriff.org?subject=Interested%20in%20a%20JSO%20career">Email a recruiter</a>
+      <a class="btn btn-ghost" href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">JSO careers page (JoinJSO.com)</a>
+      <a class="btn btn-ghost" href="https://careers-jaxsheriff.icims.com/jobs/" target="_blank" rel="noopener">JSO job board</a>
+      <a class="btn btn-ghost" href="https://www.jaxsheriff.org/Careers/Recruiters.aspx" target="_blank" rel="noopener">Connect with a recruiter form</a>
+      <a class="btn btn-ghost js-li" href="#" target="_blank" rel="noopener" hidden>Questions? Connect with Les on LinkedIn</a>
+    </div>
+    <p class="small muted" style="margin-top:8px">Military / Veteran Recruiter: 904.496.6315. Auxiliary (volunteer): <a href="mailto:Ray.Walden@jaxsheriff.org">Ray.Walden@jaxsheriff.org</a>. Internships: <a href="mailto:JSOInternship@jaxsheriff.org">JSOInternship@jaxsheriff.org</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Upcoming screening events</h3>
+    <p class="small">At a screening event, JSO's Recruitment and Selection Team fast-tracks applicants through several steps: the physical abilities test, mile run, polygraph questionnaire and written skills test. Events are at the Northeast Florida Criminal Justice Center, 4715 Capper Road, Jacksonville, FL 32218. To register, apply for a job as a Corrections or Police Recruit. The event is closed to the public.</p>
+    <div id="eventList"></div>
+    <div id="virtList" class="small"></div>
+    <a class="src" href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">Source: JSO careers page</a>
+  </div>
+  <div class="card">
+    <h3>Hiring steps</h3>
+    <ol class="small">
+      <li>Check the minimum requirements for your role.</li>
+      <li>Apply, or while the online application is unavailable, email JSORecruiter@jaxsheriff.org.</li>
+      <li>Non-certified police and corrections applicants: register for the CJBAT through Pearson VUE unless an exemption applies.</li>
+      <li>If invited, attend a screening event.</li>
+      <li>Background investigation, including polygraph and psychological testing, medical exam and drug testing, per the City's class specification.</li>
+      <li>If selected, start the sponsored academy at the Northeast Florida Criminal Justice Center with a salary and paid tuition.</li>
+    </ol>
+    <p class="small muted">JSO does not publish a single step-by-step hiring timeline. Confirm the order and dates with a recruiter.</p>
+  </div>
+</section>
+
+<!-- ================= PROGRESS ================= -->
+<section class="view" id="v-progress" data-view="progress">
+  <div class="sec-h"><h2>Your progress</h2></div>
+  <div class="stats" id="progStats"></div>
+  <div class="card" style="margin-top:12px"><h3>Badges</h3><div class="badges" id="progBadges" style="margin-top:8px"></div></div>
+  <div class="card"><h3>Recent practice rounds</h3><div id="histList" class="small"></div></div>
+  <div class="card small"><b>Private by design.</b> Your progress is saved only on this phone or computer. Nothing is sent anywhere. <button class="btn btn-ghost btn-sm" id="resetAll" style="margin-top:8px">Reset all progress</button></div>
+  <div class="card small"><b>What this app is.</b> <a href="what-it-is/">Read what JSO Career Prep is and isn't</a>.</div>
+</section>
+
+<footer class="foot">
+  <div><img src="assets/logo-wordmark-gold-tight.png" alt="Sheehan Homestead" loading="lazy"><b>Independent prep tool, not affiliated with or endorsed by the Jacksonville Sheriff's Office unless JSO adopts it.</b> Prepared by Sheehan Homestead.</div>
+  <p>Pay, benefits, requirements and dates come from the Jacksonville Sheriff's Office careers pages, the City of Jacksonville class specification, and FDLE / Pearson VUE exam materials, checked December 23, 2026. They can change, so confirm with JSO. Practice questions are original practice material, not real exam items. Training plans and self-talk are our own suggestions, not JSO programs. Check with your doctor before starting a new exercise program.</p>
+  <p><a href="what-it-is/">What this app is and isn't</a> &middot; <a href="https://www.jaxsheriff.org/Careers.aspx" target="_blank" rel="noopener">JSO careers</a> &middot; <button class="btn btn-ghost btn-sm" id="inst" style="display:none">Add to home screen</button></p>
+  <p class="hint" id="ihint" hidden>On iPhone, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app.</p>
+</footer>
+</main>
+
+<nav class="bn" aria-label="Main">
+  <button data-go="home" class="on"><span class="ic">&#127968;</span><span>Home</span></button>
+  <button data-go="roles"><span class="ic">&#129517;</span><span>Roles</span></button>
+  <button data-go="prep"><span class="ic">&#129504;</span><span>Test prep</span></button>
+  <button data-go="physical"><span class="ic">&#127939;</span><span>Physical</span></button>
+  <button data-go="apply"><span class="ic">&#128222;</span><span>Apply</span></button>
+  <button data-go="progress"><span class="ic">&#127942;</span><span>Progress</span></button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

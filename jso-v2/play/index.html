@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>JSO Career Prep: Google Play package and upload steps</title>
+<style>body{margin:0;font:16px/1.55 Arial,Helvetica,sans-serif;background:#eef1f7;color:#0e121d}header{background:#102252;color:#fff;padding:14px 18px}header b{color:#f7e56c;text-transform:uppercase;letter-spacing:.1em;font-size:12px}main{max-width:900px;margin:0 auto;padding:16px}h1,h2{color:#102252}.card{background:#fff;border:1px solid #dbe1ee;border-radius:14px;padding:16px;margin:12px 0}a{color:#2e4377}.btn{display:inline-block;background:#f7e56c;color:#102252;font-weight:800;padding:12px 16px;border-radius:10px;text-decoration:none;margin:4px 8px 4px 0}.note{background:#fff8d6;border:1px solid #ead77a;border-radius:12px;padding:12px}code{background:#e8edf8;padding:1px 5px;border-radius:4px}pre{white-space:pre-wrap;background:#0d2551;color:#fff;padding:12px;border-radius:10px;font-size:13px}img{max-width:100%;border-radius:10px}</style></head><body>
+<header><b>JSO Career Prep &middot; Google Play package</b></header>
+<main>
+<h1>Google Play package and upload steps</h1>
+<div class="note"><b>Status:</b> the Android package is built and signed with a temporary build key. It is <b>not published</b> on Google Play. Publishing needs your Google Play developer account, your decision on the signing key, and Google's review.</div>
+
+<h2>Download</h2>
+<div class="card">
+<p><a class="btn" href="jso-career-prep-1.0.0.aab" download>Android App Bundle (.aab) for Play upload</a><a class="btn" href="jso-career-prep-1.0.0.apk" download>Installable test APK (.apk)</a></p>
+<ul>
+<li>Package name: <code>com.sheehanhomestead.jsocareerprep</code></li>
+<li>App name: JSO Career Prep &middot; version 1.0.0 (version code 1) &middot; Android 7.0 and newer</li>
+<li>Opens: <a href="https://code4crittersoncallapps.github.io/critters-on-call/jso-v2/">https://code4crittersoncallapps.github.io/critters-on-call/jso-v2/</a></li>
+<li>Built with Google's Bubblewrap (Trusted Web Activity). When the web app is updated, the Play app shows the update without a new store release.</li>
+<li>Signing certificate SHA-256: <code>27:78:BC:36:87:E5:D3:C9:BC:82:9A:36:0C:C4:3F:6B:1A:EB:A4:7E:3E:88:60:88:3A:9A:88:E6:9E:35:A8:30</code> (temporary build key, kept off this site).</li>
+</ul>
+<p><img src="feature-graphic-1024x500.png" alt="Play feature graphic 1024x500"> </p>
+<p><img src="play-icon-512.png" alt="Play icon 512" style="width:128px"></p>
+</div>
+
+<h2>Until the verification file is live</h2>
+<div class="card"><p>A Trusted Web Activity hides the browser address bar only after the site proves it owns the app, through an <code>assetlinks.json</code> file at the root of the domain. Until then the app still works, but it shows a thin browser bar at the top.</p></div>
+
+<h2>Steps to publish</h2>
+<div class="card"><ol>
+<li>Create or sign in to your Google Play Console developer account ($25 one time).</li>
+<li>Create app: name "JSO Career Prep", app, free, default language English (US).</li>
+<li>Upload <code>jso-career-prep-1.0.0.aab</code> to Internal testing first. With Play App Signing turned on, Google re-signs the app with its own app signing key.</li>
+<li>Copy the <b>app signing key SHA-256</b> from Play Console (Test and release &gt; Setup &gt; App signing). If you keep the temporary build key as the upload key, also note its SHA-256 above.</li>
+<li>Add this entry to <code>https://code4crittersoncallapps.github.io/.well-known/assetlinks.json</code> (keep the existing Gold entry):
+<pre>[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sheehanhomestead.jsocareerprep",
+      "sha256_cert_fingerprints": [
+        "PASTE_PLAY_APP_SIGNING_SHA256",
+        "27:78:BC:36:87:E5:D3:C9:BC:82:9A:36:0C:C4:3F:6B:1A:EB:A4:7E:3E:88:60:88:3A:9A:88:E6:9E:35:A8:30"
+      ]
+    }
+  }
+]</pre>
+That root file lives in the separate <code>code4crittersoncallapps.github.io</code> repository, not in this one. It has not been changed.</li>
+<li>Store listing: short and full description, the 512 px icon and 1024x500 feature graphic above, at least two phone screenshots, and a privacy policy URL.</li>
+<li>App content: Government apps declaration (say it is not a government app and name JSO's careers pages as sources), content rating, target audience, data safety (the app stores progress only on the device and collects nothing).</li>
+<li>If your developer account is a personal account created after November 13, 2023, run a closed test with at least 12 testers for 14 days before applying for production access.</li>
+<li>Keep the listing clear that it is an independent prep tool, not an official JSO app, unless JSO adopts it.</li>
+</ol></div>
+
+<h2>Suggested listing text</h2>
+<div class="card">
+<p><b>Short description:</b> Prep for Jacksonville Sheriff's Office careers: practice tests, mile training, role finder.</p>
+<p><b>Full description:</b><br>JSO Career Prep helps you prepare for a career with the Jacksonville Sheriff's Office. Find the role that fits you, from Police Officer and Corrections Officer to Police Dispatcher, Community Service Officer and civilian jobs, with published pay and requirements. Practice the skills on the Florida Criminal Justice Basic Abilities Test with short game rounds and explanations, train for the mile run and physical abilities test, try tough job scenarios, and track your application checklist. Daily challenges and streaks keep you moving.<br><br>Independent prep tool. Not affiliated with or endorsed by the Jacksonville Sheriff's Office unless JSO adopts it. Practice questions are original practice material, not real exam items. Always confirm details on JSO's careers pages.</p>
+</div>
+<p><a href="../?v=1223a">Back to the app preview</a> &middot; <a href="../what-it-is/?v=1223a">What it is and isn't</a></p>
+</main></body></html>
