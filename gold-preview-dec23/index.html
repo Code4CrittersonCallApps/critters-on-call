@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#c9a227" />
+<meta name="description" content="Sheehan Homestead Gold — farm games, animal lessons, member perks (4 free gifts, $25 value each: STEM Kit, Farm Tour Petting Zoo Ticket, Thrift Gift and Farm Gift; about 40% off summer camp, mobile petting zoos and tutoring; early access), and one gift wheel. Northeast Florida." />
+<meta property="og:title" content="Gold · Sheehan Homestead" />
+<meta property="og:description" content="Play, learn, spin & share. Gifted farm fun from Critters on Call." />
+<meta property="og:image" content="assets/gold-card.jpg" />
+<title>Gold · Sheehan Homestead</title>
+<link rel="icon" type="image/png" href="assets/brand/sheehan-homestead-emblem.png?v=2" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Gold" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="stylesheet" href="css/fonts.css?v=1" />
+<link rel="stylesheet" href="css/styles.css?v=25" />
+</head>
+<body>
+<div id="preview-banner" style="position:relative;z-index:9999;background:#c9a227;color:#14120f;font:700 13px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px">PREVIEW ONLY &middot; Gold update Dec 23 (restart fix, Free STEM Labs, Purple Dove) &middot; not the live app</div>
+
+<div class="app">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#home" data-nav="home">
+        <img class="brand-logo" src="assets/brand/sheehan-homestead-emblem.png?v=2" alt="" width="36" height="36" />
+        <span>
+          <span class="brand-title">Gold Access</span>
+          <span class="brand-sub">Sheehan Homestead · Metro Jacksonville</span>
+        </span>
+      </a>
+      <button type="button" class="grownup-btn" id="grownup-btn" aria-label="Adults area: tutoring, membership and schedule">Adults</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="stack">
+      <div class="gift-banner" id="gift-banner" role="status">
+        <div class="kicker">Personal gift</div>
+        <h2 id="gift-title">Gifted to Miss Lisa</h2>
+        <p id="gift-note">A gift from Sheehan Homestead. This Gold access is yours: play, learn, spin, and share with a friend.</p>
+        <a class="btn btn-primary btn-block" id="gift-cta" href="#wheels" data-nav="wheels" data-gate hidden style="margin-top:0.6rem">Spin your wheel</a>
+      </div>
+
+      <!-- HOME: four clean tiles, each with a cliff note. Click to drill down. -->
+      <section class="panel is-on" id="panel-home" aria-label="Home">
+        <div class="hero-card">
+          <img src="assets/gold-card.jpg" alt="Critters on Call Gold membership card" width="1200" height="760" />
+          <div class="hero-body">
+            <h1>Your Gold pass</h1>
+            <p class="lede">Games for real kid moments, farm lessons, your perks, and the good your card does.</p>
+          </div>
+        </div>
+        <a class="door" href="#games" data-nav="games">
+          <span class="door-emoji" aria-hidden="true">🎮</span>
+          <span class="door-body">
+            <span class="door-tag">11 games</span><span class="door-title">Games</span>
+            <span class="door-desc">Feed Wilbur, Feed the Farm, five sports games, Hunter Shogun, Pyrenees Guard, Barncat and Critter Match.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="#lessons" data-nav="lessons">
+          <span class="door-emoji" aria-hidden="true">📖</span>
+          <span class="door-body">
+            <span class="door-tag">Learn</span><span class="door-title">Lessons</span>
+            <span class="door-desc">How to hold animals safely, animal facts, and a matching lesson.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="#perks" data-nav="perks">
+          <span class="door-emoji" aria-hidden="true">🎫</span>
+          <span class="door-body">
+            <span class="door-tag">Grown-ups · What's included</span><span class="door-title">Perks</span>
+            <span class="door-desc">4 free gifts ($25 value each): STEM Kit, Farm Tour Petting Zoo Ticket, Thrift Gift and Farm Gift. About 40% off summer camp, mobile petting zoos and tutoring. Access to the video game prototype and other early perks.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="#giving" data-nav="giving">
+          <span class="door-emoji" aria-hidden="true">💜</span>
+          <span class="door-body">
+            <span class="door-tag">Our work</span><span class="door-title">Giving &amp; our work</span>
+            <span class="door-desc">The Violet ticket for schools, churches and families in need.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <div class="btn-row">
+          <button class="btn btn-outline btn-block" type="button" id="share-home" data-gate>Share Gold with a friend</button>
+          <button class="btn btn-primary btn-block" type="button" data-contact="Book a service">See services &amp; book</button>
+        </div>
+        <button type="button" class="ptutor-btn" data-ptutor aria-label="Parent Tutoring, for grown-ups only"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Parent Tutoring</span><small>grown-ups</small></button>
+        <p class="footer-tiny">Sheehan Homestead · Critters on Call · In Critters We Trust<br />
+          <a href="tel:9142631311" data-gate>914-263-1311</a> ·
+          <a href="https://www.sheehanhomestead.com" target="_blank" rel="noopener" data-gate>sheehanhomestead.com</a> ·
+          <a href="privacy/">Privacy</a>
+        </p>
+      </section>
+
+      <!-- GAMES: rendered from js/gold-config.js (3 core + 1 swap-in slot) -->
+      <section class="panel" id="panel-games" aria-label="Games">
+        <div class="section-head">
+          <a class="back-up" href="#home" data-nav="home">← Home</a>
+          <h2>Gold games</h2>
+          <p>Eleven games, grouped by the kind of local business that sponsors each one.</p>
+        </div>
+        <div id="games-list"></div>
+        <!-- v21: sponsor strip at the bottom of the games hub (rendered by games/js/players.js from games/js/friends-config.js) -->
+        <section id="hub-sponsors" class="sponsor-row hub-sponsors" aria-label="Sponsors and Local GOATs"></section>
+        <details class="fine">
+          <summary>How Farm Stars work</summary>
+          <p>Beat a game's goal in one run and you always earn a Farm Star. No luck involved. Your stars are saved on this device.</p>
+        </details>
+        <p class="footer-tiny" id="farm-stars"></p>
+        <button type="button" class="ptutor-btn" data-ptutor aria-label="Parent Tutoring, for grown-ups only"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Parent Tutoring</span><small>grown-ups</small></button>
+        <p class="footer-tiny"><a href="https://code4crittersoncallapps.github.io/critters-play/" target="_blank" rel="noopener" data-gate>Grown-ups: more games in the free Critters Play arcade</a></p>
+      </section>
+
+      <!-- LESSONS -->
+      <section class="panel" id="panel-lessons" aria-label="Lessons">
+        <div class="section-head">
+          <a class="back-up" href="#home" data-nav="home">← Home</a>
+          <h2>Lessons</h2>
+          <p>Short, real farm lessons. Read them before a visit and the animals will thank you.</p>
+        </div>
+        <a class="door" href="#hold" data-nav="hold">
+          <span class="door-emoji" aria-hidden="true">🤲</span>
+          <span class="door-body">
+            <span class="door-tag">Safety first</span><span class="door-title">Meet &amp; hold the animals safely</span>
+            <span class="door-desc">Petting zoo friends you can hold, farm-only friends you just say hi to, and our helper rules.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="#facts" data-nav="facts">
+          <span class="door-emoji" aria-hidden="true">📚</span>
+          <span class="door-body">
+            <span class="door-tag">25 facts</span><span class="door-title">Animal facts</span>
+            <span class="door-desc">25 true, kid-friendly facts from our homestead herd.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="stem/labs/">
+          <span class="door-emoji" aria-hidden="true">🧪</span>
+          <span class="door-body">
+            <span class="door-tag">STEM on Call</span><span class="door-title">Free STEM Labs</span>
+            <span class="door-desc">Upcycled labs with step-by-step lessons and printable flyers: start with 3, then 5, then 7. Plus the STEM on Call kits.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="games/critter-match.html">
+          <span class="door-emoji" aria-hidden="true">🎯</span>
+          <span class="door-body">
+            <span class="door-tag">Matching</span><span class="door-title">Matching lesson: Critter Match</span>
+            <span class="door-desc">Match our animals to learn their names and faces.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </section>
+
+      <!-- PERKS: wording from the Gold talk track (bdr/scripts/06_gold_card_pitch.md) and pricing.html -->
+      <section class="panel" id="panel-perks" aria-label="Perks">
+        <div class="section-head">
+          <a class="back-up" href="#home" data-nav="home">← Home</a>
+          <h2>What's included in Gold</h2>
+          <p>Show your Gold screen at the farm or mention it when you book.</p>
+        </div>
+        <button class="door" type="button" data-contact="Gold: 4 free gifts ($25 value each), STEM Kit, Farm Tour Petting Zoo Ticket, Thrift Gift, Farm Gift">
+          <span class="door-emoji" aria-hidden="true">🎟️</span>
+          <span class="door-body">
+            <span class="door-tag">Included gifts</span><span class="door-title">4 free gifts ($25 value each): STEM Kit, Farm Tour Petting Zoo Ticket, Thrift Gift and Farm Gift</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="door" type="button" data-contact="Gold: about 40% off summer camp, mobile petting zoos and tutoring">
+          <span class="door-emoji" aria-hidden="true">🚚</span>
+          <span class="door-body">
+            <span class="door-tag">Member pricing</span><span class="door-title">About 40% off summer camp, mobile petting zoos and tutoring</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="door" type="button" data-contact="Gold: video game prototype and other early perks">
+          <span class="door-emoji" aria-hidden="true">🎮</span>
+          <span class="door-body">
+            <span class="door-tag">Early access</span><span class="door-title">Access to the video game prototype and other early perks</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <details class="fine">
+          <summary>The fine print</summary>
+          <p>Mobile visits: 25% off services and 50% off travel, which works out to about 40% off a typical visit.</p>
+          <p>Same member pricing idea on summer camp and tutoring. Ask us for your exact member price.</p>
+          <p>Joining for $50? The $50 goes toward your next mobile or farm booking.</p>
+          <p>Founding Gold: the first 1,000 people who spend $1 or more get a numbered Founding card.</p>
+        </details>
+        <a class="door" href="#wheels" data-nav="wheels">
+          <span class="door-emoji" aria-hidden="true">🎡</span>
+          <span class="door-body">
+            <span class="door-tag">1 gift wheel · 1 spin a month</span><span class="door-title">Your gift wheel</span>
+            <span class="door-desc">Stead Spin. Send a spin to a friend.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </section>
+
+      <!-- GIVING / OUR WORK -->
+      <section class="panel" id="panel-giving" aria-label="Giving and our work">
+        <div class="section-head">
+          <a class="back-up" href="#home" data-nav="home">← Home</a>
+          <h2>Giving &amp; our work</h2>
+          <p>Your Gold card helps us bring animals to kids who don't get to see them.</p>
+        </div>
+        <button class="door" type="button" data-contact="Violet ticket for a school, church, or family in need">
+          <span class="door-emoji" aria-hidden="true">💜</span>
+          <span class="door-body">
+            <span class="door-tag">Giving</span><span class="door-title">Violet ticket</span>
+            <span class="door-desc">Named for our daughter, Violet. A discounted rate for schools, churches and families in need.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="door" type="button" data-contact="Tell me about your services">
+          <span class="door-emoji" aria-hidden="true">🌳</span>
+          <span class="door-body">
+            <span class="door-tag">Our work</span><span class="door-title">The work we do</span>
+            <span class="door-desc">Mobile petting zoos, farm visits, STEM on Call classes, homeschool, camps and calm bunny visits for seniors.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <a class="door" href="sms:9142631311" data-gate>
+          <span class="door-emoji" aria-hidden="true">💬</span>
+          <span class="door-body">
+            <span class="door-tag">Refer</span><span class="door-title">Know a school or church?</span>
+            <span class="door-desc">Text us at 914-263-1311 and we'll reach out.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </section>
+
+      <!-- HOLD -->
+      <section class="panel" id="panel-hold" aria-label="How to hold">
+        <div class="section-head">
+          <a class="back-up" href="#lessons" data-nav="lessons">← Lessons</a>
+          <h2>How to hold the animals</h2>
+          <p>Calm voice. Gentle hands. Always listen to the helper. Same rules we teach our helpers on Critters on Call.</p>
+        </div>
+        <div id="hold-list"></div>
+      </section>
+
+      <!-- FACTS -->
+      <section class="panel" id="panel-facts" aria-label="Facts">
+        <div class="section-head">
+          <a class="back-up" href="#lessons" data-nav="lessons">← Lessons</a>
+          <h2>25 farm animal facts</h2>
+          <p>Real herd knowledge from Sheehan Homestead: goats, bunnies, chicks, chickens, ducks, geese, our pig and the Pyrenees.</p>
+        </div>
+        <div id="facts-list"></div>
+      </section>
+
+      <!-- WHEELS: one gift wheel (Stead Spin). One spin per month on this device. -->
+      <section class="panel" id="panel-wheels" aria-label="Your gift wheel">
+        <div class="section-head">
+          <a class="back-up" href="#perks" data-nav="perks">← Perks</a>
+          <h2>Your gift wheel</h2>
+          <p>For grown-ups. One spin a month, claimed in person at the farm.</p>
+        </div>
+        <a class="door" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-wheel/" target="_blank" rel="noopener" id="gift-door" data-gate>
+          <span class="door-emoji" aria-hidden="true">🎁</span>
+          <span class="door-body">
+            <span class="door-tag" id="gift-status">1 spin this month</span><span class="door-title">Gift wheel · Stead Spin</span>
+            <span class="door-desc">16 chances to win farm gifts and tickets.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <div class="send-card">
+          <div class="kicker">Send a wheel</div>
+          <p>Give someone their own spin on the gift wheel. They get a link with their name on it.</p>
+          <label class="field-label" for="send-name">Their first name</label>
+          <input class="field" id="send-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Jake" />
+          <button class="btn btn-primary btn-block" type="button" id="send-btn" data-gate>Send a gift wheel</button>
+          <p class="send-out" id="send-out" hidden></p>
+        </div>
+        <details class="fine" id="wheel-rules">
+          <summary>Official rules (short)</summary>
+          <p>Open to adults 18+. Spins are limited per device each calendar month and reset on the 1st (Eastern time). Free Spin doesn't count.</p>
+          <p>Each slice shows its prize. Odds vary by prize. Prizes are claimed in person at Sheehan Homestead or a Critters on Call event, have no cash value and are valid through the end of the month won.</p>
+          <p>To claim, show the win screen to our staff or message us a screenshot. No review or purchase is ever required to claim.</p>
+          <p>Sponsor: Sheehan Homestead LLC.</p>
+        </details>
+        <p class="footer-tiny"><strong>No purchase necessary. Google is not a sponsor.</strong></p>
+      </section>
+    </div>
+  </main>
+
+
+  <div class="contact-sheet" id="adults-sheet" hidden>
+    <button type="button" class="contact-sheet-backdrop" id="adults-close-bg" aria-label="Close"></button>
+    <div class="contact-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="adults-title">
+      <div class="contact-sheet-grab"></div>
+      <h2 id="adults-title">For adults</h2>
+      <p class="contact-sheet-sub">Tutoring, what Gold includes, and what's on the calendar.</p>
+      <a class="door" id="adults-tutoring" href="https://sheehanhomestead.com/booking-help" target="_blank" rel="noopener"><span class="door-emoji" aria-hidden="true">✏️</span><span class="door-body"><span class="door-tag">Tutoring</span><span class="door-title">Tutoring</span><span class="door-desc">Ask about or book STEM on Call tutoring. Gold members get about 40% off.</span></span><svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <div class="adults-card">
+        <p class="adults-kicker">Gold membership includes</p>
+        <ul class="adults-list">
+          <li>4 free gifts ($25 value each): STEM Kit, Farm Tour Petting Zoo Ticket, Thrift Gift and Farm Gift</li>
+          <li>About 40% off summer camp, mobile petting zoos and tutoring</li>
+          <li>Access to the video game prototype and other early perks</li>
+          <li>A gift wheel spin every month (Stead Spin)</li>
+        </ul>
+        <a class="btn btn-primary btn-block" id="adults-join" href="https://pay.sheehanhomestead.com/GoldMembership" target="_blank" rel="noopener">Join Gold membership</a>
+      </div>
+      <a class="door" id="adults-schedule" href="https://sheehanhomestead.com/services" target="_blank" rel="noopener"><span class="door-emoji" aria-hidden="true">📅</span><span class="door-body"><span class="door-tag">Schedule</span><span class="door-title">Schedule &amp; calendar</span><span class="door-desc">Daily farm tours, Santa on the Farm (Dec 20), winter camp, homeschool classes and events.</span></span><svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <button class="btn btn-outline btn-block" type="button" id="adults-contact" data-contact="Gold membership or tutoring question">Message us</button>
+      <button class="btn btn-ghost btn-block" type="button" id="adults-lock">Lock grown-up mode</button>
+      <button class="btn btn-ghost btn-block" type="button" id="adults-close">Close</button>
+    </div>
+  </div>
+  <div class="contact-sheet" id="tutor-sheet" hidden>
+    <button type="button" class="contact-sheet-backdrop" id="tutor-close-bg" aria-label="Close"></button>
+    <div class="contact-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="tutor-title">
+      <div class="contact-sheet-grab"></div>
+      <h2 id="tutor-title">Parent Tutoring</h2>
+      <p class="contact-sheet-sub">STEM, reading and math tutoring with Michael Sheehan of Sheehan Homestead, built on the STEM on Call lessons your child already knows.</p>
+      <div class="adults-card">
+        <ul class="ptutor-list">
+          <li><b>1-on-1 sessions</b> matched to your child's grade and pace</li>
+          <li><b>Small-group sessions</b> for friends, siblings and homeschool pods</li>
+          <li><b>Step Up For Students (EMA)</b> option available. Ask us how to use scholarship funds</li>
+          <li>Gold members save about 40% on tutoring</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="https://sheehanhomestead.com/booking-help" target="_blank" rel="noopener">Book or ask about tutoring</a>
+      </div>
+      <a class="btn btn-outline btn-block" href="https://sheehanhomestead.com" target="_blank" rel="noopener">sheehanhomestead.com</a>
+      <a class="btn btn-outline btn-block" href="tel:+19142631311">Call 914-263-1311</a>
+      <a class="btn btn-outline btn-block" href="sms:+19142631311?&body=Hi%2C%20I%27d%20like%20to%20ask%20about%20tutoring.">Text us about tutoring</a>
+      <a class="btn btn-ghost btn-block" href="stem/" target="_blank" rel="noopener">Open STEM on Call (learning app)</a>
+      <button class="btn btn-ghost btn-block" type="button" id="tutor-lock">Lock grown-up mode</button>
+      <button class="btn btn-ghost btn-block" type="button" id="tutor-close">Close</button>
+    </div>
+  </div>
+  <div class="contact-sheet" id="contact-sheet" hidden>
+    <button type="button" class="contact-sheet-backdrop" id="contact-close-bg" aria-label="Close"></button>
+    <div class="contact-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="contact-sheet-title">
+      <div class="contact-sheet-grab" aria-hidden="true"></div>
+      <h2 id="contact-sheet-title">How do you want to reach us?</h2>
+      <p class="contact-sheet-sub" id="contact-sheet-sub">Pick email, call or text, WhatsApp, Facebook, or booking help.</p>
+      <a class="door" id="contact-email" href="#"><span class="door-emoji" aria-hidden="true">✉️</span><span class="door-body"><span class="door-title">Email</span><span class="door-desc">sheehanhomestead@gmail.com</span></span></a>
+      <a class="door" id="contact-call" href="tel:9142631311"><span class="door-emoji" aria-hidden="true">📞</span><span class="door-body"><span class="door-title">Call</span><span class="door-desc">914-263-1311</span></span></a>
+      <a class="door" id="contact-text" href="sms:9142631311"><span class="door-emoji" aria-hidden="true">💬</span><span class="door-body"><span class="door-title">Text</span><span class="door-desc">914-263-1311</span></span></a>
+      <a class="door" id="contact-wa" href="https://wa.me/19142631311" target="_blank" rel="noopener"><span class="door-emoji" aria-hidden="true">🟢</span><span class="door-body"><span class="door-title">WhatsApp</span><span class="door-desc">Message us on WhatsApp</span></span></a>
+      <a class="door" id="contact-fb" href="https://www.facebook.com/profile.php?id=61556795506312" target="_blank" rel="noopener"><span class="door-emoji" aria-hidden="true">📘</span><span class="door-body"><span class="door-title">Facebook DM</span><span class="door-desc">Message Sheehan Homestead</span></span></a>
+      <a class="door" id="contact-help" href="https://www.sheehanhomestead.com/booking-help" target="_blank" rel="noopener"><span class="door-emoji" aria-hidden="true">🧾</span><span class="door-body"><span class="door-title">Booking help page</span><span class="door-desc">sheehanhomestead.com/booking-help</span></span></a>
+      <button class="btn btn-ghost btn-block" type="button" id="contact-close">Not now</button>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-inner">
+      <a class="nav-link is-active" href="#home" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Home
+      </a>
+      <a class="nav-link" href="#games" data-nav="games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+        Games
+      </a>
+      <a class="nav-link" href="#lessons" data-nav="lessons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+        Lessons
+      </a>
+      <a class="nav-link" href="#perks" data-nav="perks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M13 5v14"/></svg>
+        Perks
+      </a>
+      <a class="nav-link" href="#giving" data-nav="giving">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        Giving
+      </a>
+    </div>
+  </nav>
+</div>
+<div class="gate" id="gate" hidden>
+  <div class="gate-panel" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <img src="assets/brand/sheehan-homestead-emblem.png?v=2" alt="" width="56" height="56" class="gate-logo" />
+    <div id="gate-welcome">
+      <h2 id="gate-title">Who's using Gold?</h2>
+      <p class="gate-sub">Kids can play the games and lessons. Perks, the gift wheel, booking and contact links are for grown-ups.</p>
+      <button class="btn btn-primary btn-block" type="button" id="gate-kid">I'm a kid · let's play</button>
+      <button class="btn btn-outline btn-block" type="button" id="gate-adult">I'm a grown-up</button>
+    </div>
+    <form id="gate-check" hidden autocomplete="off">
+      <h2>Grown-ups only</h2>
+      <p class="gate-sub">This part of Gold is for grown-ups. Solve this to continue.</p>
+      <label class="gate-q" for="gate-answer" id="gate-q">Grown-ups: solve this to continue.</label>
+      <input class="field" id="gate-answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" />
+      <p class="gate-err" id="gate-err" role="alert" hidden>Please ask a grown-up to help with this part.</p>
+      <button class="btn btn-primary btn-block" type="submit" id="gate-ok">Continue</button>
+      <button class="btn btn-ghost btn-block" type="button" id="gate-cancel">Back to the kids' side</button>
+    </form>
+  </div>
+</div>
+<div class="share-toast" id="share-toast" role="status">Link copied</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  var SWV = "gold-v28", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
+    goldReloaded = true;
+    try { if (sessionStorage.getItem("gold-sw-reloaded") === SWV) return; sessionStorage.setItem("gold-sw-reloaded", SWV); } catch (e) {}
+    location.reload();
+  });
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (r) { r.update(); }).catch(function () {}); });
+}
+</script>
+<script src="js/gold-config.js?v=27"></script>
+<script src="games/js/friends-config.js?v=28"></script>
+<script src="games/js/players.js?v=28"></script>
+<script>
+(function () {
+  var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
+  var SERVICES = "https://www.sheehanhomestead.com/services";
+
+  /* Personalized gift: ?for=Lisa → Miss Lisa. Share URL stays generic (no ?for=). */
+  function giftNameFromParam(raw) {
+    if (!raw) return null;
+    var s = String(raw).trim().replace(/[+_]/g, " ").slice(0, 40);
+    if (!s) return null;
+    return s.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  var params = new URLSearchParams(location.search);
+  var forName = giftNameFromParam(params.get("for"));
+  var giftBanner = document.getElementById("gift-banner");
+  if (forName) {
+    var pretty = /^lisa$/i.test(forName) ? "Miss Lisa" : (/^miss\s/i.test(forName) ? forName : "Miss " + forName);
+    document.getElementById("gift-title").textContent = "Gifted to " + pretty;
+    document.getElementById("gift-note").textContent =
+      "A gift from Sheehan Homestead. This Gold access is yours: play, learn, spin, and share with a friend.";
+    var sentWheel = params.get("wheel");
+    if (sentWheel === "gift" || sentWheel === "referral") {
+      document.getElementById("gift-title").textContent = forName + ", a Gold member sent you a spin";
+      document.getElementById("gift-note").textContent =
+        "Your spin on the Stead Spin gift wheel is ready. Prizes are claimed in person at Sheehan Homestead.";
+      var cta = document.getElementById("gift-cta");
+      cta.hidden = false;
+      cta.removeAttribute("data-nav");
+      cta.href = "https://code4crittersoncallapps.github.io/critters-on-call/giving-wheel/";
+      cta.target = "_blank"; cta.rel = "noopener";
+      cta.setAttribute("data-gate", "");
+      cta.textContent = "Spin your gift wheel";
+      pretty = forName;
+    }
+    giftBanner.classList.add("is-on");
+    document.title = "Gold for " + pretty + " · Sheehan Homestead";
+  }
+
+  function genericShareUrl() {
+    var u = new URL(location.href);
+    u.search = "";
+    u.hash = "";
+    /* Prefer clean live path without query */
+    return u.origin + u.pathname.replace(/index\.html$/, "");
+  }
+
+  async function shareGold() {
+    var url = genericShareUrl();
+    var title = "Gold · Sheehan Homestead";
+    var text = "Play farm games, learn how to hold the animals, read 25 facts, and spin a prize — from Sheehan Homestead / Critters on Call.";
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: title, text: text, url: url });
+        toast("Shared");
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("Link copied");
+    } catch (e2) {
+      prompt("Copy this Gold link:", url);
+    }
+  }
+  function toast(msg) {
+    var el = document.getElementById("share-toast");
+    el.textContent = msg;
+    el.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove("is-on"); }, 1800);
+  }
+  document.getElementById("share-home").addEventListener("click", shareGold);
+
+  /* Gold games, from js/gold-config.js */
+  (function renderGames() {
+    var list = document.getElementById("games-list");
+    var games = window.GOLD_GAMES || [];
+    var base = window.GOLD_PLAY || PLAY;
+    var chev = '<svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    var hiddenGames = window.GOLD_HIDDEN || [];
+    games = games.filter(function (g) { return hiddenGames.indexOf(g.id) < 0; });
+    /* v19: one section per sponsor category (GOLD_CATEGORIES), games in config order inside each. Games with no category go last. */
+    var cats = (window.GOLD_CATEGORIES || []).slice();
+    var known = cats.map(function (c) { return c.id; });
+    if (games.some(function (g) { return known.indexOf(g.category) < 0; })) cats.push({ id: "__other", title: "More games", blurb: "" });
+    /* v27 (Michael, Dec 16, 2026): hub leads with Pyrenees Guard (the Pyr), then Barncat Calm, then Feed Wilbur; the rest follow in their current order. */
+    var LEAD = ["pyrenees", "barn-cat", "feed-wilbur"];
+    var ordered = LEAD.map(function (id) { return games.filter(function (g) { return g.id === id; })[0]; }).filter(Boolean);
+    games = games.filter(function (g) { return LEAD.indexOf(g.id) < 0; });
+    cats.forEach(function (c) {
+      var inCat = games.filter(function (g) { return c.id === "__other" ? known.indexOf(g.category) < 0 : g.category === c.id; });
+      if (!inCat.length) return;
+      ordered.push({ head: c });
+      inCat.forEach(function (g) { ordered.push(g); });
+    });
+    ordered.forEach(function (g) {
+      if (g.head) {
+        var h = document.createElement("div"); h.className = "games-cat";
+        h.innerHTML = '<h3 class="games-cat-title">' + esc(g.head.title) + "</h3>" + (g.head.blurb ? '<p class="games-cat-blurb">' + esc(g.head.blurb) + "</p>" : "");
+        list.appendChild(h); return;
+      }
+      var live = g.status === "live" && g.href;
+      var icon = g.thumb
+        ? '<img class="door-thumb" src="' + esc(g.thumb) + '" alt="" width="48" height="48" />'
+        : '<span class="door-emoji" aria-hidden="true">' + esc(g.emoji || "🎮") + "</span>";
+      var body =
+        icon +
+        '<span class="door-body">' +
+        '<span class="door-tag tone-' + esc(g.tone || "soon") + '">' + esc(g.problem) + "</span>" +
+        '<span class="door-title">' + esc(g.title) + "</span>" +
+        '<span class="door-solves">' + esc(g.solves) + "</span>" +
+        '<span class="door-desc">' + esc(g.note) + "</span>" +
+        (g.lane ? '<span class="door-lane">Sponsors: ' + esc(g.lane) + "</span>" : "") +
+        "</span>";
+      var el;
+      if (live) {
+        el = document.createElement("a");
+        el.href = /^https?:/.test(g.href) ? g.href : base + g.href;
+        el.innerHTML = body + chev;
+      } else {
+        el = document.createElement("div");
+        el.setAttribute("aria-disabled", "true");
+        el.innerHTML = body;
+      }
+      el.className = "door door-game" + (live ? "" : " is-soon");
+      el.setAttribute("data-game", g.id);
+      list.appendChild(el);
+    });
+  })();
+
+  /* Farm Stars (fixed kids' rewards from the in-app games) */
+  (function renderStars() {
+    var el = document.getElementById("farm-stars");
+    if (!el) return;
+    var names = { "pyrenees-guard": "Homestead Defender", "barn-cat": "Barncat Calm", "evade-elon": "Evade Elon", "charity-stripe": "Charity Stripe", "penalty-kicks": "Penalty Kicks", "swamp-golf": "Swamp Golf", "pigskin-toss": "Pigskin Toss", "wiffle-derby": "Wiffle Derby", "critter-match": "Critter Match", "hunter-shogun": "Hunter Shogun" };
+    var stars = {};
+    try { stars = JSON.parse(localStorage.getItem("gold_farm_stars_v1") || "{}") || {}; } catch (e) {}
+    var parts = Object.keys(names).filter(function (k) { return stars[k] && stars[k].count; })
+      .map(function (k) { return names[k] + " ⭐×" + stars[k].count; });
+    el.textContent = parts.length ? "Your Farm Stars: " + parts.join(" · ") : "No Farm Stars yet. Beat a game's goal to earn one.";
+  })();
+
+  /* Monthly gift-wheel lock (device localStorage, Eastern time month). Resets on the 1st. No URL bypass. */
+  var GIFT_KEY = "gold_gift_spin_month_v1";
+  function monthKey(d) {
+    try {
+      var p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit" }).formatToParts(d || new Date());
+      var y = "", m = "";
+      p.forEach(function (x) { if (x.type === "year") y = x.value; if (x.type === "month") m = x.value; });
+      return y + "-" + m;
+    } catch (e) { var n = d || new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0"); }
+  }
+  function nextMonthName() {
+    var n = new Date(); var d = new Date(n.getFullYear(), n.getMonth() + 1, 1);
+    return d.toLocaleString("en-US", { month: "long" });
+  }
+  function usedThisMonth(key) { try { return localStorage.getItem(key) === monthKey(); } catch (e) { return false; } }
+  function markUsed(key) { try { localStorage.setItem(key, monthKey()); } catch (e) {} }
+  function syncWheelStatus() {
+    var g = usedThisMonth(GIFT_KEY);
+    var gs = document.getElementById("gift-status");
+    if (gs) gs.textContent = g ? "Spun this month · next in " + nextMonthName() : "1 spin this month";
+    var gd = document.getElementById("gift-door");
+    if (gd) gd.classList.toggle("is-used", g);
+  }
+  window.GoldWheels = { used: usedThisMonth, mark: markUsed, sync: syncWheelStatus, GIFT_KEY: GIFT_KEY, nextMonthName: nextMonthName };
+  syncWheelStatus();
+  document.getElementById("gift-door").addEventListener("click", function (e) {
+    if (usedThisMonth(GIFT_KEY)) {
+      e.preventDefault();
+      toast("Gift wheel used this month · next in " + nextMonthName());
+      return;
+    }
+    markUsed(GIFT_KEY);
+    setTimeout(syncWheelStatus, 50);
+  });
+
+  /* Send a gift wheel: ?for=Name&wheel=gift */
+  document.getElementById("send-btn").addEventListener("click", async function () {
+    var raw = document.getElementById("send-name").value.trim().slice(0, 40);
+    var out = document.getElementById("send-out");
+    if (!raw) { toast("Add their first name"); document.getElementById("send-name").focus(); return; }
+    var url = genericShareUrl() + "?for=" + encodeURIComponent(raw) + "&wheel=gift";
+    var text = raw + ", you've got a spin on the Sheehan Homestead gift wheel. Prizes are claimed at the farm.";
+    out.hidden = false;
+    out.textContent = url;
+    try {
+      if (navigator.share) { await navigator.share({ title: "A spin for " + raw, text: text, url: url }); toast("Sent"); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); toast("Link copied · paste it in a text"); }
+    catch (e2) { prompt("Copy this link:", url); }
+  });
+
+
+  /* ---------- Parent gate ----------
+     Kids' side: games, lessons, facts, giving info. Grown-ups' side (after a birth-year check, age 18+):
+     perks, the gift wheel, send a spin, booking/contact (call, text, WhatsApp, Facebook, email), sharing and outside links.
+     Grown-up mode lasts 15 minutes in this tab only (sessionStorage). Nothing leaves the device. */
+  var GATE_SEEN = "gold_gate_seen_v1";
+  var PARENT_UNTIL = "gold_parent_until_v1";
+  var PARENT_MS = 15 * 60 * 1000;
+  var GATED_PANELS = { perks: true, wheels: true };
+  var gateEl = document.getElementById("gate");
+  var gateWelcome = document.getElementById("gate-welcome");
+  var gateCheck = document.getElementById("gate-check");
+  var gateQ = document.getElementById("gate-q");
+  var gateAns = document.getElementById("gate-answer");
+  var gateErr = document.getElementById("gate-err");
+  var grownBtn = document.getElementById("grownup-btn");
+  var gateAnswer = 0, gateNext = null;
+  function isParent() {
+    try { return Date.now() < parseInt(sessionStorage.getItem(PARENT_UNTIL) || "0", 10); } catch (e) { return false; }
+  }
+  function setParent(on) {
+    try { if (on) sessionStorage.setItem(PARENT_UNTIL, String(Date.now() + PARENT_MS)); else sessionStorage.removeItem(PARENT_UNTIL); } catch (e) {}
+    syncGrownBtn();
+  }
+  function syncGrownBtn() {
+    var on = isParent();
+    grownBtn.textContent = "Adults";
+    grownBtn.classList.toggle("is-open", on);
+  }
+  var gateExpect = 0;
+  function newQuestion() {
+    var a = 12 + Math.floor(Math.random() * 8), b = 4 + Math.floor(Math.random() * 6), c = 11 + Math.floor(Math.random() * 29);
+    gateExpect = a * b + c;
+    gateQ.textContent = a + " × " + b + " + " + c + " = ?";
+    gateAns.value = "";
+  }
+  /* v25: grown-up check is a short math problem (kids 6-10 cannot do it quickly, adults can); nothing is stored except the 15-minute session flag. */
+  function passesBirthYear(raw) {
+    var s = String(raw || "").trim();
+    return /^\d{1,4}$/.test(s) && parseInt(s, 10) === gateExpect;
+  }
+  function closeGate() { gateEl.hidden = true; document.body.classList.remove("sheet-open"); gateNext = null; }
+  function openCheck(next) {
+    gateNext = next || null;
+    gateWelcome.hidden = true;
+    gateCheck.hidden = false;
+    gateErr.hidden = true;
+    newQuestion();
+    gateEl.hidden = false;
+    document.body.classList.add("sheet-open");
+    setTimeout(function () { try { gateAns.focus(); } catch (e) {} }, 30);
+  }
+  function requireParent(next) {
+    if (isParent()) { if (next) next(); return; }
+    openCheck(next);
+  }
+  gateCheck.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (passesBirthYear(gateAns.value)) {
+      try { localStorage.setItem(GATE_SEEN, "1"); } catch (e2) {}
+      setParent(true);
+      var next = gateNext;
+      closeGate();
+      if (next) next();
+      else toast("Grown-up mode on for 15 minutes");
+    } else {
+      gateErr.hidden = false;
+      newQuestion();
+    }
+  });
+  document.getElementById("gate-cancel").addEventListener("click", function () {
+    try { localStorage.setItem(GATE_SEEN, "1"); } catch (e) {}
+    closeGate();
+    if (GATED_PANELS[(location.hash || "").replace(/^#/, "")]) { history.replaceState(null, "", location.pathname + location.search + "#home"); showPanel("home"); }
+  });
+  document.getElementById("gate-kid").addEventListener("click", function () {
+    try { localStorage.setItem(GATE_SEEN, "1"); } catch (e) {}
+    closeGate();
+  });
+  document.getElementById("gate-adult").addEventListener("click", function () { openCheck(null); });
+  /* v23: the header "Adults" button (subtle gray). Grown-up check first, then the Adults sheet:
+     tutoring, what Gold includes, the schedule, and a lock button for grown-up mode. */
+  var adultsSheet = document.getElementById("adults-sheet");
+  function openAdults() { adultsSheet.hidden = false; document.body.classList.add("sheet-open"); }
+  function closeAdults() { adultsSheet.hidden = true; document.body.classList.remove("sheet-open"); }
+  grownBtn.addEventListener("click", function () { requireParent(openAdults); });
+  document.getElementById("adults-close").addEventListener("click", closeAdults);
+  document.getElementById("adults-close-bg").addEventListener("click", closeAdults);
+  document.getElementById("adults-contact").addEventListener("click", closeAdults);
+  document.getElementById("adults-lock").addEventListener("click", function () {
+    setParent(false); closeAdults(); toast("Locked · kids' side");
+    var h = (location.hash || "").replace(/^#/, "");
+    if (GATED_PANELS[h]) { history.replaceState(null, "", location.pathname + location.search + "#home"); showPanel("home"); }
+  });
+  var tutorSheet = document.getElementById("tutor-sheet");
+  function openTutor() { tutorSheet.hidden = false; document.body.classList.add("sheet-open"); }
+  function closeTutor() { tutorSheet.hidden = true; document.body.classList.remove("sheet-open"); }
+  document.querySelectorAll("[data-ptutor]").forEach(function (b) { b.addEventListener("click", function () { requireParent(openTutor); }); });
+  document.getElementById("tutor-close").addEventListener("click", closeTutor);
+  document.getElementById("tutor-close-bg").addEventListener("click", closeTutor);
+  document.getElementById("tutor-lock").addEventListener("click", function () { setParent(false); closeTutor(); toast("Locked · kids' side"); });
+  /* Capture-phase guard: any gated control asks for the grown-up check first, then runs as if tapped again. */
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("[data-gate],[data-contact],[data-nav='perks'],[data-nav='wheels']");
+    if (!el && e.target && e.target.closest) {
+      var xa = e.target.closest("a[href]");
+      var xh = xa ? (xa.getAttribute("href") || "") : "";
+      if (xa && /^(https?:|mailto:|tel:|sms:|whatsapp:)/i.test(xh) && xh.indexOf(location.origin + "/gold/") !== 0) el = xa;
+    }
+    if (!el || isParent()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    requireParent(function () { el.click(); });
+  }, true);
+  syncGrownBtn();
+  var firstOpen = false;
+  try { firstOpen = !localStorage.getItem(GATE_SEEN); } catch (e) {}
+  if (firstOpen) {
+    gateWelcome.hidden = false;
+    gateCheck.hidden = true;
+    gateEl.hidden = false;
+    document.body.classList.add("sheet-open");
+  }
+
+  /* Contact sheet for booking / perk CTAs (no GitHub booking forms) */
+  var contactSheet = document.getElementById("contact-sheet");
+  function openContact(topic) {
+    var sub = document.getElementById("contact-sheet-sub");
+    sub.textContent = topic
+      ? ("About: " + topic + ". Pick email, call or text, WhatsApp, Facebook, or booking help.")
+      : "Pick email, call or text, WhatsApp, Facebook, or booking help.";
+    var mail = document.getElementById("contact-email");
+    var subj = encodeURIComponent(topic || "Gold membership");
+    var body = encodeURIComponent("Hi — I'm a Gold member (or interested in Gold).\n\nTopic: " + (topic || "general") + "\n\n");
+    mail.href = "mailto:sheehanhomestead@gmail.com?subject=" + subj + "&body=" + body;
+    var sms = document.getElementById("contact-text");
+    sms.href = "sms:9142631311?&body=" + encodeURIComponent((topic || "Gold") + " — ");
+    var wa = document.getElementById("contact-wa");
+    wa.href = "https://wa.me/19142631311?text=" + encodeURIComponent((topic || "Gold") + " — ");
+    contactSheet.hidden = false;
+    document.body.classList.add("sheet-open");
+  }
+  function closeContact() {
+    contactSheet.hidden = true;
+    document.body.classList.remove("sheet-open");
+  }
+  document.querySelectorAll("[data-contact]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      openContact(el.getAttribute("data-contact") || "");
+    });
+  });
+  document.getElementById("contact-close").addEventListener("click", closeContact);
+  document.getElementById("contact-close-bg").addEventListener("click", closeContact);
+
+  /* Tabs */
+  var panels = ["home", "games", "lessons", "perks", "giving", "hold", "facts", "wheels"];
+  /* Sub-panels light up their parent tab */
+  var NAV_PARENT = { hold: "lessons", facts: "lessons", wheels: "perks" };
+  function showPanel(id) {
+    if (panels.indexOf(id) < 0) id = "home";
+    if (GATED_PANELS[id] && !isParent()) {
+      var want = id;
+      id = "home";
+      if (gateCheck.hidden || gateEl.hidden) setTimeout(function () { requireParent(function () { history.replaceState(null, "", location.pathname + location.search + "#" + want); showPanel(want); }); }, 0);
+    }
+    panels.forEach(function (p) {
+      var el = document.getElementById("panel-" + p);
+      if (el) el.classList.toggle("is-on", p === id);
+    });
+    document.querySelectorAll(".nav-link").forEach(function (a) {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === (NAV_PARENT[id] || id));
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function navFromHash() {
+    var h = (location.hash || "#home").replace(/^#/, "") || "home";
+    showPanel(panels.indexOf(h) >= 0 ? h : "home");
+  }
+  document.querySelectorAll("[data-nav]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      var id = el.getAttribute("data-nav");
+      if (!id) return;
+      e.preventDefault();
+      /* keep ?for= in search; panel lives in hash */
+      var qs = forName ? ("?for=" + encodeURIComponent(params.get("for")) + (params.get("wheel") ? "&wheel=" + encodeURIComponent(params.get("wheel")) : "")) : "";
+      history.replaceState(null, "", qs + "#" + id);
+      showPanel(id);
+    });
+  });
+  window.addEventListener("hashchange", navFromHash);
+  navFromHash();
+
+  /* How to hold: rules first, then mobile petting zoo (pick-up OK), then Visit-Us-only friends */
+  var HOLDS = [
+    { group: "Our farm rules", note: "Short and simple. Our helpers keep every animal (and every kid) happy." },
+    { emoji: "⭐", tag: "Everyone, every visit", title: "The 5 golden rules",
+      steps: [
+        "Always listen to the helper. They know each animal by name.",
+        "Gentle hands. Soft pets, slow moves, inside voices.",
+        "No feeding unless a helper says so. Some snacks make animals sick.",
+        "Geese go to helpers only. Please don't pick them up.",
+        "Don't touch the pig. You can wave and say hi!"
+      ],
+      never: "Never chase, grab, squeeze, or pick up an animal a helper hasn't handed you." },
+    { group: "Mobile petting zoo: friends you can hold", note: "These are the cuddle crew we bring to parties, schools and events. A helper hands them to you while you sit or kneel." },
+    { emoji: "🐐", tag: "Dwarf goats", title: "Scoop chest + caboose",
+      steps: [
+        "Sit or kneel. Let the helper bring the goat to you.",
+        "Slide one arm under the chest (behind the front legs).",
+        "Support the hindquarters (the caboose) with your other arm.",
+        "Hold close to your body. Set rear feet down first.",
+        "Latch pens. These little escape artists love an open gate."
+      ],
+      never: "Never lift by horns, collar, or tail. Never drag." },
+    { emoji: "🐰", tag: "Bunnies", title: "Chest + hindquarters",
+      steps: [
+        "Sit or kneel so you're low and calm.",
+        "Support the chest with one hand.",
+        "Cup the hindquarters (caboose) with the other. Bunny backs are delicate.",
+        "Hold close to your body. Soft pets on back or head.",
+        "Set rear feet first, then front. Never drop."
+      ],
+      never: "Never pick up by the ears. Never dangle. Never chase." },
+    { emoji: "🐣", tag: "Chicks", title: "Cupped hands, like a nest",
+      steps: [
+        "Sit down first. Chicks are tiny and wiggly.",
+        "Make a little nest with both hands.",
+        "Let the helper set the chick in your hands.",
+        "Keep hands low, close to your lap. One finger for soft pets.",
+        "Hand the chick back to the helper when you're done."
+      ],
+      never: "Never squeeze. Never stand up holding a chick. Never toss or drop." },
+    { emoji: "🐔", tag: "Fancy chickens · Silkie, Serama, Bantam, Cochin", title: "Both hands, wings tucked",
+      steps: [
+        "Approach slowly from the side. No dive-bombs.",
+        "Use both hands. Tuck wings gently against the body.",
+        "Support the feet from underneath.",
+        "Keep the bird upright and close to you.",
+        "Set down gently inside the pen."
+      ],
+      never: "Never one-handed wing grabs. Never by the beak or feet alone." },
+    { emoji: "🦆", tag: "Ducks", title: "Wings in, belly support",
+      steps: [
+        "Let the helper corral the duck. Ducks like a calm scoop, not a chase.",
+        "Both hands: wings tucked, belly and feet supported.",
+        "Keep the head free; don't squeeze the chest.",
+        "Carry low and steady to the pen or pond edge.",
+        "Feet down first on soft ground."
+      ],
+      never: "Never swing by the wings or neck. No one-hand grabs." },
+    { emoji: "🪿", tag: "Geese · helpers only", title: "Watch, wave, let the helper hold",
+      steps: [
+        "Geese are big, strong and honky. Only our helpers and staff handle them.",
+        "Stand back and let the helper bring the goose close.",
+        "If the helper says OK, one soft pet on the back.",
+        "Keep fingers away from the beak.",
+        "If a goose hisses, step back slowly. That means \"give me space.\""
+      ],
+      never: "Never pick up, chase, or corner a goose." },
+    { group: "Visit Us only: say hi at the farm", note: "These friends stay home at the farm. You meet them when you come see us, and this is different from the petting zoo: no picking up." },
+    { emoji: "🐕", tag: "Great Pyrenees · farm only", title: "How to greet a Pyrenees",
+      steps: [
+        "Ask the helper first. Wait for a yes.",
+        "Stand still and let the dog come to you.",
+        "Hold out a loose fist, low, for a sniff.",
+        "Pet the side of the neck or the chest. Slow, soft strokes.",
+        "No hugs around the neck. They're working dogs guarding the herd."
+      ],
+      never: "Never run at, climb on, or reach over a Pyrenees' head." },
+    { emoji: "🐐", tag: "Rowdy goats · farm only", title: "Pet over the fence",
+      steps: [
+        "These are our bigger, bouncier goats. They stay in their pen.",
+        "Stand at the fence and let the goat come to you.",
+        "Flat hand, pet the neck or the side of the shoulder.",
+        "Keep fingers and clothes out of reach. Goats nibble!",
+        "Step back if they push or jump. That's just goat play."
+      ],
+      never: "Never climb the fence, grab horns, or pet the top of the head (that's a head-butt invite)." },
+    { emoji: "🐷", tag: "Our pig · farm only", title: "Cutie pie. Do not touch.",
+      steps: [
+        "Our pig lives on the farm only, in his own space away from the others.",
+        "Look, wave, and say hi from outside his pen.",
+        "With a helper's OK, you can toss him an egg or a bit of his food.",
+        "Toss, don't hand-feed. Keep hands outside the fence.",
+        "Petting is just for Michael. The pig is his best friend."
+      ],
+      never: "Never touch, pet, or reach into the pig's pen." }
+  ];
+  var holdList = document.getElementById("hold-list");
+  HOLDS.forEach(function (h) {
+    if (h.group) {
+      holdList.innerHTML +=
+        '<div class="section-head" style="margin-top:1.25rem">' +
+        '<h2>' + h.group + '</h2>' +
+        '<p>' + h.note + '</p>' +
+        '</div>';
+      return;
+    }
+    var steps = h.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    holdList.innerHTML +=
+      '<article class="hold-card">' +
+      '<div class="emoji">' + h.emoji + '</div>' +
+      '<div class="tag">' + h.tag + '</div>' +
+      '<h3>' + h.title + '</h3>' +
+      '<ol class="hold-steps">' + steps + '</ol>' +
+      '<div class="hold-never"><strong>Never:</strong> ' + h.never.replace(/^Never:\s*/i, "") + "</div>" +
+      "</article>";
+  });
+
+  /* 25 kid-friendly facts */
+  var FACTS = [
+    { e: "🐐", t: "Goats", title: "Boys corral travel set", body: "A set of four boy goats often travel together for Critters on Call visits — about 30–40 lb each." },
+    { e: "🐐", t: "Goats", title: "Nigerian Dwarf standouts", body: "Our Nigerian Dwarf goats are S-tier for kid-friendly farm visits — small, calm, and easy to hold." },
+    { e: "🐐", t: "Goats", title: "Rowdy goats stay home", body: "Our bigger, rowdy goats live on the farm. You pet them over the fence when you come visit us." },
+    { e: "🐐", t: "Goats", title: "Not every goat travels", body: "In some trios, only one goat is comfortable going off-farm. The others prefer to stay home." },
+    { e: "🐰", t: "Bunnies", title: "Colony life", body: "Our rabbits live together in a bunny hut as a colony — social, not solo cages. Guests often rehome bunnies to us." },
+    { e: "🐰", t: "Bunnies", title: "Teeth never stop", body: "A rabbit's teeth grow their whole life. They need hay, wood, or safe chew toys so teeth stay the right length." },
+    { e: "🐰", t: "Bunnies", title: "Binkies mean happy", body: "A binky is a jump-twist-kick in the air. When a bunny does that, they're excited and happy!" },
+    { e: "🐰", t: "Bunnies", title: "The thump", body: "A hard hind-leg thump can mean danger or I'm upset. Listen with your eyes too." },
+    { e: "🐰", t: "Bunnies", title: "About a dozen", body: "The homestead keeps roughly ~12 bunnies — soft, calm, and perfect for gentle hands." },
+    { e: "🐰", t: "Bunnies", title: "Never by the ears", body: "Never pick up a bunny by the ears. Support the chest and the hindquarters — the caboose!" },
+    { e: "🦆", t: "Ducks", title: "About ~20 ducks", body: "The homestead keeps about ~20 ducks — Pekin-heavy, plus runners, mallards, and Muscovy." },
+    { e: "🐣", t: "Chicks", title: "Tiny peepers", body: "Chicks peep to talk to each other. Soft peeps mean happy; loud peeps mean I need my friends. Always sit down to hold one." },
+    { e: "🦆", t: "Ducks", title: "Muscovies hiss", body: "Muscovy ducks hiss more than they quack — a fun fact kids learn in Critters Play." },
+    { e: "🐔", t: "Chickens", title: "Designer cutie chickens", body: "Our petting-zoo chickens are fancy breeds: fluffy Silkies, tiny Seramas, little Bantams and big, feathery-footed Cochins." },
+    { e: "🐔", t: "Chickens", title: "About ~10 zoo chickens", body: "About ~10 petting-zoo chickens travel with Critters on Call and Ann-Marie's STEM framing." },
+    { e: "🐔", t: "Chickens", title: "Silkies are fluffy", body: "Silkies are famous for fluffy feathers that feel like soft fur — kids love gentle pets." },
+    { e: "🐕", t: "Pyrenees", title: "Lead guardian", body: "A Lead Guardian Great Pyrenees watches the red barn under the live oak — soft with kids, serious about the herd." },
+    { e: "🐕", t: "Pyrenees", title: "Guardian trio", body: "Gus and Betty are our Guardian Dogs, and Sophie is our Guardian Angel (look for her halo). In Homestead Defender, kids start with Betty and unlock Gus and Sophie as scores climb." },
+    { e: "🐕", t: "Pyrenees", title: "Livestock guardians", body: "Great Pyrenees were bred to guard flocks. Soft with kids, serious about the herd — that's the homestead vibe." },
+    { e: "🐷", t: "Pig", title: "Look, don't touch", body: "Our pig is a farm-only cutie pie. Guests can toss him an egg or a bit of food with a helper's OK, but only Michael gets to pet him." },
+    { e: "🪿", t: "Geese", title: "Honk means hello (or back up)", body: "Geese are the farm's loud alarm system. They're handled by our helpers only, so watch, wave, and give them space." },
+    { e: "🏡", t: "Homestead", title: "Our farm", body: "Sheehan Homestead is an educational farm near Jacksonville, Florida. Come say hi on your next visit." },
+    { e: "🔬", t: "STEM", title: "STEM on Call", body: "Ann-Marie (STEM educator / COO) frames visits with STEM on Call; Critters on Call brings the mobile petting zoo to schools and communities." },
+    { e: "🎫", t: "Gold", title: "Gold is membership + gift + ticket", body: "A Gold card is about membership value — farm gifts, tickets, and member pricing. Ask at the homestead or see services." },
+    { e: "💛", t: "Heart", title: "In Critters We Trust", body: "Our motto: In Critters We Trust. Calm animals mean you're doing it right — respect them and treat them well." }
+  ];
+  var factsList = document.getElementById("facts-list");
+  FACTS.forEach(function (f, i) {
+    factsList.innerHTML +=
+      '<article class="fact-card">' +
+      '<span class="fact-num">' + (i + 1) + " / 25</span>" +
+      '<div class="emoji">' + f.e + "</div>" +
+      '<div class="tag">' + f.t + "</div>" +
+      "<h3>" + f.title + "</h3>" +
+      "<p>" + f.body + "</p>" +
+      "</article>";
+  });
+})();
+</script>
+</body>
+</html>

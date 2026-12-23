@@ -1,0 +1,81 @@
+
+/* STEM on Call · Free STEM Labs (Dec 23, 2026). Uses the STEM on Call palette from app.css. */
+body.labs { background: var(--cream); }
+.labs .lab-crumb { margin: 0 0 8px; font-size: .88rem; color: var(--mut); }
+.labs .lab-crumb a { color: var(--g); font-weight: 700; text-decoration: none; }
+.lab-hero { background: linear-gradient(135deg, #163828, #245640); color: #fff; border-radius: var(--r); padding: 18px 16px; margin-bottom: 14px; }
+.lab-hero h1 { margin: 2px 0 6px; font-size: 1.7rem; }
+.lab-kicker { margin: 0; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: #e6c46a; font-weight: 700; }
+.lab-hook { margin: 0; font-style: italic; opacity: .92; }
+.lab-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.lab-meta div { border-left: 2px solid rgba(230,196,106,.7); padding-left: 8px; }
+.lab-meta b { display: block; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: #e6c46a; }
+.lab-meta span { font-size: .88rem; font-weight: 600; }
+.tier { margin: 18px 0 8px; }
+.tier-head { display: flex; align-items: center; gap: 10px; }
+.tier-head h2 { margin: 0; color: var(--g); }
+.tier-tag { background: var(--gold); color: #1b1b1b; font-weight: 800; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+.tier2 .tier-tag { background: var(--g); color: #fff; }
+.tier-sub { margin: 4px 0 10px; color: var(--mut); font-size: .95rem; }
+.ladder { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }
+.rung { padding: 7px 14px; border-radius: 999px; border: 2px solid var(--g); color: var(--g); font-weight: 800; background: #fff; font-size: .92rem; }
+.rung.on { background: var(--g); color: #fff; }
+.rung-arrow { color: var(--gold); font-weight: 800; font-size: 1.2rem; }
+.stage-h { margin: 14px 0 8px; color: var(--g); font-size: 1.05rem; }
+.stage-h span { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--gold); border-radius: 6px; padding: 2px 7px; margin-right: 6px; vertical-align: 2px; }
+.lab-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 620px) { .lab-grid { grid-template-columns: repeat(3, 1fr); } }
+.lab-card { display: flex; flex-direction: column; background: #fff; border-radius: var(--r); box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 6px 18px rgba(31,77,58,.08); overflow: hidden; border-top: 5px solid var(--gold); }
+.lab-card-main { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 10px; padding: 12px; color: var(--ink); text-decoration: none; min-height: 72px; flex: 1; }
+.lab-num { width: 28px; height: 28px; border-radius: 50%; background: var(--g); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .9rem; }
+.lab-em { font-size: 1.7rem; line-height: 1; }
+.lab-txt b { display: block; font-size: 1rem; }
+.lab-txt small { display: block; color: var(--mut); font-size: .8rem; margin-top: 2px; }
+.lab-flyer-link { display: block; text-align: center; padding: 9px; border-top: 1px solid #eee5d0; color: var(--g); font-weight: 700; font-size: .86rem; text-decoration: none; background: #fbf8ef; min-height: 40px; }
+.lab-card.soon { border-top-style: dashed; border-top-color: #bdb6a4; background: #f4f1e8; box-shadow: none; }
+.lab-card.soon .lab-num { background: #bdb6a4; }
+.lab-badge.soonb { font-size: .7rem; font-weight: 800; color: #6b6b62; border: 1.5px dashed #bdb6a4; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.bonus-link { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding: 12px; border-radius: 14px; background: #fff8e3; border: 1.5px dashed var(--gold); color: var(--g); text-decoration: none; font-size: .93rem; }
+.kit-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 620px) { .kit-grid { grid-template-columns: repeat(3, 1fr); } }
+.kit-card { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: var(--r); overflow: hidden; text-decoration: none; color: var(--ink); box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 6px 18px rgba(31,77,58,.08); }
+.kit-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; display: block; }
+.kit-card b { padding: 10px 12px 2px; }
+.kit-card small { padding: 0 12px 12px; color: var(--mut); }
+.oos { position: absolute; top: 10px; right: 10px; background: #8a2d2d; color: #fff; font-weight: 800; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; }
+.oos.inline { position: static; display: inline-block; margin-right: 6px; }
+.oos-line { margin: 10px 0 0; font-size: .92rem; color: var(--mut); }
+.kit-hero { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+@media (min-width: 620px) { .kit-hero { grid-template-columns: 240px 1fr; align-items: start; } }
+.kit-img { position: relative; border-radius: var(--r); overflow: hidden; background: #fff; }
+.kit-img img { width: 100%; display: block; aspect-ratio: 3 / 4; object-fit: cover; }
+.kit-hero h1 { color: var(--g); }
+.kit-hero .lab-hook { color: var(--ink); }
+.lab-sec h2 { color: var(--g); font-size: 1.15rem; }
+.lab-sec h3 { color: var(--g); margin: 12px 0 6px; }
+.lab-sec p { margin: 0 0 8px; line-height: 1.5; }
+.lab-sec.sci { background: #fbf6e8; border-top: 4px solid var(--gold); }
+.lab-sec.safe { background: #163828; color: #f3eee4; }
+.lab-sec.safe h2 { color: #e6c46a; }
+.lab-sec.bonus, .lab-sec.bonus-lab { border: 1.5px dashed var(--gold); }
+.lab-sec.bonus-lab { margin-top: 18px; }
+.tagline { display: inline-block; background: var(--gold); color: #fff; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; padding: 3px 8px; border-radius: 4px; margin: 0 0 6px !important; }
+.lab-list, .lab-steps { margin: 0; padding-left: 1.3rem; line-height: 1.5; }
+.lab-list li, .lab-steps li { margin-bottom: 6px; }
+.lab-steps li::marker { color: var(--gold); font-weight: 800; }
+.tablewrap { overflow-x: auto; }
+.lab-table { width: 100%; border-collapse: collapse; }
+.lab-table th { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
+.lab-table td { height: 40px; border-bottom: 1px solid #e6dfcc; }
+.lab-predict { margin-top: 10px !important; }
+.flyer-thumb { display: block; max-width: 340px; margin: 8px auto 12px; border: 1px solid #e2d9c3; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.flyer-thumb img { width: 100%; display: block; }
+.flyer-thumb.small { max-width: 240px; }
+.lab-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.lab-btns .btn, .lab-nav .btn, .shop .btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.lab-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin: 14px 0; }
+.muted { color: var(--mut); }
+.labs .pg .btn.ghost { background: transparent; color: #6b6b62; }
+
+/* QA (Dec 23, 2026): bigger tap targets for the back link and footer links on phones */
+.labs .lab-crumb a, .labs .foot a { display: inline-block; padding: 8px 4px; margin: -8px -4px; }
