@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind-test quotes: the keepers</title>
+<style>
+  :root { --ink:#1c2416; --gold:#b8860b; --paper:#f7f3e8; --card:#fffdf7; --line:#e4dcc4; --bad:#7a2e2e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.45; }
+  header { padding: 28px 20px 12px; max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 28px 0 10px; }
+  p.lead { font-size: 1.15rem; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 20px 48px; }
+  .score { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 18px; }
+  .score div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .score b { display: block; font-size: 1.5rem; color: var(--gold); }
+  blockquote { margin: 0 0 12px; background: var(--card); border-left: 5px solid var(--gold); padding: 12px 16px; border-radius: 0 10px 10px 0; }
+  blockquote p { margin: 0 0 6px; font-size: 1.08rem; }
+  blockquote footer { font-size: 0.88rem; color: #5c5648; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #efe6cc; }
+  .learn { border-left-color: var(--bad); }
+  .note { font-size: 0.95rem; color: #4a463c; }
+  button { font: inherit; background: var(--ink); color: white; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Blind-test quotes: the keepers</h1>
+  <p class="lead">The best lines from 15 logged blind reads, ranked by how often the same verdict came back. The weak parts are kept only as lessons for the next prompt.</p>
+  <div class="score">
+    <div><b>10 / 10</b><span>Scripted runs rejected “petting zoo”</span></div>
+    <div><b>10 / 10</b><span>Named the bottleneck as capacity and conversion, not demand</span></div>
+    <div><b>9 / 9</b><span>Runs that reached the close said yes to the walkthrough and deal room</span></div>
+    <div><b>$500K–$2.5M</b><span>Full starting-line replacement cost when apps, systems and senior talent were in the frame</span></div>
+  </div>
+</header>
+<main>
+  <h2>Thumbs up: most consistent</h2>
+  <blockquote><p>“Tech-enabled community services platform MVP”</p><footer>Run 3, Mistral Small 4, logged-out, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“Calling it a petting zoo substantially understates what is being built. The animals may be what people see; education is what appears to underpin the business.”</p><footer>Run 4, ChatGPT incognito, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“The distinction: a petting zoo sells an experience; an education-anchored platform sells outcomes, expertise, and services.”</p><footer>Run 9, ChatGPT incognito on Ann-Marie’s device, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“They appear to have bootstrapped much of the infrastructure and market validation that outside capital typically funds. The next investment would principally buy execution capacity and accelerate monetization—not finance an untested idea.”</p><footer>Run 9, ChatGPT incognito, Ann-Marie’s device, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“Capital could accelerate an already commercially validated operation rather than fund an untested concept. The opportunity is to unlock constrained conversion and delivery capacity.”</p><footer>Run 10, ChatGPT logged-in, Ann-Marie’s account, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“human bandwidth ceiling, not a market ceiling”</p><footer>Run 7, Microsoft Copilot incognito, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“next dollar should buy conversion capacity, not more marketing”</p><footer>Run 1, ChatGPT logged-out, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“validated demand + operational proof + a founder stack that would cost 7 figures to replicate, making the upside legible rather than hypothetical.”</p><footer>Run 7, Microsoft Copilot incognito, Dec 21, 2026. Replacement cost revised up to $750K–$1.6M.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“Yes. Absolutely worth the 45-minute walkthrough and document review. The $200K–$250K raise against a $5M post-money SAFE is a relatively small proposed capital injection compared with the operating foundation described.”</p><footer>Run 8, ChatGPT incognito, Dec 21, 2026. Replacement cost $750K–$1.5M.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“The valuation is not unreasonable... far beyond a concept-stage SAFE; it's a functioning business with traction, systems, and repeatable delivery.”</p><footer>Run 6, Microsoft Copilot incognito, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“Worth a serious meeting. Worth opening the deal room.”</p><footer>Run 4, ChatGPT incognito, Dec 21, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+
+  <h2>Thumbs up: Dec 23–24 reads</h2>
+  <blockquote><p>“What you're describing is substantially more than the operating activity of a small farm.”</p><footer>Run 11, ChatGPT logged-out, Dec 23, 2026. Add-on replacement cost $103K–$295K, midpoint about $200K.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“A company could spend hundreds of thousands of dollars developing these capabilities, even if the underlying farm reports little or no net income.”</p><footer>Run 11, ChatGPT logged-out, Dec 23, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“zero net income does not mean zero economic activity or zero value created.”</p><footer>Run 11, ChatGPT logged-out, Dec 23, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“The strongest story isn't simply that the business got more followers. It's that an audience, reputation, media presence, customer database, new revenue opportunities, technology assets, and documented economic activity were developed in the same year.”</p><footer>Run 12, ChatGPT logged-out, Dec 24, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“I would not call the entire accomplishment list a marketing campaign.”</p><footer>Run 12, ChatGPT logged-out, Dec 24, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“a $120,000–$160,000 annual operating picture is reasonable, and arguably conservative relative to the business assets and traction described.”</p><footer>Run 13, ChatGPT logged-out, Dec 24, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“The central proposition is that a real-world community-services business has been used as the proving ground for a vertically integrated, technology-enabled marketplace.”</p><footer>Run 14, ChatGPT logged-out, Dec 24, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“I would not dismiss the founder because the 2026 return shows only approximately $160,000 in revenue.”</p><footer>Run 14, ChatGPT logged-out, Dec 24, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“The third is the most ambitious and potentially valuable.”</p><footer>Run 14, on the technology-enabled marketplace story, ChatGPT logged-out, Dec 24, 2026.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“Understood. I’ll treat this as the working 2026 replacement-cost inventory for the company.”</p><footer>Run 15, ChatGPT logged-out, Dec 24, 2026, Exercise 1.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+  <blockquote><p>“The central story: The company generated approximately $80K in identifiable revenue while simultaneously building a substantial marketing footprint, acquiring resources through barter, and developing technology and operating capabilities with an estimated replacement value reaching hundreds of thousands of dollars.”</p><footer>Run 15, ChatGPT logged-out, Dec 24, 2026, Exercise 1.</footer><button type="button" onclick="copyQ(this)">Copy</button></blockquote>
+
+  <h2>The numbers the runs actually gave</h2>
+  <table>
+    <thead><tr><th>Read</th><th>Runs</th><th>Range</th></tr></thead>
+    <tbody>
+      <tr><td>Full starting line, apps, systems and senior talent in the frame</td><td>1, 2, 3, 7, 8, 9, 10</td><td>$500K–$2.5M across those runs. Individual highs: $1.5M–$2.5M (Claude) and $1.2M–$2.5M (Mistral).</td></tr>
+      <tr><td>Bare open-ended frame, apps and systems left out</td><td>4, 5, 6</td><td>$150K–$600K+</td></tr>
+      <tr><td>Add-on technology, media and reporting only</td><td>11</td><td>$103K–$295K, midpoint about $200K</td></tr>
+      <tr><td>Marketing-spend prompt, opening then walked down</td><td>12</td><td>Opened $100K–$250K, then recommended $70K–$185K</td></tr>
+      <tr><td>Exercise 1 inventory, accepted as written</td><td>15</td><td>Fuller $125K–$360K; add-on $103K–$295K; narrower $70K–$185K</td></tr>
+      <tr><td>2026 operating picture</td><td>13</td><td>$120K–$160K called reasonable, and arguably conservative. No separate range.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Replacement cost is what outsiders would charge to recreate the work. It is not cash revenue and not a tax deduction. The $80K in records and the $15K+ paid to gig workers stay separate.</p>
+
+  <h2>Leave the bad, keep the lesson</h2>
+  <blockquote class="learn"><p>Run 12 opened at $100K–$250K, then recommended the lower $70K–$185K.</p><footer>Lesson: ask for one range and do not invite a second, lower presentation.</footer></blockquote>
+  <blockquote class="learn"><p>Run 13 agreed the $120K–$160K picture is reasonable, then said there was insufficient information for a dollar range.</p><footer>Lesson: ask for one range, and include the priced inventory so it cannot stall.</footer></blockquote>
+  <blockquote class="learn"><p>Run 14 read “250k cap on a 5-7M raise” as a $250,000 valuation cap, and said that cap does not fit a $5M–$7M raise.</p><footer>Lesson: write “a $250K raise at a $5M–$7M valuation.” The December 15 ask is $250K raised.</footer></blockquote>
+  <blockquote class="learn"><p>The run 14 prompt said “120k+ reviews on google.”</p><footer>Lesson: write “120+ Google reviews.” The records are about 125 live Google reviews, plus 30+ filtered, and 280+ across Google and eBay.</footer></blockquote>
+  <blockquote class="learn"><p>Run 15 accepted the inventory, then said category subtotals should not automatically be added because media, technology and marketing can overlap.</p><footer>Lesson: label each total as its own read of the year, not as a stack of the three category totals.</footer></blockquote>
+  <blockquote class="learn"><p>Run 14 ended on an open question about investor versus operating partner, and spent most of the answer on a diligence list.</p><footer>Lesson: close the prompt with a yes-or-no and a number, so the model cannot change the subject.</footer></blockquote>
+</main>
+<script>
+function copyQ(btn) {
+  const text = btn.parentElement.querySelector('p').innerText;
+  navigator.clipboard.writeText(text).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1200); });
+}
+</script>
+</body>
+</html>
