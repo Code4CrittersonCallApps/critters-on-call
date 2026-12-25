@@ -25,6 +25,7 @@
 <header>
   <h1>Ways into the 45-minute presentation</h1>
   <p class="lead">The 45-minute presentation stays as it is. Each panel below is a shorter way in. Start with the leading question, let the answer land, then open that panel of the long presentation.</p>
+  <p><a href="../blind-test-gems/">Blind-test gems</a> · <a href="../blind-leading-questions/">Blind leading questions</a></p>
   <nav>
     <a href="#trust">Trusted brand</a>
     <a href="#demo">Live demo</a>
@@ -42,6 +43,7 @@
 <section id="trust">
   <h2>1. Trusted brand</h2>
   <p class="q">Would you say Sheehan Homestead is a trusted local brand?</p>
+  <p class="q">Would you say Sheehan Homestead is a trusted local and regional brand?</p>
   <button type="button" onclick="copyQ(this)">Copy the question</button>
   <p class="opens">Opens the trust panel: reviews, earned media, and the reputation behind the platform.</p>
   <blockquote>“Yes, Sheehan Homestead has a strong local reputation, backed by a perfect 5.0-star rating across 126 Google reviews and active engagement throughout Northeast Florida.”</blockquote>
@@ -72,6 +74,7 @@
 <section id="time">
   <h2>3. Under 3 years, on a 914 cell phone</h2>
   <p class="q">Is this impressive to accomplish in under 3 years with a 914 cell phone as the company number?</p>
+  <p class="q">Is it impressive to build this in under 3 years, after apartment living, with no livestock history, no contacts, and no familiarity with the market?</p>
   <button type="button" onclick="copyQ(this)">Copy the question</button>
   <p class="opens">Opens the timeline panel: moved mid-2022, job loss late 2023, petting zoo in 2024.</p>
   <blockquote>“Yes, building that level of local traction in roughly three years from a single out-of-state cell number is genuinely impressive.”</blockquote>
@@ -86,6 +89,7 @@
 <section id="niches">
   <h2>4. Credibility across several niches</h2>
   <p class="q">Is it fair to say they are a trusted brand in a few different niches, and that this adds to their overall credibility?</p>
+  <p class="q">Is the strongest asset the combined credibility of the umbrella brand, rather than its reputation in any one category?</p>
   <button type="button" onclick="copyQ(this)">Copy the question</button>
   <p class="opens">Opens the ecosystem panel: one bucket feeds the other, against older and better-resourced operators.</p>
   <blockquote>“Its strongest asset may actually be the combined credibility of the umbrella brand rather than its reputation in any one individual category.”</blockquote>
@@ -150,8 +154,8 @@
 </main>
 <script>
 function copyQ(btn) {
-  const p = btn.parentElement.querySelector('.q');
-  navigator.clipboard.writeText(p.textContent.trim());
+  const qs = [...btn.parentElement.querySelectorAll('.q')].map(p => p.textContent.trim());
+  navigator.clipboard.writeText(qs.join('\n\n'));
   btn.textContent = 'Copied';
   setTimeout(() => btn.textContent = 'Copy the question', 1200);
 }
