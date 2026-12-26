@@ -543,8 +543,8 @@ function vContacts(){
  '<div class="chips"><button class="chip" data-go="lists" data-set=\'{"geo":"ALL","contact":"named","use":""}\'>All Florida named contacts →</button><button class="chip" data-go="lists" data-set=\'{"geo":"JAX","contact":"named","use":""}\'>Metro Jacksonville named contacts →</button></div>'+
  '<h2>Metro Jacksonville · named contacts with an email or phone, by deal</h2>'+acctRows(jaxTop)+
  '<h2>Rest of Florida · named contacts with an email or phone, by deal</h2>'+acctRows(flTop)+
- '<h2>Scotty</h2><div class="card"><div class="kv"><div class="k">Name</div><div>Scotty Blair</div><div class="k">Title</div><div>Owner</div><div class="k">Business</div><div>H2Pro Pressure Washing and Services · West Nassau</div><div class="k">Email</div><div>H2Pro904@gmail.com</div><div class="k">Phone</div><div>(904) 510-5108 · company number on his site and the chamber directory</div><div class="k">Address</div><div>'+nf2('not on file')+'</div><div class="k">On record</div><div>Owner on the West Nassau Chamber board; listed on the West Nassau High School athletics sponsors page.</div></div>'+
- '<p class="note">Found in the records. Michael said he has to call Scotty back. Nothing has been sent or called from this page.</p><div class="chips"><button class="chip" data-open="130446">Open H2Pro Pressure Washing and Services →</button></div></div>';
+ '<h2>Scotty · possible match only</h2><div class="card"><div class="kv"><div class="k">Name</div><div>Scotty Blair</div><div class="k">Title</div><div>Owner</div><div class="k">Business</div><div>H2Pro Pressure Washing and Services · West Nassau</div><div class="k">Email</div><div>H2Pro904@gmail.com</div><div class="k">Phone</div><div>(904) 510-5108 · company number on his site and the chamber directory</div><div class="k">Address</div><div>'+nf2('not on file')+'</div><div class="k">On record</div><div>Owner on the West Nassau Chamber board; listed on the West Nassau High School athletics sponsors page.</div></div>'+
+ '<p class="note">Possible match only. Scotty Blair is not confirmed as the Scotty Michael has to call back. Nothing has been sent or called from this page.</p><div class="chips"><button class="chip" data-open="130446">Open H2Pro Pressure Washing and Services →</button></div></div>';
 }
 function vSponsors(){
  const G=['Sponsors','Banks & credit unions','Philanthropists & foundations','Angels & venture','Capital & lenders'];
@@ -636,17 +636,103 @@ function vCapacity(){
  '<div class="chips"><button class="chip" data-go="operations">Operations silo →</button><button class="chip" data-go="pipeline">Addressable pipeline →</button></div>';
 }
 function vTransplant(){
- return '<div class="tile-h">Investment category · Transplant</div><h1>Transplant: the investment category</h1>'+
- '<div class="say"><p>Transplant is tied to the vanity, status and readiness point: the investor sees an established name and established brands.</p></div>'+
+ return '<div class="tile-h">Investment category · Transplant</div><h1>Transplant: a new investment category, codified</h1>'+
+ '<div class="say"><p>Like a transplant, this has already borne fruit and already has roots. It is being transplanted into an S corp so it can thrive. It fits because it is a literal homestead business.</p></div>'+
+ '<div class="card"><h3>Definition</h3><p><b>Transplant:</b> an established business that has already borne fruit and already has roots, moved into a new structure, an S corp, so it can thrive. It is tied to the vanity, status and readiness point: the investor sees an established name and established brands.</p></div>'+
  '<div class="card"><h3>Why it deserves the valuation</h3><p>The investor takes in the bankable positives of a conservative, established business, including the logos and the established brands, and does not take on their liability. If a brand has a liability problem, it can be dropped. That separation is the category.</p></div>'+
+ '<h2>A competitive advantage, the way software as a service was</h2><div class="grid">'+
+ '<div class="card"><h3>SaaS set the precedent</h3><p>Software as a service was new technology, and it came with new accounting. An HVAC company valued at 7x can make one seventh the money and still be even, so competitors cannot beat that valuation.</p></div>'+
+ '<div class="card"><h3>Sauce-ifying and tech-enabling</h3><p>Applying tech-enabled rigor, VC rigor, to historically fragmented, underserved markets.</p></div>'+
+ '<div class="card"><h3>Inverse J&amp;J</h3><p>J&amp;J reaches into its complexity, pulls out high revenue, makes it profitable, and organizes it into a single subsidiary. This does the same thing, with the born-in-the-cloud advantage.</p></div>'+
+ '<div class="card"><h3>Born in the cloud</h3><p>It starts in its medium and does not have to unlearn old habits or engineer around old workarounds. Born as a transplant, born again.</p></div>'+
+ '<div class="card"><h3>Post-money pre-seed is the advantage</h3><p>Stage: Transplant. Post-money pre-seed, an advantage.</p></div>'+
+ '<div class="card"><h3>A literal homestead business</h3><p>It fits because it is a literal homestead business: already borne fruit, already has roots.</p></div></div>'+
  '<div class="grid"><div class="card"><h3>Taken in</h3><p>The bankable positives: logos, established brands, customers, reviews, rankings, records.</p></div>'+
- '<div class="card"><h3>Not taken on</h3><p>The liability of those brands. A brand with a liability problem can be dropped.</p></div>'+
- '<div class="card"><h3>Stage</h3><p>Transplant: post-money pre-seed, an advantage.</p></div></div>'+
- '<div class="chips"><button class="chip" data-go="fomo">Readiness, status and vanity →</button><button class="chip" data-go="brands">Brands →</button></div>';
+ '<div class="card"><h3>Not taken on</h3><p>The liability of those brands. A brand with a liability problem can be dropped.</p></div></div>'+
+ '<div class="chips"><button class="chip" data-go="fomo">Readiness, status and vanity →</button><button class="chip" data-go="brands">Brands →</button><button class="chip" data-go="brandvalue">Value of managing the brands →</button><button class="chip" data-go="contracts">Contracts →</button></div>';
+}
+
+
+// ---------- 5:57 additions ----------
+function vBrandValue(){
+ return '<div class="tile-h">Value of managing the brands</div><h1>What managing these brands is worth: the partner economics on file</h1>'+
+ '<table><thead><tr><th>Lane</th><th>What we keep</th></tr></thead><tbody>'+
+ '<tr><td>Owned brand</td><td><b>100%</b></td></tr>'+
+ '<tr><td>White-label: we build the brand from the ground up</td><td><b>The spread over a guaranteed floor, often 50–70%</b></td></tr>'+
+ '<tr><td>They have their own business and we deliver it (list contingency)</td><td><b>20% of booked gross</b></td></tr>'+
+ '<tr><td>Giving Retainer: they pay to be represented</td><td><b>1.5% of pipeline under management a year + 11%</b></td></tr>'+
+ '<tr><td>Giving Covenant: barter, give back</td><td><b>1.5% + 12.5%</b></td></tr>'+
+ '<tr><td>Local GOAT, if later represented</td><td><b>25% of booked gross</b></td></tr></tbody></table>'+
+ '<p class="note">Percentages are the partner economics already on file. No new percentages are added here.</p>'+
+ '<div class="chips"><button class="chip" data-go="contracts">Contracts to sign →</button><a class="chip" href="https://code4crittersoncallapps.github.io/critters-on-call/partner-economics/" target="_blank" rel="noopener">Partner economics page →</a></div>';
+}
+function vContracts(){
+ return '<div class="tile-h">Contracts</div><h1>Verbals now: the contracts a real company signs</h1>'+
+ '<div class="say"><p>We have verbals now. If this is a real company, these are the contracts that should be signed, with a real signature.</p></div>'+
+ '<table><thead><tr><th>Contract</th><th>Parties</th><th>On file</th><th>Status</th></tr></thead><tbody>'+
+ '<tr><td>Customer-list and brand-access license (3-year term), $25,000 one-time</td><td>Sheehan Homestead LLC and On Call Brands</td><td>Partner economics page: arm\'s-length related-party agreements</td><td>To be signed in 2026, effective Jan 1, 2027, invoiced in January</td></tr>'+
+ '<tr><td>Host agreement: land, trained livestock, venue days, $750 a month</td><td>Sheehan Homestead LLC and On Call Brands</td><td>Partner economics page</td><td>To be signed</td></tr>'+
+ '<tr><td>On-site seat revenue share: 80% to Sheehan Homestead, 20% platform fee to On Call Brands</td><td>Sheehan Homestead LLC and On Call Brands</td><td>Partner economics page</td><td>To be signed</td></tr>'+
+ '<tr><td>Partner agreement: Santa on Call, Christmas in July</td><td>Santa Randy and On Call Brands</td><td>Verbal yes on record: 9 weekend days. One-page letter of intent noted on the partner economics page.</td><td>Verbal, not signed</td></tr>'+
+ '<tr><td>Partner agreement: Homeschool on Call</td><td>Stacey, Wild Oak Explorers, and On Call Brands</td><td>Under management, verbal. Kids Provider Partner Intake form on file.</td><td>Verbal, not signed</td></tr>'+
+ '<tr><td>Partner agreement: photo booth & exotics on Call</td><td>Patrick and On Call Brands</td><td>Under management, verbal</td><td>Verbal, not signed</td></tr>'+
+ '<tr><td>Giving Retainer</td><td>Sponsor or partner and On Call Brands</td><td>Giving Retainer deck; 1.5% of pipeline under management a year + 11%</td><td>Signed copy not on file</td></tr>'+
+ '<tr><td>Giving Covenant</td><td>Partner and On Call Brands</td><td>1.5% + 12.5%</td><td>Signed copy not on file</td></tr>'+
+ '<tr><td>Operating agreement with the 50.1% family floor</td><td>Family holding company</td><td>Partner economics page</td><td>To be signed</td></tr>'+
+ '<tr><td>Post-money SAFE, $250,000 at a $5M+ cap</td><td>Investor and On Call Brands</td><td>Deal framework page</td><td>To be signed</td></tr></tbody></table>'+
+ '<h2>Mechanics still to be colored in</h2><div class="card"><ul class="tight">'+
+ '<li>Which take applies to each partner: owned, white-label, list contingency, Giving Retainer, Giving Covenant or Local GOAT.</li>'+
+ '<li>Pipeline under management per partner, and how it is counted and reported.</li>'+
+ '<li>Each brand signed as owned, contracted or white-label on the partner-vendor intake.</li>'+
+ '<li>IP assignment, CRM and customer-data ownership, and customer consent, listed on the related-party papers.</li>'+
+ '<li>Term, renewal and exit for each partner agreement: not on file.</li>'+
+ '<li>Signed copies of the Giving Retainer and Giving Covenant: not on file.</li></ul></div>'+
+ '<p class="note">Only documents and terms already on file are listed. No legal terms are added here.</p>'+
+ '<div class="chips"><button class="chip" data-go="brandvalue">Value of managing the brands →</button></div>';
+}
+function vMetro(){
+ const J=A.filter(a=>a.mk==='Metro Jax');
+ const top=J.slice().sort((x,y)=>y.b-x.b).slice(0,25);
+ const segs=D.segs.map((s,i)=>{const xs=J.filter(a=>a.si===i);return {s,n:xs.length,b:xs.reduce((t,a)=>t+a.b,0),bl:xs.reduce((t,a)=>t+blend(a),0),cust:xs.filter(a=>a.fl&1).length,spend:xs.filter(a=>a.spend>0).length};}).filter(x=>x.n).sort((x,y)=>y.bl-x.bl);
+ const cust=J.filter(a=>a.fl&1), win=J.filter(a=>a.fl&2), spend=J.filter(a=>a.spend>0&&!(a.fl&1));
+ const stage=n=>J.filter(a=>D.stages[a.st]===n);
+ const quick=[...cust,...win,...stage('Proposal'),...stage('Qualified'),...stage('Contacted')].filter((a,i,arr)=>arr.indexOf(a)===i).sort((x,y)=>(y.spend-x.spend)||(y.b-x.b));
+ const basis=a=>{const b=[];if(a.fl&1)b.push('customer');if(a.fl&2)b.push('winback');if(a.spend>0)b.push('past spend '+md(a.spend));const st=D.stages[a.st];if(st)b.push('stage: '+st);return b.join(' · ');};
+ const row=a=>'<tr data-i="'+a.i+'"><td><b>'+esc(a.n)+'</b> '+pills(a)+'</td><td>'+esc(a.seg)+'</td><td>'+who(a)+'</td><td class="n">'+md(a.b)+'</td><td>'+esc(basis(a))+'</td></tr>';
+ return '<div class="tile-h">Metro Jacksonville</div><h1>Metro Jacksonville: '+k(J.length)+' organizations</h1>'+
+ '<div class="say"><p>Almost all of them can use the company for something.</p></div>'+
+ '<div class="kpis"><div class="card kpi"><div class="l">Metro Jacksonville organizations</div><div class="v">'+k(J.length)+'</div><div class="s">In this CRM</div></div>'+
+ '<div class="card kpi"><div class="l">Past customers</div><div class="v">'+k(cust.length)+'</div><div class="s">'+k(win.length)+' winback · '+k(J.filter(a=>a.spend>0).length)+' with past spend on the ledger</div></div>'+
+ '<div class="card kpi"><div class="l">In the pipeline</div><div class="v">'+k(stage('Qualified').length+stage('Proposal').length+stage('Contacted').length)+'</div><div class="s">'+k(stage('Qualified').length)+' qualified · '+k(stage('Proposal').length)+' proposal · '+k(stage('Contacted').length)+' contacted</div></div>'+
+ '<div class="card kpi"><div class="l">Deals next to metro accounts</div><div class="v">'+m(J.reduce((t,a)=>t+a.b,0))+'</div><div class="s">Blended '+m(J.reduce((t,a)=>t+blend(a),0))+'</div></div></div>'+
+ '<h2>Top use cases in metro Jacksonville, by blended deals</h2><table><thead><tr><th>Segment</th><th class="n">Organizations</th><th class="n">Deals</th><th class="n">Blended deals</th><th class="n">Past customers</th><th class="n">With past spend</th></tr></thead><tbody>'+
+ segs.map(x=>'<tr data-seg="'+esc(x.s)+'"><td><b>'+esc(x.s)+'</b></td><td class="n">'+k(x.n)+'</td><td class="n">'+m(x.b)+'</td><td class="n">'+m(x.bl)+'</td><td class="n">'+k(x.cust)+'</td><td class="n">'+k(x.spend)+'</td></tr>').join('')+'</tbody></table>'+
+ '<h2>Top organizations by deal</h2><table><thead><tr><th>Organization</th><th>Segment</th><th>Contact · title</th><th class="n">Deal</th><th>Basis on record</th></tr></thead><tbody>'+top.map(row).join('')+'</tbody></table>'+
+ '<h2>Likely to buy quickly · '+k(quick.length)+'</h2><p class="note">Basis from the records only: past customers, winbacks, and accounts at proposal, qualified or contacted. No likelihood scores are assigned.</p>'+
+ '<table><thead><tr><th>Organization</th><th>Segment</th><th>Contact · title</th><th class="n">Deal</th><th>Basis on record</th></tr></thead><tbody>'+quick.slice(0,60).map(row).join('')+'</tbody></table>'+
+ '<div class="chips"><button class="chip" data-go="lists" data-set=\'{"geo":"JAX","use":""}\'>All metro Jacksonville accounts →</button><button class="chip" data-go="outreach">Outreach pacing →</button></div>';
+}
+function vOutreach(){
+ return '<div class="tile-h">Outreach</div><h1>Outreach without triggering alarms</h1>'+
+ '<div class="say"><p>Pace direct outreach so it does not overwhelm servers or look like spam.</p></div>'+
+ '<table><thead><tr><th>Rule</th><th>How</th></tr></thead><tbody>'+
+ '<tr><td>Small batches</td><td>Send direct outreach in small daily batches, spread through the day, not one blast to a whole list.</td></tr>'+
+ '<tr><td>Personal, one to one</td><td>Each message names the person and the organization from the record, the way the sponsor openers are written.</td></tr>'+
+ '<tr><td>Warm first</td><td>Start with past customers, winbacks and qualified accounts, then the ranked rooms.</td></tr>'+
+ '<tr><td>One clear ask</td><td>One message, one ask, one link or flyer.</td></tr>'+
+ '<tr><td>Stop when asked</td><td>Anyone who says stop is removed from outreach.</td></tr>'+
+ '<tr><td>Public channels carry the volume</td><td>Marketplace, reviews, Facebook and search bring people in without direct sends.</td></tr></tbody></table>'+
+ '<p class="note">Exact daily send limits are not on file.</p>'+
+ '<h2>Job and post channels, presented so people do not get angry</h2><table><thead><tr><th>Channel</th><th>How it is presented</th></tr></thead><tbody>'+
+ '<tr><td>Facebook Marketplace</td><td>Listings and giveaways. In 2026 it gave branding, about 20 or 30 reviews, giveaways, a volunteer and a stead shoutout, not much revenue.</td></tr>'+
+ '<tr><td>Indeed</td><td>Clear job posts for paid helpers, lawful internships and volunteers.</td></tr>'+
+ '<tr><td>LinkedIn</td><td>Professional posts for interns and helpers, stated plainly.</td></tr>'+
+ '<tr><td>ZipRecruiter</td><td>Clear job posts for helpers, stated plainly.</td></tr></tbody></table>'+
+ '<div class="chips"><button class="chip" data-go="before2027">Before 2027 →</button></div>';
 }
 
 // ---------- routing ----------
-const NAV=[['Meeting',MEET],['CRM silos',[['lists','Lists'],['brands','Brands'],['problems','Problem statements'],['enablement','Enablement'],['operations','Operations'],['capabilities','Capabilities'],['tags','Tags & attributes'],['b2c','B2C · the bigger knot'],['pipeline','Addressable pipeline'],['plan90','90-day plan'],['standards','Standards'],['dept','Department apps & JSO pricing'],['alive','CRM walk: one live account'],['jsoplan','JSO recruiter account plan'],['unlimited','Unlimited lane: STEM kits & tutoring'],['cases','Case studies series & EIR'],['wellbeing','Wellbeing · social value'],['focus','Over the hump: focus vs upside'],['fomo','Readiness'],['contacts','Contacts: Florida & metro Jax'],['sponsors','Jacksonville sponsorship pipeline'],['blendseg','Blended likely deal by segment'],['thorough','Thorough CRM'],['journey','Playbook & customer journey'],['before2027','Before 2027 · timestamped 2026'],['upside','Upside · grayed out'],['capacity','Capacity increase'],['transplant','Transplant · investment category']]]];
+const NAV=[['Meeting',MEET],['CRM silos',[['lists','Lists'],['brands','Brands'],['problems','Problem statements'],['enablement','Enablement'],['operations','Operations'],['capabilities','Capabilities'],['tags','Tags & attributes'],['b2c','B2C · the bigger knot'],['pipeline','Addressable pipeline'],['plan90','90-day plan'],['standards','Standards'],['dept','Department apps & JSO pricing'],['alive','CRM walk: one live account'],['jsoplan','JSO recruiter account plan'],['unlimited','Unlimited lane: STEM kits & tutoring'],['cases','Case studies series & EIR'],['wellbeing','Wellbeing · social value'],['focus','Over the hump: focus vs upside'],['fomo','Readiness'],['contacts','Contacts: Florida & metro Jax'],['sponsors','Jacksonville sponsorship pipeline'],['blendseg','Blended likely deal by segment'],['thorough','Thorough CRM'],['journey','Playbook & customer journey'],['before2027','Before 2027 · timestamped 2026'],['upside','Upside · grayed out'],['capacity','Capacity increase'],['transplant','Transplant · investment category'],['metro','Metro Jacksonville organizations'],['brandvalue','Value of managing the brands'],['contracts','Contracts to sign'],['outreach','Outreach pacing']]]];
 let CUR='open';
 function nav(){$('#nav').innerHTML=NAV.map(g=>'<div class="sec">'+g[0]+'</div>'+g[1].map(s=>'<a data-go="'+s[0]+'" class="'+(s[0]===CUR?'on':'')+(g[0]==='Meeting'?' sub':'')+'">'+s[1]+'</a>').join('')).join('');}
 function route(){
@@ -655,7 +741,7 @@ function route(){
  if(v==='open')html=vOpen();else if(v==='ceo')html=vCeo();else if(v==='cpo')html=vCpo();else if(v==='cro')html=vCro();else if(v==='coo')html=vCoo();else if(v==='annmarie')html=vAnn();else if(v==='cmo')html=vCmo();else if(v==='cfo')html=vCfo();else if(v==='close')html=vClose();
  else if(v==='lists')html=vLists();else if(v==='brands')html=vBrands();else if(v==='brand')html=vBrand(arg);else if(v==='problems')html=vProblems();else if(v==='prob')html=vProb(arg);else if(v==='use')html=vUse(arg);
  else if(v==='b2c')html=vB2C();else if(v==='pipeline')html=vPipeline();else if(v==='dept')html=vDept();else if(v==='alive')html=vAlive();else if(v==='jsoplan')html=vJsoPlan();else if(v==='unlimited')html=vUnlimited();else if(v==='cases')html=vCases();else if(v==='wellbeing')html=vWell();else if(v==='focus')html=vFocus();else if(v==='fomo')html=vFomo();else if(v==='enablement')html=vEnable();else if(v==='operations')html=vOps();else if(v==='capabilities')html=vCaps();else if(v==='tags')html=vTags();else if(v==='standards')html=vStd();else if(v==='plan90')html=vPlan();
- else if(v==='contacts')html=vContacts();else if(v==='sponsors')html=vSponsors();else if(v==='blendseg')html=vBlendSeg();else if(v==='thorough')html=vThorough();else if(v==='journey')html=vJourney();else if(v==='before2027')html=vBefore();else if(v==='upside')html=vUpside();else if(v==='capacity')html=vCapacity();else if(v==='transplant')html=vTransplant();
+ else if(v==='contacts')html=vContacts();else if(v==='sponsors')html=vSponsors();else if(v==='blendseg')html=vBlendSeg();else if(v==='thorough')html=vThorough();else if(v==='journey')html=vJourney();else if(v==='before2027')html=vBefore();else if(v==='upside')html=vUpside();else if(v==='capacity')html=vCapacity();else if(v==='transplant')html=vTransplant();else if(v==='metro')html=vMetro();else if(v==='brandvalue')html=vBrandValue();else if(v==='contracts')html=vContracts();else if(v==='outreach')html=vOutreach();
  else if(v==='search')html=vSearch(decodeURIComponent(arg||''));
  else html=vOpen();
  if(v!=='use'&&v!=='lists'&&v!=='search')F.use='';
