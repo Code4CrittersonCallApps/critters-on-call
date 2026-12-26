@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>App QA and upgrade · Dec 26, 2026</title>
+<style>
+:root{--ink:#1c2416;--paper:#f6f2e8;--card:#fffdf8;--line:#e2d9c4;--green:#1f5a34;--gold:#b8860b;--red:#8a2b1f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink);line-height:1.5;font-size:17px}
+header,main,footer{max-width:1100px;margin:0 auto;padding:18px 16px}
+h1{font-size:2rem;margin:0 0 6px}
+h2{font-size:1.4rem;border-bottom:3px solid var(--gold);padding-bottom:4px;margin:28px 0 10px}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--gold);font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card b{display:block;font-size:1.6rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+nav a{background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font-size:.92rem}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#efe7d2}
+a{color:var(--green)}
+.ok{color:var(--green);font-weight:bold}
+.fix{color:#1d4e89;font-weight:bold}
+.wait{color:var(--red);font-weight:bold}
+.note{color:#555;font-size:.92rem}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{font-size:.88rem;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Sheehan Homestead · Critters on Call · Saturday, Dec 26, 2026</div>
+<h1>App QA and upgrade</h1>
+<p>Every interactive app built for Michael was opened on a phone-size screen and a desktop screen, then clicked through. This page lists what was checked, what was broken, what was fixed and published, and what is waiting on Michael's OK.</p>
+<nav>
+<a href="#fixed">Fixed and published</a>
+<a href="#waiting">Waiting on OK</a>
+<a href="#apps">Every app</a>
+<a href="#notes">Notes</a>
+<a href="#shots">Screenshots</a>
+</nav>
+<div class="cards">
+<div class="card"><b>95</b>app pages opened, phone and desktop</div>
+<div class="card"><b>1,230</b>links checked</div>
+<div class="card"><b>4</b>fixes published</div>
+<div class="card"><b>2</b>areas left untouched for Michael's OK</div>
+</div>
+</header>
+<main>
+
+<h2 id="fixed">Fixed and published</h2>
+<div class="wrap"><table>
+<tr><th>App</th><th>What was broken</th><th>What changed</th></tr>
+<tr><td><a href="../crm-demo/">CRM demo</a></td><td>On a phone, the search box and the Present button ran off the right edge. On Companies, Funded budgets, Customers, Inventory and Market universe, the right-hand columns were cut off and could not be reached.</td><td>The top bar now wraps so search and Present stay on screen. Wide tables scroll sideways inside the page, so every column can be reached. Desktop is unchanged.</td></tr>
+<tr><td><a href="../partner-economics/">Partner economics</a></td><td>On desktop the "numbers to charge" table was wider than the window, so the page scrolled sideways and the last column was cut off.</td><td>Long amounts in that table now wrap. The page fits the window.</td></tr>
+<tr><td><a href="../exec/expansion-tampa.html">Tampa expansion seats</a> (under Exec)</td><td>A broken line in the page script stopped the seat list from drawing. The filters showed, but no seats appeared.</td><td>The line is repaired. 48 seats draw, and the Church filter narrows them to 5.</td></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/sheehan-exec-suite/">Exec suite hub</a></td><td>Five links from the hub, the investor home and the growth investor page went to pages that were not on that site: Tampa expansion seats, Tampa map, Orlando expansion seats, Orlando map, and the Jacksonville geo investor view. The beta investor page linked to four of the same missing pages.</td><td>The five pages and their data files were restored from the matching copies under Exec. All five load, and the Tampa seat list works.</td></tr>
+</table></div>
+
+<h2 id="waiting">Waiting on Michael's OK</h2>
+<div class="wrap"><table>
+<tr><th>App</th><th>Status</th></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/gold/">Gold app, live</a></td><td><span class="wait">Not changed.</span> The grown-up math gate, kid side, adult side, Games, Lessons, Perks, Giving and the games opened and worked. The newer Dec 23 update is already sitting in the <a href="../gold-preview-dec23/">Gold preview</a>, which adds the restart fix, Free STEM Labs and Purple Dove. Publishing that preview over live Gold waits on Michael's OK.</td></tr>
+<tr><td><a href="../jso/">JSO recruiting prep, live /jso/</a></td><td><span class="wait">Not changed.</span> Why JSO, Jobs &amp; Pay, Test Prep and Checklist work, and a checked checklist item stays checked after reload. <a href="../jso-v2/">JSO v2</a> is a separate copy and was left as it is. Nothing replaces live /jso/ without Michael's OK.</td></tr>
+</table></div>
+
+<h2 id="apps">Every app checked</h2>
+<p class="note">"Working" means the page loaded, its buttons and tabs responded, and no script error stopped it.</p>
+<div class="wrap"><table>
+<tr><th>App</th><th>Result</th><th>Who should manage it</th></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/gold/">Gold app</a>, plus ladder, STEM, adult STEM, Cash-Flow Snake and 11 games</td><td><span class="ok">Working.</span> Gate, both sides, tabs and games open. Live copy left as is.</td><td>App Builder</td></tr>
+<tr><td><a href="../gold-preview-dec23/">Gold preview Dec 23</a>, plus STEM labs, ladder</td><td><span class="ok">Working.</span> Preview only, not published over live.</td><td>App Builder</td></tr>
+<tr><td><a href="../jso/">JSO recruiting prep</a></td><td><span class="ok">Working.</span> Checklist saves on the phone.</td><td>App Builder</td></tr>
+<tr><td><a href="../jso-v2/">JSO v2</a>, plus what-it-is, play, one-pagers</td><td><span class="ok">Working.</span> Home, Roles, Test prep, Physical, Apply and Progress all open.</td><td>App Builder</td></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/critters-play/">Critters Play</a> and its games, including Farm School</td><td><span class="ok">Working.</span></td><td>App Builder</td></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/helpers/">Helper app</a></td><td><span class="ok">Working.</span> Quiz 1 answers and scores.</td><td>App Builder</td></tr>
+<tr><td><a href="../beta/">Beta hub</a>, helper, kids, parents, investor</td><td><span class="ok">Working.</span> Investor links to the restored exec pages now resolve.</td><td>App Builder</td></tr>
+<tr><td><a href="../stead-spin/">Stead Spin / giving wheel</a>, plus spin and wheel links</td><td><span class="ok">Working.</span> Old giving-wheel, spin and wheel links forward to Stead Spin. Spins close after Gold, which is the rule on the page.</td><td>App Builder</td></tr>
+<tr><td><a href="../crm-demo/">CRM demo</a></td><td><span class="fix">Fixed and published.</span> Phone layout.</td><td>Exec — Programming</td></tr>
+<tr><td><a href="../on-call-brands/">On Call Brands pipeline mothership</a></td><td><span class="ok">Working.</span> All 11 tabs open, pipeline filters change the totals, and an account opens its budget drawer.</td><td>Exec — Programming</td></tr>
+<tr><td><a href="../signup/">Signup form</a></td><td><span class="ok">Working.</span> Empty required fields block sending. Nothing was submitted.</td><td>App Builder</td></tr>
+<tr><td><a href="../jax-jobs-department-apps/">Jax jobs department apps</a></td><td><span class="ok">Working.</span> Sections expand.</td><td>Platform/Resource Manager</td></tr>
+<tr><td><a href="../play/game-brochure.html">Play game brochure</a></td><td><span class="ok">Working.</span></td><td>App Builder</td></tr>
+<tr><td><a href="../">Critters on Call home</a>, <a href="../book.html">book</a>, <a href="../track.html">track</a>, <a href="../phone.html">phone</a></td><td><span class="ok">Working.</span> Run live demo opens the demo track. Demo step moves the tracker. A bad track code says no run was found. Phone tabs switch lists, Done lowers the count, and the count stays after reload.</td><td>App Builder</td></tr>
+<tr><td><a href="../book/">Book redirect</a></td><td>Forwards to the Sheehan Homestead services page. That outside page asks for a file, markup/ad, that returns "not found". The redirect itself works.</td><td>Platform/Resource Manager</td></tr>
+<tr><td><a href="../learn/">Learn courses</a>: code, comedy, crypto, founders, IQ, language, markets history, patterns, raise</td><td><span class="ok">Working.</span></td><td>Platform/Resource Manager</td></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/academy/">Academy</a>, coding, coding map, languages, kids Spanish farm</td><td><span class="ok">Working.</span></td><td>Platform/Resource Manager</td></tr>
+<tr><td><a href="../one-touch.html">One-touch</a>, <a href="../gold.html">Gold page</a>, <a href="../pricing.html">pricing</a>, <a href="../support/">support</a>, <a href="../go/">go</a></td><td><span class="ok">Working.</span></td><td>App Builder</td></tr>
+<tr><td><a href="../prez-panels/">Presentation panels</a>, <a href="../signoff-talk-tree/">sign-off talk tree</a>, <a href="../blind-leading-questions/">blind leading questions</a>, <a href="../blind-test-gems/">blind test gems</a>, <a href="../icp-empathy-visuals/">ICP empathy visuals</a></td><td><span class="ok">Working.</span></td><td>Exec — Programming</td></tr>
+<tr><td><a href="../partner-economics/">Partner economics</a></td><td><span class="fix">Fixed and published.</span> Desktop table width.</td><td>Exec — Programming</td></tr>
+<tr><td><a href="../deal-framework/">Deal framework</a>, <a href="../homeschool-feed-store/">homeschool feed store</a></td><td><span class="ok">Working.</span></td><td>Exec — Programming</td></tr>
+<tr><td><a href="../exec/">Exec</a>, helper onboarding, Melesia calculator, Melesia scheduler</td><td><span class="fix">Tampa expansion seats fixed.</span> The rest work.</td><td>Exec — Programming</td></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/sheehan-exec-suite/">Exec suite</a>, dunk list, principal dunk, doer CRM, weighted pipeline</td><td><span class="fix">Missing pages restored.</span> The boards load and filter.</td><td>Exec — Programming</td></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/gtm-business-manager/">GTM business manager</a></td><td><span class="ok">Working.</span></td><td>Exec — Programming</td></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/step-right-up/">Step Right Up</a></td><td><span class="ok">Working.</span></td><td>App Builder</td></tr>
+<tr><td><a href="https://code4crittersoncallapps.github.io/market-universe/">Market universe</a></td><td><span class="ok">Working.</span></td><td>Platform/Resource Manager</td></tr>
+</table></div>
+
+<h2 id="notes">Notes</h2>
+<ul>
+<li>Some apps print the farm's street address with its town name, and some game sponsor strips show local business names that include that town. Those were left as they are, because changing a mailing address or a sponsor's business name is Michael's call.</li>
+<li>The coding courses in Learn and Academy teach the subject of coding assistants. That course text was left as it is.</li>
+<li>Most outside links that answered 401, 403 or 429 block automated checks but open in a normal browser. Two outside links returned "not found": a Medicaid page linked from beta parents, and a research PDF linked from Learn patterns.</li>
+<li>Nothing was sent, submitted or shared. No one was contacted.</li>
+</ul>
+
+<h2 id="shots">Screenshots</h2>
+<div class="shots">
+<figure><a href="shots/crm-companies-fresh.png"><img src="shots/crm-companies-fresh.png" alt="CRM demo on a phone before the fix"></a><figcaption>CRM demo on a phone, before: search and Present cut off, right columns hidden.</figcaption></figure>
+<figure><a href="shots/crm-fixed-companies.png"><img src="shots/crm-fixed-companies.png" alt="CRM demo on a phone after the fix"></a><figcaption>CRM demo on a phone, after: search and Present fit.</figcaption></figure>
+<figure><a href="shots/crm-fixed-companies-scrolled.png"><img src="shots/crm-fixed-companies-scrolled.png" alt="CRM demo table scrolled to the right columns"></a><figcaption>CRM demo on a phone, after: the table scrolls to Pipeline, Weighted and Paid history.</figcaption></figure>
+<figure><a href="shots/partner-desktop-table.png"><img src="shots/partner-desktop-table.png" alt="Partner economics table before the fix"></a><figcaption>Partner economics on desktop, before: last column cut off.</figcaption></figure>
+<figure><a href="shots/partner-fixed-1280.png"><img src="shots/partner-fixed-1280.png" alt="Partner economics table after the fix"></a><figcaption>Partner economics on desktop, after: the full table fits.</figcaption></figure>
+<figure><a href="shots/exec-tampa.png"><img src="shots/exec-tampa.png" alt="Tampa expansion seats before the fix"></a><figcaption>Tampa expansion seats, before: filters, but no seats.</figcaption></figure>
+<figure><a href="shots/exec-tampa-fixed-cards.png"><img src="shots/exec-tampa-fixed-cards.png" alt="Tampa expansion seats after the fix"></a><figcaption>Tampa expansion seats, after: seats draw.</figcaption></figure>
+<figure><a href="shots/gold-01-home.png"><img src="shots/gold-01-home.png" alt="Gold grown-up check"></a><figcaption>Gold, live: grown-up check. Not changed.</figcaption></figure>
+<figure><a href="shots/jsov2-🏠_Home.png"><img src="shots/jsov2-%F0%9F%8F%A0_Home.png" alt="JSO v2 home"></a><figcaption>JSO v2 home.</figcaption></figure>
+<figure><a href="shots/qa-spin.png"><img src="shots/qa-spin.png" alt="Stead Spin"></a><figcaption>Stead Spin after a spin.</figcaption></figure>
+<figure><a href="shots/ocb-mobile-1.png"><img src="shots/ocb-mobile-1.png" alt="On Call Brands pipeline on a phone"></a><figcaption>On Call Brands pipeline on a phone.</figcaption></figure>
+</div>
+</main>
+<footer class="note">Checked Dec 26, 2026. Gold live and live /jso/ were not changed.</footer>
+</body>
+</html>
