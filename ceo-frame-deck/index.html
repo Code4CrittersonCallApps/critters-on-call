@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>On Call Brands · CEO Unbreakable Frame · 2027</title>
+<style>
+:root{--ink:#1b2416;--deep:#14261a;--green:#1f4d2e;--gold:#c9a227;--gold2:#e8c85a;--paper:#f6f1e3;--card:#fffdf6;--line:#e2d8bb;--muted:#5d6656;--red:#8a2d2d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--deep);color:var(--ink);overflow:hidden}
+#bar{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:12px;padding:0 16px;background:rgba(10,20,13,.92);color:#f3ecd8;z-index:20;border-bottom:1px solid #2d4a35}
+#bar img{height:38px}
+#bar .t{font-size:15px;letter-spacing:.04em}
+#bar .t b{color:var(--gold2)}
+#bar .sp{flex:1}
+#bar button,#bar a.btn{font:inherit;font-size:14px;background:#233d2b;color:#f3ecd8;border:1px solid #3d6247;border-radius:8px;padding:6px 11px;cursor:pointer;text-decoration:none}
+#bar .count{font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+#stage{position:absolute;top:54px;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;padding:14px}
+.slide{display:none;width:min(1280px,100%);height:min(720px,100%);background:var(--paper);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.slide.on{display:block}
+.inner{position:absolute;inset:0;padding:40px 56px 58px;overflow:auto}
+.foot{position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;gap:10px;padding:0 22px;background:#efe7d2;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.foot img{height:24px}
+.foot .sp{flex:1}
+.kicker{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8a6d12;margin:0 0 8px}
+h1{font-size:46px;line-height:1.08;margin:0 0 14px;color:var(--green)}
+h2{font-size:36px;line-height:1.12;margin:0 0 14px;color:var(--green)}
+h3{margin:0 0 6px;font-size:20px;color:var(--green)}
+p{font-size:21px;line-height:1.4;margin:0 0 12px}
+.lead{font-size:25px;line-height:1.35}
+.said{border-left:5px solid var(--gold);padding:6px 0 6px 18px;margin:0 0 14px;font-size:23px;line-height:1.38}
+.said.big{font-size:30px}
+ul{margin:0 0 12px;padding-left:24px}
+li{font-size:20px;line-height:1.38;margin:0 0 6px}
+.small,p.small,li.small{font-size:15px;color:var(--muted);line-height:1.35}
+a{color:#1d5a34}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card p,.card li{font-size:17px}
+.tile{cursor:pointer;transition:transform .12s,box-shadow .12s;border-top:6px solid var(--gold)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.tile .go{font-family:Arial,sans-serif;font-size:13px;color:#8a6d12;letter-spacing:.08em;text-transform:uppercase}
+.big-num{font-size:54px;color:var(--green);font-weight:bold;line-height:1}
+.lbl{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:16px;vertical-align:top}
+th{background:#efe7d2;color:var(--green)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:inline-block;font-family:Arial,sans-serif;font-size:14px;background:var(--green);color:#fff;border-radius:999px;padding:7px 13px;text-decoration:none;border:0;cursor:pointer}
+.chip.alt{background:#fff;color:var(--green);border:1px solid var(--green)}
+.chip.gold{background:var(--gold);color:#1b2416}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tabs button{font:inherit;font-size:16px;padding:8px 14px;border-radius:8px;border:1px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
+.tabs button.on{background:var(--green);color:#fff}
+.panel{display:none}
+.panel.on{display:block}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px}
+.q b.n{display:inline-block;width:28px;color:#8a6d12}
+.q .qt{font-size:18px}
+.q details{margin-top:4px}
+.q summary{cursor:pointer;font-family:Arial,sans-serif;font-size:13px;color:#1d5a34}
+.q details a{display:block;font-size:13px;word-break:break-all}
+.cover{background:linear-gradient(135deg,#14261a,#1f4d2e);color:#f6f1e3}
+.cover h1{color:#f3e3a3;font-size:64px}
+.cover p{color:#f6f1e3}
+.cover .kicker{color:var(--gold2)}
+.journey{display:flex;gap:8px;align-items:stretch;margin:10px 0}
+.journey .step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.journey .step .p{font-size:24px;font-weight:bold;color:var(--green)}
+.journey .step .d{font-size:15px;line-height:1.3}
+.journey .arrow{align-self:center;font-size:22px;color:var(--gold)}
+#overview{position:fixed;inset:54px 0 0 0;background:rgba(10,20,13,.97);z-index:15;display:none;overflow:auto;padding:24px}
+#overview.on{display:block}
+#overview .g{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#overview a{display:block;background:#1d3526;color:#f3ecd8;border:1px solid #3d6247;border-radius:10px;padding:14px;text-decoration:none;min-height:90px}
+#overview a b{color:var(--gold2);display:block;font-size:13px;font-family:Arial,sans-serif;letter-spacing:.1em}
+#overview a span{font-size:17px}
+#notes{position:fixed;right:0;top:54px;bottom:0;width:min(460px,92vw);background:#fffdf6;border-left:3px solid var(--gold);z-index:16;display:none;overflow:auto;padding:18px 20px}
+#notes.on{display:block}
+#notes h3{font-size:18px}
+#notes .priv{border:2px dashed var(--red);background:#fdf1f1;border-radius:10px;padding:10px 12px;margin-top:12px}
+#notes .priv b{color:var(--red)}
+#notes p{font-size:16px}
+@media (max-width:820px){
+ body{overflow:auto}
+ #stage{position:static;margin-top:54px;padding:8px;display:block}
+ .slide{height:auto;min-height:calc(100vh - 70px)}
+ .inner{position:static;padding:22px 18px 56px}
+ h1{font-size:34px} h2{font-size:28px} .cover h1{font-size:42px}
+ p,.said{font-size:18px} .said.big{font-size:22px} li{font-size:17px}
+ .grid2,.grid3,.grid4{grid-template-columns:1fr}
+ .journey{flex-direction:column}
+ .journey .arrow{transform:rotate(90deg)}
+ #overview .g{grid-template-columns:1fr 1fr}
+ #bar .t{display:none}
+}
+@media print{
+ body{overflow:visible;background:#fff}
+ #bar,#overview,#notes{display:none!important}
+ #stage{position:static;display:block;padding:0}
+ .slide{display:block!important;width:100%;height:720px;page-break-after:always;box-shadow:none;border-radius:0}
+ .panel{display:block!important}
+}
+</style>
+</head>
+<body>
+<div id="bar">
+  <img src="logo-wordmark-gold-tight.png" alt="Critters on Call">
+  <div class="t">On Call Brands · <b>CEO Unbreakable Frame</b> · 2027</div>
+  <div class="sp"></div>
+  <button id="ov" type="button">Overview</button>
+  <button id="nt" type="button">Notes</button>
+  <button id="pv" type="button" aria-label="Previous">◀</button>
+  <div class="count" id="ct">1 / 1</div>
+  <button id="nx" type="button" aria-label="Next">▶</button>
+</div>
+
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide cover" data-title="CEO unbreakable frame">
+ <div class="inner">
+  <p class="kicker">On Call Brands · 2027 investor pitch</p>
+  <h1>The CEO<br>Unbreakable Frame</h1>
+  <p class="lead">On Call Brands is a technology-enabled community services platform for brand enhancement and talent management. The petting zoo was the wedge.</p>
+  <p class="lead" style="margin-top:22px">What if you could invest in a bootstrapped MVP of a tech-enabled company that already has everything: code, dashboards, credible founders, assets, customers, logos, revenue, traction, and a plan to continue? <b style="color:#f3e3a3">You can. It's this one.</b></p>
+  <p style="margin-top:26px">Michael Sheehan, sole founder of On Call Brands, and co-founder of Sheehan Homestead with Ann-Marie Sheehan · 20+ years of sales experience</p>
+  <div class="chips"><a class="chip gold" href="#s2">Start →</a><a class="chip alt" href="../on-call-brands/">Pipeline mothership</a><a class="chip alt" href="../crm-demo/">CRM demo</a></div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>Company worth $5M+ today · Raising $250K</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Tech-enabled: the je ne sais quoi">
+ <div class="inner">
+  <p class="kicker">Tech-enabled</p>
+  <h2>There's a certain je ne sais quoi about being tech-enabled.</h2>
+  <p class="said">It's a mix of being better than people operationally, acquisition, retention, all of these things from both formation, history. Process, all of these things, plus it's wrapped in tech.</p>
+  <p>What do we mean by that? Well, here's an example.</p>
+  <div class="grid2">
+   <div class="card tile" data-go="s3"><h3>Here's us punching above our weight</h3><p>This is how our methodology helped a little homestead do whatever.</p><span class="go">Open the case study →</span></div>
+   <div class="card"><h3>Better than people, wrapped in tech</h3><p>Local operators compete on animals and price. We compete with search rankings, a CRM of every buyer, booking and checkout, apps, games and a prize wheel. The technology increases alone carry a replacement cost of $100,000 to $300,000+.</p></div>
+  </div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Punching above our weight: the case study">
+ <div class="inner">
+  <p class="kicker">Here's an example</p>
+  <h2>Here's us punching above our weight.</h2>
+  <p class="said">This is how our methodology helped a little homestead do whatever.</p>
+  <div class="grid3">
+   <div class="card"><div class="lbl">Progression</div><table><tbody><tr><td>2024 filed</td><td class="n">$16,200</td></tr><tr><td>2025</td><td class="n">about $36,000</td></tr><tr><td>Last year, planned finish with barter and promotional value delivered</td><td class="n">$148,000</td></tr></tbody></table></div>
+   <div class="card"><div class="lbl">Proof</div><ul><li>287 bookings with zero incidents; 210+ paying customers; 36 repeat venues; about 51% repeat.</li><li>280+ five-star reviews; 15 written organizational testimonials.</li><li>#1 to #2 search rankings in metro Jacksonville and statewide; 8 unpaid TV segments; 1 million Facebook views.</li></ul></div>
+   <div class="card"><div class="lbl">Click the case study</div><div class="chips" style="flex-direction:column;align-items:flex-start"><a class="chip" href="../on-call-brands/">Pipeline mothership →</a><a class="chip" href="../crm-demo/">CRM demo →</a><a class="chip alt" href="../crm-demo/#step9">CRM: the customer floor, each customer a case study →</a><a class="chip alt" href="../on-call-brands/#cdd">Mothership: CDDs, the buyers who proved it →</a></div></div>
+  </div>
+  <p class="said" style="margin-top:14px">And then can I sell this case study to someone? Can I get a prestigious job or something with this case study already? I have so much to sell. And even that should be pipeline.</p>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Top 2027 revenue use case: the camp, $45K per pod">
+ <div class="inner">
+  <p class="kicker">Top use cases for revenue next year</p>
+  <h2>The top use case for revenue next year would be the camp.</h2>
+  <p class="said big">And we know that's <b>$45K per pod</b>. You know the economics on that.</p>
+  <div class="grid2">
+   <div class="card"><h3>The pod, as documented</h3><table><tbody>
+    <tr><td>1 pod</td><td class="n">10 paying kids · about $100 a kid a day</td></tr>
+    <tr><td>10 kids × $100 × 5 days</td><td class="n">$5,000 / week</td></tr>
+    <tr><td>+ 2 counselors-in-training, half price</td><td class="n">about $5,500 / week gross</td></tr>
+    <tr><td>Teacher $200 a day × 5</td><td class="n">−$1,000</td></tr>
+    <tr><td>Helper $100 a day × 5</td><td class="n">−$500</td></tr>
+    <tr><td><b>Owner yield, oversee only</b></td><td class="n"><b>about $4,000 / week / pod</b></td></tr>
+   </tbody></table><p class="small">Staffing: Ann-Marie and Michael oversee, 1 adult teacher, 2 counselors-in-training, 10 campers. Source: pod / cohort model, Sep 14.</p></div>
+   <div class="card"><h3>The season, as documented</h3><table><tbody>
+    <tr><td>2027 quota: 10 campers × $100 × 5 days × 10 weeks</td><td class="n">$50,000 per cohort × 3 = $150,000</td></tr>
+    <tr><td>Summer Scholars calculator, 5-hour day, 8 weeks</td><td class="n">$5,000 per child × 10 = $50,000 per cohort</td></tr>
+    <tr><td>Summer Scholars calculator, 7-hour day, 8 weeks</td><td class="n">$7,000 per child × 10 = $70,000 per cohort</td></tr>
+    <tr><td>Summer Scholars calculator, 9-hour day, 8 weeks</td><td class="n">$9,000 per child × 10 = $90,000 per cohort</td></tr>
+   </tbody></table><p class="small">100% quota is three cohorts at about $150,000, with roughly two-thirds profit margin. Sources: Summer Scholars calculator (Apr 21), mothership calculators, 2027 quota (Dec 1).</p></div>
+  </div>
+  <div class="chips"><a class="chip" href="../on-call-brands/#calc">Open the camp and pricing calculators →</a><a class="chip alt" href="../on-call-brands/#location">Single-location stack: camp lane →</a></div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Ride the dragon">
+ <div class="inner">
+  <p class="kicker">The pitch</p>
+  <h2>CEO unbreakable frame.</h2>
+  <p class="said">A demonstration of what we were able to do, bootstrap, with these methodologies, limitations.</p>
+  <p class="said big">Now we're asking you to help us ride the dragon.</p>
+  <div class="grid2">
+   <div class="card"><p class="said">Hey, 140's cool, but this is the game I know how to play now.</p><p class="said">If I keep it up at my current level, which is just where we are, I'm having trouble quite getting over the hump.</p></div>
+   <div class="card"><p class="said">Now I don't expect that to be the case, cause look at all of this advertising I spent last year, look at all this barter work I did last year.</p><p class="small">Documented: the gains built beyond invoices are catalogued at about $300,000, including technology replacement cost of $100,000 to $300,000+, plus media, reviews and rankings.</p></div>
+  </div>
+  <p style="margin-top:8px"><b>Company worth $5M+ today. Raising $250K.</b></p>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="The magical frame and the deal space">
+ <div class="inner">
+  <p class="kicker">The frame</p>
+  <h2>The CEO creates a magical frame.</h2>
+  <p class="said">And it sets the deal space. It anchors in a deal space that needs to be complied with to do business with us.</p>
+  <p class="said">And so if they can't get through five questions of blind assertions, if they're that difficult, they don't wanna get hypnotized, and so they're probably disqualified.</p>
+  <div class="grid2">
+   <div class="card"><p>If you're not willing to do us the respect of letting us set the stage about our credibility a few different places, please let us demonstrate our competency to you.</p><p>Because I won't accept objections on any of these fronts.</p></div>
+   <div class="card"><p>If you wanna say I'm not credible, please run a blind check of the proofs: this, this, this, this, and this.</p><div class="chips"><a class="chip gold" href="#s7">The five blind assertions →</a></div></div>
+  </div>
+  <p class="said" style="margin-top:12px">That's the purpose. The purpose is to create a frame and a deal space where we get what we want, and if they're not even willing to comply with that, they're not your customer.</p>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Five questions of blind assertions">
+ <div class="inner">
+  <p class="kicker">Five questions of blind assertions · a blind check of the proofs</p>
+  <h2 style="font-size:32px">Please let us demonstrate our competency to you.</h2>
+  <div class="q"><span class="qt"><b class="n">1</b>Would you say Sheehan Homestead is a trusted local and regional brand? Yes or no.</span><details><summary>Public proof</summary><a href="https://sheehanhomestead.com/home/f/how-to-hire-a-reliable-petting-zoo-or-farm-experience-in-jax">How to hire a reliable petting zoo or farm experience in Jax</a><a href="https://sheehanhomestead.com/home/f/stem-on-call-hands-on-animal-science-nature-workshops-jax">STEM on Call hands-on animal science and nature workshops</a><a href="https://sheehanhomestead.com/home/f/senior-centers-and-retirement-in-jacksonville-florida">Senior centers and retirement in Jacksonville, Florida</a><a href="https://sheehanhomestead.com/home/f/hoa-cdd-amenity-directors-keep-bringing-animals-back">HOA and CDD amenity directors keep bringing animals back</a><a href="https://sheehanhomestead.com/home/f/corporate-wellness-team-building-company-picnic-ideas">Corporate wellness, team building and company picnic ideas</a></details></div>
+  <div class="q"><span class="qt"><b class="n">2</b>Is it fair to say Sheehan Homestead is a trusted brand in a few different niches, and that this adds to its overall credibility? Yes or no.</span><details><summary>Public proof</summary><a href="https://sheehanhomestead.com/home/f/how-to-hire-a-reliable-petting-zoo-or-farm-experience-in-jax">How to hire a reliable petting zoo or farm experience in Jax</a><a href="https://sheehanhomestead.com/home/f/stem-on-call-hands-on-animal-science-nature-workshops-jax">STEM on Call hands-on animal science and nature workshops</a><a href="https://sheehanhomestead.com/home/f/senior-centers-and-retirement-in-jacksonville-florida">Senior centers and retirement in Jacksonville, Florida</a><a href="https://sheehanhomestead.com/home/f/hoa-cdd-amenity-directors-keep-bringing-animals-back">HOA and CDD amenity directors keep bringing animals back</a><a href="https://sheehanhomestead.com/home/f/corporate-wellness-team-building-company-picnic-ideas">Corporate wellness, team building and company picnic ideas</a></details></div>
+  <div class="q"><span class="qt"><b class="n">3</b>Are you surprised that Sheehan Homestead usually comes up number 1 for mobile petting zoo AND mobile goat yoga, or AND STEM, in both metro Jacksonville and the state of Florida? Yes or no.</span><details><summary>Public proof</summary><a href="https://sheehanhomestead.com/home/f/how-to-hire-a-reliable-petting-zoo-or-farm-experience-in-jax">How to hire a reliable petting zoo or farm experience in Jax</a><a href="https://sheehanhomestead.com/home/f/stem-on-call-hands-on-animal-science-nature-workshops-jax">STEM on Call hands-on animal science and nature workshops</a><a href="https://sheehanhomestead.com/home/f/senior-centers-and-retirement-in-jacksonville-florida">Senior centers and retirement in Jacksonville, Florida</a><a href="https://sheehanhomestead.com/home/f/hoa-cdd-amenity-directors-keep-bringing-animals-back">HOA and CDD amenity directors keep bringing animals back</a><a href="https://sheehanhomestead.com/home/f/corporate-wellness-team-building-company-picnic-ideas">Corporate wellness, team building and company picnic ideas</a></details></div>
+  <div class="q"><span class="qt"><b class="n">4</b>Is it impressive to build this in under 3 years, with a 914 cell phone as the company number, after apartment living, with no livestock history, no contacts, and no familiarity with the market? Yes or no.</span><details><summary>Public proof</summary><a href="https://sheehanhomestead.com/home/f/how-to-hire-a-reliable-petting-zoo-or-farm-experience-in-jax">How to hire a reliable petting zoo or farm experience in Jax</a><a href="https://sheehanhomestead.com/home/f/stem-on-call-hands-on-animal-science-nature-workshops-jax">STEM on Call hands-on animal science and nature workshops</a><a href="https://sheehanhomestead.com/home/f/senior-centers-and-retirement-in-jacksonville-florida">Senior centers and retirement in Jacksonville, Florida</a><a href="https://sheehanhomestead.com/home/f/hoa-cdd-amenity-directors-keep-bringing-animals-back">HOA and CDD amenity directors keep bringing animals back</a><a href="https://sheehanhomestead.com/home/f/corporate-wellness-team-building-company-picnic-ideas">Corporate wellness, team building and company picnic ideas</a></details></div>
+  <div class="q"><span class="qt"><b class="n">5</b>Was the petting zoo the destination, or the wedge for a larger business? Answer A or B only. &nbsp;<b>A.</b> The destination &nbsp;<b>B.</b> The wedge</span><details><summary>Public proof</summary><a href="https://sheehanhomestead.com/home/f/how-to-hire-a-reliable-petting-zoo-or-farm-experience-in-jax">How to hire a reliable petting zoo or farm experience in Jax</a><a href="https://sheehanhomestead.com/home/f/stem-on-call-hands-on-animal-science-nature-workshops-jax">STEM on Call hands-on animal science and nature workshops</a><a href="https://sheehanhomestead.com/home/f/senior-centers-and-retirement-in-jacksonville-florida">Senior centers and retirement in Jacksonville, Florida</a><a href="https://sheehanhomestead.com/home/f/hoa-cdd-amenity-directors-keep-bringing-animals-back">HOA and CDD amenity directors keep bringing animals back</a><a href="https://sheehanhomestead.com/home/f/corporate-wellness-team-building-company-picnic-ideas">Corporate wellness, team building and company picnic ideas</a></details></div>
+  <p class="small">From the blind leading questions, in their order. <a href="../blind-leading-questions/">All blind leading questions →</a></p>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Why we earned the frame: the product">
+ <div class="inner">
+  <p class="kicker">Now we have that frame. Why did we earn that?</p>
+  <h2>Now we're just explaining the emotion.</h2>
+  <p class="said">They're leaning forward in their chair. Now we need to explain it. So, the first thing is the product.</p>
+  <div class="grid2">
+   <div class="card"><p class="said">We develop our products and services with no ego, with no attachment. Our products and services exist solely for our customers. Solely for our customers.</p></div>
+   <div class="card"><p class="said">We do something called empathy-driven or empathy-based value creation. We do it with a what's-in-it-for-me value creation lens, aimed specifically at our ideal customer profile, so case study.</p></div>
+  </div>
+  <p style="margin-top:6px">And so when we click through the CRM we're putting together, there's a case study.</p>
+  <div class="chips"><a class="chip" href="../crm-demo/">Open the CRM demo →</a><a class="chip alt" href="../icp-empathy-visuals/">Empathy-driven value creation, by ideal customer →</a></div>
+  <div class="grid3" style="margin-top:10px">
+   <div class="card tile" data-go="s9"><h3>CDD</h3><p>Problem statement · services we offer · services we could offer · Jacksonville · Florida · the country</p><span class="go">Open the CDD tile →</span></div>
+   <div class="card tile" data-go="s11"><h3>Family</h3><p>We're trying to serve a family. The customer journey map.</p><span class="go">Open the family journey →</span></div>
+   <div class="card tile" data-go="s15"><h3>Small business</h3><p>A separate tile, with its own problem statement.</p><span class="go">Open the small business tile →</span></div>
+  </div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="CDD case study tile" data-tiles="1">
+ <div class="inner">
+  <p class="kicker">Case study · CDD</p>
+  <h2 style="font-size:32px">CDD: there's a problem statement.</h2>
+  <div class="tabs" data-group="cdd">
+   <button class="on" data-p="c1">Problem statement</button>
+   <button data-p="c2">Services we offer</button>
+   <button data-p="c3">Services we could offer</button>
+   <button data-p="c4">Jacksonville</button>
+   <button data-p="c5">Florida</button>
+   <button data-p="c6">The country</button>
+  </div>
+  <div class="panel on" id="c1">
+   <p class="said big">Being a pro programmer is hard.</p>
+   <div class="grid2">
+    <div class="card"><p>The job is professional, but too much of the supply is side hustlers and volunteers. Planners with pro budgets but amateur providers. Budgets, but no trusted, standardized vendor category.</p><p>CDDs are who showed that Critters on Call was a real business, because they were underserved.</p></div>
+    <div class="card"><h3>What a CDD is</h3><p>CDD stands for Community Development District. It is Florida nomenclature: a local special-purpose government that builds and runs a master-planned community's amenities, paid for by assessments on the properties in the district. Elsewhere the same buyer is an HOA, a municipality, or a community association.</p></div>
+   </div>
+   <div class="grid3">
+    <div class="card"><p><b>"The event is three weeks out, and the peak dates are already gone."</b></p><p class="small">Wishes: a whole year planned, and no more scrambling.</p></div>
+    <div class="card"><p><b>"Residents say it's 'same old,' and the board asks what we got for the money."</b></p><p class="small">Wishes: residents talking about it at the pool for weeks.</p></div>
+    <div class="card"><p><b>"Every event means re-quoting, re-approving and re-filing paperwork."</b></p><p class="small">Wishes: one call a year, and a calendar that runs itself.</p></div>
+   </div>
+  </div>
+  <div class="panel" id="c2">
+   <p class="said">There's the services we offer.</p>
+   <table><thead><tr><th>Service</th><th>What it does for the CDD</th><th class="n">Price</th></tr></thead><tbody>
+    <tr><td>Starter, 3 dates</td><td>One planning call, one 12-month calendar. We hold the big days before anyone else can grab them.</td><td class="n">Your price $1,198.49</td></tr>
+    <tr><td>Most Booked, 5 dates</td><td>Seasonal anchors plus monthly programming: goat yoga, Mommy &amp; Me, STEM on Call and Bunny Haven socials, with real photos for the newsletter.</td><td class="n">Your price $3,772.50</td></tr>
+    <tr><td>All Seasons, 7 dates</td><td>A year-round partner: one point of contact, a partner rate on every booking, paperwork handled once for the year. We carry insurance and complete vendor packets.</td><td class="n">Your price $5,263.49</td></tr>
+    <tr><td>Portfolio plan</td><td>License for a management portfolio.</td><td class="n">$7,500–$12,000 a year</td></tr>
+   </tbody></table>
+   <p class="small">The standard: insured, reviewed, repeat-booked, and documented. Proof: 287 bookings with zero incidents, 36 repeat venues, about 51% repeat rate, and written reviews from CDD and HOA community managers. Universe range: $1,500 conservative to $5,000 upside a year per district.</p>
+  </div>
+  <div class="panel" id="c3">
+   <p class="said">There's the services we could offer.</p>
+   <p>Set of services easily proposed or acquired. Either through representation or building of a brand, a related brand from the ground up.</p>
+   <div class="grid3">
+    <div class="card"><h3>Camp at the clubhouse</h3><p>Summer Scholars, on the farm, or hosted at a CDD clubhouse, a church basement or a failing arcade.</p></div>
+    <div class="card"><h3>STEM on Call</h3><p>STEM kits at $50, teletutoring at $499 a semester. CDD and HOA summer enrichment drop-in: weekly 2-hour STEM and animals at the clubhouse.</p></div>
+    <div class="card"><h3>Related brands under the label</h3><p>Homeschool on Call, photo booth and exotics on Call, Santa on Call summer listings. Next talent that could be signed: face painter, acoustic guitarist, trivia host.</p></div>
+   </div>
+   <div class="chips"><a class="chip" href="../on-call-brands/#brands">Brands under management →</a><a class="chip alt" href="../partner-economics/">Partner economics →</a></div>
+  </div>
+  <div class="panel" id="c4">
+   <p class="said">There's the value of Jacksonville.</p>
+   <div class="grid3">
+    <div class="card"><div class="big-num">$2.8M</div><p>CDDs / stewardship districts with amenities: 69 × $40,000 event budget. TAM memo.</p></div>
+    <div class="card"><div class="big-num">$40K</div><p>Median public special-events line, seven-budget Jacksonville sample (mean $109,000). 98 CDDs and stewardship districts in the four Jacksonville counties.</p></div>
+    <div class="card"><div class="big-num">$1.05M</div><p>Mothership: 316 metro Jacksonville CDD, HOA and master-planned accounts, annual Critters on Call budget. 112 of them are CDDs, $392,928.</p></div>
+   </div>
+   <p class="small">Same problem statement across the professional programmer market: metro Jacksonville $46.8M a year across about 8,500 programmer seats.</p>
+   <div class="chips"><a class="chip" href="../on-call-brands/#cdd">Mothership CDDs →</a></div>
+  </div>
+  <div class="panel" id="c5">
+   <p class="said">There's the value of Florida.</p>
+   <div class="grid3">
+    <div class="card"><div class="big-num">1,046</div><p>CDDs in Florida.</p></div>
+    <div class="card"><div class="big-num">$1.34M</div><p>Mothership: 742 Florida CDD accounts, annual Critters on Call budget.</p></div>
+    <div class="card"><div class="big-num">$3.76M</div><p>Mothership: 1,940 Florida CDD, HOA and master-planned accounts, annual Critters on Call budget.</p></div>
+   </div>
+   <p class="small">Same problem statement across the professional programmer market: Florida $621.9M, scaled by population from Jacksonville.</p>
+  </div>
+  <div class="panel" id="c6">
+   <p class="said">There's the value of the country.</p>
+   <div class="grid2">
+    <div class="card"><div class="big-num">$373M</div><p>Community associations, the same buyer outside Florida: 373,000 × $1,000 assumed outside-programming spend a year. Part of the conservative national floor.</p></div>
+    <div class="card"><div class="big-num">$9.05B</div><p>Professional programmer market, US, scaled by population. Conservative US floor about $876M base to $1.95B high.</p></div>
+   </div>
+   <p class="small">CDD is Florida nomenclature; elsewhere the same buyer is an HOA, a municipality, or a community association. A CDD-only national figure is not on record.</p>
+  </div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Creative monopoly: the products exist for the people">
+ <div class="inner">
+  <p class="kicker">Same problem statement · current services · services easily proposed or acquired</p>
+  <h2>Each one of these niche categories has the chance to be a creative monopoly.</h2>
+  <p class="said big">But the products exist for the people. And so that's an advantage.</p>
+  <p class="said">We're trying to serve a family. So everything from a little tantrum and being able to show a video game without porn, to a video game with this.</p>
+  <div class="card"><p>Now, hey, I made these video games myself. They're fun for me. I don't know if they're fun for everyone yet, but we could work on that. I'm open-minded on that. I just wanted to show you what this would look like.</p>
+  <div class="chips"><a class="chip" href="../play/game-brochure.html">The games brochure →</a><a class="chip alt" href="../learn/">Critters Learn games →</a><a class="chip alt" href="../stead-spin/">Stead Spin →</a></div></div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Family journey: empathy and what's in it for me">
+ <div class="inner">
+  <p class="kicker">The family</p>
+  <h2 style="font-size:32px">Our goal is a customer journey map that is completely empathy and what's-in-it-for-me driven.</h2>
+  <p class="said">And our products and services, if they don't meet some point of friction, if they don't make their life easier someplace, we don't need that as a product.</p>
+  <div class="journey">
+   <div class="step"><div class="p">$5</div><div class="d">STEM kits. I don't need to sell fifty dollar stem kits, but if I could sell five dollar stem kits…</div></div>
+   <div class="arrow">→</div>
+   <div class="step"><div class="p">$10</div><div class="d">…so they come here, they have a great time, they tell their friends, they tell their church.</div></div>
+   <div class="arrow">→</div>
+   <div class="step"><div class="p">$500</div><div class="d">A birthday.</div></div>
+   <div class="arrow">→</div>
+   <div class="step"><div class="p">$10,000</div><div class="d">A tutoring package.</div></div>
+   <div class="arrow">→</div>
+   <div class="step"><div class="p">$20,000</div><div class="d">A camp.</div></div>
+  </div>
+  <p class="small">…and they give me an opportunity to sell a twenty thousand dollar camp or a ten thousand dollar tutoring package or a five hundred dollar birthday or ten dollars so they come here.</p>
+  <div class="grid2">
+   <div class="card"><p class="said">If my only goal is to serve these people. And I have no ego and no attachment, I have like a Buddhist product attachment.</p></div>
+   <div class="card"><div class="lbl">From a tantrum to a $10K summer</div><p class="small">A tantrum: a safe Critter Gold game resets the moment. A weekend outing. A birthday or Bunny Haven. A community season. A sudden disruption. The whole summer.</p><a href="../icp-empathy-visuals/families.html">Moms and families journey →</a></div>
+  </div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="The ecosystem, and the right to chase other niches">
+ <div class="inner">
+  <p class="kicker">The ecosystem</p>
+  <h2>Look at this ecosystem we have developed.</h2>
+  <p class="said">Hey, these are these products and services we put together for the market. We are figuring out the mechanics of how to go to market, but look at all these different ways, look at this ecosystem we have developed.</p>
+  <p class="said big">And I've earned the right to chase these other niches because we already own two or three or four niches. And there's proof.</p>
+  <div class="grid4">
+   <div class="card"><h3>Proven</h3><p>CDDs and HOAs. Corporate.</p></div>
+   <div class="card"><h3>Owned</h3><p>Critters on Call, STEM on Call, Critter Gold, Stead Spin, Critters Play, camp / Summer Scholars.</p></div>
+   <div class="card"><h3>Under management</h3><p>Homeschool on Call, photo booth and exotics on Call, Santa on Call.</p></div>
+   <div class="card"><h3>Venue</h3><p>Sheehan Homestead Visit Us.</p></div>
+  </div>
+  <div class="chips"><a class="chip" href="../on-call-brands/">See every department on the mothership →</a></div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>12</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="The frame is the table">
+ <div class="inner">
+  <p class="kicker">The only purpose of that first one</p>
+  <h2>The frame is the table.</h2>
+  <p class="said big">The only purpose of that first one is to let me set the table and show you what dinner's supposed to look like.</p>
+  <p class="said">If you don't let me set the table before I feed you dinner, then I don't wanna feed you dinner.</p>
+  <div class="card"><p>A reader who will not let the company set the table is not the customer.</p></div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>13</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="Every persona, every segment: the professional market">
+ <div class="inner">
+  <p class="kicker">Every persona, every segment</p>
+  <h2>Empathy-driven value creation for every persona, for every segment.</h2>
+  <p class="said">So the professional market, okay, fine, what's that professional market? Well, there's the CDD, there's the small business.</p>
+  <p class="said">Oh, actually, small business has another problem statement, so this is a separate tile.</p>
+  <div class="grid2">
+   <div class="card tile" data-go="s9"><h3>CDD</h3><p>Being a pro programmer is hard. The buyers who showed Critters on Call was a real business.</p><span class="go">Open the CDD tile →</span></div>
+   <div class="card tile" data-go="s15"><h3>Small business</h3><p>Being a business owner is hard. A separate problem statement, a separate tile.</p><span class="go">Open the small business tile →</span></div>
+  </div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>14</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Small business tile" data-tiles="1">
+ <div class="inner">
+  <p class="kicker">Case study · Small business · a separate tile</p>
+  <h2 style="font-size:32px">Small business.</h2>
+  <div class="tabs" data-group="sb">
+   <button class="on" data-p="b1">Problem statement</button>
+   <button data-p="b2">Services we offer</button>
+   <button data-p="b3">Services we could offer</button>
+   <button data-p="b4">Jacksonville</button>
+   <button data-p="b5">Florida</button>
+   <button data-p="b6">The country</button>
+  </div>
+  <div class="panel on" id="b1">
+   <p class="said big">I need to spend money on marketing, I wanna innovate, I wanna give back to the community, I have all these problems.</p>
+   <div class="grid2">
+    <div class="card"><p>Being a business owner is hard. The gateway is free advertising plus a small donation. Local business owners want to give more, market and operate better.</p></div>
+    <div class="card"><p>There's a million solutions, and everyone's a fractional this, or they do SEO marketing that, or they do this, or they do that. But it's overwhelming.</p></div>
+   </div>
+  </div>
+  <div class="panel" id="b2">
+   <p class="said">So I want you to do this empathy-based value creation.</p>
+   <p class="said">So what if I'm telling you I get a petting zoo for the little league team, or I donate some money, or some STEM kits to the school, and they'll do my marketing for me? And they'll put my name on the stuff, and I just don't have to think about it?</p>
+   <table><thead><tr><th>Current offer</th><th class="n">Price</th></tr></thead><tbody>
+    <tr><td>Free Stead Shout, then climb if it helps</td><td class="n">Free</td></tr>
+    <tr><td>Community Supporter</td><td class="n">$25</td></tr>
+    <tr><td>Animal Ambassador reel</td><td class="n">$75</td></tr>
+    <tr><td>GOAT Partner</td><td class="n">$150</td></tr>
+    <tr><td>Market Intelligence Partner, with a free assessment</td><td class="n">$500</td></tr>
+    <tr><td>Experience Sponsor: animals at their event</td><td class="n">$1,000+</td></tr>
+    <tr><td>Community Event Co-Sponsor</td><td class="n">$1,500+</td></tr>
+    <tr><td>Sponsor a mobile petting zoo, farm visit, STEM on Call or Critter Gold for a nonprofit, school or church. We deliver the day and the proof: photos, a social shout-out and signage.</td><td class="n">$300–$1,000 sponsored visit</td></tr>
+   </tbody></table>
+  </div>
+  <div class="panel" id="b3">
+   <p class="said">And then the proof is in the pudding, cause hey, I'm an HVAC guy, or I make pizza, or whatever I do. But you know, oh, they make an app for me.</p>
+   <div class="grid3">
+    <div class="card"><h3>An app for the business</h3><p>MBA on Call builds apps, recruiting sites and launch plans. JSO Career Prep: a branded recruiting and career prep product.</p><a href="../jso-v2/">See JSO Career Prep →</a></div>
+    <div class="card"><h3>Local GOAT</h3><p>Today's Local GOAT, sponsor a week, and Local GOAT of the Month. A free promotion package: market intelligence report, blurbs, SEO articles, cross-branded flyer and post.</p><a href="../local-goat-package/">Local GOAT package →</a></div>
+    <div class="card"><h3>Giving Retainers</h3><p>Sponsor-funded community programs at $1,000, $2,500 and $5,000 a month.</p></div>
+   </div>
+   <p class="small" style="margin-top:8px">Maybe, the same way that JSO is missing an app, does Yonkers firefighting have an app? Is there a career development app, like the lieutenant's test? I'm sure they have support and things that they give to people.</p>
+  </div>
+  <div class="panel" id="b4">
+   <p class="said">The value of Jacksonville.</p>
+   <div class="grid3">
+    <div class="card"><div class="big-num">$6.62M</div><p>Jacksonville MSA: 44,152 employer establishments × $150 GOAT Partner mid-rung.</p></div>
+    <div class="card"><div class="big-num">$566K</div><p>Mothership: 668 metro Jacksonville sponsorship / local business accounts, annual budget.</p></div>
+    <div class="card"><div class="big-num">554</div><p>Named family-facing businesses on the sponsor list, a SAM floor of $172K.</p></div>
+   </div>
+  </div>
+  <div class="panel" id="b5">
+   <p class="said">The value of Florida.</p>
+   <div class="grid3">
+    <div class="card"><div class="big-num">$96.8M</div><p>Florida: 645,575 employer establishments × $150.</p></div>
+    <div class="card"><div class="big-num">3.49M</div><p>Small businesses in Florida, SBA definition.</p></div>
+    <div class="card"><div class="big-num">$1.01M</div><p>Mothership: 1,548 Florida sponsorship / local business accounts, annual budget.</p></div>
+   </div>
+  </div>
+  <div class="panel" id="b6">
+   <p class="said">The value of the country.</p>
+   <div class="grid2">
+    <div class="card"><div class="big-num">$1.25B</div><p>United States: 8,361,342 employer establishments × $150 GOAT Partner mid-rung.</p></div>
+    <div class="card"><div class="big-num">36.2M</div><p>Small businesses in the U.S., SBA definition.</p></div>
+   </div>
+   <p class="small">The dollar figures are a product market: establishments × the $150 mid-rung. It is not their entire advertising budget. Range at $25 and $500: Jacksonville $1.10M–$22.1M, Florida $16.1M–$322.8M, US $209M–$4.18B.</p>
+  </div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>15</span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="Capacity: one and a half people">
+ <div class="inner">
+  <p class="kicker">Capacity</p>
+  <h2>But this is such a comprehensive ecosystem.</h2>
+  <p class="said">And we built it with just one and a half people, and even just based on the increased capacity.</p>
+  <div class="grid2">
+   <div class="card"><div class="lbl">Before</div><p class="said">We went from the most money I could really make in a day was a couple thousand bucks, maybe if I was really lucky. And that was me doing all the work myself.</p></div>
+   <div class="card"><div class="lbl">Now</div><div class="big-num">$5,000</div><p class="said">Now I've demonstrated five thousand dollar days. And it could be more.</p></div>
+  </div>
+  <p class="said">I'm limited only by my amount of helpers and my amount of animals. By the amount of people who say yes.</p>
+  <p class="small">On record: 23 paid helpers, up to 8 gigs at once, 8 events run in one day, plus the booking, CRM, helper app and checkout systems.</p>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>16</span></div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="An aggressive attack on the calendar">
+ <div class="inner">
+  <p class="kicker">The calendar</p>
+  <h2>A really aggressive attack on the calendar.</h2>
+  <p class="said big">But there's fifty two days, so it's just a really aggressive attack on the calendar.</p>
+  <p class="said big">That's what we're doing. We're taking a really aggressive attack on the calendar.</p>
+  <div class="chips"><a class="chip" href="../on-call-brands/#forecast">Mothership: how capacity increases →</a></div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>17</span></div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="This is a platform. You're buying access.">
+ <div class="inner">
+  <p class="kicker">The what's in it for me</p>
+  <h2>But the what's in it for me:</h2>
+  <p class="said big" style="font-size:40px">This is a platform. You're buying access.</p>
+  <p class="said big" style="font-size:34px">You're buying access to a CRM.</p>
+  <div class="chips"><a class="chip gold" href="#s19">What the CRM includes →</a><a class="chip" href="../crm-demo/#step12">CRM demo: what you are buying →</a></div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>18</span></div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="Access to a CRM: the addressable revenue of talent">
+ <div class="inner">
+  <p class="kicker">You're buying access to a CRM</p>
+  <h2 style="font-size:32px">And the CRM includes all of the addressable revenue of talent.</h2>
+  <p class="said">So it could be individual talent, like a great musician in New York. Like a starving musician in all these places. There's so many of these people. Recording people, people who are just talented. But they don't know how to work. And so you manage them.</p>
+  <p class="said big">You create a label. It's a label. But you manage them, and so there's one percentage if you build their brand for them.</p>
+  <div class="grid3">
+   <div class="card"><div class="lbl">Florida, mapped</div><div class="big-num">$69.2M</div><p>A year, conservative, of mapped Florida opportunity.</p></div>
+   <div class="card"><div class="lbl">Metro Jacksonville</div><div class="big-num">$4.6M–$12.6M</div><p>Of that mapped opportunity.</p></div>
+   <div class="card"><div class="lbl">Loaded in the CRM</div><div class="big-num">$3.83M</div><p>Raw, already loaded as 3,471 deals across 3,468 accounts.</p></div>
+  </div>
+  <div class="chips"><a class="chip" href="../crm-demo/#step2">CRM demo: the label →</a><a class="chip alt" href="../crm-demo/#step11">CRM demo: pipeline under management →</a><a class="chip alt" href="../on-call-brands/#brands">Mothership: brands under management →</a></div>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>19</span></div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-title="The label: three lanes and the Local GOATs" data-tiles="1">
+ <div class="inner">
+  <p class="kicker">It's a label · talent management</p>
+  <h2 style="font-size:32px">Maybe they can earn it, maybe there's some system, but they're an On Call brand.</h2>
+  <div class="tabs" data-group="ln">
+   <button class="on" data-p="l1">We build the brand</button>
+   <button data-p="l2">They have their own business</button>
+   <button data-p="l3">They pay or barter to be represented</button>
+   <button data-p="l4">Local GOATs</button>
+   <button data-p="l5">Owned brands</button>
+  </div>
+  <div class="panel on" id="l1">
+   <p class="said">So if they're Balloon Animal Twister on Call, and you build it from them, then that's one thing.</p>
+   <div class="card"><div class="lbl">White-label, under an On Call brand · we set the price and own the customer</div><div class="big-num">The spread over a guaranteed floor</div><p>Often 50–70%. Off-season or new demand we create, like Christmas in July.</p></div>
+  </div>
+  <div class="panel" id="l2">
+   <p class="said">But then if you have the one where you're just delivering it, and they have their own business, then that would be a different one.</p>
+   <div class="card"><div class="lbl">List contingency</div><div class="big-num">20%</div><p>Of booked gross. Partners who won't take a retainer or a covenant.</p></div>
+  </div>
+  <div class="panel" id="l3">
+   <p class="said">And then there's one, if they're paying you to represent them, or they're bartering with you to represent them.</p>
+   <div class="grid2">
+    <div class="card"><div class="lbl">Giving Retainer · Your price · they pay to be represented</div><div class="big-num">1.5% + 11%</div><p>1.5% of pipeline under management a year, billed monthly, minimum $249/mo, plus 11%. They pay only for the pipeline they want worked.</p></div>
+    <div class="card"><div class="lbl">Giving Covenant · barter, give back · no cash up front</div><div class="big-num">1.5% + 12.5%</div><p>Covenant to give back 1.5% of pipeline under management over 12 months (prizes, donated hours, sponsor slots, Local GOAT gifts), plus 12.5%.</p></div>
+   </div>
+  </div>
+  <div class="panel" id="l4">
+   <p class="said">And then the Local GOATs, you're cherry picking brands that maybe serve the same demo as you and you like their brand, maybe you like them, you want to help them, but also it makes it look like people are paying to advertise with you, it makes it look like you're successful already, and most of these people don't know what they're doing, so as long as you don't take a brand that people hate, and as long as you're not a bad brand, which we're not.</p>
+   <div class="grid2">
+    <div class="card"><div class="lbl">Local GOAT</div><div class="big-num">Free</div><p>Or name your price. Chosen because they serve the same audience and we like the brand.</p></div>
+    <div class="card"><div class="lbl">Local GOAT conversion</div><div class="big-num">25%</div><p>Of booked gross. A business we already gave free work, unasked, that later wants representation. We delivered first, at our risk.</p></div>
+   </div>
+   <div class="chips"><a class="chip alt" href="../local-goat-package/">Local GOAT list and package →</a></div>
+  </div>
+  <div class="panel" id="l5">
+   <div class="grid2">
+    <div class="card"><div class="lbl">Owned brands</div><div class="big-num">100%</div><p>Critters on Call, STEM on Call, Critter Gold, Stead Spin, Critters Play, EMBA/MBA on Call, the Santa on Call label, apps and code, IP.</p></div>
+    <div class="card"><div class="lbl">Sheehan Homestead · wholly owned host brand</div><div class="big-num">100% family</div><p>On Call Brands earns a 20% platform fee only on on-site seats it sells at the Sheehan Homestead venue.</p></div>
+   </div>
+  </div>
+  <div class="chips" style="margin-top:10px"><a class="chip" href="../partner-economics/">Partner economics: the split and the take →</a><a class="chip alt" href="../on-call-brands/">Pipeline mothership CRM →</a><a class="chip alt" href="../crm-demo/">CRM demo →</a></div>
+  <p class="small" style="margin-top:14px"><b>Company worth $5M+ today. Raising $250K.</b> Now we're asking you to help us ride the dragon.</p>
+ </div>
+ <div class="foot"><img src="logo-wordmark-gold-tight.png" alt=""><span>Critters on Call · STEM on Call · Sheehan Homestead</span><span class="sp"></span><span>20</span></div>
+</section>
+
+</div>
+
+<div id="overview"><div class="g" id="ovg"></div></div>
+<div id="notes"><h3 id="nh">Speaker notes</h3><div id="nb"></div></div>
+
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var i=0;
+var notes={
+ 4:'Camp: Michael said $45K per pod. The documented pod is $5,000 a week gross (10 kids × $100 × 5 days), about $4,000 a week owner yield. The documented season figures are $50,000 per cohort (10 weeks at $100 a day, and the 8-week 5-hour calculator). No file states $45,000 per pod.',
+ 15:'Yonkers check, Dec 26: the City of Yonkers runs firefighter recruitment through a Firefighter Recruitment Office at the Riverfront Library, with hand-delivered applications. Its Written & Physical Exams page offers a six-week in-person exam preparation program and PDF study guides. No Yonkers Fire Department recruiting, lieutenant-test or career development app was found. The city does point residents to the OnSolve CodeRED alert app, which is emergency notification, not career development.',
+ 17:'"Fifty two days" is kept as Michael said it.'
+};
+function show(n,push){
+ i=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+ document.getElementById('ct').textContent=(i+1)+' / '+slides.length;
+ var f=slides[i].querySelector('.foot span:last-child'); if(f) f.textContent=(i+1)+' / '+slides.length;
+ document.getElementById('nh').textContent='Notes · slide '+(i+1)+': '+slides[i].dataset.title;
+ document.getElementById('nb').innerHTML='<p>'+(notes[i+1]||'No notes for this slide.')+'</p>';
+ if(push!==false) history.replaceState(null,'','#s'+(i+1));
+}
+function fromHash(){var m=location.hash.match(/s(\d+)/);return m?+m[1]-1:0}
+document.getElementById('nx').onclick=function(){show(i+1)};
+document.getElementById('pv').onclick=function(){show(i-1)};
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+ if(e.key==='Home'){show(0)} if(e.key==='End'){show(slides.length-1)}
+ if(e.key==='Escape'){document.getElementById('overview').classList.remove('on')}
+ if(e.key==='o'){document.getElementById('overview').classList.toggle('on')}
+});
+window.addEventListener('hashchange',function(){show(fromHash(),false)});
+document.addEventListener('click',function(e){
+ var g=e.target.closest('[data-go]'); if(g){location.hash=g.dataset.go;return}
+ var a=e.target.closest('a[href^="#s"]'); if(a){e.preventDefault();location.hash=a.getAttribute('href').slice(1);show(fromHash(),false);return}
+ var b=e.target.closest('.tabs button'); if(b){var tabs=b.parentElement;tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var sl=b.closest('.slide');sl.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});return}
+ var o=e.target.closest('#overview a'); if(o){document.getElementById('overview').classList.remove('on')}
+});
+document.getElementById('ov').onclick=function(){document.getElementById('overview').classList.toggle('on')};
+document.getElementById('nt').onclick=function(){document.getElementById('notes').classList.toggle('on')};
+document.getElementById('ovg').innerHTML=slides.map(function(s,k){return '<a href="#s'+(k+1)+'"><b>SLIDE '+(k+1)+'</b><span>'+s.dataset.title+'</span></a>'}).join('');
+show(fromHash(),false);
+})();
+</script>
+</body>
+</html>
