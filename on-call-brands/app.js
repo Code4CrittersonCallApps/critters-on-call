@@ -240,13 +240,48 @@ function vLocation(){
  ['Bigger animals','Larger animals raise ticket size and draw on the same site. Modeled at a $50,000 annual lift; no rate card on record.','m',50000],
  ['Marketing and sponsors','4 sponsors at the $5,000 a month Giving Retainer tier × 12, sold on the farm\'s reach: 1 million Facebook views and 8 unpaid TV segments in 2026.','m',240000],
  ['Consulting from the prototype','2 advisory retainers × $3,500 a month × 12, delivered from the one site. No licenses, franchises or other markets.','m',84000]];
- const total=L.reduce((s,r)=>s+r[3],0);
+ const farm=L.reduce((s,r)=>s+r[3],0);
+ const campFarm=338000, mobFarm=846000, rest=farm-campFarm-mobFarm;
  const rows=L.map(r=>'<tr style="cursor:default"><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><span class="tagm">modeled</span></td><td class="n">'+md(r[3])+'</td></tr>').join('')+
-  '<tr style="cursor:default"><td><b>One location, run to the fullest</b></td><td>Sum of the lanes above. One farm, one market.</td><td></td><td class="n"><b>'+md(total)+'</b></td></tr>';
- $('#main').innerHTML='<h1>Single-location prototype, run to the fullest</h1><p class="sub">One farm, one market, run to the fullest: <b>'+md(total)+'</b> a year, a few million dollars from a single location. Each lane uses a price or capacity on record, with the volume modeled for a fullest year and labeled modeled. No other markets, licenses or franchises are counted.</p>'+
+  '<tr style="cursor:default"><td><b>One-farm physical stack</b></td><td>Sum of the lanes above. What the farm itself holds. One line of the capacity build, not the ceiling.</td><td></td><td class="n"><b>'+md(farm)+'</b></td></tr>';
+ // Camp pods: 8 pods is the documented upside pod count; 10 campers a pod.
+ const pods=8, kids=10;
+ const campTiers=[[5000,'5-hour day'],[7000,'7-hour day'],[9000,'9-hour day']].map(t=>[t[0],t[1],t[0]*kids*pods]);
+ const camp=9000*kids*pods, breaks=38000, campAll=camp+breaks;
+ const campBase=45000*pods;
+ // Mobile pods: upside crew count 5; mature pod $187K (10 events a week × 46 weeks × $406).
+ const crews=5, podBase=149000, podMat=187000, mob=crews*podMat;
+ const cap=rest+campAll+mob;
+ const tierRows=campTiers.map(t=>'<tr style="cursor:default"><td>Camp, 8 pods at the Summer Scholars '+t[1]+'</td><td>'+md(t[0])+' per child × 10 campers × 8 pods</td><td><span class="tagm">modeled</span></td><td class="n">'+md(t[2])+'</td></tr>').join('');
+ const build=
+  '<tr style="cursor:default"><td><b>Farm lanes other than camp and mobile</b></td><td>One-farm physical stack '+md(farm)+' minus its camp lane '+md(campFarm)+' minus its mobile lane '+md(mobFarm)+': Visit Us, accommodations and RVs, another home on site, incubator retreats, vendor residencies, bigger animals, marketing and sponsors, consulting.</td><td><span class="tagm">modeled</span></td><td class="n">'+md(rest)+'</td></tr>'+
+  '<tr style="cursor:default"><td><b>Camp pods, on the farm and off site</b></td><td>8 pods (the documented upside pod count; pods past three need an off-campus site and trailers) × 10 campers × $9,000, the Summer Scholars 9-hour day = '+md(camp)+'. Plus break camps '+md(breaks)+' (4 weeks × 20 children × $475).</td><td><span class="tagm">modeled</span></td><td class="n">'+md(campAll)+'</td></tr>'+
+  '<tr style="cursor:default"><td><b>Mobile pods, added crews</b></td><td>5 crews (the documented upside crew count) × $187,000, the mature mobile pod: 10 events a week × 46 weeks × $406 real average ticket.</td><td><span class="tagm">modeled</span></td><td class="n">'+md(mob)+'</td></tr>'+
+  '<tr style="cursor:default"><td><b>Capacity the prototype can run</b></td><td>'+md(rest)+' + '+md(campAll)+' + '+md(mob)+'. One market. No licenses, franchises or other markets.</td><td></td><td class="n"><b>'+md(cap)+'</b></td></tr>';
+ $('#main').innerHTML='<h1>Capacity the prototype can run</h1><p class="sub">The prototype, run to the fullest with camp pods on and off the farm and added mobile crews: <b>'+md(cap)+'</b> a year. The one-farm physical stack is <b>'+md(farm)+'</b>, shown below as its own line, not as the ceiling. Camp can be hosted off the farm, in a church basement, a failing arcade or another site, so farm square footage does not cap camp. Each lane uses a price, pod value or count on record, with the volume modeled and labeled modeled.</p>'+
+ '<table><thead><tr><th>Capacity build</th><th>Math</th><th>Type</th><th class="n">Annual</th></tr></thead><tbody>'+build+'</tbody></table>'+
+ '<h2>Camp pods: the price tiers on record</h2>'+
+ '<table><thead><tr><th>Camp case</th><th>Math</th><th>Type</th><th class="n">Season</th></tr></thead><tbody>'+
+ '<tr style="cursor:default"><td>Camp pod at $45,000</td><td>$45,000 per pod × 8 pods. The 2027 targets base camp line is $45,000, one pod.</td><td></td><td class="n">'+md(campBase)+'</td></tr>'+
+ '<tr style="cursor:default"><td>Camp upside, 2027 targets</td><td>8 pods, which need the off-campus site and trailers plus DCF licensing.</td><td></td><td class="n">$500,000</td></tr>'+
+ tierRows+
+ '<tr style="cursor:default"><td>Break camps</td><td>4 weeks × 20 children × $475 Spring Break week</td><td><span class="tagm">modeled</span></td><td class="n">'+md(breaks)+'</td></tr>'+
+ '</tbody></table>'+
+ '<p class="note">The Summer Scholars calculator (Apr 21, 2026) prices camp at $25 an hour: $5,000, $7,000 or $9,000 per child for a 5, 7 or 9 hour day over 8 weeks. A pod sells out at 10 campers. The capacity build uses the 9-hour price, the top of the calculator. At the 7-hour price the same 8 pods are '+md(7000*kids*pods)+'; at the 5-hour price, '+md(5000*kids*pods)+'.</p>'+
+ '<h2>Mobile pods: added crews</h2>'+
+ '<table><thead><tr><th>Mobile case</th><th>Math</th><th>Type</th><th class="n">Annual</th></tr></thead><tbody>'+
+ '<tr style="cursor:default"><td>One mobile pod, base</td><td>8 events a week × 46 weeks × $406 real average ticket</td><td></td><td class="n">$149,000</td></tr>'+
+ '<tr style="cursor:default"><td>One mobile pod, mature</td><td>10 events a week × 46 weeks × $406</td><td></td><td class="n">$187,000</td></tr>'+
+ '<tr style="cursor:default"><td>Mature market, 4 pods</td><td>4 × $187,000</td><td><span class="tagm">modeled</span></td><td class="n">'+md(4*podMat)+'</td></tr>'+
+ '<tr style="cursor:default"><td>Upside, 5 crews at the mature pod</td><td>5 × $187,000. Used in the capacity build.</td><td><span class="tagm">modeled</span></td><td class="n">'+md(mob)+'</td></tr>'+
+ '<tr style="cursor:default"><td>Upside, 5 crews at the base pod</td><td>5 × $149,000</td><td><span class="tagm">modeled</span></td><td class="n">'+md(crews*podBase)+'</td></tr>'+
+ '<tr style="cursor:default"><td>Mobile lane inside the one-farm stack</td><td>8 gigs at once × $705 × 3 days a week × 50 weeks</td><td><span class="tagm">modeled</span></td><td class="n">'+md(mobFarm)+'</td></tr>'+
+ '</tbody></table>'+
+ '<p class="note">A mobile pod is one lead, four helpers, one vehicle, one animal kit and one STEM kit. The pod page puts one pod at about $149,000 a year. The pricing calculators set per-event prices (Bunny Haven $225, Mini $325, Standard 90 min $499) and the helper-pay calculators set helper cost ($20 or $25 an hour); both sit on the <a data-go="calc">Calculators tab</a>.</p>'+
+ '<h2>One-farm physical stack</h2><p class="sub">What the farm itself holds, run to the fullest: <b>'+md(farm)+'</b>. One line of the capacity build above, not the ceiling.</p>'+
  '<table><thead><tr><th>Lane</th><th>Math</th><th>Type</th><th class="n">Annual</th></tr></thead><tbody>'+rows+'</tbody></table>'+
- '<p class="note">Come-here Visit Us is '+md(750000)+' and camp is '+md(338000)+', '+md(1088000)+' together. Accommodations, RVs and another home on site are '+md(191625+150000)+'. Mobile business of all types is '+md(846000)+'. Incubator retreats, vendor residencies, bigger animals, marketing and consulting add the rest. For comparison, the 2027 Plan A high of $1,300,000 is the first year with the raise, not the fullest case for the site.</p>'+
- '<div class="card" style="margin-top:12px"><h3>Checked against the documented camp, pricing and helper-pay calculators</h3><p>The Summer Scholars calculator (Apr 21, 2026) prices camp at $25 an hour: $5,000, $7,000 or $9,000 per child for a 5, 7 or 9 hour day over 8 weeks. At 10 scholars and 3 cohorts that is $150,000, $210,000 or $270,000. The CPO Products/Pricing Revamped Summer sheet puts 3 cohorts at $189,273, and the Dec 1 Summer Scholars quota is $150,000. The camp lane above is $338,000, already higher than all of these. The pricing calculators set per-event prices (Bunny Haven $225, Mini $325, Standard 90 min $499) and the helper pay sheets set helper cost ($20 or $25 an hour), not a larger revenue capacity. So the documented calculators do not support a single-location capacity above '+md(total)+'. <a data-go="calc">Open the calculators →</a></p></div>'+'<div class="card" style="margin-top:12px"><h3>The full-prototype ceiling</h3><p>The founder names $100 million in one market from a single little farm, without multiples, as ridiculous but possible, and very hard with 1.5 people and gig workers. That is a ceiling he named, not a forecast. The defensible numbers sit underneath it: the '+md(total)+' single-location fullest case, the $250,000 floor, $400,000 MVP, $625,000 weighted, $1.3M Plan A high, and $69.24M of conservative Florida addressable opportunity.</p></div>';
+ '<p class="note">For comparison, the 2027 Plan A high of $1,300,000 is the first year with the raise, not the fullest case.</p>'+
+ '<div class="card" style="margin-top:12px"><h3>The full-prototype ceiling</h3><p>The founder names $100 million in one market from a single little farm, without multiples, as ridiculous but possible, and very hard with 1.5 people and gig workers. That is a ceiling he named, not a forecast. The defensible numbers sit underneath it: the '+md(cap)+' capacity the prototype can run, the '+md(farm)+' one-farm physical stack, the $250,000 floor, $400,000 MVP, $625,000 weighted, $1.3M Plan A high, and $69.24M of conservative Florida addressable opportunity.</p></div>';
 }
 function vPitch(){
  const cust=xs=>xs.filter(a=>a.fl&3).sort((a,b)=>b.spend-a.spend||b.b-a.b);
