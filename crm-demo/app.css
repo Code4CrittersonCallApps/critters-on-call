@@ -29,3 +29,12 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dfe3
 #tour{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#2d3e50;color:#fff;border-radius:6px;padding:12px 16px;display:none;gap:16px;align-items:center;z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.3);width:min(980px,94vw)}#tour.on{display:flex}.tstep{background:#ff7a59;border-radius:4px;padding:4px 9px;font-weight:700;white-space:nowrap}.ttxt{flex:1;font-size:13.5px}.ttxt b{display:block;font-size:15px}.tbtns{display:flex;gap:6px}
 .hl{outline:3px solid #ff7a59;outline-offset:2px;border-radius:4px}
 .big{font-size:40px;font-weight:800;color:#2d3e50;line-height:1.1}.lead{font-size:16px;color:#33475b;max-width:900px}
+/* QA Dec 26: keep the phone layout inside the screen. The search box and Present button were cut off, and wide tables hid their right-hand columns with no way to scroll to them. */
+@media (max-width:900px){
+  #top{flex-wrap:wrap;gap:8px;padding:9px 10px}
+  #top .brand{flex:1 1 auto;min-width:0}
+  #q{flex:1 1 120px;min-width:0;max-width:none}
+  #presentBtn{flex:0 0 auto}
+  main{padding:16px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  main table{min-width:640px}
+}

@@ -114,14 +114,7 @@ button.done.on{background:#3dd68c;color:#062016;border-color:#3dd68c}
     const hi=fn?('Hi '+fn+';'):'Hi;';
     const seg=r.segment||'communities';
     const ev=r.event_hint||'event';
-    return hi+'
-
-Reaching out because we bring petting zoos to '+seg+' across metro Tampa.
-
-Do you have any '+ev+' dates you want to consider?
-
-Happy to share open dates.
-';
+    return hi+'\n\nReaching out because we bring petting zoos to '+seg+' across metro Tampa.\n\nDo you have any '+ev+' dates you want to consider?\n\nHappy to share open dates.\n';
   }
   function subjectFor(r){
     return 'Petting zoo for '+(r.org||'your community')+' — open dates';
