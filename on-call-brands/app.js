@@ -7,7 +7,7 @@ const m=n=>{n=+n||0;const a=Math.abs(n);if(a>=1e6)return '$'+(n/1e6).toFixed(2).
 const md=n=>'$'+Math.round(+n||0).toLocaleString();
 const COPY=['Orlando','Tampa Bay','South Florida','Daytona','Gainesville','Tallahassee'];
 const SEG=D.segs;
-const A=D.rows.map((r,i)=>({i,n:r[0],seg:SEG[r[1]],city:D.cities[r[2]],county:D.counties[r[3]],mk:D.mk[r[4]],b:r[5],lo:r[6],hi:r[7],sz:r[8],st:r[9],crm:r[10],role:D.roles[r[11]],fl:r[12],fb:r[13],spend:r[14],person:r[17]===2?D.people[r[15]]:'',prole:r[17]===2?D.proles[r[16]]:'',named:r[17]===2}));
+const A=D.rows.map((r,i)=>({i,n:r[0],seg:SEG[r[1]],city:D.cities[r[2]],county:D.counties[r[3]],mk:D.mk[r[4]],b:(SEG[r[1]].startsWith('CDD')&&Math.max(r[10]||0,r[14]||0)>r[5])?Math.max(r[10]||0,r[14]||0):r[5],b0:r[5],lo:r[6],hi:r[7],sz:r[8],st:r[9],crm:r[10],role:D.roles[r[11]],fl:r[12],fb:r[13],spend:r[14],person:r[17]===2?D.people[r[15]]:'',prole:r[17]===2?D.proles[r[16]]:'',named:r[17]===2}));
 const isCopy=a=>COPY.includes(a.mk);
 const isHOA=a=>a.seg.startsWith('CDD')&&/\bhoa\b|homeowners|home owners|association/i.test(a.n)&&!/\bcdd\b|community development district/i.test(a.n);
 const isCDD=a=>a.seg.startsWith('CDD')&&/\bcdd\b|community development district|stewardship district/i.test(a.n);
@@ -163,7 +163,7 @@ function openAcct(i){
  const best=fs.filter(f=>!EXTRA.includes(f.b))[0];
  let h='<h2 style="margin-top:0">'+esc(a.n)+'</h2><div>'+esc(a.seg)+(a.city?' · '+esc(a.city):'')+(a.county?' · '+esc(a.county)+' County':'')+' · '+esc(a.mk)+'</div>'+
  '<div class="props"><div>Who to ask for</div><div>'+(a.named?'<b>'+esc(a.person)+'</b>'+(a.prole?' · '+esc(a.prole):''):'<span class="gen">General inbox</span>'+(a.role&&!/main line|general inbox/i.test(a.role)?' · ask for the '+esc(a.role):''))+'</div>'+
- '<div>Critters on Call budget</div><div><b>'+md(a.b)+'</b> a year</div>'+
+ '<div>Critters on Call budget</div><div><b>'+md(a.b)+'</b> a year'+(a.b>a.b0?'<div class="small">Raised from the '+md(a.b0)+' segment figure to the '+((a.spend||0)>(a.crm||0)?'past spend on record':'CRM deal on this account')+', the amount commandable with current offerings.</div>':'')+'</div>'+
  '<div>Segment range</div><div>'+md(a.lo)+' conservative to '+md(a.hi)+' upside</div>'+
  '<div>Size signal</div><div>'+(a.sz?esc(a.sz)+' · placed within the segment range by size':'No public size signal on record · segment conservative used')+'</div>'+
  '<div>CRM stage</div><div>'+(a.st?D.stages[a.st]+(a.crm?' · CRM deal '+md(a.crm):''):'Not yet loaded as a metro CRM deal')+'</div>'+
@@ -199,7 +199,7 @@ function vCDD(){
  '<div class="grid2"><div class="card"><h3>What a CDD is</h3><p>CDD stands for Community Development District. It is Florida nomenclature: a local special-purpose government that builds and runs a master-planned community\'s amenities, paid for by assessments on the properties in the district. Elsewhere the same buyer is an HOA, a municipality, or a community association.</p><p>In Florida, a CDD\'s budget is public money overseen by the state. Its meetings, budgets and spending are public record. That is why the vendor standard matters.</p></div>'+
  '<div class="card"><h3>How much budget CDDs have</h3><p><b>'+k(all.length)+'</b> CDD, HOA and master-planned accounts on this page, with <b>'+m(all.reduce((s,a)=>s+a.b,0))+'</b> of annual Critters on Call budget. By name, '+k(cdd.length)+' are CDDs and '+k(hoa.length)+' are HOAs or associations.</p>'+
  '<p>'+k(sized.length)+' of these accounts carry IRS revenue on the public record, totaling <b>'+m(revSum)+'</b>. That is the organizations\' revenue, the pool their event and amenity budgets come from, not a quote for events.</p>'+
- '<p>Critters on Call prices a CDD or HOA on the Most Booked plan: 5 dates, Your price $3,772.50. The universe range is $1,500 conservative to $5,000 upside a year per district.</p></div></div>'+
+ '<p>Critters on Call prices a CDD or HOA on the Most Booked plan: 5 dates, Your price $3,772.50. The universe range is $1,500 conservative to $5,000 upside a year per district. Where the CRM deal or past spend on an account is higher than its segment figure, the budget shown is that higher amount, because that is what current offerings already command there.</p></div></div>'+
  '<h2>CDD and HOA accounts by market</h2><div class="card">'+Object.entries(bym).sort((a,b)=>b[1].b-a[1].b).map(([mk,v])=>'<div class="bar" data-go="pipeline" data-set=\''+JSON.stringify({seg:'CDD / HOA / master-planned',geo:mk==='Metro Jax'?'JAX':COPY.includes(mk)?'COPY':'FL',market:COPY.includes(mk)?mk:'',brand:'ALL'})+'\'><span class="nm">'+esc(mk)+'</span><span class="t"><i style="width:'+Math.round(100*v.b/mx)+'%"></i></span><span class="v">'+k(v.n)+' · '+m(v.b)+'</span></div>').join('')+'</div>'+
  '<h2>The standard</h2><div class="card"><p>We built a product for these communities, at a standard. Most operators do a good job; not all do. When a district spends public funds, hiring a cut-rate vendor is a risk worth being careful about. The only safe way to know the vendor meets the standard is to buy from us: insured, reviewed, repeat-booked, and documented.</p><p class="note">Proof: 287 bookings with zero incidents, 36 repeat venues, about 51% repeat rate, and written reviews from CDD and HOA community managers.</p></div>'+
  '<div class="frow" style="margin-top:12px"><button class="chip" data-go="pipeline" data-set=\'{"seg":"CDDONLY","geo":"FL","brand":"ALL"}\'>Open every CDD →</button><button class="chip" data-go="pipeline" data-set=\'{"seg":"CDD / HOA / master-planned","geo":"JAX","brand":"ALL"}\'>Every CDD and HOA in metro Jacksonville →</button></div>'+
@@ -229,24 +229,24 @@ function vBlend(){
  '</tbody></table><p class="note">Showing the 60 Montessori accounts where the education brands add the most over Critters on Call. Click any row for the full brand fit.</p>';
 }
 function vLocation(){
- const rows=[
- ['Mobile business, all types','Plan A high: mobile events and senior route with 3 crews','s','$520,000'],
- ['Come-here Visit Us','Plan A high: on-site at $1,000 to $3,000 a day','s','$300,000'],
- ['Camp','Summer Scholars, 3 cohorts at $50,000, plus break programs, Plan A high','s','$200,000'],
- ['Sponsors and Giving Retainers','Plan A high','s','$120,000'],
- ['Licensing, consulting and apps','Plan A high','s','$120,000'],
- ['Memberships, STEM kits, store','Plan A high','s','$40,000'],
- ['Plan A high subtotal','2027 with the raise','','$1,300,000'],
- ['Accommodations: Hipcamp stays and RVs','Hipcamp stays run since March 2026. Concept: up to ten RVs. Modeled at 10 sites × $60 a night × 50% occupancy × 365 nights.','m','$109,500'],
- ['Building another home on site','Concept: manufactured houses as event spaces and stays. Modeled at one house, 150 event or stay days × $1,000.','m','$150,000'],
- ['Incubator retreats','Concept: $10,000 retreats with a $5,000 deposit. Modeled at one a month.','m','$120,000'],
- ['Vendor residencies on site','Local GOAT Farm Days already bring local vendors on site. Modeled at 4 resident vendors × $1,000 a month.','m','$48,000'],
- ['Bigger animals','Larger animals raise ticket size and draw. Not priced on record.','m','upside'],
- ['Single-location stack','Sourced Plan A high plus modeled lanes','','$1,727,500']];
- $('#main').innerHTML='<h1>Single-location prototype, run to the fullest</h1><p class="sub">One farm, one market. Each lane below is a real, vetted way this can succeed. Sourced figures come from the records; modeled figures say so.</p>'+
- '<table><thead><tr><th>Lane</th><th>Basis</th><th>Type</th><th class="n">Annual</th></tr></thead><tbody>'+rows.map(r=>'<tr style="cursor:default"><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+(r[2]==='s'?'<span class="tags">sourced</span>':r[2]==='m'?'<span class="tagm">modeled</span>':'')+'</td><td class="n">'+r[3]+'</td></tr>').join('')+'</tbody></table>'+
- '<p class="note">Come-here with camp is $500,000 at Plan A high. Accommodations, RVs and another home add a modeled $259,500. The stack reaches a few million when the same prototype is licensed or franchised into more sites, or read against the full Florida opportunity: $69.24M conservative, $223.5M upside a year.</p>'+
- '<div class="card" style="margin-top:12px"><h3>The full-prototype ceiling</h3><p>The founder names $100 million in one market from a single little farm, without multiples, as ridiculous but possible, and very hard with 1.5 people and gig workers. That is a ceiling he named, not a forecast. The defensible numbers sit underneath it: $250,000 floor, $400,000 MVP, $625,000 weighted, $1.3M Plan A high, and $69.24M of conservative Florida addressable opportunity.</p></div>';
+ const L=[
+ ['Mobile business, all types','8 gigs at once (helper bench capacity) × $705 average 2026 mobile job ($29,624 across 42 jobs) × 3 days a week × 50 weeks = 8 × $705 × 3 × 50.','m',846000],
+ ['Come-here Visit Us','Top of the on-site capacity on record, $3,000 a day × 250 operating days. Tours, classes, field trips, goat yoga, Santa on the Farm and farm days.','m',750000],
+ ['Camp','6 Summer Scholars cohorts × $50,000 a cohort (10 campers × $100 a day × 5 days × 10 weeks), on the farm = $300,000. Break camps: 4 weeks × 20 children × $475 Spring Break week = $38,000.','m',338000],
+ ['Accommodations: Hipcamp stays and RVs','Up to ten RVs. 10 sites × $75 a night × 70% occupancy × 365 nights. Hipcamp stays have run since March 2026.','m',191625],
+ ['Building another home on site','One manufactured house as event space and stays: 150 event or stay days × $1,000.','m',150000],
+ ['Incubator retreats','2 retreats a month × $10,000, the top of the $5,000–$10,000 Incubator Retreat range × 12 months.','m',240000],
+ ['Vendor residencies on site','8 resident vendors × $1,000 a month × 12. Local GOAT Farm Days already bring local vendors on site.','m',96000],
+ ['Bigger animals','Larger animals raise ticket size and draw on the same site. Modeled at a $50,000 annual lift; no rate card on record.','m',50000],
+ ['Marketing and sponsors','4 sponsors at the $5,000 a month Giving Retainer tier × 12, sold on the farm\'s reach: 1 million Facebook views and 8 unpaid TV segments in 2026.','m',240000],
+ ['Consulting from the prototype','2 advisory retainers × $3,500 a month × 12, delivered from the one site. No licenses, franchises or other markets.','m',84000]];
+ const total=L.reduce((s,r)=>s+r[3],0);
+ const rows=L.map(r=>'<tr style="cursor:default"><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><span class="tagm">modeled</span></td><td class="n">'+md(r[3])+'</td></tr>').join('')+
+  '<tr style="cursor:default"><td><b>One location, run to the fullest</b></td><td>Sum of the lanes above. One farm, one market.</td><td></td><td class="n"><b>'+md(total)+'</b></td></tr>';
+ $('#main').innerHTML='<h1>Single-location prototype, run to the fullest</h1><p class="sub">One farm, one market, run to the fullest: <b>'+md(total)+'</b> a year, a few million dollars from a single location. Each lane uses a price or capacity on record, with the volume modeled for a fullest year and labeled modeled. No other markets, licenses or franchises are counted.</p>'+
+ '<table><thead><tr><th>Lane</th><th>Math</th><th>Type</th><th class="n">Annual</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+ '<p class="note">Come-here Visit Us is '+md(750000)+' and camp is '+md(338000)+', '+md(1088000)+' together. Accommodations, RVs and another home on site are '+md(191625+150000)+'. Mobile business of all types is '+md(846000)+'. Incubator retreats, vendor residencies, bigger animals, marketing and consulting add the rest. For comparison, the 2027 Plan A high of $1,300,000 is the first year with the raise, not the fullest case for the site.</p>'+
+ '<div class="card" style="margin-top:12px"><h3>The full-prototype ceiling</h3><p>The founder names $100 million in one market from a single little farm, without multiples, as ridiculous but possible, and very hard with 1.5 people and gig workers. That is a ceiling he named, not a forecast. The defensible numbers sit underneath it: the '+md(total)+' single-location fullest case, the $250,000 floor, $400,000 MVP, $625,000 weighted, $1.3M Plan A high, and $69.24M of conservative Florida addressable opportunity.</p></div>';
 }
 function vPitch(){
  const cust=xs=>xs.filter(a=>a.fl&3).sort((a,b)=>b.spend-a.spend||b.b-a.b);
