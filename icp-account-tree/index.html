@@ -98,9 +98,9 @@ function cmp(a,b,k,d){
   if(typeof x==='number' || typeof y==='number' || k==='published' || k==='past') c=((+x||0)-(+y||0));
   else c=String(x||'').localeCompare(String(y||''));
   if(c) return c*d;
+  c=((+b.rank||0)-(+a.rank||0)); if(c) return c;
   c=((+b.published||0)-(+a.published||0)); if(c) return c;
-  c=((+b.past||0)-(+a.past||0)); if(c) return c;
-  return ((+b.rank||0)-(+a.rank||0));
+  return ((+b.past||0)-(+a.past||0));
 }
 function drawTree(){
   const icps=[...new Set(P.map(r=>r.icp))];
