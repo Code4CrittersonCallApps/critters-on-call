@@ -16,6 +16,16 @@ details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:
 .tag{font-size:11.5px;padding:1px 6px;border-radius:9px;background:#e7efe8;white-space:nowrap}.Current{background:#cfe9d4}.Emerging{background:#fff1c2}.Now{background:#d8e6ff}.Later{background:#eee}
 .note{font-size:12.5px;color:var(--muted)}button{font:14px system-ui;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;margin-top:6px}
 tr.sub td{background:#fafcfa;font-size:12.5px}a{color:#1c5fb8}
+.nest{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.nest label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.nest select{width:auto;min-width:140px}
+.tn{margin:4px 0 4px 10px;border:0;padding:2px 0;background:transparent}
+.tn>summary{font-weight:600}
+.org{margin:3px 0 3px 18px;padding:4px 6px;border-left:3px solid #d9e2da;cursor:pointer}
+.org:hover{background:#f3f7f3}
+.pill{font-size:11px;padding:1px 6px;border-radius:9px;background:#cfe9d4;margin-left:4px}
+.od{margin:4px 0 8px 18px;padding:8px;background:#fafcfa;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.game{margin:6px 0}.game>summary{font-size:15px}.subg{margin:4px 0 4px 12px}.kpi{margin:6px 0;padding:6px 8px;background:#f7faf7;border-radius:8px}
 </style></head><body>
 <header><h1>Revenue Stack · Rev 1 onward</h1>
 <p>A trusted local brand with a wide product set. Every org can buy everything, and an org that doesn't buy is still B2C, so it still counts as advertising. Selling should be way easier now, so real accounts convert faster.</p></header>
@@ -29,7 +39,12 @@ tr.sub td{background:#fafcfa;font-size:12.5px}a{color:#1c5fb8}
 <div class="wrap"><table id="roll"></table></div>
 <p class="note">Recorded cash = paid or invoiced on record. Calculated opportunity = each account × each line it can buy, at the price on record. Advertising value is kept apart and is never added to cash or opportunity.</p>
 
-<details open><summary>CRM: brand → problem statement → use case</summary><div id="tree"></div></details>
+<details open><summary id="crmSum">CRM: brand → problem statement → use case</summary>
+<div class="nest" id="nest"></div>
+<p class="note">The filters above apply to this tree. Open a level to go deeper. Click an org for the lines it can buy and the contact already on record. <a href="../crm-demo/">HubSpot-style CRM rendering</a> · <a href="../signoff-panel-demo/">Sign-off CRM</a></p>
+<div class="nest"><button type="button" id="byBrand">By brand</button><button type="button" id="bySeg">By segment / use case</button><button type="button" id="prevG">Previous</button><button type="button" id="nextG">Next</button><span class="note" id="presLab">Open a game, then a sub-game.</span></div>
+<div id="games"></div>
+<div id="tree"></div></details>
 <details><summary>Revenue lines (Rev 1–20 in order, then the rest)</summary><div class="wrap"><table id="lines"></table></div></details>
 <details><summary>Accounts (real orgs, real emails only)</summary><p class="note" id="accNote"></p><div class="wrap"><table id="acc"></table></div><button id="more">Show 100 more</button></details>
 <details><summary>Best offers for buyers outside CDDs (Goddard, pre-K first)</summary><div id="offers"></div></details>
