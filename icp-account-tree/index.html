@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ICP tree, account over/under, and the Transplant SAFE</title>
+<style>
+:root{--ink:#1d2430;--muted:#5d6775;--line:#d9dee6;--bg:#f6f7f4;--card:#fff;--accent:#1f5f4a;--gold:#8a6a12}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Georgia,serif;color:var(--ink);background:var(--bg)}
+header,main{max-width:1180px;margin:0 auto;padding:18px}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:22px;margin:28px 0 8px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.note{color:var(--muted);font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select,button{font:15px/1.2 system-ui,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{cursor:pointer}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:#fff;font:14px/1.35 system-ui,sans-serif}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{cursor:pointer;background:#eef3ef;position:sticky;top:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+.wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<h1>Every ICP, down to the persona, with the deal if it is won</h1>
+<p>Design thinking from each buyer's own interest: the splinter, what they wish they had, and the generous exchange. Deal columns are under, over/under, and best. Over/under is the median-style middle of the recorded path, not the placeholder.</p>
+</header>
+<main>
+<section class="card">
+<h2>Transplant SAFE</h2>
+<p>Post-money pre-seed is the SAFE that fits a transplant. An analog business that already has roots is moved into a SaaS or tech-enabled field. It is buying a lemon tree from Ace instead of a seed: 3 years, not 30, and 1 or 2 years, not 10 or more.</p>
+<p>The post-money SAFE is the form used most often for early rounds since Y Combinator switched to it in 2018. It sets the investor's ownership from the post-money cap, so the buyer can see the stake before the next priced round.</p>
+<p>The bankable inputs are already here: customers, revenue, logos, code, and the farm. The upside is the chance to own a new SaaS-type category from zero. The investment tool itself is a trademark opportunity and a vanity play. A Transplant SAFE is safer for the investor the way a full plant is safer than a seed, and that status is part of what is being sold.</p>
+<p>If a SAFE does not close quickly, sponsorships are the execution. The big dollars are the biggest HOAs, CDDs, employers, and funded sponsors.</p>
+</section>
+
+<section class="card">
+<h2>Why the CRM looks like $500</h2>
+<p>The $500 figure is a placeholder on two segments. Of 1,548 sponsorship and local-business accounts, 1,271 are stored at $500, with a high of $2,500. Of 324 senior centers, 308 are stored at $500, and the standing path already on the CRM is $2,100 a year. Churches are mostly $300, not $500. The CRM deal column also stamps one segment amount on hundreds of accounts: CDDs at $3,772, VPK at $926, public schools at $643. That is not real account work.</p>
+<p>If the account is won, the useful line is the over/under, with the low case and the best case beside it. For a CDD, best is the fuller offering, $15,000 to $20,000, not the $5,000 petting-zoo ceiling. For a sponsor in the top funded tier, the band is $50,000 or more a year. A $2,500-a-month giving retainer is $30,000 a year.</p>
+</section>
+
+<h2>ICP, use case, and persona</h2>
+<p class="note">Sorted by best deal. Click a column heading to sort. Each row is written from that persona's own interest.</p>
+<div class="controls">
+<input id="pq" placeholder="Filter personas" size="28">
+<select id="picp"><option value="">All ICPs</option></select>
+</div>
+<div class="wrap"><table id="pt"><thead><tr>
+<th data-k="icp">ICP</th><th data-k="use">Use case</th><th data-k="persona">Persona</th>
+<th>Splinter, in their words</th><th>What they wish they had</th><th>Generous exchange</th>
+<th class="n" data-k="under">Under</th><th class="n" data-k="mid">Over/under</th><th class="n" data-k="best">Best</th>
+</tr></thead><tbody></tbody></table></div>
+
+<h2>Real accounts, sortable by deal value</h2>
+<p class="note">Funded sponsors use their tier. Metro Jacksonville CDDs, HOAs, employers, clubs, and local businesses use the if-won path above. Past spend is shown when the CRM has it.</p>
+<div class="controls">
+<input id="aq" placeholder="Filter accounts" size="28">
+<select id="akind"><option value="">All account types</option></select>
+<button type="button" id="sortbest" class="on">Sort by best</button>
+</div>
+<div class="wrap"><table id="at"><thead><tr>
+<th data-k="name">Account</th><th data-k="kind">Type</th><th data-k="area">Area</th><th data-k="band">Band</th>
+<th class="n" data-k="past">Past spend</th>
+<th class="n" data-k="under">Under</th><th class="n" data-k="mid">Over/under</th><th class="n" data-k="best">Best</th>
+<th>Basis</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="note"><a href="https://code4crittersoncallapps.github.io/critters-on-call/signoff-panel-demo/">Sign-off CRM</a> · <a href="https://code4crittersoncallapps.github.io/critters-on-call/icp-empathy-visuals/">Empathy-driven value creation by ideal customer</a></p>
+</main>
+<script>
+const money=n=>{n=+n||0;return n?('$'+Math.round(n).toLocaleString()):'—'};
+let P=[], A=[];
+let ps={k:'best',d:-1}, as={k:'best',d:-1};
+function cmp(a,b,k,d){
+  const x=a[k], y=b[k];
+  if(typeof x==='number' || typeof y==='number') return ((+x||0)-(+y||0))*d;
+  return String(x||'').localeCompare(String(y||''))*d;
+}
+function drawP(){
+  const q=document.getElementById('pq').value.toLowerCase();
+  const icp=document.getElementById('picp').value;
+  const rows=P.filter(r=>(!icp||r.icp===icp) && (!q || (r.persona+' '+r.use+' '+r.icp+' '+r.wrong).toLowerCase().includes(q)));
+  rows.sort((a,b)=>cmp(a,b,ps.k,ps.d));
+  document.querySelector('#pt tbody').innerHTML=rows.map(r=>`<tr>
+    <td>${esc(r.icp)}<div class="note">${esc(r.problem)}</div></td>
+    <td>${esc(r.use)}</td><td><b>${esc(r.persona)}</b><div class="note">${esc(r.price)}</div></td>
+    <td>${esc(r.wrong)}</td><td>${esc(r.wish)}</td><td>${esc(r.meet)}</td>
+    <td class="n">${money(r.under)}</td><td class="n">${money(r.mid)}</td><td class="n"><b>${money(r.best)}</b></td>
+  </tr>`).join('');
+}
+function drawA(){
+  const q=document.getElementById('aq').value.toLowerCase();
+  const kind=document.getElementById('akind').value;
+  const rows=A.filter(r=>(!kind||r.kind===kind) && (!q || (r.name+' '+r.kind+' '+r.area+' '+r.band).toLowerCase().includes(q)));
+  rows.sort((a,b)=>cmp(a,b,as.k,as.d));
+  document.querySelector('#at tbody').innerHTML=rows.map(r=>`<tr>
+    <td><b>${esc(r.name)}</b></td><td>${esc(r.kind)}</td><td>${esc(r.area)}</td><td>${esc(r.band)}</td>
+    <td class="n">${r.past?money(r.past):'—'}</td>
+    <td class="n">${money(r.under)}</td><td class="n">${money(r.mid)}</td><td class="n"><b>${money(r.best)}</b></td>
+    <td>${esc(r.evidence||r.basis||'')}</td>
+  </tr>`).join('');
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+fetch('data.json').then(r=>r.json()).then(d=>{
+  P=d.personas; A=d.accounts;
+  const icps=[...new Set(P.map(r=>r.icp))].sort();
+  document.getElementById('picp').innerHTML='<option value="">All ICPs</option>'+icps.map(x=>`<option>${esc(x)}</option>`).join('');
+  const kinds=[...new Set(A.map(r=>r.kind))].sort();
+  document.getElementById('akind').innerHTML='<option value="">All account types</option>'+kinds.map(x=>`<option>${esc(x)}</option>`).join('');
+  drawP(); drawA();
+});
+document.getElementById('pq').oninput=drawP;
+document.getElementById('picp').onchange=drawP;
+document.getElementById('aq').oninput=drawA;
+document.getElementById('akind').onchange=drawA;
+document.querySelectorAll('#pt th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k; ps.d=(ps.k===k?-ps.d:-1); ps.k=k; drawP();});
+document.querySelectorAll('#at th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k; as.d=(as.k===k?-as.d:-1); as.k=k; drawA();});
+document.getElementById('sortbest').onclick=()=>{as={k:'best',d:-1}; drawA();};
+</script>
+</body>
+</html>
