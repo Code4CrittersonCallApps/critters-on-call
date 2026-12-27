@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Revenue Stack · Sheehan Homestead</title>
+<style>
+:root{--g:#1f5130;--line:#d9e2da;--muted:#5b6b5f;--bg:#f6f8f5}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:#1b241d}
+header{background:var(--g);color:#fff;padding:14px 14px 10px}h1{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:13.5px;opacity:.92}
+main{padding:10px 12px 40px;max-width:1100px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px}.card b{display:block;font-size:20px;color:var(--g)}.card span{font-size:12px;color:var(--muted)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
+select,input{font:14px system-ui;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+th{background:#eef3ef;cursor:pointer;position:sticky;top:0}td.n,th.n{text-align:right;white-space:nowrap}
+.wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+.tag{font-size:11.5px;padding:1px 6px;border-radius:9px;background:#e7efe8;white-space:nowrap}.Current{background:#cfe9d4}.Emerging{background:#fff1c2}.Now{background:#d8e6ff}.Later{background:#eee}
+.note{font-size:12.5px;color:var(--muted)}button{font:14px system-ui;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;margin-top:6px}
+tr.sub td{background:#fafcfa;font-size:12.5px}a{color:#1c5fb8}
+</style></head><body>
+<header><h1>Revenue Stack · Rev 1 onward</h1>
+<p>A trusted local brand with a wide product set. Every org can buy everything, and an org that doesn't buy is still B2C, so it still counts as advertising. Selling should be way easier now, so real accounts convert faster.</p></header>
+<main>
+<div class="cards" id="cards"></div>
+<div class="f">
+<select id="fBrand"></select><select id="fProb"></select><select id="fUse"></select><select id="fSeg"></select>
+<select id="fBand"></select><select id="fStat"></select><select id="fLine"></select><input id="fQ" placeholder="Search org or email">
+</div>
+<div class="f"><select id="gBy"><option value="brand">Roll up by: Brand</option><option value="prob">Roll up by: Problem statement</option><option value="use">Roll up by: Use case</option><option value="seg">Roll up by: Segment</option><option value="band">Roll up by: Band</option><option value="line">Roll up by: Revenue line</option></select></div>
+<div class="wrap"><table id="roll"></table></div>
+<p class="note">Recorded cash = paid or invoiced on record. Calculated opportunity = each account × each line it can buy, at the price on record. Advertising value is kept apart and is never added to cash or opportunity.</p>
+
+<details open><summary>CRM: brand → problem statement → use case</summary><div id="tree"></div></details>
+<details><summary>Revenue lines (Rev 1–20 in order, then the rest)</summary><div class="wrap"><table id="lines"></table></div></details>
+<details><summary>Accounts (real orgs, real emails only)</summary><p class="note" id="accNote"></p><div class="wrap"><table id="acc"></table></div><button id="more">Show 100 more</button></details>
+<details><summary>Best offers for buyers outside CDDs (Goddard, pre-K first)</summary><div id="offers"></div></details>
+<details><summary>Lead magnets: clicks + B2B outbound drive B2C</summary><div id="lm"></div></details>
+<details><summary>Helpers and the ~$2,000 claims</summary><div id="help"></div></details>
+<details><summary>What the records could not support</summary><div id="gaps"></div></details>
+</main>
+<script src="app.js"><\/script></body></html>
