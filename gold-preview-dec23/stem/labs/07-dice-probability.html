@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#163828" />
+<meta name="description" content="Free STEM on Call lab: a simple dice probability game with 2 dice or 1 die." />
+<title>Dice Probability Game · STEM on Call</title>
+<link rel="icon" type="image/png" href="../../assets/brand/stem-on-call-badge.png" />
+<link rel="stylesheet" href="../../css/fonts.css?v=1" />
+<link rel="stylesheet" href="../app.css?v=4" />
+<link rel="stylesheet" href="labs.css?v=3" />
+</head>
+<body class="labs">
+<div id="preview-banner" style="position:relative;z-index:9999;background:#c9a227;color:#14120f;font:700 13px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px">PREVIEW ONLY &middot; Gold update Dec 23 (restart fix, Free STEM Labs, Purple Dove) &middot; not the live app</div>
+
+<header class="top">
+  <a class="back on" href="./" aria-label="Back">&#8592;</a>
+  <a class="brand" href="../"><img src="../../assets/brand/stem-on-call-badge.png" alt="" /><span><b>STEM on Call</b><small>by Sheehan Homestead</small></span></a>
+  <a class="gbtn" href="./">Free Labs</a>
+</header>
+<main class="view">
+<p class="lab-crumb"><a href="./">&#8592; Free STEM Labs</a> · Start here · Lab 1 of 3</p>
+<div class="lab-hero">
+  <p class="lab-kicker">Free Lab 01 · Probability</p>
+  <h1>Dice Probability Game</h1>
+  <p class="lab-hook">Roll the 2 dice from your box, or play with 1 die. Guess what comes up, then see how often it really happens.</p>
+  <div class="lab-meta"><div><b>Ages</b><span>5–12 with an adult</span></div><div><b>Time</b><span>20–30 min</span></div><div><b>Mess</b><span>None</span></div></div>
+</div>
+<section class="card lab-sec "><h2>Materials: from your upcycled lab box</h2><ul class="lab-list"><li>The 2 dice from your upcycled lab box</li><li>Paper and a pencil to keep score</li><li>Optional: the dice on this page, if you want extra rolls</li></ul></section>
+<section class="card lab-sec "><h2>Pick your game</h2>
+  <p><b>Option A · 1 die.</b> Use one of the two dice. Each face, 1 through 6, has the same chance: 1 out of 6.</p>
+  <p><b>Option B · 2 dice.</b> Roll both dice and add them. Totals run from 2 to 12. Some totals have more ways to happen than others.</p>
+</section>
+<section class="card lab-sec "><h2>Step by step</h2><ol class="lab-steps">
+<li><b>Choose 1 die or 2 dice.</b> Say which game you are playing before the first roll.</li>
+<li><b>Predict.</b> If you play 1 die, pick the face you think will show up most. If you play 2 dice, pick the total you think will show up most.</li>
+<li><b>Roll 20 times.</b> After each roll, make a tally mark next to that face or that total.</li>
+<li><b>Count the tallies.</b> Which face or total came up most? Was your prediction right?</li>
+<li><b>Compare with the chart.</b> With 1 die, each face should land near 3 or 4 times in 20 rolls, but luck moves that around. With 2 dice, 7 has the most ways (6 ways), and 2 and 12 have only 1 way each.</li>
+</ol></section>
+<section class="card lab-sec " id="play">
+  <h2>Roll on this page</h2>
+  <p>Use this if you want more rolls. The dice in the box work the same way.</p>
+  <div class="dice-opts" role="group" aria-label="Choose 1 die or 2 dice">
+    <button type="button" class="btn" id="mode-1" aria-pressed="true">1 die</button>
+    <button type="button" class="btn alt" id="mode-2" aria-pressed="false">2 dice</button>
+  </div>
+  <div class="dice-show" id="dice-show" aria-live="polite">Tap Roll</div>
+  <button type="button" class="btn" id="roll-btn">Roll</button>
+  <p class="muted" id="roll-count">Rolls: 0</p>
+  <div class="tablewrap"><table class="lab-table" id="tally-table"></table></div>
+  <button type="button" class="btn alt" id="reset-btn">Clear tallies</button>
+</section>
+<section class="card lab-sec sci"><h2>What&rsquo;s happening? The science</h2>
+<p><b>Probability is how likely something is.</b> A fair die has 6 faces, so each face has 1 chance out of 6.</p>
+<p><b>Two dice make 36 possible pairs.</b> 6 faces on the first die times 6 faces on the second is 36.</p>
+<p><b>7 is the most likely total</b> because it has 6 pairs: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. A total of 2 has only 1 pair: 1+1. A total of 12 has only 1 pair: 6+6.</p>
+<p><b>More rolls, clearer pattern.</b> 20 rolls can still look uneven. The pattern shows up better as you roll more.</p>
+</section>
+<section class="card lab-sec "><h2>Ways to make each total with 2 dice</h2>
+<div class="tablewrap"><table class="lab-table">
+<tr><th>Total</th><th>Ways</th><th>Chance out of 36</th></tr>
+<tr><td>2</td><td>1</td><td>1/36</td></tr>
+<tr><td>3</td><td>2</td><td>2/36</td></tr>
+<tr><td>4</td><td>3</td><td>3/36</td></tr>
+<tr><td>5</td><td>4</td><td>4/36</td></tr>
+<tr><td>6</td><td>5</td><td>5/36</td></tr>
+<tr><td>7</td><td>6</td><td>6/36</td></tr>
+<tr><td>8</td><td>5</td><td>5/36</td></tr>
+<tr><td>9</td><td>4</td><td>4/36</td></tr>
+<tr><td>10</td><td>3</td><td>3/36</td></tr>
+<tr><td>11</td><td>2</td><td>2/36</td></tr>
+<tr><td>12</td><td>1</td><td>1/36</td></tr>
+</table></div></section>
+<section class="card lab-sec "><h2>Observe &amp; record</h2>
+<p><b>1 die.</b> Tally each face.</p>
+<div class="tablewrap"><table class="lab-table"><tr><th>Face</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>Tallies</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<p style="margin-top:10px"><b>2 dice.</b> Tally each total.</p>
+<div class="tablewrap"><table class="lab-table"><tr><th>Total</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+<tr><td>Tallies</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<p class="lab-predict"><b>Predict, then check.</b> I think ______ will come up most because ______. The one that came up most: ______.</p>
+</section>
+<section class="card lab-sec safe"><h2>Safety first</h2><ul class="lab-list"><li>Dice are small. Keep them away from children who put things in their mouths.</li><li>Play on a table so the dice do not roll onto the floor.</li></ul></section>
+<section class="card lab-sec "><h2>Try this next</h2><ul class="lab-list"><li>Play 1 die, then 2 dice. Which game felt more surprising?</li><li>Roll 40 times instead of 20. Does 7 show up more clearly?</li><li>Make it a race: first person to roll a chosen face or total 3 times wins.</li></ul></section>
+<section class="card lab-flyer" id="flyer">
+  <h2>Printable flyer</h2>
+  <p class="muted">The Dice Probability Game flyer is its own printable page. Open it, or save the PDF to print.</p>
+  <a class="flyer-thumb" href="flyers/stem-lab-07-dice-probability.pdf" target="_blank" rel="noopener"><img src="flyers/stem-lab-07-dice-probability.png" alt="Dice Probability Game printable flyer preview" /></a>
+  <div class="lab-btns">
+    <a class="btn" href="flyers/stem-lab-07-dice-probability.pdf" target="_blank" rel="noopener">Open flyer (PDF)</a>
+    <a class="btn alt" href="flyers/stem-lab-07-dice-probability.png" target="_blank" rel="noopener">Flyer image (PNG)</a>
+  </div>
+</section>
+<nav class="lab-nav"><a class="btn alt" href="./">All Free STEM Labs</a></nav>
+<p class="foot">STEM on Call · Sheehan Homestead · Metro Jax · Northeast Florida<br /><a href="../../privacy/">Privacy</a> · <a href="../../#lessons">Gold app</a></p>
+<script>
+(function () {
+  var mode = 1;
+  var counts = {};
+  var rolls = 0;
+  var show = document.getElementById("dice-show");
+  var countEl = document.getElementById("roll-count");
+  var table = document.getElementById("tally-table");
+  function keys() {
+    var out = [];
+    if (mode === 1) { for (var i = 1; i <= 6; i++) out.push(i); }
+    else { for (var j = 2; j <= 12; j++) out.push(j); }
+    return out;
+  }
+  function drawTable() {
+    var ks = keys();
+    var head = "<tr><th>" + (mode === 1 ? "Face" : "Total") + "</th>" + ks.map(function (k) { return "<th>" + k + "</th>"; }).join("") + "</tr>";
+    var row = "<tr><td>Tallies</td>" + ks.map(function (k) { return "<td>" + (counts[k] || 0) + "</td>"; }).join("") + "</tr>";
+    table.innerHTML = head + row;
+    countEl.textContent = "Rolls: " + rolls;
+  }
+  function setMode(n) {
+    mode = n;
+    counts = {};
+    rolls = 0;
+    document.getElementById("mode-1").setAttribute("aria-pressed", n === 1 ? "true" : "false");
+    document.getElementById("mode-2").setAttribute("aria-pressed", n === 2 ? "true" : "false");
+    show.textContent = n === 1 ? "1 die · tap Roll" : "2 dice · tap Roll";
+    drawTable();
+  }
+  function die() { return 1 + Math.floor(Math.random() * 6); }
+  document.getElementById("mode-1").addEventListener("click", function () { setMode(1); });
+  document.getElementById("mode-2").addEventListener("click", function () { setMode(2); });
+  document.getElementById("roll-btn").addEventListener("click", function () {
+    var a = die();
+    if (mode === 1) {
+      counts[a] = (counts[a] || 0) + 1;
+      rolls++;
+      show.textContent = "Rolled " + a;
+    } else {
+      var b = die();
+      var sum = a + b;
+      counts[sum] = (counts[sum] || 0) + 1;
+      rolls++;
+      show.textContent = "Rolled " + a + " + " + b + " = " + sum;
+    }
+    drawTable();
+  });
+  document.getElementById("reset-btn").addEventListener("click", function () { setMode(mode); });
+  setMode(1);
+})();
+</script>
+<style>
+.dice-opts { display:flex; gap:8px; margin: 8px 0 12px; }
+.dice-opts .btn { min-height: 44px; }
+.dice-show { font-size: 1.4rem; font-weight: 800; color: #163828; margin: 8px 0; }
+#roll-btn, #reset-btn { min-height: 44px; margin: 4px 6px 8px 0; }
+</style>
+
+</main>
+<div class="pg" id="pgate" hidden>
+  <div class="pg-panel" role="dialog" aria-modal="true" aria-labelledby="pg-title">
+    <h2 id="pg-title">Grown-ups only</h2>
+    <p class="pg-sub">Ask a grown-up to solve this to open the link.</p>
+    <form id="pg-form" autocomplete="off">
+      <div class="pg-q" id="pg-q" aria-live="polite"></div>
+      <input type="text" id="pg-in" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="Answer" />
+      <p class="pg-err" id="pg-err" role="alert" hidden>Not quite. Here is a new one.</p>
+      <button class="btn" type="submit">Continue</button>
+      <button class="btn ghost" type="button" id="pg-cancel">Back to the labs</button>
+    </form>
+  </div>
+</div>
+<script src="labs.js?v=1"></script>
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){})})}</script>
+</body>
+</html>

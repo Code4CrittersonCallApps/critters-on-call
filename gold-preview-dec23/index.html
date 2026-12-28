@@ -18,10 +18,10 @@
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/styles.css?v=25" />
+<link rel="stylesheet" href="css/styles.css?v=29" />
 </head>
 <body>
-<div id="preview-banner" style="position:relative;z-index:9999;background:#c9a227;color:#14120f;font:700 13px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px">PREVIEW ONLY &middot; Gold update Dec 23 (restart fix, Free STEM Labs, Purple Dove) &middot; not the live app</div>
+<div id="preview-banner" style="position:relative;z-index:9999;background:#c9a227;color:#14120f;font:700 13px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px">PREVIEW ONLY &middot; Gold update Dec 28 (home tiles, free labs for the upcycled boxes) &middot; not the live app</div>
 
 <div class="app">
   <header class="site-header">
@@ -46,13 +46,13 @@
         <a class="btn btn-primary btn-block" id="gift-cta" href="#wheels" data-nav="wheels" data-gate hidden style="margin-top:0.6rem">Spin your wheel</a>
       </div>
 
-      <!-- HOME: four clean tiles, each with a cliff note. Click to drill down. -->
+      <!-- HOME: Games, Lessons, visit / mobile event, Contact us, Resources. -->
       <section class="panel is-on" id="panel-home" aria-label="Home">
         <div class="hero-card">
           <img src="assets/gold-card.jpg" alt="Critters on Call Gold membership card" width="1200" height="760" />
           <div class="hero-body">
             <h1>Your Gold pass</h1>
-            <p class="lede">Games for real kid moments, farm lessons, your perks, and the good your card does.</p>
+            <p class="lede">Games, lessons and the free STEM labs, a visit or mobile event, contact, and resources.</p>
           </div>
         </div>
         <a class="door" href="#games" data-nav="games">
@@ -71,19 +71,27 @@
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
-        <a class="door" href="#perks" data-nav="perks">
-          <span class="door-emoji" aria-hidden="true">🎫</span>
+        <a class="door" href="#visit" data-nav="visit">
+          <span class="door-emoji" aria-hidden="true">🐐</span>
           <span class="door-body">
-            <span class="door-tag">Grown-ups · What's included</span><span class="door-title">Perks</span>
-            <span class="door-desc">4 free gifts ($25 value each): STEM Kit, Farm Tour Petting Zoo Ticket, Thrift Gift and Farm Gift. About 40% off summer camp, mobile petting zoos and tutoring. Access to the video game prototype and other early perks.</span>
+            <span class="door-tag">Farm visit or mobile event</span><span class="door-title">Upcoming visit / mobile event with us</span>
+            <span class="door-desc">FAQs and requirements for a farm visit and for a mobile event: animal holding, rules, and what to expect.</span>
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
-        <a class="door" href="#giving" data-nav="giving">
-          <span class="door-emoji" aria-hidden="true">💜</span>
+        <a class="door" href="#contact" data-nav="contact">
+          <span class="door-emoji" aria-hidden="true">💬</span>
           <span class="door-body">
-            <span class="door-tag">Our work</span><span class="door-title">Giving &amp; our work</span>
-            <span class="door-desc">The Violet ticket for schools, churches and families in need.</span>
+            <span class="door-tag">About what?</span><span class="door-title">Contact us</span>
+            <span class="door-desc">Want to help us, want to know more about our giving, or want to know more about your perks.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="#resources" data-nav="resources">
+          <span class="door-emoji" aria-hidden="true">📅</span>
+          <span class="door-body">
+            <span class="door-tag">Calendar &amp; a minute</span><span class="door-title">Resources</span>
+            <span class="door-desc">Calendar of events, scheduled dates, and a calm game when you need a minute.</span>
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -144,8 +152,8 @@
         <a class="door" href="stem/labs/">
           <span class="door-emoji" aria-hidden="true">🧪</span>
           <span class="door-body">
-            <span class="door-tag">STEM on Call</span><span class="door-title">Free STEM Labs</span>
-            <span class="door-desc">Upcycled labs with step-by-step lessons and printable flyers: start with 3, then 5, then 7. Plus the STEM on Call kits.</span>
+            <span class="door-tag">STEM kits and labs</span><span class="door-title">Free STEM Labs</span>
+            <span class="door-desc">The 3 labs in the upcycled boxes: Dice Probability Game, Vacuum Reseal, and Lemon Seed Soil Showdown. Each has its own flyer. Plus the STEM on Call kits.</span>
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -255,6 +263,227 @@
           <p>Real herd knowledge from Sheehan Homestead: goats, bunnies, chicks, chickens, ducks, geese, our pig and the Pyrenees.</p>
         </div>
         <div id="facts-list"></div>
+      </section>
+
+
+      <!-- VISIT / MOBILE EVENT -->
+      <section class="panel" id="panel-visit" aria-label="Upcoming visit or mobile event">
+        <div class="section-head">
+          <a class="back-up" href="#home" data-nav="home">← Home</a>
+          <h2>Upcoming visit / mobile event with us</h2>
+          <p>Two ways to meet the animals: come to the farm, or have us bring a mobile event to you. Requirements below are the ones already on file.</p>
+        </div>
+        <div class="seg" role="tablist" aria-label="Farm visit or mobile event">
+          <button type="button" class="seg-btn is-on" id="visit-tab-farm" aria-pressed="true">Farm visit</button>
+          <button type="button" class="seg-btn" id="visit-tab-mobile" aria-pressed="false">Mobile event</button>
+        </div>
+
+        <div class="visit-pane" id="visit-farm">
+          <h3 class="subh">Farm visit</h3>
+          <details class="fine" open>
+            <summary>How do we book a farm visit?</summary>
+            <p>Farm visits are by appointment, booked in advance. Appointments are offered 7 days a week. Call or text 914-263-1311, or use booking help.</p>
+          </details>
+          <details class="fine">
+            <summary>Do farm visitors sign anything?</summary>
+            <p>Farm visitors sign a waiver on entry.</p>
+          </details>
+          <details class="fine">
+            <summary>Animal holding at the farm</summary>
+            <p>Some friends come to mobile petting zoos and can be held with a helper. Other friends stay home at the farm. You meet them when you come see us, and that is different from the petting zoo: no picking up.</p>
+            <p><a href="#hold" data-nav="hold">How to hold the animals</a></p>
+          </details>
+          <details class="fine">
+            <summary>Rules</summary>
+            <ul class="req-list">
+              <li>Always listen to the helper. They know each animal by name.</li>
+              <li>Gentle hands. Soft pets, slow moves, inside voices.</li>
+              <li>No feeding unless a helper says so. Some snacks make animals sick.</li>
+              <li>Geese go to helpers only. Please don't pick them up.</li>
+              <li>Don't touch the pig. You can wave and say hi!</li>
+              <li>Never chase, grab, squeeze, or pick up an animal a helper hasn't handed you.</li>
+            </ul>
+          </details>
+          <details class="fine">
+            <summary>Requirements and service timing</summary>
+            <p>No separate published SLA is on file for a farm visit. The requirements on file are the appointment, the waiver on entry, and the animal holding rules above.</p>
+          </details>
+        </div>
+
+        <div class="visit-pane" id="visit-mobile" hidden>
+          <h3 class="subh">Mobile event</h3>
+          <details class="fine" open>
+            <summary>What space does a mobile event need?</summary>
+            <p>About 15–20 ft by 15–20 ft of grass or dirt, with a little room to line up. A water spigot nearby helps. Shade or a pavilion is a plus. On pavement or concrete, hay can be brought so hooves and guests have better footing. A hay fee of $30–$50 applies on parking lot or concrete.</p>
+          </details>
+          <details class="fine">
+            <summary>When do you arrive, and how long is setup?</summary>
+            <p>We arrive about 30 minutes early. Setup usually takes 10–15 minutes. If you need us earlier, an early-arrival fee applies. Our team stays with the animals for the whole visit, from unload to load-out.</p>
+          </details>
+          <details class="fine">
+            <summary>Animal holding at a mobile event</summary>
+            <p>The mobile petting zoo brings the cuddle crew: dwarf goats, bunnies, chicks, fancy chickens and ducks. A helper hands them to you while you sit or kneel. Geese are helpers only. The pig is look, don't touch.</p>
+            <p>A fenced pen is set at every mobile event. Our team guides every interaction.</p>
+            <p><a href="#hold" data-nav="hold">How to hold the animals</a></p>
+          </details>
+          <details class="fine">
+            <summary>Rules for guests</summary>
+            <ul class="req-list">
+              <li>Always listen to the helper.</li>
+              <li>Closed-toe shoes are more comfortable around animals.</li>
+              <li>Please wash or sanitize hands after visiting the animals.</li>
+              <li>Please don't bring snacks for the animals. If feeding is part of the visit, we provide what they can have.</li>
+              <li>Little ones should stay with an adult.</li>
+            </ul>
+          </details>
+          <details class="fine">
+            <summary>Weather</summary>
+            <p>Light rain is often fine if there is a pavilion or other cover. If the weather looks like a washout, we reschedule at no charge with 48 hours' notice. Free weather reschedule is on file. Reschedule or cancel with at least 48 hours' notice for refund options; an admin fee may apply.</p>
+          </details>
+          <details class="fine">
+            <summary>Requirements and service timing</summary>
+            <p>No separate published SLA document is on file for a mobile event. The timing on file is arrival about 30 minutes early and setup usually 10–15 minutes, plus the space, holding, rules and weather notes above.</p>
+          </details>
+        </div>
+        <button class="btn btn-primary btn-block" type="button" data-contact="Upcoming visit or mobile event" style="margin-top:0.8rem">Ask about a visit or mobile event</button>
+      </section>
+
+      <!-- CONTACT: about what -->
+      <section class="panel" id="panel-contact" aria-label="Contact us">
+        <div class="section-head">
+          <a class="back-up" href="#home" data-nav="home">← Home</a>
+          <h2>Contact us</h2>
+          <p>Tell us what it is about.</p>
+        </div>
+        <h3 class="subh">Want to help us?</h3>
+        <a class="door" href="https://g.page/r/CS74JMTm3xrWEAE/review" target="_blank" rel="noopener" data-gate>
+          <span class="door-emoji" aria-hidden="true">⭐</span>
+          <span class="door-body">
+            <span class="door-tag">Review</span><span class="door-title">Leave a Google review</span>
+            <span class="door-desc">A review helps other families find us.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <button class="door" type="button" id="contact-refer">
+          <span class="door-emoji" aria-hidden="true">🤝</span>
+          <span class="door-body">
+            <span class="door-tag">Referral</span><span class="door-title">Refer a friend</span>
+            <span class="door-desc">Share Gold with a friend.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <a class="door" href="sms:9142631311" data-gate>
+          <span class="door-emoji" aria-hidden="true">💬</span>
+          <span class="door-body">
+            <span class="door-tag">Refer</span><span class="door-title">Know a school or church?</span>
+            <span class="door-desc">Text us at 914-263-1311 and we'll reach out.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+
+        <h3 class="subh">Want to know more about our giving?</h3>
+        <a class="door" href="#giving" data-nav="giving">
+          <span class="door-emoji" aria-hidden="true">💜</span>
+          <span class="door-body">
+            <span class="door-tag">How we give</span><span class="door-title">How we give</span>
+            <span class="door-desc">The Violet ticket and the work we do for schools, churches and families in need.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+
+        <h3 class="subh">Want to know more about your perks?</h3>
+        <button class="door" type="button" data-contact="Gold perks: ask us directly">
+          <span class="door-emoji" aria-hidden="true">🎫</span>
+          <span class="door-body">
+            <span class="door-tag">Ask us directly</span><span class="door-title">Ask us about your perks</span>
+            <span class="door-desc">Email, call, text, WhatsApp, Facebook, or booking help.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <a class="door" href="#perks" data-nav="perks">
+          <span class="door-emoji" aria-hidden="true">🎁</span>
+          <span class="door-body">
+            <span class="door-tag">What's included</span><span class="door-title">See your perks</span>
+            <span class="door-desc">4 free gifts, member pricing, and early access.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+
+        <h3 class="subh">Giving wheel</h3>
+        <a class="door" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-wheel/" target="_blank" rel="noopener" data-gate>
+          <span class="door-emoji" aria-hidden="true">🎡</span>
+          <span class="door-body">
+            <span class="door-tag">Stead Spin</span><span class="door-title">Giving wheel</span>
+            <span class="door-desc">Our giving wheel. 16 chances to win farm gifts and tickets.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </section>
+
+      <!-- RESOURCES -->
+      <section class="panel" id="panel-resources" aria-label="Resources">
+        <div class="section-head">
+          <a class="back-up" href="#home" data-nav="home">← Home</a>
+          <h2>Resources</h2>
+          <p>Our events, what is already scheduled, and a calm game when you need a minute.</p>
+        </div>
+        <div class="seg" role="tablist" aria-label="Calendar views">
+          <button type="button" class="seg-btn is-on" id="cal-scheduled" aria-pressed="true">Already scheduled</button>
+          <button type="button" class="seg-btn" id="cal-hot" aria-pressed="false">Hot expected dates</button>
+        </div>
+        <div id="cal-scheduled-pane">
+          <h3 class="subh">Already scheduled</h3>
+          <p class="muted-note">From the Sheehan Homestead calendar, starting Dec 28, 2026. Street addresses are not listed here.</p>
+          <ul class="event-list" id="scheduled-list"></ul>
+          <a class="door" href="https://sheehanhomestead.com/services" target="_blank" rel="noopener" data-gate>
+            <span class="door-emoji" aria-hidden="true">📅</span>
+            <span class="door-body">
+              <span class="door-tag">Schedule</span><span class="door-title">Schedule &amp; calendar</span>
+              <span class="door-desc">Daily farm tours, classes and events on sheehanhomestead.com.</span>
+            </span>
+            <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+          <a class="door" href="../spring-break-2027/">
+            <span class="door-emoji" aria-hidden="true">🌱</span>
+            <span class="door-body">
+              <span class="door-tag">Mar 15–19, 2027</span><span class="door-title">Spring Break Farm Camp</span>
+              <span class="door-desc">Monday–Friday on the homestead, 9:00–3:00.</span>
+            </span>
+            <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </div>
+        <div id="cal-hot-pane" hidden>
+          <h3 class="subh">Hot expected dates</h3>
+          <p>No dated list of hot expected dates is on file for the months ahead. What is on file is the season note: peak dates go first. October Saturdays (fall fest, trunk-or-treat, Halloween) and spring/Easter weekends book up early.</p>
+          <p>Already scheduled dates are on the other tab.</p>
+        </div>
+
+        <h3 class="subh">Local GOATs</h3>
+        <p>Our Local GOATs are the local businesses on the games page.</p>
+        <a class="door" href="#games" data-nav="games">
+          <span class="door-emoji" aria-hidden="true">🐐</span>
+          <span class="door-body">
+            <span class="door-tag">Local GOATs</span><span class="door-title">See Local GOATs</span>
+            <span class="door-desc">The Local GOATs strip is at the bottom of Games.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="../collateral/local-goat/">
+          <span class="door-emoji" aria-hidden="true">🏅</span>
+          <span class="door-body">
+            <span class="door-tag">Local GOAT</span><span class="door-title">Become a Local GOAT</span>
+            <span class="door-desc">Co-sponsor community events, hands-on STEM and mobile animal experiences.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="door" href="games/barn-cat.html">
+          <span class="door-emoji" aria-hidden="true">🐈‍⬛</span>
+          <span class="door-body">
+            <span class="door-tag">Need a minute</span><span class="door-title">Need a minute?</span>
+            <span class="door-desc">Barncat Calm: a calm-down game. Breathe with the purring barn cat.</span>
+          </span>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
       </section>
 
       <!-- WHEELS: one gift wheel (Stead Spin). One spin per month on this device. -->
@@ -490,6 +719,8 @@ if ("serviceWorker" in navigator) {
     toast._t = setTimeout(function () { el.classList.remove("is-on"); }, 1800);
   }
   document.getElementById("share-home").addEventListener("click", shareGold);
+  var referBtn = document.getElementById("contact-refer");
+  if (referBtn) referBtn.addEventListener("click", shareGold);
 
   /* Gold games, from js/gold-config.js */
   (function renderGames() {
@@ -768,7 +999,7 @@ if ("serviceWorker" in navigator) {
   document.getElementById("contact-close-bg").addEventListener("click", closeContact);
 
   /* Tabs */
-  var panels = ["home", "games", "lessons", "perks", "giving", "hold", "facts", "wheels"];
+  var panels = ["home", "games", "lessons", "perks", "giving", "hold", "facts", "wheels", "visit", "contact", "resources"];
   /* Sub-panels light up their parent tab */
   var NAV_PARENT = { hold: "lessons", facts: "lessons", wheels: "perks" };
   function showPanel(id) {
@@ -804,6 +1035,76 @@ if ("serviceWorker" in navigator) {
   });
   window.addEventListener("hashchange", navFromHash);
   navFromHash();
+
+  (function visitTabs() {
+    var farm = document.getElementById("visit-tab-farm");
+    var mob = document.getElementById("visit-tab-mobile");
+    var pf = document.getElementById("visit-farm");
+    var pm = document.getElementById("visit-mobile");
+    if (!farm || !mob) return;
+    function set(which) {
+      var isFarm = which === "farm";
+      pf.hidden = !isFarm;
+      pm.hidden = isFarm;
+      farm.classList.toggle("is-on", isFarm);
+      mob.classList.toggle("is-on", !isFarm);
+      farm.setAttribute("aria-pressed", isFarm ? "true" : "false");
+      mob.setAttribute("aria-pressed", isFarm ? "false" : "true");
+    }
+    farm.addEventListener("click", function () { set("farm"); });
+    mob.addEventListener("click", function () { set("mobile"); });
+  })();
+  (function calendarTabs() {
+    var a = document.getElementById("cal-scheduled");
+    var b = document.getElementById("cal-hot");
+    var pa = document.getElementById("cal-scheduled-pane");
+    var pb = document.getElementById("cal-hot-pane");
+    if (!a || !b) return;
+    function set(sched) {
+      pa.hidden = !sched;
+      pb.hidden = sched;
+      a.classList.toggle("is-on", sched);
+      b.classList.toggle("is-on", !sched);
+      a.setAttribute("aria-pressed", sched ? "true" : "false");
+      b.setAttribute("aria-pressed", sched ? "false" : "true");
+    }
+    a.addEventListener("click", function () { set(true); });
+    b.addEventListener("click", function () { set(false); });
+    var items = [
+      ["Tue, Dec 29, 2026", "Mobile petting zoo", "University Plaza, Jacksonville"],
+      ["Sat, Jan 2, 2027", "Wild Light Market", ""],
+      ["Sat, Jan 2, 2027", "Fernandina Arts Market", ""],
+      ["Tue, Jan 5, 2027", "Mobile petting zoo", "Palmetto Glen, Jacksonville"],
+      ["Sat, Jan 9, 2027", "Mobile petting zoo", "Jacksonville"],
+      ["Tue, Jan 19, 2027", "Bunny Haven", "Jacksonville"],
+      ["Tue, Jan 26, 2027", "Mommy meetup: goats and bunnies", ""],
+      ["Sat, Feb 6, 2027", "Wild Light Market", ""],
+      ["Sat, Feb 6, 2027", "Fernandina Arts Market", ""],
+      ["Tue, Feb 16, 2027", "Bunny Haven", "Jacksonville"],
+      ["Mon, Feb 22, 2027", "Bunny Haven · Critter Club", "Yulee"],
+      ["Tue, Feb 23, 2027", "Bunny Haven", "Jacksonville"],
+      ["Sat, Feb 27, 2027", "Goat yoga", "Saint Augustine"],
+      ["Sat, Mar 6, 2027", "Wild Light Market", ""],
+      ["Sat, Mar 6, 2027", "Fernandina Arts Market", ""],
+      ["Wed, Mar 10, 2027", "Bunny Haven", "Ponte Vedra Beach"],
+      ["Thu, Mar 11, 2027", "Bunny Haven", "Jacksonville"],
+      ["Sat, Mar 13, 2027", "Mobile petting zoo", "Jacksonville"],
+      ["Mon, Mar 15, 2027", "Bunny Haven", "Jacksonville"],
+      ["Mon, Mar 15 – Fri, Mar 19, 2027", "Spring Break Farm Camp", "Sheehan Homestead"],
+      ["Tue, Mar 16, 2027", "Bunny Haven", "Jacksonville"],
+      ["Tue, Mar 16, 2027", "Mobile petting zoo", "Calloway Cove, Jacksonville"],
+      ["Wed, Mar 17, 2027", "Bunny Haven", "Jacksonville"],
+      ["Thu, Mar 18, 2027", "Mobile petting zoo", "The Weldon, Jacksonville"],
+      ["Sat, Mar 20, 2027", "Mobile petting zoo + Side of Critters", "The Grove Amenity Center, Jacksonville"]
+    ];
+    var list = document.getElementById("scheduled-list");
+    if (list) {
+      list.innerHTML = items.map(function (it) {
+        var where = it[2] ? '<span class="event-where">' + it[2] + '</span>' : '';
+        return '<li><span class="event-date">' + it[0] + '</span><span class="event-name">' + it[1] + '</span>' + where + '</li>';
+      }).join('');
+    }
+  })();
 
   /* How to hold: rules first, then mobile petting zoo (pick-up OK), then Visit-Us-only friends */
   var HOLDS = [
