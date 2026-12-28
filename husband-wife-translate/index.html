@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#c9a227" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Spouse Translate by Sheehan Homestead: a playful spoof translator for Husband and Wife. Made for the entertainment of Aunt Cathy." />
+<title>Spouse Translate · Sheehan Homestead</title>
+<link rel="icon" type="image/png" href="../assets/pyrenees-logo.png" />
+<link rel="stylesheet" href="../css/fonts.css" />
+<style>
+:root {
+  --gold: #c9a227;
+  --gold-hover: #b89120;
+  --gold-soft: rgba(201, 162, 39, 0.15);
+  --gold-ring: rgba(201, 162, 39, 0.4);
+  --ink: #0f0e0c;
+  --bg: #14120f;
+  --surface: #1c1a16;
+  --surface-2: #26231e;
+  --border: rgba(255, 248, 230, 0.12);
+  --fg: #f5f0e6;
+  --muted: #a89f8c;
+  --subtle: #6e675a;
+  --accent: #e8d48c;
+  --primary-fg: #1a1508;
+  --radius: 1rem;
+  --font: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Fraunces", "Georgia", "Times New Roman", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-size: 16px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.app { max-width: 60rem; margin: 0 auto; padding: 0 0.75rem calc(2rem + env(safe-area-inset-bottom, 0px)); }
+
+/* Brand header */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  margin: 0 -0.75rem; padding: 0 1rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(20, 18, 15, 0.95); backdrop-filter: blur(12px);
+}
+.site-header-inner { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; gap: 0.5rem; }
+.brand { display: flex; align-items: center; gap: 0.65rem; min-width: 0; text-decoration: none; color: inherit; }
+.brand-logo { width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid rgba(201, 162, 39, 0.5); object-fit: cover; background: var(--surface-2); }
+.brand-title { display: block; font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+.brand-sub { display: block; font-size: 0.75rem; color: var(--muted); line-height: 1.2; }
+.beta { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--gold-ring); border-radius: 999px; padding: 0.15rem 0.55rem; white-space: nowrap; }
+
+.title-row { text-align: center; padding: 1.1rem 0 0.9rem; }
+.title-row h1 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; margin: 0; font-size: 1.75rem; }
+.title-row h1 span { color: var(--gold); }
+.title-row p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.875rem; }
+
+/* Language bar (Translate-style tabs) */
+.langbar {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+}
+.lang-side { display: flex; min-width: 0; }
+.lang-tab {
+  flex: 1; min-width: 0; background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: 0.8rem 0.4rem; font-weight: 600; font-size: 0.95rem; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lang-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.swap {
+  align-self: center; margin: 0 0.15rem;
+  width: 2.6rem; height: 2.6rem; border-radius: 999px;
+  border: 1px solid var(--gold-ring); background: var(--surface-2); color: var(--accent);
+  display: grid; place-items: center; transition: transform 0.25s ease, background 0.15s;
+}
+.swap:hover { background: var(--gold-soft); }
+.swap.spin { transform: rotate(180deg); }
+.swap svg { width: 1.25rem; height: 1.25rem; }
+
+/* Panels */
+.panels { display: grid; grid-template-columns: 1fr; }
+.panel {
+  position: relative; background: var(--surface); border: 1px solid var(--border); border-top: 0;
+  padding: 0.9rem 0.9rem 0.5rem; min-height: 11rem; display: flex; flex-direction: column;
+}
+.panel.out { background: var(--surface-2); }
+.panel-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.35rem; }
+textarea {
+  flex: 1; width: 100%; min-height: 6.5rem; resize: none; border: 0; outline: 0; background: transparent;
+  font-size: 1.35rem; line-height: 1.35; padding: 0;
+}
+textarea::placeholder { color: var(--subtle); }
+.output { flex: 1; font-family: var(--display); font-size: 1.35rem; line-height: 1.35; color: var(--accent); white-space: pre-wrap; word-wrap: break-word; min-height: 6.5rem; }
+.output.empty { color: var(--subtle); font-family: var(--font); }
+.note { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; min-height: 1.1rem; font-style: italic; }
+.tools { display: flex; align-items: center; gap: 0.25rem; margin-top: 0.35rem; }
+.tools .spacer { flex: 1; }
+.icon-btn {
+  width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 0; background: transparent; color: var(--muted);
+  display: grid; place-items: center;
+}
+.icon-btn:hover { background: var(--gold-soft); color: var(--accent); }
+.icon-btn svg { width: 1.25rem; height: 1.25rem; }
+.count { font-size: 0.72rem; color: var(--subtle); }
+.translate-btn {
+  border: 0; border-radius: 999px; background: var(--gold); color: var(--primary-fg);
+  font-weight: 700; padding: 0.55rem 1.2rem; font-size: 0.9rem;
+}
+.translate-btn:hover { background: var(--gold-hover); }
+.detected { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 0.55rem 0.25rem 0; }
+
+/* Chips */
+.chips-wrap { margin-top: 1.1rem; }
+.chips-title { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip {
+  border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+  border-radius: 999px; padding: 0.45rem 0.85rem; font-size: 0.875rem;
+}
+.chip:hover { border-color: var(--gold-ring); background: var(--gold-soft); }
+
+/* Disclaimer */
+.disclaimer {
+  margin-top: 1.75rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 0.8rem; text-align: center; line-height: 1.5;
+}
+.toast {
+  position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%) translateY(1rem);
+  background: var(--accent); color: var(--primary-fg); padding: 0.5rem 1rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (min-width: 760px) {
+  .panels { grid-template-columns: 1fr 1fr; }
+  .panel { border-top: 0; min-height: 15rem; }
+  .panel.in { border-right: 0; border-radius: 0 0 0 var(--radius); }
+  .panel.out { border-radius: 0 0 var(--radius) 0; }
+  textarea, .output { font-size: 1.6rem; }
+}
+@media (max-width: 759px) {
+  .panel.in { border-bottom: 0; }
+  .panel.out { border-radius: 0 0 var(--radius) var(--radius); }
+  .panel.in { border-radius: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../assets/pyrenees-logo.png" alt="Sheehan Homestead logo" width="36" height="36" />
+        <span>
+          <span class="brand-title">Spouse Translate</span>
+          <span class="brand-sub">Sheehan Homestead</span>
+        </span>
+      </a>
+      <span class="beta">Spoof · Beta</span>
+    </div>
+  </header>
+
+  <div class="title-row">
+    <h1>Spouse <span>Translate</span></h1>
+    <p>Husband ⇄ Wife · Now with 100% more reading between the lines</p>
+  </div>
+
+  <div class="langbar" role="tablist" aria-label="Translation direction">
+    <div class="lang-side">
+      <button class="lang-tab active" id="srcLang" type="button" aria-label="Source language">Husband</button>
+    </div>
+    <button class="swap" id="swapBtn" type="button" aria-label="Swap languages" title="Swap languages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+    </button>
+    <div class="lang-side">
+      <button class="lang-tab active" id="tgtLang" type="button" aria-label="Target language">Wife</button>
+    </div>
+  </div>
+
+  <div class="panels">
+    <section class="panel in">
+      <div class="panel-label" id="inLabel">What the husband says</div>
+      <textarea id="input" placeholder="Enter text" maxlength="500" aria-label="Text to translate" autocomplete="off"></textarea>
+      <div class="tools">
+        <button class="icon-btn" id="clearBtn" type="button" aria-label="Clear text" title="Clear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <span class="spacer"></span>
+        <span class="count" id="count"></span>
+        <button class="translate-btn" id="translateBtn" type="button">Translate</button>
+      </div>
+    </section>
+    <section class="panel out" aria-live="polite">
+      <div class="panel-label" id="outLabel">What the wife hears</div>
+      <div class="output empty" id="output">Translation</div>
+      <div class="note" id="note"></div>
+      <div class="tools">
+        <button class="icon-btn" id="speakBtn" type="button" aria-label="Listen to translation" title="Listen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+        </button>
+        <button class="icon-btn" id="copyBtn" type="button" aria-label="Copy translation" title="Copy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+  <div class="detected" id="detected">Detected language: Husband (confidently)</div>
+
+  <div class="chips-wrap">
+    <p class="chips-title">Try a classic:</p>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <footer class="disclaimer">
+    Disclaimer: This is just playing on clichés. We have no public comment on actual gender roles and relationships. This app was made purely for the entertainment of Aunt Cathy.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  // Husband → Wife: what he says → what she hears
+  var H2W = [
+    [["i'm fine", "im fine", "i am fine", "fine"], "I am not fine, and I will not be explaining why."],
+    [["i'll be ready in five minutes", "ill be ready in five minutes", "ready in five minutes", "five minutes", "i'll be ready in 5 minutes", "ready in 5"], "Start without me. I have not showered, and I have not picked a shirt."],
+    [["nothing", "nothing's wrong", "nothings wrong", "nothing is wrong"], "Something is definitely wrong, and I would like you to guess what it is."],
+    [["i don't know", "i dont know", "dunno", "no idea"], "I know. I just don't want to be the one who says it."],
+    [["i'm not lost", "im not lost", "we're not lost", "were not lost", "i know where i'm going", "i know where im going"], "We are lost, and I will not be asking for directions."],
+    [["i don't need directions", "i dont need directions", "no gps"], "I would rather drive in a confident circle than ask a stranger."],
+    [["it's just a cold", "its just a cold", "i'm sick", "im sick", "i don't feel well", "i dont feel well", "i'm not feeling well"], "I am gravely ill. Please bring soup, a blanket, and sympathy."],
+    [["i can fix it", "i'll fix it", "ill fix it", "i got this", "i've got this"], "I can fix it, and I will not be reading the instructions."],
+    [["i'm listening", "im listening", "i hear you", "uh huh", "mm hmm", "mhm"], "The game is on, but I caught the important part. Probably."],
+    [["i'll do it later", "ill do it later", "later", "i'll get to it", "ill get to it"], "I have filed this under \"someday,\" which I believe is a real place."],
+    [["whatever you want for dinner", "what do you want for dinner", "you pick", "i don't care where we eat", "anywhere is fine"], "I want pizza, but I will happily eat whatever you pick."],
+    [["i already ate", "i ate"], "I ate, and I will still eat half of yours."],
+    [["i'm not hungry", "im not hungry", "not hungry"], "I am not hungry, unless that is fries."],
+    [["it's fine", "its fine", "it's okay", "its okay"], "It is not fine, but I am hoping it becomes fine if nobody mentions it."],
+    [["i was just resting my eyes", "resting my eyes"], "I was asleep. Please don't tell the movie."],
+    [["i'm on my way", "im on my way", "leaving now", "i'm leaving now"], "I am still looking for my keys."],
+    [["i'll be home soon", "ill be home soon", "home soon", "be there soon"], "\"Soon\" is a flexible unit of time."],
+    [["i didn't forget", "i didnt forget", "i remembered"], "I forgot, and I am remembering it in real time right now."],
+    [["sure", "yeah sure", "ok", "okay"], "Yes, and I really hope that was the right answer."],
+    [["did you do something different with your hair", "new haircut", "did you get a haircut"], "I noticed something. I am not sure what. Please give me a hint."],
+    [["you look nice", "you look beautiful", "you look pretty"], "You look wonderful, and I noticed. Please notice that I noticed."],
+    [["i love you"], "I love you. This one is not a trick."],
+    [["can i help", "need any help", "do you need help"], "Please give me the one small job, and I will do it with great pride."],
+    [["i'm almost done", "im almost done", "almost done", "almost ready"], "I have started, and the ending is still a rumor."],
+    [["we should save money", "let's save money", "lets save money"], "We should save money, starting with the thing you wanted."],
+    [["it's a guy thing", "its a guy thing"], "I cannot explain it, but I am very confident about it."],
+    [["i'll take out the trash", "ill take out the trash"], "I will take out the trash, right after this one thing, which is also important."],
+    [["what did i do", "what did i do wrong"], "I know what I did. I am hoping you don't."],
+    [["happy anniversary", "happy birthday"], "I remembered! ...Did I remember? Please check the card."],
+    [["one more episode", "just one more game", "one more game"], "Three more episodes, minimum."],
+    [["i'm sorry", "im sorry", "sorry"], "I'm sorry. I mean it. Also, can we order dessert?"],
+    [["let's watch what you want", "lets watch what you want"], "Let's watch what you want, and I will fall asleep twelve minutes in."],
+    [["i'll call you", "ill call you", "call you later"], "I will call you if I remember, and I will remember if you text first."],
+    [["that's interesting", "thats interesting", "interesting"], "I have no idea what that is, but I support you."],
+    [["relax", "calm down", "don't worry"], "I have just made this worse, and I don't know how."]
+  ];
+
+  // Wife → Husband: what she says → what he hears
+  var W2H = [
+    [["do whatever you want", "do what you want", "whatever you want"], "Do not do whatever you want."],
+    [["i'm not mad", "im not mad", "i am not mad", "i'm not angry", "im not angry"], "I am mad."],
+    [["i'm fine", "im fine", "i am fine", "fine"], "I am not fine. Please notice, and please ask again."],
+    [["nothing", "it's nothing", "its nothing"], "Everything. And I would like you to guess which part."],
+    [["it's fine", "its fine"], "It is not fine."],
+    [["it's okay", "its okay", "it's ok", "its ok"], "It is not okay, but I am giving you a chance to fix it."],
+    [["we need to talk"], "Please sit down. This is not about the weather."],
+    [["i'm just tired", "im just tired", "i'm tired", "im tired"], "I am tired, and I would like a little help without having to ask twice."],
+    [["do you like it", "do you like my hair", "how do i look", "does this look okay", "does this look ok"], "Please say yes, and please say why."],
+    [["no, go ahead", "no go ahead", "go ahead"], "Please do not go ahead."],
+    [["if you want", "if you want to"], "I want to. Please want to as well."],
+    [["don't worry about it", "dont worry about it"], "Please worry about it, a little, and then handle it."],
+    [["i don't care", "i dont care"], "I care, and I already have a preference."],
+    [["that's nice", "thats nice", "nice"], "That is not as nice as you think. Try again."],
+    [["i'll be ready in a minute", "ill be ready in a minute", "one minute", "give me a minute", "almost ready"], "I will be ready when the outfit, the hair, and the shoes all agree."],
+    [["are you listening", "are you even listening", "did you hear me"], "Please repeat back the last sentence, word for word."],
+    [["we need milk", "can you pick up milk", "we're out of milk", "were out of milk"], "We need milk, and also the other things on the list you didn't see."],
+    [["i'm not hungry", "im not hungry", "not hungry"], "I am hungry, and I would like you to suggest the place I already picked."],
+    [["it's your turn", "its your turn", "your turn"], "It has been your turn for a while."],
+    [["can you help me for a second", "can you help me", "help me for a sec"], "This will take longer than a second, and it matters."],
+    [["i love you"], "I love you. Please say it back like you mean the whole sentence."],
+    [["did you remember", "did you remember to", "you remembered right"], "You forgot, and I am being polite about it."],
+    [["interesting"], "I have thoughts, and you are about to hear them."],
+    [["fine, i'll do it myself", "fine ill do it myself", "i'll do it myself", "ill do it myself"], "I would like you to offer, immediately, and mean it."],
+    [["i'm not upset", "im not upset"], "I am upset, and the calm voice is the clue."],
+    [["whatever"], "Not whatever."],
+    [["you decide", "you choose", "you pick"], "I have decided. Please arrive at my decision."],
+    [["it's cold in here", "its cold in here", "i'm cold", "im cold"], "Please notice the temperature and do something heroic about it."],
+    [["i'll think about it", "ill think about it"], "I have thought about it, and the answer is leaning no."],
+    [["good night", "goodnight"], "Good night. And please remember the thing from earlier."],
+    [["do i look fat in this", "does this make me look"], "This is not a question. This is a test."],
+    [["k", "k.", "kk"], "That single letter is doing a lot of work."],
+    [["have fun", "have fun with the guys", "enjoy"], "Have fun, and be home when you said you'd be home."],
+    [["we need to talk about the budget", "the budget"], "Please sit down. The receipts have been gathered."],
+    [["i'm sorry", "im sorry", "sorry"], "I'm sorry. Now please say it back, and mean it a little more."]
+  ];
+
+  var CHIPS = {
+    h2w: ["I'm fine", "I'll be ready in five minutes", "I'm not lost", "It's just a cold", "I was just resting my eyes", "I love you"],
+    w2h: ["Do whatever you want", "I'm not mad", "We need to talk", "Fine, I'll do it myself", "You decide", "K"]
+  };
+
+  var FALLBACK_H2W = [
+    function (t) { return "\"" + t + "\" ...and also, could you grab me a snack while you're up?"; },
+    function (t) { return "What he means: \"" + t + ",\" but with 40% less detail and a nap afterward."; },
+    function (t) { return "\"" + t + "\" (Translation pending. He will explain later, briefly.)"; },
+    function (t) { return "Honey, \"" + t + ".\" And yes, I did hear you the first time."; }
+  ];
+  var FALLBACK_W2H = [
+    function (t) { return "\"" + t + "\" ...and there is a hint in there somewhere. Good luck."; },
+    function (t) { return "What she means: \"" + t + ",\" plus three things she mentioned last Tuesday."; },
+    function (t) { return "\"" + t + "\" (He heard every word. He is still working out which ones were the clue.)"; },
+    function (t) { return "Sweetheart, \"" + t + ".\" Please nod like you remember."; }
+  ];
+
+  var dir = "h2w";
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $("input"), output = $("output"), note = $("note");
+
+  function norm(s) {
+    return String(s || "").toLowerCase()
+      .replace(/[\u2018\u2019\u02bc]/g, "'")
+      .replace(/[^a-z0-9' ]+/g, " ")
+      .replace(/'/g, "'")
+      .replace(/\s+/g, " ").trim();
+  }
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length;
+    if (!m) return n; if (!n) return m;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[n];
+  }
+  function sim(a, b) {
+    var L = Math.max(a.length, b.length);
+    return L ? 1 - lev(a, b) / L : 1;
+  }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+
+  function lookup(text, dict) {
+    var q = norm(text);
+    if (!q) return null;
+    var best = null, bestScore = 0, i, k;
+    for (i = 0; i < dict.length; i++) {
+      var keys = dict[i][0];
+      for (k = 0; k < keys.length; k++) {
+        var key = norm(keys[k]);
+        if (key === q) return { out: dict[i][1], kind: "exact" };
+        var score = sim(q, key);
+        // phrase contained in a longer sentence, e.g. "honestly I'm fine lol"
+        if (key.length >= 4 && (key.indexOf(" ") !== -1 || key.length >= 0.6 * q.length) && (" " + q + " ").indexOf(" " + key + " ") !== -1) score = Math.max(score, 0.86);
+        if (score > bestScore) { bestScore = score; best = dict[i]; }
+      }
+    }
+    if (best && bestScore >= 0.72) return { out: best[1], kind: "fuzzy", score: bestScore };
+    return null;
+  }
+
+  function translate() {
+    var text = input.value.trim();
+    $("count").textContent = input.value.length ? input.value.length + " / 500" : "";
+    if (!text) {
+      output.textContent = "Translation"; output.classList.add("empty"); note.textContent = ""; return;
+    }
+    var dict = dir === "h2w" ? H2W : W2H;
+    var hit = lookup(text, dict);
+    output.classList.remove("empty");
+    if (hit) {
+      output.textContent = hit.out;
+      note.textContent = hit.kind === "fuzzy" ? "Closest classic phrase matched." : "";
+    } else {
+      var fb = dir === "h2w" ? FALLBACK_H2W : FALLBACK_W2H;
+      var clean = text.replace(/[.!?,;:\s]+$/, "") || text;
+      output.textContent = fb[hash(norm(text)) % fb.length](clean);
+      note.textContent = "Not in the phrasebook yet, so here's the free translation.";
+    }
+  }
+
+  function renderDir() {
+    var h2w = dir === "h2w";
+    $("srcLang").textContent = h2w ? "Husband" : "Wife";
+    $("tgtLang").textContent = h2w ? "Wife" : "Husband";
+    $("inLabel").textContent = h2w ? "What the husband says" : "What the wife says";
+    $("outLabel").textContent = h2w ? "What the wife hears" : "What the husband hears";
+    $("detected").textContent = h2w ? "Detected language: Husband (confidently)" : "Detected language: Wife (with subtitles)";
+    var chips = $("chips"); chips.innerHTML = "";
+    CHIPS[dir].forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = p;
+      b.addEventListener("click", function () { input.value = p; translate(); });
+      chips.appendChild(b);
+    });
+    translate();
+  }
+
+  function swap() {
+    var prevOut = output.classList.contains("empty") ? "" : "";
+    dir = dir === "h2w" ? "w2h" : "h2w";
+    var btn = $("swapBtn"); btn.classList.toggle("spin");
+    renderDir();
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+
+  input.addEventListener("input", translate);
+  $("translateBtn").addEventListener("click", function () { translate(); if (!input.value.trim()) input.focus(); });
+  $("swapBtn").addEventListener("click", swap);
+  $("srcLang").addEventListener("click", swap);
+  $("tgtLang").addEventListener("click", swap);
+  $("clearBtn").addEventListener("click", function () { input.value = ""; translate(); input.focus(); });
+  $("copyBtn").addEventListener("click", function () {
+    if (output.classList.contains("empty")) { toast("Nothing to copy yet"); return; }
+    var txt = output.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast("Translation copied"); }, function () { toast("Couldn't copy"); });
+    } else {
+      var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast("Translation copied"); } catch (e) { toast("Couldn't copy"); }
+      document.body.removeChild(ta);
+    }
+  });
+  $("speakBtn").addEventListener("click", function () {
+    if (output.classList.contains("empty")) { toast("Nothing to read yet"); return; }
+    if (!("speechSynthesis" in window)) { toast("This browser won't read aloud"); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(output.textContent);
+    u.lang = "en-US";
+    // Wife hears it in a slightly deeper voice; husband hears it a touch higher. Purely for fun.
+    u.pitch = dir === "h2w" ? 0.8 : 1.3;
+    window.speechSynthesis.speak(u);
+  });
+
+  renderDir();
+  window.__spouseTranslate = { lookup: lookup, H2W: H2W, W2H: W2H };
+})();
+</script>
+</body>
+</html>
