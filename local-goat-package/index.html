@@ -57,6 +57,11 @@ ol.top li b{color:var(--forest);font-size:16.5px}
 .internal h2{color:#8a3b2e}
 .stamp{display:inline-block;border:2px solid #8a3b2e;color:#8a3b2e;font-weight:800;letter-spacing:.12em;font-size:12px;padding:3px 10px;border-radius:6px;text-transform:uppercase;margin-bottom:8px}
 .small{font-size:13px;color:var(--muted)}
+.hoods{list-style:none;display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media(min-width:700px){.hoods{grid-template-columns:1fr 1fr}}
+.hoods li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px}
+.hoods b{display:block;color:var(--forest);font-family:Georgia,"Times New Roman",serif;font-size:18px;margin-bottom:3px}
+.hoods .why{display:block;font-size:14.5px;color:var(--ink)}
 footer{margin-top:30px;text-align:center;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -68,6 +73,7 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:var(--muted)}
   <nav class="jump">
     <a href="#top">Top Local GOATs</a>
     <a href="#included">Everyone already included</a>
+    <a href="#neighborhoods">Neighborhood GOATs</a>
     <a href="#sponsor">Sponsor a week / month</a>
     <a href="#package">Sample package</a>
     <a href="#letter">Sample note</a>
@@ -182,6 +188,31 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:var(--muted)}
       <tr><td>25</td><td>A</td><td>Pet Care Center of Nassau (4 Paws Pet Clinic / Kozy Kennels)</td><td>Yulee</td><td>Dr. Sheila A. Norstrud, DVM</td></tr>
     </table></div>
     <p class="small" style="margin-top:8px">Source: <a href="../exec/assets/LOCAL_GOAT_TARGETS.html">exec/assets/LOCAL_GOAT_TARGETS.html</a>. Tier C got the STEM kit, B the comics, A the goat and note. Targets are prospects, not confirmed Local GOATs.</p>
+  </div>
+</section>
+
+
+<section id="neighborhoods">
+  <h2>Neighborhood GOATs</h2>
+  <p class="lead">Neighborhoods across metro Jacksonville and Northeast Florida, and why they're awesome.</p>
+  <div class="card">
+    <ul class="hoods">
+      <li><b>Riverside</b><span class="why">A National Register historic district of tree-lined streets, with Five Points and the Saturday Riverside Arts Market.</span></li>
+      <li><b>Avondale</b><span class="why">Mediterranean Revival streets on the former Magnolia Plantation land, and the Shoppes of Avondale, a small-town shopping district from the mid-1920s.</span></li>
+      <li><b>San Marco</b><span class="why">A historic Southbank neighborhood centered on San Marco Square, its fountain of lions, and a full dining district.</span></li>
+      <li><b>Springfield</b><span class="why">Established in 1869, one of Jacksonville's oldest neighborhoods, with restored mansions, majestic oaks, and PorchFest on its porches and parks.</span></li>
+      <li><b>Mandarin</b><span class="why">Named for the Mandarin orange in 1830, known for oaks hung with Spanish moss, St. Johns River views, and the Mandarin Museum at Walter Jones Historic Park.</span></li>
+      <li><b>Nocatee</b><span class="why">A master-planned community whose Splash water park, for residents and their guests, has the highest water slide tower in Northeast Florida.</span></li>
+      <li><b>Julington Creek</b><span class="why">Julington Creek Plantation gathers people at the Plantation Club Recreation Center, the Tide Club, Treehouse Trails Park, and the Sportsplex.</span></li>
+      <li><b>Fernandina Beach</b><span class="why">Old Town keeps its 1811 plat and is the last Spanish city platted in the Western Hemisphere, beside a downtown of late 19th and early 20th century buildings.</span></li>
+      <li><b>Yulee</b><span class="why">Named for David Yulee, builder of the Florida Railroad, and home to White Oak Conservation and planned communities including Wildlight.</span></li>
+      <li><b>Orange Park</b><span class="why">A St. Johns River town founded in 1877, on land known in the Spanish period as Laurel Grove.</span></li>
+      <li><b>Jacksonville Beach</b><span class="why">An oceanfront town since its start as Pablo Beach in 1886, known for the boardwalk and the Jacksonville Beach Pier.</span></li>
+      <li><b>Neptune Beach</b><span class="why">A relaxed beach neighborhood between Atlantic Beach and Jacksonville Beach, grown from summer cottages in the 1930s.</span></li>
+      <li><b>Atlantic Beach</b><span class="why">An oceanfront town with a vacation history back to Henry Flagler's Continental Hotel in the early 1900s, beside Beaches Town Center and Kathryn Abbey Hanna Park.</span></li>
+      <li><b>Ponte Vedra Beach</b><span class="why">Home of TPC Sawgrass, built as the permanent host club for The Players Championship.</span></li>
+      <li><b>St. Augustine</b><span class="why">Founded in 1565, the longest continuously occupied European settlement in North America, guarded by the Castillo de San Marcos.</span></li>
+    </ul>
   </div>
 </section>
 
