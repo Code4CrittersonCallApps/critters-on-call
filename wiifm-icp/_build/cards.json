@@ -1,0 +1,1139 @@
+{
+ "cards": [
+  {
+   "cls": "",
+   "tags": "mom small p1",
+   "id": "tantrum",
+   "ico": "📱",
+   "who": "Type of mom · small moment, every day",
+   "name": "The Tantrum Mom",
+   "wrong": "The kid melts down or can't focus, and the only quick fix in reach is a tablet full of ads.",
+   "wish": "A quick reset that isn't junk screen time, so she gets through it without feeling like a bad parent.",
+   "offer": "Critter Gold games built around the farm's own animals (Betty, Gus and Sophie) for calm, focus and earning. Beat a score and Stead Spin opens; the prize is claimed at the farm.",
+   "scale": "",
+   "chips": [
+    "Critter Gold",
+    "Stead Spin"
+   ],
+   "src": "Record: Nov 13, 2026 parent jobs deck, Moment 4 “Tantrum · focus app”; JTBD map Nov 15 (Gold app as the better-screen complement)",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom small p1",
+   "id": "little-ones",
+   "ico": "👶",
+   "who": "Type of mom · toddler years",
+   "name": "The Little-Ones Mom",
+   "wrong": "“Outings with a toddler are chaos. Is there anywhere calm?”",
+   "wish": "A calm outing at little-legs speed, and maybe another mom to talk to.",
+   "offer": "Mommy & Me farm mornings: gentle baby goats, water and sensory play, a farm stroll, and other parents.",
+   "scale": "$25 per hour",
+   "chips": [
+    "Sheehan Homestead",
+    "Mommy & Me"
+   ],
+   "src": "Record: Oct 12, 2026 Gold farm families flyer, type 4; journey map (Mommy & Me $25 per hour)",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom small p1",
+   "id": "gentle-kid",
+   "ico": "🐰",
+   "who": "Type of mom · gentle kids",
+   "name": "The Gentle-Kid Parent",
+   "wrong": "“Big, loud parties are too much for my kid. What if they melt down?”",
+   "wish": "A calm first meeting with animals where the child goes at their own speed.",
+   "offer": "Bunny Haven: soft bunnies, soft voices and a calm pace, with the team guiding every hand. No clinical or therapy promise.",
+   "scale": "From $235",
+   "chips": [
+    "Bunny Haven"
+   ],
+   "src": "Record: Oct 12, 2026 birthday flyer, type 3; JTBD map Nov 15 job 6; Nov 13 deck (Bunny Haven from $235)",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom big p1",
+   "id": "toddler-chaos-note",
+   "ico": "🐐",
+   "who": "Type of mom · sudden disruption",
+   "name": "The Mom Whose Day Just Fell Apart",
+   "wrong": "A sudden family disruption hits: Michael's example is the day you got your period and everything at home tips over at once. Plans collapse and nobody has the energy to pack the kids into the car.",
+   "wish": "Help that comes to the house, so the day turns around without anyone having to go anywhere.",
+   "offer": "Mobile goats: Critters on Call brings the animals to the yard or driveway. We arrive early, set up in 10 to 15 minutes, run the animal hour and pack it all back up.",
+   "scale": "Michael's example: about $2K in goats",
+   "chips": [
+    "Critters on Call",
+    "We come to you"
+   ],
+   "src": "Record: Michael, Dec 24, 2026 (“2k goats bc you got your period”); setup detail from Oct 12 birthday flyer, type 4",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom mid p1",
+   "id": "last-minute",
+   "ico": "🎂",
+   "who": "Type of mom · birthday",
+   "name": "The Last-Minute Planner",
+   "wrong": "“It's two weeks out and I have nothing. What if it's a flop?”",
+   "wish": "A party that comes together fast and feels like it was planned for months.",
+   "offer": "Call or text and we check the date right away. We arrive early, set up in 10 to 15 minutes and run the whole animal hour, so she is not the entertainment committee.",
+   "scale": "Birthday zoo $499 · Mini from $335 weekday",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 birthday flyer, type 1; journey map; Nov 13 deck Moment 6",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom mid p1",
+   "id": "memory-maker",
+   "ico": "🎉",
+   "who": "Type of mom · birthday",
+   "name": "The Memory Maker",
+   "wrong": "“Another bounce-house party nobody remembers by Monday.”",
+   "wish": "The party every kid at school asks about.",
+   "offer": "Real goats, bunnies and chickens in the backyard, plus seasonal babies when available, a cameo animal for photos, or a STEM on Call build.",
+   "scale": "Birthday zoo $499",
+   "chips": [
+    "Critters on Call",
+    "STEM on Call"
+   ],
+   "src": "Record: Oct 12, 2026 birthday flyer, type 2",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom mid p1",
+   "id": "backyard",
+   "ico": "🏡",
+   "who": "Type of mom · birthday",
+   "name": "The Backyard Worrier",
+   "wrong": "“Animals in my yard? The space, the mess, the safety. I'm nervous.”",
+   "wish": "The easiest party she has ever hosted.",
+   "offer": "We need about a 15 to 20 foot square of grass. We bring the fencing and tent, guide every interaction and pack it all back up.",
+   "scale": "Mini from $335 weekday",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 birthday flyer, type 4",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom mid p1",
+   "id": "screens",
+   "ico": "📺",
+   "who": "Type of mom · school breaks",
+   "name": "The Screen-Time Fighter",
+   "wrong": "“Another school break glued to a screen.” The afternoon turns into tablets.",
+   "wish": "A real outdoor plan she already trusts, so the kids get off screens without a fight.",
+   "offer": "Outdoor days with real animals, nature and hands-on STEM builds. Farm visits, Mommy & Me, homeschool days, or a mobile zoo in the yard.",
+   "scale": "Farm tour $25 / $50",
+   "chips": [
+    "Sheehan Homestead",
+    "STEM on Call"
+   ],
+   "src": "Record: Oct 12, 2026 drop-in families flyer, type 2; JTBD map Nov 15 job 1",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom big p1",
+   "id": "working",
+   "ico": "💼",
+   "who": "Type of mom · working mom",
+   "name": "The Working Mom",
+   "wrong": "“School is out and I still have to work. Where do they go?”",
+   "wish": "Safe, outdoor days her kid begs to go back to, so she can work without guilt.",
+   "offer": "Summer program days on planned dates, booked one day at a time, with a former teacher running the day. 34 family interest forms are on file for the 2027 summer program.",
+   "scale": "About $100 per child per day (open)",
+   "chips": [
+    "Summer program 2027"
+   ],
+   "src": "Record: Oct 12, 2026 drop-in families flyer, type 1; Nov 13 deck Moment 1; capability map D4",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom mid p1",
+   "id": "learning-loss",
+   "ico": "🔬",
+   "who": "Type of mom · learning",
+   "name": "The Learning-Worried Mom",
+   "wrong": "“They'll forget everything over the break.” Or the kid is behind or bored in math and science, and homework turns into fights.",
+   "wish": "Help that actually clicks, and a kid who asks to go.",
+   "offer": "Farm science and STEM challenges from Ann-Marie Sheehan, co-founder, M.Ed., a former public-school teacher, plus STEM on Call sessions and STEM kits to take home.",
+   "scale": "STEM kit $50",
+   "chips": [
+    "STEM on Call",
+    "STEM kits"
+   ],
+   "src": "Record: Oct 12, 2026 drop-in families flyer, type 4; Nov 13 deck Moment 3; journey map",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom mid p1",
+   "id": "hs-beginner",
+   "ico": "📚",
+   "who": "Type of mom · homeschool",
+   "name": "The Overwhelmed Beginner",
+   "wrong": "“A thousand curriculums. What if I pick wrong and fail my kid?”",
+   "wish": "A clear, confident path, and a kid who loves learning.",
+   "offer": "A former teacher on call. Call or text when stuck, use Farm School lessons on the phone, and come to real farm hours with Ann-Marie Sheehan, M.Ed.",
+   "scale": "$40 per 90-min class",
+   "chips": [
+    "Homeschool Farm & STEM"
+   ],
+   "src": "Record: Oct 12, 2026 homeschool personas, persona 1; journey map",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom mid p1",
+   "id": "hs-fresh",
+   "ico": "🌱",
+   "who": "Type of mom · homeschool",
+   "name": "The Fresh Start Mom",
+   "wrong": "“I pulled them out with no plan. What if they fall behind?”",
+   "wish": "A soft landing: a happy, curious kid who is learning again, and a plan that fits.",
+   "offer": "Drop-in farm hours and STEM on Call with a former public-school teacher, plus a real person to call or text while she finds her feet.",
+   "scale": "$40 per class · semester $349 for 10",
+   "chips": [
+    "STEM on Call"
+   ],
+   "src": "Record: Oct 12, 2026 homeschool personas, persona 2; journey map",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family mid p1",
+   "id": "hs-faith",
+   "ico": "🕊️",
+   "who": "Generic family · homeschool",
+   "name": "The Faith-First Family",
+   "wrong": "“Stepping outside our circle means compromising what we believe.”",
+   "wish": "Hands-on learning that honors their values and teaches care for creation.",
+   "offer": "A wholesome, family-run farm. Bring the children to farm hours, or bring Critters on Call to the church or fellowship.",
+   "scale": "$40 per class",
+   "chips": [
+    "Sheehan Homestead",
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 homeschool personas, persona 3",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family mid p1",
+   "id": "hs-searching",
+   "ico": "🤝",
+   "who": "Generic family · homeschool",
+   "name": "The Searching Family",
+   "wrong": "“My kid is lonely, and I don't know if we're doing this right.”",
+   "wish": "Real friends, families like theirs, and a place to belong.",
+   "offer": "Drop-in days and farm events where homeschool families meet, plus free apps that keep the fun going at home.",
+   "scale": "",
+   "chips": [
+    "Critters Play",
+    "Summer program"
+   ],
+   "src": "Record: Oct 12, 2026 homeschool personas, persona 5",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family small p1",
+   "id": "weekend",
+   "ico": "🌞",
+   "who": "Generic family · weekends",
+   "name": "The Weekend Wanderer",
+   "wrong": "“Another weekend of screens and the same old park.”",
+   "wish": "A Saturday that feels like an adventure.",
+   "offer": "Visit Us mornings on a real family farm: feed goats, hold a bunny, meet the chickens and the Great Pyrenees who keep watch.",
+   "scale": "$25 for 2 · $50 whole car",
+   "chips": [
+    "Sheehan Homestead"
+   ],
+   "src": "Record: Oct 12, 2026 Gold farm families flyer, type 1",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family small p1",
+   "id": "value",
+   "ico": "💛",
+   "who": "Generic family · budget",
+   "name": "The Smart-Value Family",
+   "wrong": "“Kids' outings add up fast. We can't do them all.” 62% of parents say they are stressed paying for activities.",
+   "wish": "More farm days for the family, for less.",
+   "offer": "Critter Gold: member savings on mobile bookings and travel, a free 2-person farm visit and a farm gift.",
+   "scale": "$50 join · $100 suggested retail",
+   "chips": [
+    "Critter Gold"
+   ],
+   "src": "Record: Oct 12, 2026 Gold farm families flyer, type 2; Dec 1, 2026 problem statements (LendingTree 2023)",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family small p1",
+   "id": "pet",
+   "ico": "🐾",
+   "who": "Generic family · animal-loving kids",
+   "name": "The Animal-Crazy Kid's Parent",
+   "wrong": "“My kid begs for a pet every day and we just can't right now.”",
+   "wish": "A kid who gets to love animals, without a litter box at home.",
+   "offer": "Their own farm friends to visit. Come back to the same goats and bunnies, and keep learning at home with Farm School and Critters Play.",
+   "scale": "$25 / $50 visits · Gold $50",
+   "chips": [
+    "Critter Gold",
+    "Critters Play"
+   ],
+   "src": "Record: Oct 12, 2026 Gold farm families flyer, type 3",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family small p1",
+   "id": "report",
+   "ico": "🏅",
+   "who": "Generic family · rewards",
+   "name": "The Report-Card Family",
+   "wrong": "The kid brings home a good report card, and the reward turns into toys and candy.",
+   "wish": "A reward that feels special, not spoiled, so effort feels worth it.",
+   "offer": "Visit Us plus a Stead Spin: cheap, special and outdoors. An experience, not stuff.",
+   "scale": "$25 pair · $50 car",
+   "chips": [
+    "Sheehan Homestead",
+    "Stead Spin"
+   ],
+   "src": "Record: Nov 13, 2026 parent jobs deck, Moment 5",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family small p1",
+   "id": "lazy",
+   "ico": "🎁",
+   "who": "Generic family · tight weekend",
+   "name": "The Tight-Budget Weekend",
+   "wrong": "It's a slow weekend and money is tight; free things are crowded or dull.",
+   "wish": "Something free and fun with the kids, to get out of the house without spending.",
+   "offer": "Stead Spin giveaways, free events and Gold giveaways. A real prize from a real farm earns trust before money.",
+   "scale": "",
+   "chips": [
+    "Stead Spin",
+    "Critter Gold"
+   ],
+   "src": "Record: Nov 13, 2026 parent jobs deck, Moment 7",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family small p1",
+   "id": "tour",
+   "ico": "🚜",
+   "who": "Generic family · outings",
+   "name": "The Family Wanting a Real Outing",
+   "wrong": "Zoos are far and hands-off, with crowds, lines and a price that stings for a family.",
+   "wish": "Hands-on time with animals in a calm place, and a memory screens can't give.",
+   "offer": "Visit Us farm tours, goat yoga and Mommy & Me. Small, hands-on and calm: a family farm, not an attraction.",
+   "scale": "$25 / $50",
+   "chips": [
+    "Sheehan Homestead"
+   ],
+   "src": "Record: Nov 13, 2026 parent jobs deck, Moment 8",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family small p1",
+   "id": "grandparents",
+   "ico": "👵",
+   "who": "Generic family · three generations",
+   "name": "The Grandparents-in-Town Family",
+   "wrong": "Grandparents are in town and the visit is only restaurants and TV.",
+   "wish": "One outing all three generations will remember.",
+   "offer": "Farm visits, a mobile zoo at a family gathering, and plants and small farm gifts to take home.",
+   "scale": "$25 / $50",
+   "chips": [
+    "Sheehan Homestead",
+    "Critters on Call"
+   ],
+   "src": "Record: JTBD map Nov 15, 2026, job 7",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family small p1",
+   "id": "gift",
+   "ico": "🎀",
+   "who": "Generic family · holidays",
+   "name": "The Gift-Giver",
+   "wrong": "A holiday or thank-you gift is needed, and everything on the shelf is more plastic.",
+   "wish": "Something they will use and remember, generous without adding clutter.",
+   "offer": "Critter Gold membership, farm-visit vouchers, STEM kits, plants and farm gifts. Gifts are gifts.",
+   "scale": "Gold $50 · vouchers $25 / $50",
+   "chips": [
+    "Critter Gold"
+   ],
+   "src": "Record: JTBD map Nov 15, 2026, job 8",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "mom mid p1",
+   "id": "hour",
+   "ico": "🧘",
+   "who": "Type of mom · emptied out",
+   "name": "The Mom Who Needs an Hour Back",
+   "wrong": "She is emptied out, with no break and no adult hour.",
+   "wish": "A shared hour that is actually restful, so she can be a person again.",
+   "offer": "Goat yoga, backyard goat yoga and Goats & Mimosas. Summer program days and farm mornings give the kids a plan.",
+   "scale": "Goat yoga from $599 (page)",
+   "chips": [
+    "Goat yoga"
+   ],
+   "src": "Record: JTBD map Nov 15, 2026, job 9; journey map",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family mid p1",
+   "id": "trust",
+   "ico": "🛡️",
+   "who": "Generic family · trust",
+   "name": "The Parent Scanning Reviews at Midnight",
+   "wrong": "She does not know who to let near her kids.",
+   "wish": "A known, insured, kind provider, so she can stop scanning reviews at midnight.",
+   "offer": "Critters on Call reliability, insurance and completed vendor packets, clear menus, and Gold as the membership of a place the family already trusts. 280+ five-star reviews across platforms.",
+   "scale": "Gold $50",
+   "chips": [
+    "Critters on Call",
+    "Critter Gold"
+   ],
+   "src": "Record: JTBD map Nov 15, 2026, job 11; Dec 24, 2026 Exercise 1 inventory",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family big p1 b2c",
+   "id": "summer-big",
+   "ico": "☀️",
+   "who": "Generic family · the big summer",
+   "name": "The Family Planning the Whole Summer",
+   "wrong": "Summer stretches for weeks, costs stack week after week, and waitlists and sign-up stress pile on. 40% of parents say they cannot afford camp.",
+   "wish": "One easy yes for the whole summer: outdoors, animals, hands-on, and a kid who comes home tired and happy.",
+   "offer": "The 2027 summer program on the farm with STEM on Call days, led by a former teacher. Teacher-led, animals and hands-on STEM in one place.",
+   "scale": "Michael's example: up to a $10K summer · list $7,000 per child",
+   "chips": [
+    "Summer program 2027"
+   ],
+   "src": "Record: Michael, Dec 24, 2026 (his $10K summer example); capability map D4 (list $7,000 per child; $5,000 per child per season at quota); Nov 13 deck Moment 1",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family big b2c p1",
+   "id": "year",
+   "ico": "📅",
+   "who": "Generic family · the whole year",
+   "name": "The Overwhelmed Family Planner",
+   "wrong": "Birthdays, summer, breaks, learning gaps and weekends all land on the same planner, and the weeks blur together.",
+   "wish": "One trusted place for the whole year, so childhood has a place attached to it.",
+   "offer": "The family path: free games and Stead Spin, farm tours and Mommy & Me, Critter Gold, backyard visits and birthdays, the summer program and bundles, then a family year plan.",
+   "scale": "Path to more than $10K a year per family",
+   "chips": [
+    "Critter Gold",
+    "Family Farm Plan (draft)"
+   ],
+   "src": "Record: Michael, Oct 21, 2026: B2C = overwhelmed family planners, path to more than $10k/year per affluent or middle-class family; journey map, B2C families; TAM memo Nov 18 (family stack $8,491 middle class, $13,464 affluent)",
+   "section": "families"
+  },
+  {
+   "cls": "",
+   "tags": "family mid p4",
+   "id": "rehome-family",
+   "ico": "🐇",
+   "who": "Generic family · move or allergy",
+   "name": "The Family With Nowhere to Bring an Animal",
+   "wrong": "The household moves, or someone in the home develops an allergy, and a loved animal has nowhere trusted to go. Shelters fill and informal placements fall through.",
+   "wish": "A real home and professional care for the animal, not a leftover backyard life.",
+   "offer": "We take animals in. They live on a working farm with husbandry and go out into the community on visits. Many of our animals are rescues.",
+   "scale": "A home, not a sale",
+   "chips": [
+    "Sheehan Homestead",
+    "Animal rescue"
+   ],
+   "src": "Record: Dec 1, 2026 problem statements, #4; Dec 17 teaser slide “Animals need a place to go”",
+   "section": "families"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "cdd-3wk",
+   "ico": "🗓️",
+   "who": "B2B persona · CDD / HOA",
+   "name": "The Three-Weeks-Out Manager",
+   "wrong": "“The event is three weeks out, and the peak dates are already gone.”",
+   "wish": "A whole year planned, and no more scrambling.",
+   "offer": "One planning call, one 12-month calendar. We hold the big days before anyone else can grab them.",
+   "scale": "Starter 3 dates $1,198.49",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 CDD/HOA flyer, type 1; journey map, CDD/HOA",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "cdd-life",
+   "ico": "🏊",
+   "who": "B2B persona · CDD / HOA",
+   "name": "The Lifestyle Director",
+   "wrong": "“Residents say it's ‘same old,’ and the board asks what we got for the money.”",
+   "wish": "Residents talking about it at the pool for weeks.",
+   "offer": "Seasonal anchors plus monthly programming: goat yoga, Mommy & Me, STEM on Call and Bunny Haven socials, with real photos for the newsletter.",
+   "scale": "Most Booked 5 dates $3,772.50 · about $3K–$5K a year",
+   "chips": [
+    "Year-round partner"
+   ],
+   "src": "Record: Oct 12, 2026 CDD/HOA flyer, type 2; journey map; JTBD map (CDD/HOA target about $3,000 a year)",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "club",
+   "ico": "⛳",
+   "who": "B2B persona · country club",
+   "name": "The Club Experience Director",
+   "wrong": "“Young families find the club stuffy, and members' kids are bored.”",
+   "wish": "The club the next generation wants to join.",
+   "offer": "Family days and pool-day petting zoos, plus goat yoga for members.",
+   "scale": "Standard 3 hrs $1,049",
+   "chips": [
+    "Critters on Call",
+    "Goat yoga"
+   ],
+   "src": "Record: Oct 12, 2026 CDD/HOA flyer, type 3; journey map",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "paper",
+   "ico": "📎",
+   "who": "B2B persona · CDD / HOA",
+   "name": "The Paperwork-Weary Manager",
+   "wrong": "“Every event means re-quoting, re-approving and re-filing paperwork.”",
+   "wish": "One call a year, and a calendar that runs itself.",
+   "offer": "A year-round partner: one point of contact, a partner rate on every booking, and paperwork handled once for the year. We carry insurance and complete vendor packets.",
+   "scale": "All Seasons 7 dates $5,263.49 · license $7,500–$12,000 a year",
+   "chips": [
+    "Portfolio plan"
+   ],
+   "src": "Record: Oct 12, 2026 CDD/HOA flyer, type 4; JTBD map programmer jobs 2 and 6; journey map",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "noshow",
+   "ico": "⏱️",
+   "who": "B2B persona · any programmer",
+   "name": "The Planner Facing an Empty Lawn",
+   "wrong": "A side-hustle or volunteer vendor cancels or brings a different show than they sold, and the planner's name is on the flyer.",
+   "wish": "A vendor who actually shows up and does the show they sold, so their reputation stays intact.",
+   "offer": "We show up, we set up, we do the show we sold. Mini at least 6 animals; Standard at least 9.",
+   "scale": "Standard 3 hrs $1,049",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: JTBD map Nov 15, 2026, programmer jobs 1 and 7; Dec 1 problem statements #2",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "senior-repeat",
+   "ico": "🎲",
+   "who": "B2B persona · senior living",
+   "name": "The Activity Director on Repeat",
+   "wrong": "“Bingo again. The same calendar, and the same few residents show up.”",
+   "wish": "The day residents count down to.",
+   "offer": "A standing animal visit on the calendar, monthly or quarterly. Residents get to know the animals.",
+   "scale": "$175 a month · $215 quarterly",
+   "chips": [
+    "Bunny Haven"
+   ],
+   "src": "Record: Oct 12, 2026 senior flyer, type 1; journey map, senior living",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "memory-care",
+   "ico": "🕊️",
+   "who": "B2B persona · memory care",
+   "name": "The Memory Care Lead",
+   "wrong": "“Loud, busy programs agitate my residents. I need calm.”",
+   "wish": "Calmer moments, real smiles and engagement the team will notice.",
+   "offer": "Bunny Haven: soft animals, soft voices and a slow pace, guided at the residents' speed.",
+   "scale": "Business 60/90/120 min $235 / $315 / $399",
+   "chips": [
+    "Bunny Haven"
+   ],
+   "src": "Record: Oct 12, 2026 senior flyer, type 2",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "senior-family",
+   "ico": "👨‍👩‍👧",
+   "who": "B2B persona · senior living",
+   "name": "The Family-Engagement Builder",
+   "wrong": "“Families visit less, and our tours look like everyone else's.”",
+   "wish": "A community families brag about.",
+   "offer": "Animals for family days and open houses. Grandkids and grandparents meet the goats together, with real photos for the newsletter.",
+   "scale": "$235–$399 a visit",
+   "chips": [
+    "Bunny Haven",
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 senior flyer, type 3",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "senior-thin",
+   "ico": "😮‍💨",
+   "who": "B2B persona · senior living",
+   "name": "The Stretched-Thin Director",
+   "wrong": "“Every new program lands on my already short-staffed team.”",
+   "wish": "A program that runs itself, and residents who light up.",
+   "offer": "Low lift by design. We arrive early, set up in 10 to 15 minutes, run the whole hour and pack out. One point of contact.",
+   "scale": "52 visits, $8,606 already on the 2027 book",
+   "chips": [
+    "Bunny Haven"
+   ],
+   "src": "Record: Oct 12, 2026 senior flyer, type 4; journey map, senior living",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog school p2",
+   "id": "vpk",
+   "ico": "🚌",
+   "who": "B2B persona · VPK / preschool",
+   "name": "The VPK Director",
+   "wrong": "“A field trip with 4-year-olds? Buses, slips and chaos.”",
+   "wish": "A field-trip day with zero buses.",
+   "offer": "We come to you. Light and mobile, once fit between two palm trees by a pre-K door. The little ones meet the animals right outside.",
+   "scale": "VPK standing visits",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 VPK/schools flyer, type 1",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog school p2",
+   "id": "stem-teacher",
+   "ico": "🧪",
+   "who": "B2B persona · schools",
+   "name": "The STEM-Minded Teacher",
+   "wrong": "“Standards to hit, and half the class tunes out.”",
+   "wish": "Kids who beg for science.",
+   "offer": "STEM on Call with Ann-Marie Sheehan, M.Ed., a former public-school teacher. Standards-based builds, often paired with an animal visit.",
+   "scale": "$250 school rate · $300/hr list",
+   "chips": [
+    "STEM on Call"
+   ],
+   "src": "Record: Oct 12, 2026 VPK/schools flyer, type 2; journey map",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog school p2",
+   "id": "pta",
+   "ico": "🎪",
+   "who": "B2B persona · PTA",
+   "name": "The PTA Event Chair",
+   "wrong": "“Same festival booths every year, and families walk right past.”",
+   "wish": "The biggest line at the festival.",
+   "offer": "A Critters on Call petting zoo at the fall festival or spring fling. Families see the line at the pen and walk over.",
+   "scale": "Standard 3 hrs",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 VPK/schools flyer, type 3",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog school p2 p5",
+   "id": "principal",
+   "ico": "🏫",
+   "who": "B2B persona · schools",
+   "name": "The Budget-Squeezed Principal",
+   "wrong": "“Our enrichment budget is thin. I can't justify extras.”",
+   "wish": "More enrichment for students, without blowing the budget.",
+   "offer": "The Violet Ticket, our good-cause rate for schools, VPKs and nonprofits, in writing on the quote. Or a sponsor funds the date.",
+   "scale": "Cause pays $459 Mini · $615 Standard (3 hrs)",
+   "chips": [
+    "Violet Tickets"
+   ],
+   "src": "Record: Oct 12, 2026 VPK/schools flyer, type 4; journey map, schools",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "ppec-clinical",
+   "ico": "🩺",
+   "who": "B2B persona · PPEC",
+   "name": "The Clinical-First Director",
+   "wrong": "“Animals near medically fragile kids? Our safety standards come first.”",
+   "wish": "Joy that fits inside the safety rules.",
+   "offer": "We plan the visit around their protocols, rooms and schedule. Calm animals, our team guiding every touch, at a pace the nurses set.",
+   "scale": "PPEC standing $175 a month",
+   "chips": [
+    "Bunny Haven"
+   ],
+   "src": "Record: Oct 12, 2026 PPEC flyer, type 1; journey map",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "ppec-joy",
+   "ico": "🌈",
+   "who": "B2B persona · PPEC",
+   "name": "The Joy-Seeker",
+   "wrong": "“Our kids miss out on the field trips other kids get to take.”",
+   "wish": "A day they get to just be kids.",
+   "offer": "The field trip comes to them: gentle animals, and STEM on Call brings the hands-on lesson.",
+   "scale": "PPEC standing $175 a month",
+   "chips": [
+    "Critters on Call",
+    "STEM on Call"
+   ],
+   "src": "Record: Oct 12, 2026 PPEC flyer, type 2",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "ppec-trust",
+   "ico": "💞",
+   "who": "B2B persona · PPEC",
+   "name": "The Family-Trust Builder",
+   "wrong": "“Parents need to see their child thriving here, not just safe.”",
+   "wish": "Parents who see the smile, and tell other parents.",
+   "offer": "A standing visit on the calendar families can look forward to, and photos for parent updates, with permission.",
+   "scale": "$175 a month · $215 quarterly",
+   "chips": [
+    "Standing visits"
+   ],
+   "src": "Record: Oct 12, 2026 PPEC flyer, type 3",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "church-kids",
+   "ico": "⛪",
+   "who": "B2B persona · church",
+   "name": "The Children's Ministry Leader",
+   "wrong": "“The kids are bored, and Sunday school attendance is slipping.”",
+   "wish": "Kids who can't wait to come back, and bring a friend.",
+   "offer": "Critters on Call at VBS, Sunday school or a ministry day, with lessons about caring for creation.",
+   "scale": "Violet plans from $798.99",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 church flyer, type 1",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "church-outreach",
+   "ico": "🎃",
+   "who": "B2B persona · church",
+   "name": "The Outreach Organizer",
+   "wrong": "“Our trunk-or-treat needs a draw, or it's just our own members again.”",
+   "wish": "New families walking onto the campus.",
+   "offer": "A petting zoo at the fall festival, trunk-or-treat or Easter egg hunt, with chicks and bunnies in spring.",
+   "scale": "Violet single date",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 church flyer, type 2",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "church-fellow",
+   "ico": "☕",
+   "who": "B2B persona · church",
+   "name": "The Fellowship Coordinator",
+   "wrong": "“Fellowship hour is coffee and the same five people.”",
+   "wish": "A fellowship hour people stay for.",
+   "offer": "Bunny Haven for fellowship or family hour. Grandparents, parents and kids gather around the bunnies together.",
+   "scale": "Bunny Haven visit",
+   "chips": [
+    "Bunny Haven"
+   ],
+   "src": "Record: Oct 12, 2026 church flyer, type 3",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2 p5",
+   "id": "church-steward",
+   "ico": "🤲",
+   "who": "B2B persona · church",
+   "name": "The Careful Steward",
+   "wrong": "“Every dollar is a tithe, and not every vendor shares our values.”",
+   "wish": "Ministry that honors their values and their budget.",
+   "offer": "A wholesome, family-run farm, and the Violet Ticket good-cause rate in writing on the quote.",
+   "scale": "Cause pays $459 Mini (3 hrs)",
+   "chips": [
+    "Violet Tickets"
+   ],
+   "src": "Record: Oct 12, 2026 church flyer, type 4",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "culture",
+   "ico": "🍕",
+   "who": "B2B persona · corporate",
+   "name": "The Culture Lead",
+   "wrong": "“Another pizza party nobody wants to come to.”",
+   "wish": "The team event people RSVP to.",
+   "offer": "Goat yoga at the office or campus, all levels, with friendly goats wandering through. Back-to-back sessions for bigger teams.",
+   "scale": "Team Day $1,295",
+   "chips": [
+    "Goat yoga"
+   ],
+   "src": "Record: Oct 12, 2026 corporate/festival flyer, type 1; journey map",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "festival",
+   "ico": "🎡",
+   "who": "B2B persona · festivals",
+   "name": "The Festival Organizer",
+   "wrong": "“Crowds walk right past the booths. We have no anchor.”",
+   "wish": "The busiest corner of the festival.",
+   "offer": "Our Signature pen: at least 9 animals plus seasonal babies when available, with fencing, tent and crew.",
+   "scale": "Standard + Full Side",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 corporate/festival flyer, type 2",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "familyday",
+   "ico": "👨‍👩‍👧‍👦",
+   "who": "B2B persona · corporate",
+   "name": "The Family Day Planner",
+   "wrong": "“The kids get bored, and families leave early.”",
+   "wish": "Families who stay until the very end.",
+   "offer": "A petting zoo plus a STEM on Call booth. Little ones meet the animals, bigger kids build and test, and parents relax.",
+   "scale": "Appreciation lunch $335 · Standard 3 hrs $1,049",
+   "chips": [
+    "Critters on Call",
+    "STEM on Call"
+   ],
+   "src": "Record: Oct 12, 2026 corporate/festival flyer, type 3; journey map",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "brand",
+   "ico": "📸",
+   "who": "B2B persona · corporate",
+   "name": "The Brand Activation Lead",
+   "wrong": "“Our activation gets no foot traffic, no photos and no buzz.”",
+   "wish": "The photos the feed has been missing.",
+   "offer": "Animals stop traffic. Cameo animal moments for photos and announcements, and a pen people line up for and share.",
+   "scale": "Standard 3 hrs $1,049",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 corporate/festival flyer, type 4",
+   "section": "personas"
+  },
+  {
+   "cls": "b2b",
+   "tags": "b2b prog p2",
+   "id": "coop",
+   "ico": "🧭",
+   "who": "B2B persona · homeschool co-op",
+   "name": "The Co-op Planner",
+   "wrong": "“Another forgettable field trip, bored kids, and the co-op budget gone.”",
+   "wish": "The field trip the kids talk about all week.",
+   "offer": "A co-op field trip to the farm, or Critters on Call and STEM on Call come to them.",
+   "scale": "$299 small · $499 large",
+   "chips": [
+    "Field trips",
+    "STEM on Call"
+   ],
+   "src": "Record: Oct 12, 2026 homeschool personas, persona 4; journey map",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b owner p3",
+   "id": "slow-sat",
+   "ico": "🍺",
+   "who": "B2B persona · venue / local business",
+   "name": "The Slow-Saturday Owner",
+   "wrong": "“Saturday afternoons are dead, and ads aren't working.”",
+   "wish": "A full patio, without hiring anyone.",
+   "offer": "Ticketed cross-promo: the venue hosts a Sheehan Homestead date, guests buy tickets on our link, and we handle the animals and checkout.",
+   "scale": "",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 brewery/venue flyer, type 1; JTBD map owners",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b owner p3",
+   "id": "sig-brewer",
+   "ico": "🍻",
+   "who": "B2B persona · venue / local business",
+   "name": "The Signature-Event Brewer",
+   "wrong": "“Trivia night again. We need an event people plan their weekend around.”",
+   "wish": "The event people tag their friends in.",
+   "offer": "Goat yoga with their bar service, as a recurring date on the calendar.",
+   "scale": "Goat yoga $799 weekend list",
+   "chips": [
+    "Goat yoga"
+   ],
+   "src": "Record: Oct 12, 2026 brewery/venue flyer, type 2; journey map",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b owner p3",
+   "id": "fam-venue",
+   "ico": "👨‍👩‍👦",
+   "who": "B2B persona · venue / local business",
+   "name": "The Family-Friendly Venue",
+   "wrong": "“Parents skip us because there's nothing for the kids.”",
+   "wish": "Families who become regulars.",
+   "offer": "A petting zoo on the lawn or sidewalk, or a ticketed Mommy & Me morning.",
+   "scale": "Mini petting zoo",
+   "chips": [
+    "Critters on Call"
+   ],
+   "src": "Record: Oct 12, 2026 brewery/venue flyer, type 3",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b owner p3",
+   "id": "new-open",
+   "ico": "🎀",
+   "who": "B2B persona · venue / local business",
+   "name": "The New-Opening Owner",
+   "wrong": "“We're opening, and nobody knows we exist.”",
+   "wish": "A line out the door on day one.",
+   "offer": "Animals for the soft open or ribbon cutting, plus a social shout-out or feature that tells their story to our farm family.",
+   "scale": "",
+   "chips": [
+    "Stead Shout"
+   ],
+   "src": "Record: Oct 12, 2026 brewery/venue flyer, type 4",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b owner p3",
+   "id": "owner-seen",
+   "ico": "📣",
+   "who": "B2B persona · local business owner",
+   "name": "The Owner Who Wants to Be Seen",
+   "wrong": "Being a business owner is hard. They need cheap, decent publicity without buying a billboard.",
+   "wish": "A small, kind public moment, so people meet the business with a good feeling.",
+   "offer": "Start with a free Stead Shout. Climb if it helps: a reel with an animal, Gold memberships donated in their name, placement in the Gold app.",
+   "scale": "",
+   "chips": [
+    "Stead Shout",
+    "Local GOAT"
+   ],
+   "src": "Record: JTBD map Nov 15, 2026, business owners; Dec 1 problem statements #3",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b owner p3 p5",
+   "id": "owner-give",
+   "ico": "💝",
+   "who": "B2B persona · local business owner",
+   "name": "The Owner Who Wants to Give More",
+   "wrong": "Local business owners want to give more, market and operate better, but lack an easy, trusted, visible way to do it.",
+   "wish": "The gift and the story to travel together, so the team feels proud and the gift lands.",
+   "offer": "Sponsor a mobile petting zoo, farm visit, STEM on Call or Critter Gold for a nonprofit, school or church. We deliver the day and the proof: photos, a social shout-out and signage.",
+   "scale": "$300–$1,000 sponsored visit · $1,500+ co-sponsor",
+   "chips": [
+    "Sponsor match"
+   ],
+   "src": "Record: Dec 17 teaser slide; Dec 1 problem statements #3 and #5; JTBD map owner ladder",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b owner p3",
+   "id": "owner-consult",
+   "ico": "📈",
+   "who": "B2B persona · local business owner",
+   "name": "The Owner Who Wants to Operate Better",
+   "wrong": "The owner wonders how a farm became a category leader so fast, and has no playbook of their own.",
+   "wish": "A taste of that thinking before deciding on a real engagement.",
+   "offer": "Market Intelligence Partner with a free assessment, a $500 strategy call, then playbook, program or territory licenses and consulting.",
+   "scale": "$500 assessment · licenses $5,500–$25,000",
+   "chips": [
+    "Consulting",
+    "Licensing"
+   ],
+   "src": "Record: JTBD map Nov 15 owners job 3; TAM memo Nov 18 ladder; journey map, partners/licensing",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b give p5",
+   "id": "nonprofit",
+   "ico": "🫶",
+   "who": "B2B persona · nonprofit / school / church",
+   "name": "The Worthy Group That Can't Fund the Visit",
+   "wrong": "A worthy nonprofit, school, church or event needs a visit it cannot always fund.",
+   "wish": "Someone to find them a sponsor and deliver the day.",
+   "offer": "We'll find you a sponsor; nominate your group. Violet Tickets, Critter Gold comped for charities, and pay-what-you-wish for partners.",
+   "scale": "Violet cause rates · 1,000+ gifts given",
+   "chips": [
+    "Violet Tickets",
+    "Giving"
+   ],
+   "src": "Record: Dec 1, 2026 problem statements, #5",
+   "section": "personas"
+  },
+  {
+   "cls": "give",
+   "tags": "b2b give p5",
+   "id": "philanthropist",
+   "ico": "🌟",
+   "who": "B2B persona · philanthropist",
+   "name": "The Willing Giver",
+   "wrong": "A philanthropist is willing to give, but has no easy, trusted, visible way to do it locally.",
+   "wish": "Impact first, and proof it happened.",
+   "offer": "The sponsor funds the visit, the group gets the day, and the donor gets a report back with photos: joy, learning, wellness.",
+   "scale": "Giving retainers $1,000 / $2,500 / $5,000 a month",
+   "chips": [
+    "Giving"
+   ],
+   "src": "Record: Dec 1, 2026 problem statements, #5; journey map, corporate/sponsors",
+   "section": "personas"
+  },
+  {
+   "cls": "",
+   "tags": "eco p4",
+   "id": "rescue-org",
+   "ico": "🐐",
+   "who": "Community · animals",
+   "name": "The Animal That Needs a Place to Go",
+   "wrong": "Animals need a place to go. After a move or an allergy, shelters fill and informal placements fall through.",
+   "wish": "A real home with professional care.",
+   "offer": "Rescued and gifted animals live on the working farm and go out to kids, seniors and schools. The animal gets a home; the community gets the visit.",
+   "scale": "Many of our animals are rescues",
+   "chips": [
+    "Sheehan Homestead"
+   ],
+   "src": "Record: Dec 1, 2026 problem statements, #4; Dec 17 teaser slide",
+   "section": "personas"
+  },
+  {
+   "cls": "",
+   "tags": "eco p6",
+   "id": "helper",
+   "ico": "🧑‍🌾",
+   "who": "Community · local talent",
+   "name": "The Local Talented Person Who Needs Work",
+   "wrong": "Local talented people need work. Macro: the exodus from corporate, talented people reinventing themselves.",
+   "wish": "Paid, flexible work with a path up.",
+   "offer": "Helper roles as paid gig work: training in the helper app, paid gigs, and a path to lead or route supervisor. The crew bench covers up to 8 gigs at once.",
+   "scale": "About $20–$25 an hour",
+   "chips": [
+    "Helper app",
+    "Crew"
+   ],
+   "src": "Record: Dec 17 teaser slide and cues; journey map, helpers/1099s; capability map A1",
+   "section": "personas"
+  },
+  {
+   "cls": "",
+   "tags": "eco p7",
+   "id": "landfill",
+   "ico": "♻️",
+   "who": "Community · usable goods",
+   "name": "The Family That Needs Good, Usable Stuff",
+   "wrong": "Good, usable stuff ends up in the landfill instead of in the hands of people who need it.",
+   "wish": "Good things passed on to people who will use them.",
+   "offer": "Shown on the record as upcycled goods put back to work: 1,000+ upcycled poker chips with QR codes handed out, and STEM on Call upcycled labs.",
+   "scale": "",
+   "chips": [
+    "Upcycled",
+    "Stead Spin"
+   ],
+   "src": "Record: Dec 17 teaser slide; Dec 24 Exercise 1 inventory (upcycled poker chips); journey map (STEM on Call upcycled labs)",
+   "section": "personas"
+  }
+ ],
+ "ps": [
+  [
+   "index.html",
+   "Overview"
+  ],
+  [
+   "families.html",
+   "Moms & families"
+  ],
+  [
+   "b2b.html",
+   "B2B macro & personas"
+  ],
+  [
+   "index.html#problems",
+   "Problem statements"
+  ],
+  [
+   "index.html#scale",
+   "Small to big"
+  ]
+ ]
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's in it for them · Reverse-engineered value by ideal customer · Sheehan Homestead</title>
+<meta name="description" content="Sheehan Homestead: every ideal customer worked backward from their own self-interest to the product, use case and deal dollars.">
+<style>
+:root{--green:#1f4d2e;--green2:#2f6b41;--gold:#c9a227;--gold2:#e8c766;--cream:#fbf6ea;--ink:#22301f;--muted:#5d6b58;--card:#fffdf7;--line:#e6dcc2;--red:#9a3b2e;--blue:#2d5d7b;--plum:#6b3f6e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45}
+a{color:var(--green2)}.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.hero{background:linear-gradient(135deg,#173d24 0%,#245c36 60%,#2f6b41 100%);color:#fff;padding:30px 0 26px;border-bottom:6px solid var(--gold)}
+.hero-in{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero img{width:110px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.35);background:#fff}
+.hero h1{font-family:Georgia,serif;font-size:clamp(26px,4vw,44px);margin:0 0 8px;line-height:1.1}.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{margin:0;max-width:780px;font-size:17px;color:#eef4ea}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold2);font-weight:700;margin-bottom:8px}
+nav.top{position:sticky;top:0;z-index:20;background:#fffdf7ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav.top a{text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;color:var(--green);border:1px solid transparent}
+nav.top a:hover{border-color:var(--gold);background:#fff}nav.top a.ext{color:var(--blue)}
+section{padding:28px 0 8px}
+h2{font-family:Georgia,serif;font-size:clamp(22px,3vw,32px);margin:0 0 6px;color:var(--green)}
+h2 .num{display:inline-block;background:var(--gold);color:#fff;border-radius:8px;padding:0 10px;margin-right:8px;font-size:.7em;vertical-align:middle}
+.lead{color:var(--muted);max-width:920px;margin:0 0 16px;font-size:16px}
+.chain{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.chain div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:10px;font-size:13.5px}
+.chain b{display:block;color:var(--green);font-size:14px}.chain i{font-style:normal;color:var(--gold);font-weight:800}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f3ead2;color:var(--green)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.click{cursor:pointer}tr.click:hover{background:#fff6dc}
+.tblwrap{overflow-x:auto}
+.probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.prob{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green2);border-radius:12px;padding:12px}
+.prob.sub{border-left-color:var(--gold);background:#fffaf0}
+.prob .tag{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.prob h3{margin:4px 0;font-family:Georgia,serif;color:var(--green);font-size:19px}.prob p{margin:0 0 8px;font-size:14px}
+.pill{display:inline-block;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;margin:2px 3px 2px 0;cursor:pointer;color:var(--green)}
+.pill:hover{border-color:var(--gold)}
+.filters{position:sticky;top:46px;z-index:15;background:var(--cream);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters select,.filters input{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+.filters input{flex:1;min-width:160px}.filters button{font:inherit;font-size:14px;padding:7px 12px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#fff;font-weight:700;cursor:pointer}
+.count{font-size:14px;color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(40,60,30,.06);overflow:hidden;display:flex;flex-direction:column}
+.card .hd{display:flex;gap:10px;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#173d24,#2f6b41);color:#fff;border-bottom:3px solid var(--gold)}
+.card .ico{font-size:26px}.card .who{font-size:12px;color:var(--gold2);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.card h3{margin:2px 0 0;font-family:Georgia,serif;font-size:19px}
+.wiifm{margin:12px 14px 4px;background:#fff6d6;border:2px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:16px;font-family:Georgia,serif;color:#3b2f06}
+.wiifm small{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8a6d0f;font-weight:800;margin-bottom:3px}
+ol.steps{list-style:none;margin:6px 0 0;padding:0 14px 8px;counter-reset:s}
+ol.steps li{position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed var(--line);font-size:14px}
+ol.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;background:var(--green2);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+ol.steps li.first:before{content:"1"}
+ol.steps b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.wrongtxt{color:var(--red)}
+.money{margin:4px 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.money div{border-radius:10px;padding:8px 10px;font-size:13px}
+.money .rec{background:#eef5ec;border:1px solid #bcd6b8}.money .calc{background:#eef2f6;border:1px solid #c4d2df}
+.money b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.money .rec b{color:var(--green)}.money .calc b{color:var(--blue)}.money .big{font-size:17px;font-weight:800;display:block}
+.money .full{grid-column:1/-1;background:#fffaf0;border:1px solid var(--line)}
+.ft{margin-top:auto;padding:8px 14px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.ft a{font-weight:600}.rev{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 8px;font-size:11.5px;margin:2px 3px 2px 0;text-decoration:none}
+.note{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:14.5px;max-width:980px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
+@media(max-width:900px){nav.top .wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav.top a{white-space:nowrap;flex:0 0 auto}.chain{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.filters{top:0;position:relative}.money{grid-template-columns:1fr}}
+</style></head><body>
+<header class="hero"><div class="wrap hero-in"><img src="assets/gold-card.jpg" alt="Critter Gold card, the Critters on Call logo"><div>
+<div class="kicker">Sheehan Homestead · Critters on Call · STEM on Call · Critter Gold</div>
+<h1>What's in it for them: <em>value built backward</em></h1>
+<p>Every ideal customer, worked backward from their own self-interest: who they are, what they get, the splinter in the paw, the problem statement and who it solves, the advantage, the product that follows from the need, the use case, and the deal dollars. Only then do we build the product.</p>
+</div></div></header>
+<nav class="top"><div class="wrap"><a href="#how">How it reads</a><a href="#icps">By ICP</a><a href="#problems">Problem statements</a><a href="#map">The map</a><a href="#gaps">Gaps</a>
+<a class="ext" href="../icp-empathy-visuals/">Empathy visuals</a><a class="ext" href="../icp-account-tree/">ICP account tree</a><a class="ext" href="../revenue-stack/">Revenue stack</a></div></nav>
+
+<section id="how"><div class="wrap"><h2><span class="num">1</span>How each card reads</h2>
+<p class="lead">Reverse-engineered, empathy-based value creation. Start with the person and what's in it for them. The product is the last thing we get to, so it fits the need instead of being jammed in. A generous value exchange: they get more than they pay for, and we get paid.</p>
+<div class="chain">
+<div><i>1</i><b>Who they are</b>The persona</div>
+<div><i>2</i><b>What's in it for me</b>In their words</div>
+<div><i>3</i><b>The splinter</b>The moment that goes wrong</div>
+<div><i>4</i><b>Problem statement</b>And the people it solves</div>
+<div><i>5</i><b>The advantage</b>Why us, not the usual option</div>
+<div><i>6</i><b>The product</b>What follows from the need</div>
+<div><i>7</i><b>The use case</b>Where it gets used, and the revenue line</div>
+<div><i>8</i><b>Deal dollars</b>Recorded kept apart from calculated</div>
+</div></div></section>
+
+<section id="icps"><div class="wrap"><h2><span class="num">2</span>By ICP: recorded dollars vs calculated opportunity</h2>
+<p class="lead">Recorded dollars are real paid bookings on the payer record. Calculated opportunity is the summed middle-case deal across every account in the ICP account tree. The two are never added together. Click a row to filter the map.</p>
+<div class="tblwrap"><table id="icpTable"><thead><tr><th>ICP</th><th>Personas</th><th>Recorded dollars</th><th>Accounts</th><th>Calculated opportunity (mid)</th><th>Calculated range (under – best)</th></tr></thead><tbody></tbody></table></div>
+<p class="lead" style="margin-top:8px" id="recNote"></p></div></section>
+
+<section id="problems"><div class="wrap"><h2><span class="num">3</span>Problem statements, and the people each one solves</h2>
+<p class="lead">In the order already on the empathy visuals. Click a person to jump to their card.</p>
+<div class="probs" id="probs"></div></div></section>
+
+<section id="map"><div class="wrap"><h2><span class="num">4</span>The WIIFM map</h2>
+<div class="filters">
+<select id="fIcp" aria-label="ICP"><option value="">All ICPs</option></select>
+<select id="fSeg" aria-label="Segment or use case"><option value="">All segments</option></select>
+<select id="fProb" aria-label="Problem statement"><option value="">All problem statements</option></select>
+<select id="fRev" aria-label="Revenue line"><option value="">All revenue lines</option></select>
+<input id="fQ" type="search" placeholder="Search a word, a persona, a product">
+<button id="fReset" type="button">Reset</button><span class="count" id="count"></span></div>
+<div class="grid" id="grid"></div></div></section>
+
+<section id="gaps"><div class="wrap"><h2><span class="num">5</span>Gaps in the record</h2><div id="gapBox"></div></div></section>
+<footer><div class="wrap">Sheehan Homestead, Jacksonville and Northeast Florida. Co-founded by Michael Sheehan and Ann-Marie Sheehan. Persona wording, prices and sources come from the <a href="../icp-empathy-visuals/">empathy visuals</a>; per-deal ranges and account counts come from the <a href="../icp-account-tree/">ICP account tree</a>; revenue lines follow the <a href="../revenue-stack/">revenue stack</a>.</div></footer>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=n=>n==null?'—':'$'+Math.round(n).toLocaleString('en-US');
+const usd2=n=>n==null?'—':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const short=n=>n==null?'—':n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e4?'$'+Math.round(n/1e3)+'K':usd(n);
+let D;
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()});
+function pLabel(p){return p.tag+' · '+p.title}
+function init(){
+ const tb=$('#icpTable tbody');
+ tb.innerHTML=D.icps.map(i=>'<tr class="click" data-icp="'+esc(i.icp)+'"><td><b>'+esc(i.icp)+'</b></td><td class="n">'+i.n+'</td><td class="n">'+(i.rec==null?'None recorded':usd2(i.rec))+'</td><td class="n">'+(i.acc?i.acc.toLocaleString():'—')+'</td><td class="n">'+(i.calc==null?'Not an account list':usd(i.calc))+'</td><td class="n">'+(i.calc==null?'—':short(i.calcU)+' – '+short(i.calcB))+'</td></tr>').join('');
+ tb.querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{set({icp:tr.dataset.icp});location.hash='map'});
+ $('#recNote').textContent='Recorded total on the payer record: '+usd2(D.recTotal)+'. Programmer recorded dollars include parks & rec and colleges; '+usd2(D.gapReal.find(g=>g.seg==='Other booked work')?.rec)+' of other booked work is not tied to an ICP.';
+ // problems
+ const main=D.probs;
+ $('#probs').innerHTML=main.map(p=>{const ppl=D.cards.filter(c=>c.pk.includes(p.key)&&(p.tag.startsWith('B2C')?['summer-big','year'].includes(c.id):true));
+  return '<div class="prob'+(p.tag.startsWith('Problem')?'':' sub')+'"><div class="tag">'+esc(p.tag)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p><div><b style="font-size:12px;color:var(--muted)">SOLVES '+ppl.length+' PEOPLE:</b><br>'+ppl.map(c=>'<span class="pill" data-go="'+c.id+'">'+esc(c.ico+' '+c.name)+'</span>').join('')+'</div></div>'}).join('');
+ document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{set({});setTimeout(()=>{const el=document.getElementById('c-'+e.dataset.go);el&&el.scrollIntoView({behavior:'smooth',block:'start'});el&&(el.style.outline='3px solid var(--gold)')},50)});
+ const uniq=a=>[...new Set(a)];
+ uniq(D.cards.map(c=>c.icp)).forEach(v=>$('#fIcp').add(new Option(v,v)));
+ uniq(D.cards.map(c=>c.seg)).forEach(v=>$('#fSeg').add(new Option(v,v)));
+ D.probs.filter(p=>p.tag.startsWith('Problem')||p.key==='p6'||p.key==='p7').forEach(p=>{if(![...$('#fProb').options].some(o=>o.value===p.key))$('#fProb').add(new Option(pLabel(p),p.key))});
+ Object.entries(D.rev).forEach(([k,v])=>$('#fRev').add(new Option('Rev '+k+' · '+v,k)));
+ ['#fIcp','#fSeg','#fProb','#fRev'].forEach(s=>$(s).onchange=render);$('#fQ').oninput=render;
+ $('#fReset').onclick=()=>set({});
+ const q=new URLSearchParams(location.search);set({icp:q.get('icp')||'',seg:q.get('seg')||'',prob:q.get('prob')||'',rev:q.get('rev')||'',q:q.get('q')||''});
+ gaps();
+}
+function set(o){$('#fIcp').value=o.icp||'';$('#fSeg').value=o.seg||'';$('#fProb').value=o.prob||'';$('#fRev').value=o.rev||'';$('#fQ').value=o.q||'';render()}
+function card(c){
+ const m=c.money,probs=D.probs.filter(p=>c.pk.includes(p.key)&&(p.tag.startsWith('Problem')||p.key==='p6'||p.key==='p7'));
+ const same=D.cards.filter(x=>x.problem===c.problem).length;
+ const rec=m.rec==null?'<span class="big">None recorded</span>No paid bookings on the payer record for this segment yet.':'<span class="big">'+usd2(m.rec)+'</span>'+m.recN+' payers, '+m.recB+' bookings · '+esc(m.recSeg||m.segLabel)+(c.icp==='Parents and families'?'':' (segment total, shared by every persona in it)');
+ const calc=m.calc?'<span class="big">'+usd(m.calc.mid)+'</span>'+m.accN.toLocaleString()+' accounts, mid case · '+short(m.calc.under)+' – '+short(m.calc.best)+' · '+esc(m.segLabel):'<span class="big">—</span>'+esc(m.calcNote);
+ const dealRange=(c.deal.under||c.deal.mid||c.deal.best)?'Calculated per deal (account tree): under '+usd(c.deal.under)+' · mid '+usd(c.deal.mid)+' · best '+usd(c.deal.best):'Calculated per deal: $0 (free or non-cash value exchange)';
+ return '<article class="card" id="c-'+c.id+'"><div class="hd"><div class="ico">'+c.ico+'</div><div><div class="who">'+esc(c.who)+'</div><h3>'+esc(c.name)+'</h3></div></div>'+
+ '<ol class="steps"><li><b>1 · Who they are</b>'+esc(c.name)+' · '+esc(c.icp)+' · '+esc(c.seg)+'</li></ol>'+
+ '<div class="wiifm"><small>2 · What\'s in it for me</small>“'+esc(c.wiifm)+'”</div><ol class="steps" style="counter-reset:s 2">'+
+ '<li><b>3 · The splinter in the paw</b><span class="wrongtxt">'+esc(c.wrong)+'</span><br><span style="color:var(--muted)">What they wish they had: '+esc(c.wish)+'</span></li>'+
+ '<li><b>4 · Problem statement · solves '+same+' personas</b>'+esc(c.problem)+(probs.length?' <span style="color:var(--muted)">('+probs.map(p=>esc(p.tag.split(' · ')[0])).join(', ')+')</span>':'')+'</li>'+
+ '<li><b>5 · The advantage</b>'+esc(c.adv)+'</li>'+
+ '<li><b>6 · The product that follows</b>'+esc(c.offer)+'</li>'+
+ '<li><b>7 · The use case</b>'+esc(c.who)+'. Revenue line: '+c.revs.map(r=>'<a class="rev" href="../revenue-stack/" title="'+esc(D.rev[r])+'">Rev '+r+' · '+esc(D.rev[r])+'</a>').join('')+'</li>'+
+ '<li><b>8 · Deal dollars</b>Published price on record: '+esc(c.price||'none on record')+'<br>'+dealRange+'</li></ol>'+
+ '<div class="money"><div class="rec"><b>Recorded dollars</b>'+rec+'</div><div class="calc"><b>Calculated opportunity</b>'+calc+'</div></div>'+
+ '<div class="ft">Source: '+esc(c.src)+' · <a href="../icp-empathy-visuals/#'+c.id+'">Empathy card</a> · <a href="../icp-account-tree/">Account tree</a></div></article>';
+}
+function render(){
+ const f={icp:$('#fIcp').value,seg:$('#fSeg').value,prob:$('#fProb').value,rev:$('#fRev').value,q:$('#fQ').value.trim().toLowerCase()};
+ const L=D.cards.filter(c=>(!f.icp||c.icp===f.icp)&&(!f.seg||c.seg===f.seg)&&(!f.prob||c.pk.includes(f.prob))&&(!f.rev||c.revs.includes(+f.rev))&&(!f.q||JSON.stringify(c).toLowerCase().includes(f.q)));
+ $('#grid').innerHTML=L.map(card).join('')||'<p>No personas match.</p>';
+ $('#count').textContent=L.length+' of '+D.cards.length+' personas';
+ const p=new URLSearchParams();Object.entries(f).forEach(([k,v])=>v&&p.set(k,v));history.replaceState(null,'',(p.toString()?'?'+p:location.pathname)+location.hash);
+}
+function gaps(){
+ const g=[];
+ g.push('<b>Segments with accounts but no persona card yet:</b> '+D.gapKinds.map(k=>esc(k.kind)+' ('+k.n+' accounts, '+usd(k.mid)+' calculated mid)').join('; ')+'. These need their own WIIFM cards.');
+ g.push('<b>Recorded dollars not tied to a persona:</b> '+D.gapReal.map(k=>esc(k.seg)+' '+usd2(k.rec)+' from '+k.n+' payers').join('; ')+'.');
+ g.push('<b>Business owners:</b> '+D.icps.find(i=>i.icp==='Business owners').acc+' sponsor and owner accounts carry calculated opportunity, but no paid business-owner booking is on the payer record.');
+ g.push('<b>Families, animals, talent and goods</b> are not accounts in the account tree, so they show per-deal ranges and recorded family bookings only, with no summed opportunity.');
+ g.push('<b>Festival organizers and homeschool co-ops</b> have accounts in the tree but no recorded paid bookings yet.');
+ g.push('<b>What\'s in it for me lines and advantages</b> are written from each persona\'s existing moment, wish and offer on the empathy visuals. They have not been tested with real customers yet.');
+ $('#gapBox').innerHTML='<div class="note"><ul style="margin:0;padding-left:18px">'+g.map(x=>'<li style="margin:4px 0">'+x+'</li>').join('')+'</ul></div>';
+}
+</script></body></html>
