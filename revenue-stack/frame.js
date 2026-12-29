@@ -67,7 +67,7 @@ const PMAP={}; function P(id){ if(!PMAP[id]) F.personas.forEach(p=>PMAP[p.id]=p)
 function go(h){ history.pushState({},'',location.pathname+location.search+h); route(true); }
 function onClick(e){
  const el=e.target.closest('[data-go]');
- if(el){ e.preventDefault(); go(el.getAttribute('data-go')); return; }
+ if(el){ e.preventDefault(); const h=el.getAttribute('data-go'); if(/^#\/a\//.test(h) && parse()[0]!=='a') setAcctFrom(sectionOf(parse())); go(h); return; }
  const bk=e.target.closest('[data-back]');
  if(bk){ e.preventDefault(); if(history.state&&history.state.root) go('#/s/1'); else history.back(); return; }
  const so=e.target.closest('[data-sort]');
@@ -77,6 +77,20 @@ function onClick(e){
  const ch=e.target.closest('[data-chip]');
  if(ch){ const [k,v]=ch.getAttribute('data-chip').split('|'); FIL[k]=FIL[k]===v?'':v; LIST.lim=50; render(); return; }
 }
+
+// which section an account was opened from, so its breadcrumb matches
+function sectionOf(p){
+ const top=p[0]||'s';
+ if(top==='s') return Math.min(8,Math.max(1,+p[1]||1));
+ if(top==='list'){ const kind=p[1]||'all'; return kind==='prev'||kind.startsWith('cold')||kind==='homeco'?4:(['goat','sponsor','smallbiz'].includes(kind)?6:(kind==='green'||kind==='yellow'||kind==='red'?7:1)); }
+ if(top==='ev') return 4;
+ if(top==='v') return 5;
+ if(top==='uc'||top==='prob'||top==='p') return 3;
+ return CURSEC||1;
+}
+let ACCTFROM=3;
+try{ACCTFROM=+sessionStorage.getItem('acctfrom')||3}catch(_){}
+function setAcctFrom(n){ ACCTFROM=n||3; try{sessionStorage.setItem('acctfrom',ACCTFROM)}catch(_){} }
 function parse(){
  const h=location.hash.replace(/^#\/?/,'');
  const parts=h.split('/').map(x=>{try{return dec(x)}catch(_){return x}});
@@ -149,7 +163,7 @@ function enableBlock(u){
 }
 function guardBlock(u){
  const c=F.usecases[u]; if(!c) return '';
- const g=(x)=>'<div class="row static">'+esc(x.t)+'<div class="small">Source: <a href="'+x.src+'" target="_blank" rel="noopener">'+esc(x.srcLabel)+'</a></div></div>';
+ const g=(x)=>'<div class="row static">'+esc(x.t)+'<div class="small">Source: '+(x.src?'<a href="'+x.src+'" target="_blank" rel="noopener">'+esc(x.srcLabel)+'</a>':esc(x.srcLabel))+'</div></div>';
  let h='<h3>Guardrails and light</h3><p>'+lt(c.light)+esc(c.why)+(c.unlock?'<br><b>Unlocks it:</b> '+esc(c.unlock):'')+'</p>';
  h+='<p class="k">Best practice</p>'+(c.bp.length?c.bp.map(g).join(''):'<div class="gap">Gap: no best-practice guardrail on record for this use case.</div>');
  h+='<p class="k">Legal / compliance</p>'+(c.legal.length?c.legal.map(g).join(''):'<div class="gap">Gap: no sourced legal guardrail attached to this use case.</div>');
@@ -220,7 +234,9 @@ const LIGHTS={
   ['Talent management from the second represented performer','Santa Randy, Patrick and Stacey are three verbal partners, so more than one performer is represented.','DBPR talent agency license before representing the second performer for compensation.'],
   ['Exotics (Patrick)','Exotic animals shown to the public need an FWC exhibition permit.','Confirm Patrick\'s FWC exhibition permit before booking exotics.']
  ],
- red:[],
+ red:[
+  ['Facebook Marketplace listings and bookings','Stopped by Michael on Dec 28, 2026: "we wont fbmp anymore." Past Marketplace bookings stay in recorded history.','Michael decides to use Facebook Marketplace again.',"Michael's decision, Dec 28, 2026",null]
+ ],
  gray:[
   ['Eggs','Tracked, not actively sold.','Limited egg farm permit, washed and air-dried, 45°F or colder, labeled cartons.'],
   ['Beef','Tracked, not actively sold.','Only in a separate area of the farm, once the business is much larger.'],
@@ -376,7 +392,8 @@ function section(n){
   LIGHTS.yellow.forEach(x=>{h+='<div class="row static"><b>'+esc(x[0])+'</b><div class="m">'+esc(x[1])+(x[2]?'<br><b>Unlocks it:</b> '+esc(x[2]):'')+'</div></div>'});
   h+=row('#/list/yellow','Yellow accounts','Sponsor and local business owner accounts');
   h+='<h3>'+lt('red')+'Red</h3>';
-  h+='<div class="gap">No red-light item is defined in the records on file. Nothing is marked red rather than guessing.</div>';
+  if(!LIGHTS.red.length) h+='<div class="gap">No red-light item is defined in the records on file. Nothing is marked red rather than guessing.</div>';
+  LIGHTS.red.forEach(x=>{h+='<div class="row static"><b>'+esc(x[0])+'</b><div class="m">'+esc(x[1])+(x[3]?'<br>Source: '+(x[4]?'<a href="'+x[4]+'" target="_blank" rel="noopener">'+esc(x[3])+'</a>':esc(x[3])):'')+(x[2]?'<br><b>Turns it yellow:</b> '+esc(x[2]):'')+'</div></div>'});
   h+='<h3>'+lt('gray')+'Gray · tracked, not selling</h3>';
   LIGHTS.gray.forEach(x=>{h+='<div class="row static"><b>'+esc(x[0])+'</b><div class="m">'+esc(x[1])+(x[2]?'<br><b>Unlocks it:</b> '+esc(x[2]):'')+'</div></div>'});
  }
@@ -445,7 +462,9 @@ function useCase(u,part){
 function acctCrumbs(a){
  if(!a) return [['Flow','#/s/1']];
  const c=F.usecases[a.use];
- return [['Flow','#/s/1'],['3. ICP / problem','#/s/3'],[c?c.problem:'','#/prob/'+enc(c?c.problem:'')],['Use case: '+a.use,'#/uc/'+enc(a.use)],[a.name]];
+ const n=ACCTFROM||3;
+ const head=n===3?['3. ICP / problem','#/s/3']:[n+'. '+SEC[n-1].t,'#/s/'+n];
+ return [['Flow','#/s/1'],head,[c?c.problem:'','#/prob/'+enc(c?c.problem:'')],['Use case: '+a.use,'#/uc/'+enc(a.use)],[a.name]];
 }
 function account(a,step){
  const c=C[a.i]||{}, u=F.usecases[a.use]||{};
