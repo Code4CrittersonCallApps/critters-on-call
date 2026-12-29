@@ -24,7 +24,7 @@ Promise.all([
  fetch('data.json').then(r=>r.json()),
  fetch('contacts.json').then(r=>r.json()),
  fetch('../icp-account-tree/data.json').then(r=>r.json()),
- fetch('frame.json').then(r=>r.json())
+ fetch('frame.json?v=297e').then(r=>r.json())
 ]).then(([d,c,t,f])=>{D=d;C=c;T=t;F=f;boot()}).catch(e=>{const el=$('#screen');if(el)el.innerHTML='<p>Could not load the CRM data: '+esc(e.message)+'</p>'});
 
 function boot(){
