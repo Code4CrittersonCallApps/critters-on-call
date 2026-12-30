@@ -24,7 +24,7 @@ Promise.all([
  fetch('data.json').then(r=>r.json()),
  fetch('contacts.json').then(r=>r.json()),
  fetch('../icp-account-tree/data.json').then(r=>r.json()),
- fetch('frame.json?v=297e').then(r=>r.json())
+ fetch('frame.json?v=301a').then(r=>r.json())
 ]).then(([d,c,t,f])=>{D=d;C=c;T=t;F=f;boot()}).catch(e=>{const el=$('#screen');if(el)el.innerHTML='<p>Could not load the CRM data: '+esc(e.message)+'</p>'});
 
 function boot(){
@@ -167,6 +167,12 @@ function guardBlock(u){
  let h='<h3>Guardrails and light</h3><p>'+lt(c.light)+esc(c.why)+(c.unlock?'<br><b>Unlocks it:</b> '+esc(c.unlock):'')+'</p>';
  h+='<p class="k">Best practice</p>'+(c.bp.length?c.bp.map(g).join(''):'<div class="gap">Gap: no best-practice guardrail on record for this use case.</div>');
  h+='<p class="k">Legal / compliance</p>'+(c.legal.length?c.legal.map(g).join(''):'<div class="gap">Gap: no sourced legal guardrail attached to this use case.</div>');
+ if(c.levels){
+  const li=(x)=>'<li>'+esc(typeof x==='string'?x:x.t)+(x&&x.src?' <a href="'+esc(x.src)+'" target="_blank" rel="noopener">'+esc(x.srcLabel)+'</a>':'')+'</li>';
+  h+='<div class="levels"><p class="k">Nice to have</p><ul>'+c.levels.nice.map(li).join('')+'</ul>';
+  h+='<p class="k">Letter of the law</p><ul>'+c.levels.law.map(li).join('')+'</ul>';
+  h+='<p class="k">Gray area</p><ul>'+c.levels.gray.map(li).join('')+'</ul></div>';
+ }
  h+='<p class="small">Guardrails list the rules that apply. They are not a claim that every item is certified or fully compliant.</p>';
  return h;
 }
@@ -313,7 +319,8 @@ function section(n){
   h+='<p class="small">Recorded on accounts: '+A.filter(a=>a.real>0).length+' accounts with recorded deals. Recorded cash by revenue line, 2024–2026: '+fm2(Object.values(D.rec).reduce((x,y)=>x+y,0))+'. Already booked for 2027: '+fm2(Object.values(D.fwd).reduce((x,y)=>x+y,0))+'. Recorded dollars are never added to calculated opportunity.</p>';
   h+=row('#/s/3','Open the problem statement tree','Every ICP, use case and persona');
   h+=row('#/list/all','All '+ids.length.toLocaleString()+' accounts','Sort by deal value, filter by section, brand, segment, use case and light');
-  h+='<p class="lead" style="margin-top:10px"><b>The pitch:</b> a fully loaded CRM with all this pipeline, all these playbooks and enablement, and an understanding of guardrails for both best practice and legal compliance.</p>';
+  h+='<p><a class="btn" href="../community-accounts/?v=301a#/critters/community">Florida communities (CDD, HOA, amenity)</a> Account planning, budgets, contacts, deals and guidance for Florida CDDs, HOAs, condos and clubs.</p>';
+h+='<p class="lead" style="margin-top:10px"><b>The pitch:</b> a fully loaded CRM with all this pipeline, all these playbooks and enablement, and an understanding of guardrails for both best practice and legal compliance.</p>';
   h+='<p class="small">Demo path: pick an account → its problem and use case → the ICP chain and deliverables → the playbook → the materials → the guardrails and light → the deal value.</p>';
  }
  if(n===2){
@@ -447,6 +454,7 @@ function useCase(u,part){
  let h='<div class="k">Use case</div><h2>'+esc(u)+' '+lt(c.light)+'</h2><p class="small">Problem: '+esc(c.problem)+' · ICP: '+esc(c.icp)+'</p>';
  if(ids.length) h+=money(ids,ids.length.toLocaleString()+' accounts'); else h+='<p class="small">B2C use case: families are not org accounts on this list.</p>';
  h+=ucLinks(u);
+ if(u==='CDD / HOA') h+='<p><a class="btn" href="../community-accounts/?v=301a#/critters/community">Florida communities (CDD, HOA, amenity)</a></p>';
  if(!part||part==='chain'){
   h+='<h3>ICP reverse-engineered chain</h3>';
   c.personas.forEach(id=>{const p=P(id);h+='<details class="row static"'+(c.personas.length===1||part==='chain'?' open':'')+'><summary><b>'+esc(p.name)+'</b></summary>'+personaChain(p)+(p.price?'':'<div class="gap">Gap: no price on record for this persona.</div>')+'<button type="button" class="btn" data-go="#/p/'+p.id+'">Open persona</button></details>'});

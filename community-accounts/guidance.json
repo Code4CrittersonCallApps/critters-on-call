@@ -1,0 +1,193 @@
+{
+ "CDD": {
+  "nice": [
+   "Pitch 60 to 120 days before the signature event, and fit the package inside the published special events line when there is one.",
+   "Send one packet the amenity manager can forward: scope, price, setup needs, insurance certificate and W-9.",
+   "Lead with the resident upside: a free or low-cost family event the lifestyle team can put on its calendar."
+  ],
+  "law": [
+   {
+    "t": "A CDD is a public body. Board meetings where vendors or contracts are discussed are open to the public, and notices and minutes are public records.",
+    "src": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0286/Sections/0286.011.html",
+    "srcLabel": "Florida Statutes 286.011, public meetings"
+   },
+   {
+    "t": "Proposals, quotes, contracts and invoices sent to the district are public records once received.",
+    "src": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0119/Sections/0119.011.html",
+    "srcLabel": "Florida Statutes 119.011, public records"
+   },
+   {
+    "t": "District contracts follow the district's purchasing rules. Meet the insurance and certificate-of-insurance terms written in the contract, including any additional insured.",
+    "src": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0190/Sections/0190.033.html",
+    "srcLabel": "Florida Statutes Chapter 190, community development districts"
+   },
+   {
+    "t": "Send an invoice and a W-9 when the buyer asks for vendor paperwork, which districts and associations usually do before paying.",
+    "src": "https://www.irs.gov/forms-pubs/about-form-w-9",
+    "srcLabel": "IRS: About Form W-9"
+   },
+   {
+    "t": "Charge Florida sales tax only where it applies to what is sold, and keep the invoice clear about what was provided.",
+    "src": "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
+    "srcLabel": "Florida Department of Revenue: sales and use tax"
+   },
+   {
+    "t": "When a booking includes represented performers, a Florida talent agency license applies from the second represented performer on. Representing yourself or one artist does not need it.",
+    "src": "https://www2.myfloridalicense.com/talent-agencies/faqs/",
+    "srcLabel": "Florida DBPR talent agencies FAQ"
+   }
+  ],
+  "gray": [
+   "Best guess: the amenity or lifestyle manager can usually approve a small event inside the adopted events budget without a separate board vote, when the district has delegated that.",
+   "Best guess: a quote sent to the manager is fine before a board meeting; expect it to be a public record.",
+   "Best guess: offering the early-bird or your-price level for a repeat booking is a normal commercial discount, as long as the quote says what it is."
+  ]
+ },
+ "Stewardship district": {
+  "nice": [
+   "Treat the stewardship district like a CDD: one manager, a published budget, and a town-center calendar of markets and seasonal events.",
+   "Pitch recurring market dates as well as the big seasonal events.",
+   "Send scope, price, insurance certificate and W-9 together."
+  ],
+  "law": [
+   {
+    "t": "A stewardship district is a public special district. Its board meetings are open, and its records, including vendor proposals and contracts, are public records.",
+    "src": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0286/Sections/0286.011.html",
+    "srcLabel": "Florida Statutes 286.011, public meetings"
+   },
+   {
+    "t": "Meet the insurance and certificate-of-insurance terms in the district contract.",
+    "src": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0119/Sections/0119.011.html",
+    "srcLabel": "Florida Statutes 119.011, public records"
+   },
+   {
+    "t": "Send an invoice and a W-9 when the buyer asks for vendor paperwork, which districts and associations usually do before paying.",
+    "src": "https://www.irs.gov/forms-pubs/about-form-w-9",
+    "srcLabel": "IRS: About Form W-9"
+   },
+   {
+    "t": "Charge Florida sales tax only where it applies to what is sold, and keep the invoice clear about what was provided.",
+    "src": "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
+    "srcLabel": "Florida Department of Revenue: sales and use tax"
+   },
+   {
+    "t": "When a booking includes represented performers, a Florida talent agency license applies from the second represented performer on. Representing yourself or one artist does not need it.",
+    "src": "https://www2.myfloridalicense.com/talent-agencies/faqs/",
+    "srcLabel": "Florida DBPR talent agencies FAQ"
+   }
+  ],
+  "gray": [
+   "Best guess: the lifestyle manager books recurring market entertainment directly when it sits inside the approved events budget.",
+   "Best guess: a standing seasonal slot can be quoted as one package for the year."
+  ]
+ },
+ "HOA / amenity community": {
+  "nice": [
+   "Work with the community association manager or lifestyle director, and give the board a one-page summary it can approve.",
+   "Pitch 60 to 120 days ahead of Easter, fall and holiday events.",
+   "Include insurance certificate and W-9 with the proposal."
+  ],
+  "law": [
+   {
+    "t": "HOA board meetings where contracts are decided are open to members, and official records, including contracts, are open to members.",
+    "src": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.303.html",
+    "srcLabel": "Florida Statutes 720.303, HOA meetings and records"
+   },
+   {
+    "t": "Meet the insurance and certificate-of-insurance terms in the association's contract.",
+    "src": "https://www.myfloridacfo.com/division/consumers/understanding-insurance",
+    "srcLabel": "Florida Department of Financial Services: understanding insurance"
+   },
+   {
+    "t": "Send an invoice and a W-9 when the buyer asks for vendor paperwork, which districts and associations usually do before paying.",
+    "src": "https://www.irs.gov/forms-pubs/about-form-w-9",
+    "srcLabel": "IRS: About Form W-9"
+   },
+   {
+    "t": "Charge Florida sales tax only where it applies to what is sold, and keep the invoice clear about what was provided.",
+    "src": "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
+    "srcLabel": "Florida Department of Revenue: sales and use tax"
+   },
+   {
+    "t": "When a booking includes represented performers, a Florida talent agency license applies from the second represented performer on. Representing yourself or one artist does not need it.",
+    "src": "https://www2.myfloridalicense.com/talent-agencies/faqs/",
+    "srcLabel": "Florida DBPR talent agencies FAQ"
+   }
+  ],
+  "gray": [
+   "Best guess: many HOAs let the manager book events under a set dollar amount without a full board vote.",
+   "Best guess: a resident committee can champion the event, but the contract still goes through the manager or board."
+  ]
+ },
+ "Condo association": {
+  "nice": [
+   "Ask the condo association manager or board president who books resident social events.",
+   "Offer a shorter visit that fits a clubhouse, pool deck or lobby.",
+   "Include insurance certificate and W-9 with the proposal."
+  ],
+  "law": [
+   {
+    "t": "Condo board meetings where contracts are decided are open to unit owners, and official records are open to unit owners.",
+    "src": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0718/Sections/0718.112.html",
+    "srcLabel": "Florida Statutes 718.112, condominium boards"
+   },
+   {
+    "t": "Meet the insurance and certificate-of-insurance terms in the association's contract.",
+    "src": "https://www.myfloridacfo.com/division/consumers/understanding-insurance",
+    "srcLabel": "Florida Department of Financial Services: understanding insurance"
+   },
+   {
+    "t": "Send an invoice and a W-9 when the buyer asks for vendor paperwork, which districts and associations usually do before paying.",
+    "src": "https://www.irs.gov/forms-pubs/about-form-w-9",
+    "srcLabel": "IRS: About Form W-9"
+   },
+   {
+    "t": "Charge Florida sales tax only where it applies to what is sold, and keep the invoice clear about what was provided.",
+    "src": "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
+    "srcLabel": "Florida Department of Revenue: sales and use tax"
+   },
+   {
+    "t": "When a booking includes represented performers, a Florida talent agency license applies from the second represented performer on. Representing yourself or one artist does not need it.",
+    "src": "https://www2.myfloridalicense.com/talent-agencies/faqs/",
+    "srcLabel": "Florida DBPR talent agencies FAQ"
+   }
+  ],
+  "gray": [
+   "Best guess: the property manager often books small resident events within the social budget the board already approved.",
+   "Best guess: a holiday or pool-season event can be quoted as a single visit rather than a season package."
+  ]
+ },
+ "Country / amenity club": {
+  "nice": [
+   "Pitch the events or membership director, and tie the visit to a member family day, Easter or holiday event.",
+   "Match the club's calendar and avoid weeks already full of member events.",
+   "Include insurance certificate and W-9 with the proposal."
+  ],
+  "law": [
+   {
+    "t": "A private club books by contract. Meet the insurance and certificate-of-insurance terms in that contract.",
+    "src": "https://www.myfloridacfo.com/division/consumers/understanding-insurance",
+    "srcLabel": "Florida Department of Financial Services: understanding insurance"
+   },
+   {
+    "t": "Send an invoice and a W-9 when the buyer asks for vendor paperwork, which districts and associations usually do before paying.",
+    "src": "https://www.irs.gov/forms-pubs/about-form-w-9",
+    "srcLabel": "IRS: About Form W-9"
+   },
+   {
+    "t": "Charge Florida sales tax only where it applies to what is sold, and keep the invoice clear about what was provided.",
+    "src": "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
+    "srcLabel": "Florida Department of Revenue: sales and use tax"
+   },
+   {
+    "t": "When a booking includes represented performers, a Florida talent agency license applies from the second represented performer on. Representing yourself or one artist does not need it.",
+    "src": "https://www2.myfloridalicense.com/talent-agencies/faqs/",
+    "srcLabel": "Florida DBPR talent agencies FAQ"
+   }
+  ],
+  "gray": [
+   "Best guess: the events director can confirm a date before the general manager signs, so get both names early.",
+   "Best guess: member-only events can be priced like other club programming, quoted by event."
+  ]
+ }
+}

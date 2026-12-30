@@ -1,0 +1,19 @@
+{
+ "talent": [
+  {
+   "id": "photo-booth",
+   "name": "Photo booth talent",
+   "note": "Photo booth bookings by weekday, evening and weekend slot.",
+   "price_on_record": 350
+  }
+ ],
+ "defaults": {
+  "weekday_slots": null,
+  "evening_slots": null,
+  "weekend_slots": null,
+  "bookings": null,
+  "payout_per_booking": null,
+  "job_income": null
+ },
+ "note": "Slots, bookings, payout per booking and the income goal are editable inputs. Nothing is assumed. Bookings needed to reach an income goal = income goal / payout per booking."
+}
