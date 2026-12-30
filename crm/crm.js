@@ -1072,7 +1072,7 @@ const PROJECTS=[
   {id:'p-home', kind:'B2C', name:'Homeschool visits and STEM labs', problem:'It\'s hard to be a parent.', goal:'Homeschool visits and STEM labs.', unit:'Homeschool $40 per class; STEM on Call 2 hr session $300 list price for families', brands:['STEM on Call'], icps:'Parents and families, homeschool', match:c=>/homeschool/i.test(String(c.use||'')+' '+String(prop(c,'seg')||'')), b2c:'This is the B2C offer.'}
 ];
 function projectState(id){ S.projects=S.projects||{}; return S.projects[id]||{}; }
-function projectAccounts(p){ return scoped().filter(c=>p.match(c) && treePass(c)); }
+function projectAccounts(p){ return scoped().filter(c=>p.match(c) && (p.id==='p-sponsors' || treePass(c))); }
 function bookedOf(accts){ return accts.reduce((s,c)=>s+(Number(c.rec)||0),0); }
 function pipelineOf(accts){ return accts.reduce((s,c)=>s+(playbookPrice(c).amount||0),0); }
 function oppOf(accts){ return accts.reduce((s,c)=>s+(Number(c.opp)||0),0); }
@@ -1199,7 +1199,7 @@ function renderTreeNav(){
 }
 function bindTreeNav(){
   document.querySelectorAll('[data-twist]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const k=b.dataset.twist; UI.treeOpen=UI.treeOpen||{}; UI.treeOpen[k]=!UI.treeOpen[k]; nav(); });
-  document.querySelectorAll('[data-tree="all"]').forEach(a=>a.onclick=()=>{ UI.tree={}; UI.view='tree'; UI.project=null; render(); });
+  document.querySelectorAll('[data-tree="all"]').forEach(a=>a.onclick=()=>{ UI.tree={}; UI.view='tree'; UI.project=null; $('#nav').classList.remove('open'); render(); });
   document.querySelectorAll('#nav a[data-brand]').forEach(a=>a.onclick=()=>{
     UI.tree={brand:a.dataset.brand, problem:a.dataset.problem||'', use:a.dataset.use||'', icp:a.dataset.icp||'', persona:a.dataset.persona||''};
     UI.view='slice'; UI.project=null; UI.page=0; $('#nav').classList.remove('open'); render();
