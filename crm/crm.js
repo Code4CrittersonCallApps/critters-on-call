@@ -1,7 +1,7 @@
 /* On Call Brands CRM. Layout is driven by NAV and the view functions below, so sections can be reordered easily. */
 (function(){
 'use strict';
-const V_CACHE='301c';
+const V_CACHE='301d';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>n==null||n===''?'—':Number(n).toLocaleString('en-US');
@@ -123,7 +123,7 @@ function normName(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' 
 
 // ---------- navigation ----------
 const NAV=[
-  ['sec','Home'],['tree','All brands'],['home','Market proof'],['rep','Rep view'],['svp','SVP view'],
+  ['sec','Home'],['tree','All brands'],['home','Market proof'],['whales','Whales'],['rep','Rep view'],['svp','SVP view'],
   ['sec','CRM'],['companies','Companies'],['contacts','Contacts'],['network','Networking'],['deals','Deals'],['projects','Projects'],['calendar','Calendar'],['tasks','Tasks'],
   ['sec','Enablement'],['segments','Segments'],['enable','Playbooks and prices'],
   ['sec','Admin'],['data','Import and export'],['audit','Audit trail'],['about','About']
@@ -241,7 +241,7 @@ async function render(){
   nav();
   const m=$('#main');
   if(UI.scope==='all' && !CONDO){ m.innerHTML='<p>Loading Florida condo associations…</p>'; await loadCondo(); }
-  const fn={tree:viewTree, slice:viewSlice, brand:viewBrand, home:viewHome, rep:viewRep, svp:viewSvp, companies:viewCompanies, contacts:viewContacts, network:viewNetwork, deals:viewDeals, projects:viewProjects, calendar:viewCalendar, tasks:viewTasks, segments:viewSegments, enable:viewEnable, data:viewData, audit:viewAudit, about:viewAbout}[UI.view]||viewHome;
+  const fn={tree:viewTree, slice:viewSlice, brand:viewBrand, home:viewHome, whales:viewWhales, rep:viewRep, svp:viewSvp, companies:viewCompanies, contacts:viewContacts, network:viewNetwork, deals:viewDeals, projects:viewProjects, calendar:viewCalendar, tasks:viewTasks, segments:viewSegments, enable:viewEnable, data:viewData, audit:viewAudit, about:viewAbout}[UI.view]||viewHome;
   await fn();
 }
 
@@ -282,6 +282,7 @@ async function viewHome(){
     tile('Previous customers', num(cust.length), 'customer on record', {chips:['customer']})+
     tile('Recorded dollars', money2(rec), 'paid or invoiced on record', {filters:{recorded:'yes'}})+
     tile('Calculated opportunity', money(opp), 'calculated, not recorded', {filters:{opp:'yes'}})+
+    tile('Whales', 'Top 20', 'easy, low friction · calculated whale score', {view:'whales'})+
     tile('Networking contacts · Jax', num(net.length), S.includeFamily?'including family & friends':'family & friends excluded', {view:'network', contactScope:'jax'})+
     '</div>';
   const by=(key)=>{const m=new Map(); scopeList.forEach(c=>{const k=prop(c,key)||'Not set'; m.set(k,(m.get(k)||0)+1);}); return [...m.entries()].sort((a,b)=>b[1]-a[1]);};
@@ -1528,12 +1529,243 @@ function bookDate(day){
   save(); toast('Deal created for '+day);
 }
 
+
+// ---------- whales ----------
+let NET_COS=null;
+function sponsorCapacity(c){
+  const band=String(c.band||'');
+  if(band.includes('$50K+')) return 50000;
+  if(band.includes('$10K')) return 10000;
+  if(band.includes('$2.5K')) return 2500;
+  if(c.sp) return Number(c.best)||Number(c.opp)||0;
+  return 0;
+}
+let GIVING=null, GBY=null;
+function givingFor(c){
+  if(!GBY) return null;
+  const keys=[c.name].concat(c.aka||[]).map(normName);
+  for(const k of keys){ if(GBY.has(k)) return GBY.get(k); }
+  return null;
+}
+function whaleDeal(c){
+  const play=playbookPrice(c).amount||0;
+  const special=Number(c.se)||0;
+  const sponsor=sponsorCapacity(c);
+  const g=givingFor(c);
+  const hist=g && g.giving ? Number(g.giving) : 0;
+  const size=Math.max(play, special, sponsor, hist);
+  let basis='playbook package';
+  if(size===special && special>play) basis='published special events budget';
+  if(size===sponsor && sponsor>play && sponsor>=special) basis='sponsor tier capacity';
+  if(size===hist && hist>play && hist>=special && hist>=sponsor) basis='historical giving';
+  return {size, basis, play, special, sponsor, hist, g};
+}
+function mgmtCounts(){
+  const m=new Map();
+  allCompanies().forEach(c=>{
+    const k=(prop(c,'mgmt')||'').trim();
+    if(!k) return;
+    m.set(k,(m.get(k)||0)+1);
+  });
+  return m;
+}
+function networkCompanies(){
+  if(NET_COS) return NET_COS;
+  NET_COS=new Set();
+  NETJ.concat(NETO||[]).forEach(p=>{ if(p.company) NET_COS.add(normName(p.company)); });
+  return NET_COS;
+}
+function singleDecision(c){
+  const t=String(prop(c,'type')||'')+' '+String(prop(c,'seg')||'');
+  if(/CDD|Stewardship/i.test(t)) return false;
+  return true;
+}
+function whaleEase(c, provenUses, provenIcps, mgmt, emails, nets){
+  const why=[];
+  let pts=1;
+  if(prop(c,'cust') || Number(c.rec)>0){ pts+=3; why.push(Number(c.rec)>0?'recorded dollars '+money2(c.rec):'past customer'); }
+  if(prop(c,'named') && emails.has(c.id)){ pts+=2; why.push('named contact with email'); }
+  if(!(prop(c,'cust') || Number(c.rec)>0) && (provenUses.has(c.use) || provenIcps.has(icpOfUse(c)))){ pts+=2; why.push('warm by proof'); }
+  if(singleDecision(c)){ pts+=2; why.push('single decision maker'); }
+  else why.push('board decision');
+  if(c.bb==='published'){ pts+=1; why.push('published budget'); }
+  const mk=(prop(c,'mgmt')||'').trim();
+  if(mk && (mgmt.get(mk)||0)>=2){ pts+=2; why.push(mk+' runs '+(mgmt.get(mk))+' communities'); }
+  if(nets.has(normName(c.name)) || (mk && nets.has(normName(mk)))){ pts+=2; why.push('networking relationship'); }
+  const g=givingFor(c);
+  if(g && g.similar){ pts+=2; why.push('gave to similar causes'); }
+  return {pts, why};
+}
+function whaleRows(){
+  const seenNames=new Set();
+  const list=scoped().filter(c=>!c.check);
+  const customers=allCompanies().filter(c=>prop(c,'cust') || Number(c.rec)>0);
+  const provenUses=new Set(customers.map(c=>c.use).filter(Boolean));
+  const provenIcps=new Set(customers.map(c=>icpOfUse(c)).filter(Boolean));
+  const mgmt=mgmtCounts();
+  const emails=emailIndex();
+  const nets=networkCompanies();
+  return list.map(c=>{
+    const d=whaleDeal(c);
+    const e=whaleEase(c, provenUses, provenIcps, mgmt, emails, nets);
+    return {c, size:d.size, basis:d.basis, ease:e.pts, why:e.why, score:d.size*e.pts, play:playbookPrice(c), hist:d.hist, g:d.g};
+  }).sort((a,b)=>b.score-a.score || b.size-a.size).filter(r=>{
+    const k=normName(r.c.name);
+    if(!k || seenNames.has(k)) return false;
+    seenNames.add(k);
+    return true;
+  });
+}
+function whaleRollups(rows){
+  const groups=new Map();
+  const mgmt=mgmtCounts();
+  rows.forEach(r=>{
+    const k=(prop(r.c,'mgmt')||'').trim();
+    if(!k || (mgmt.get(k)||0)<2) return;
+    const g=groups.get(k)||{name:k, n:0, size:0, score:0};
+    g.n++; g.size+=r.size; g.score+=r.score;
+    groups.set(k,g);
+  });
+  return [...groups.values()].sort((a,b)=>b.size-a.size);
+}
+function b2cPair(c){
+  const s=String(prop(c,'seg')||'')+' '+String(c.use||'');
+  if(/school|VPK|senior|PPEC/i.test(s)) return 'Family or grandparent offer: Critter Gold $50, Visit Us tickets $25 / $50.';
+  return 'Resident offer: Critter Gold $50, Visit Us tickets $25 / $50, camp early bird, birthday parties.';
+}
+const EMPLOYERS=['Signavio','Ardoq','Orbus','Compliance & Risks','Waste Connections','Canon','Pitney Bowes','Indeed'];
+function employerOf(p){
+  const co=String(p.company||'');
+  return EMPLOYERS.find(e=>co.toLowerCase().includes(e.toLowerCase()))||'';
+}
+function networkMatches(){
+  const people=NETJ.concat(NETO||[]).filter(p=>S.includeFamily||!isFamily(p));
+  const by=new Map();
+  people.forEach(p=>{
+    const k=normName(p.company);
+    if(!k) return;
+    if(!by.has(k)) by.set(k,[]);
+    by.get(k).push(p);
+  });
+  return by;
+}
+function nextGeos(){
+  const ne=new Set(['Duval','St. Johns','Clay','Nassau','Baker','Duval, St. Johns']);
+  const groups=new Map();
+  allCompanies().forEach(c=>{
+    if(c.check) return;
+    const county=prop(c,'county')||'';
+    if(!county || county==='Not on file' || county.split(',').some(x=>ne.has(x.trim())) || c.region==='Northeast Florida') return;
+    const g=groups.get(county)||{county, accounts:0, whales:0, budget:0, giving:0};
+    g.accounts++;
+    const d=whaleDeal(c);
+    if(d.size>=2500) g.whales++;
+    if(c.bb==='published') g.budget+=Number(c.budget)||0;
+    const gr=givingFor(c);
+    if(gr && gr.giving) g.giving+=Number(gr.giving)||0;
+    groups.set(county,g);
+  });
+  return [...groups.values()].map(g=>{
+    g.rank=g.whales*1000 + g.budget/100000 + g.giving/1000;
+    return g;
+  }).sort((a,b)=>b.rank-a.rank).slice(0,3);
+}
+function seoStarter(county){
+  return {
+    keywords:['mobile petting zoo '+county, 'farm field trip '+county, 'STEM kits '+county, 'corporate giving family events '+county],
+    titles:[county+' mobile petting zoo and farm visits', 'Family events and STEM kits for '+county+' schools and communities'],
+    gbp:'Service area: '+county+' County, Florida. List mobile petting zoo, farm visits, STEM kits and tele-tutoring. Do not claim a storefront outside the farm.'
+  };
+}
+
+async function viewWhales(){
+  if(!CONDO){ $('#main').innerHTML='<h1>Whales</h1><p>Loading accounts…</p>'; await loadCondo(); }
+  if(!PRICING){ try{ PRICING=await j('../community-accounts/icp-pricing.json?v='+V_CACHE); }catch(e){ PRICING={prices:{}}; } }
+  if(!TREE){ try{ TREE=await j('data/tree.json?v='+V_CACHE); }catch(e){ TREE={uses:[]}; } }
+  if(!NETO){ try{ await loadOutside(); }catch(e){} }
+  if(!GIVING){ try{ GIVING=await j('data/giving.json?v='+V_CACHE); }catch(e){ GIVING={records:[]}; } GBY=new Map(); (GIVING.records||[]).forEach(g=>GBY.set(normName(g.name), g)); }
+  NET_COS=null;
+  UI.whaleGeo=UI.whaleGeo||'local';
+  UI.whaleTab=UI.whaleTab||'list';
+  const savedScope=UI.scope;
+  if(UI.whaleGeo==='florida' || UI.whaleGeo==='us') UI.scope='all';
+  else UI.scope='ne';
+  let rows=whaleRows();
+  UI.scope=savedScope;
+  if(UI.whaleGeo==='us'){
+    const nat=new Set((GIVING.records||[]).filter(g=>/national/i.test(g.area||'')).map(g=>normName(g.name)));
+    const nationalRows=rows.filter(r=>nat.has(normName(r.c.name)) || /national/i.test((r.g&&r.g.area)||''));
+    rows=nationalRows.length?nationalRows:rows.filter(r=>r.g && r.g.similar && (r.c.sp || /sponsor|corporate|hospital|bank|credit/i.test(String(prop(r.c,'seg')||''))));
+  }
+  const top=rows.slice(0,20);
+  const rolls=whaleRollups(rows);
+  let h='<h1>Whales</h1><div class="toolbar"><span class="seg"><button data-wt="list" class="'+(UI.whaleTab==='list'?'on':'')+'">Top 20</button><button data-wt="network" class="'+(UI.whaleTab==='network'?'on':'')+'">My network</button><button data-wt="geo" class="'+(UI.whaleTab==='geo'?'on':'')+'">Next geo</button></span><span class="seg"><button data-wg="local" class="'+(UI.whaleGeo==='local'?'on':'')+'">Local Jax</button><button data-wg="florida" class="'+(UI.whaleGeo==='florida'?'on':'')+'">Florida</button><button data-wg="us" class="'+(UI.whaleGeo==='us'?'on':'')+'">US national</button></span></div>';
+  if(UI.whaleTab==='network'){
+    const by=networkMatches();
+    const warm=rows.map(r=>{
+      const people=[]; const seen=new Set(); (by.get(normName(r.c.name))||[]).concat(by.get(normName(prop(r.c,'mgmt')||''))||[]).forEach(p=>{ if(seen.has(p.id)) return; seen.add(p.id); people.push(p); });
+      const emp=people.map(employerOf).filter(Boolean);
+      return Object.assign({}, r, {people, emp:[...new Set(emp)]});
+    }).filter(r=>r.people.length).filter((r,i,arr)=>arr.findIndex(x=>normName(x.c.name)===normName(r.c.name))===i);
+    h+='<h3>My network</h3><p class="sub">Whales reachable through Michael\'s networking contacts, LinkedIn, and former employers. Warm intro path is the person at that company.</p>';
+    if(!warm.length) h+='<p class="note">No whale in this geo matches a networking contact by company name.</p>';
+    else h+='<div class="tablewrap"><table><thead><tr><th>Account</th><th>Warm intro path</th><th>Former employer</th><th>Giving program</th><th>Deal size</th></tr></thead><tbody>'+warm.slice(0,40).map(r=>'<tr class="c" data-co="'+esc(r.c.id)+'"><td class="lk">'+esc(r.c.name)+'</td><td>'+r.people.slice(0,4).map(p=>esc(p.name)+(p.title?' · '+esc(p.title):'')+(p.sources&&p.sources.length?' · '+esc(p.sources.join(', ')):'' )).join('<br>')+'</td><td>'+esc(r.emp.join(', ')||'—')+'</td><td>'+(r.g?esc(r.g.evidence||'Giving record on file'):'No giving record matched')+'</td><td class="r">'+money2(r.size)+'</td></tr>').join('')+'</tbody></table></div>';
+    const former=NETJ.concat(NETO||[]).filter(p=>employerOf(p) && (S.includeFamily||!isFamily(p)));
+    h+='<h3>Former colleagues and employers</h3><p class="note">'+former.length+' networking contacts list Signavio, Ardoq, Orbus, Compliance & Risks, Waste Connections, Canon, Pitney Bowes or Indeed.</p>';
+    h+='<ul>'+EMPLOYERS.map(e=>'<li>'+esc(e)+': '+former.filter(p=>employerOf(p)===e).length+' contacts</li>').join('')+'</ul>';
+  } else if(UI.whaleTab==='geo'){
+    const geos=nextGeos();
+    h+='<h3>Next geo</h3><p class="sub">Next 3 Florida markets outside Northeast Florida, ranked by whale density, published community budgets and giving history. Rank is calculated.</p>';
+    geos.forEach((g,i)=>{
+      const seo=seoStarter(g.county);
+      h+='<div class="card"><h3>'+(i+1)+'. '+esc(g.county)+'</h3><p>'+g.accounts+' accounts · '+g.whales+' whales · published budgets '+money(g.budget)+' · historical giving '+money2(g.giving)+'</p>';
+      h+='<p><b>SEO starter keywords:</b> '+esc(seo.keywords.join('; '))+'</p><p><b>Landing page titles:</b> '+esc(seo.titles.join(' · '))+'</p><p><b>Google Business Profile:</b> '+esc(seo.gbp)+'</p><p class="note">Each whale won in this geo should seed that geo\'s SEO page.</p></div>';
+    });
+    h+='<div class="card"><h3>US national</h3><p>National corporate givers with kids, education or ag programs can fund out of market. The out-of-market offer is mailed STEM kits and tele-tutoring.</p><p class="note">Lina Benfield, Associate Director of Community Engagement at Humana, is on the sponsor record. A separate New York Benfield brief was not found in the sponsor files.</p></div>';
+  }
+  h+='<p class="sub">'+(UI.whaleGeo==='us'?'US national':UI.whaleGeo==='florida'?'All Florida':'Local Jax')+' · easy, low friction. Whale score = deal size × ease, calculated. Check-first accounts are left out.</p>';
+  h+='<p class="note">Deal size is the larger of the playbook-priced package, the published special events budget, and sponsor tier capacity. Ease starts at 1 and adds points for a past customer or recorded dollars, a named contact with email, warm by proof, a single decision maker, a published budget, a management company that runs several communities, and a networking relationship.</p>';
+  if(UI.whaleTab==='list'){ h+='<h3>Top 20 call list</h3>';
+  h+='<p class="note">Historical giving $ is what the public record says the organization gave or sponsored. Scores are calculated.</p>';
+  if(!top.length) h+='<p class="note">No accounts in this region. Switch to All Florida.</p>';
+  else {
+    h+='<div class="tablewrap"><table><thead><tr><th>#</th><th>Account</th><th>Deal size</th><th>Historical giving $</th><th>Gave to similar causes</th><th>Ease</th><th>Whale score</th><th>Why easy</th><th>Decision maker</th><th>Suggested first offer</th><th>Paired B2C offer</th></tr></thead><tbody>'+
+    top.map((r,i)=>{
+      const g=r.g;
+      const src=g&&g.url?' <a href="'+esc(g.url)+'" target="_blank" rel="noopener">Source</a>':'';
+      const person=g&&g.person?esc(g.person)+(g.title?' · '+esc(g.title):''):'No named decision maker on record';
+      const email=g&&g.email?esc(g.email)+' · '+esc(g.verify):'No email on record';
+      return '<tr class="c" data-co="'+esc(r.c.id)+'"><td>'+(i+1)+'</td><td class="lk">'+esc(r.c.name)+'<div class="note">'+esc(prop(r.c,'county')||'')+'</div></td><td class="r">'+money2(r.size)+'<div class="note">'+esc(r.basis)+'</div></td><td class="r">'+(r.hist?money2(r.hist):'—')+src+'</td><td>'+(g&&g.similar?'Yes':'No record')+'</td><td class="r">'+r.ease+'</td><td class="r">'+money2(r.score)+'<div class="note">calculated</div></td><td>'+esc(r.why.join('; '))+'</td><td>'+person+'<div class="note">'+email+'</div></td><td>'+esc(r.play.label)+' · '+money2(r.play.amount)+'</td><td>'+esc(b2cPair(r.c))+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+    h+='<h3>Whale cards</h3><div class="cards3">'+top.map((r,i)=>{
+      const g=r.g;
+      const mutual=NETJ.concat(NETO||[]).filter(p=>p.company && normName(p.company)===normName(r.c.name) && (S.includeFamily||!isFamily(p)));
+      const person=g&&g.person?esc(g.person)+(g.title?', '+esc(g.title):''):'No named decision maker found on record.';
+      const email=g&&g.email?esc(g.email)+' ('+esc(g.verify)+')':'No email on record.';
+      const gave=r.hist?money2(r.hist):'No historical giving dollar amount on record';
+      const src=g&&g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">Source</a>':'';
+      return '<div class="mcard" data-co="'+esc(r.c.id)+'"><b>'+(i+1)+'. '+esc(r.c.name)+'</b><span>Who they are: '+esc((g&&g.category)||prop(r.c,'seg')||'Account on file')+'</span><span>What they gave: '+gave+(g&&g.evidence?' · '+esc(g.evidence):'')+' '+src+'</span><span>Where our ask fits: '+esc(r.play.label)+' at '+money2(r.play.amount)+'. '+esc(b2cPair(r.c))+'</span><span>Decision maker: '+person+'. '+email+'</span><span>People note: tenure not on record. '+(mutual.length?mutual.length+' networking contact'+(mutual.length===1?'':'s')+' at this company.':'No mutual connection found in the networking contacts.')+'</span><span>Whale score '+money2(r.score)+' calculated · deal size '+money2(r.size)+' · ease '+r.ease+'</span></div>';
+    }).join('')+'</div>';
+  }
+  }
+  if(UI.whaleTab==='list'){
+  h+='<h3>Management company roll-up</h3><p class="note">One yes can open many communities. Combined value is the sum of calculated deal sizes.</p>';
+  h+='<div class="tablewrap"><table><thead><tr><th>Management company</th><th>Communities</th><th>Combined deal size</th><th>Combined whale score</th></tr></thead><tbody>'+
+    rolls.map(g=>'<tr><td>'+esc(g.name)+'</td><td class="r">'+g.n+'</td><td class="r">'+money2(g.size)+'</td><td class="r">'+money2(g.score)+' <span class="note">calculated</span></td></tr>').join('')+'</tbody></table></div>';
+  }
+  $('#main').innerHTML=h;
+    document.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>{ UI.whaleTab=b.dataset.wt; viewWhales(); });
+  document.querySelectorAll('[data-wg]').forEach(b=>b.onclick=()=>{ UI.whaleGeo=b.dataset.wg; viewWhales(); });
+document.querySelectorAll('[data-co]').forEach(r=>r.onclick=()=>openCompany(r.dataset.co));
+}
+
 // ---------- boot ----------
 function boot(){
   $('#scopeNE').onclick=()=>{UI.scope='ne'; UI.page=0; syncScope(); render();};
   $('#scopeAll').onclick=()=>{UI.scope='all'; UI.page=0; syncScope(); render();};
   $('#navToggle').onclick=()=>$('#nav').classList.toggle('open');
   $('#drawerClose').onclick=closeDrawer;
+  const wt=$('#whalesTop'); if(wt) wt.onclick=e=>{ e.preventDefault(); UI.view='whales'; render(); };
   let qt=null;
   $('#q').oninput=e=>{ clearTimeout(qt); qt=setTimeout(()=>{ UI.q=e.target.value; UI.page=0; UI.cPage=0; if(!['companies','contacts','network','deals'].includes(UI.view)) UI.view='companies'; render(); }, 200); };
   loadAll().then(()=>render()).catch(err=>{ $('#main').innerHTML='<p>The CRM data did not load. '+esc(err.message)+'</p>'; });
