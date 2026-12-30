@@ -115,3 +115,5 @@ footer b{white-space:nowrap}
 .compact .photos img{height:.62in}
 footer{gap:18px}
 @media screen and (max-width:820px){footer b,footer span,.compact footer b,.compact footer span{white-space:normal} footer{gap:4px}}
+
+.fit .photos img{height:1.45in}
