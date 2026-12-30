@@ -15,7 +15,7 @@ const NE=new Set(['Duval','St. Johns','Clay','Nassau','Baker','Duval, St. Johns'
 const LS='ocb-crm-301';
 
 // ---------- state ----------
-const blank=()=>({v:1,me:'Michael',role:'rep',includeFamily:false,companies:{},contacts:{},deals:{},deletedDeals:[],activities:[],tasks:[],audit:[],views:[],newCompanies:[],newContacts:[]});
+const blank=()=>({v:1,me:'Michael',role:'rep',includeFamily:false,companies:{},contacts:{},deals:{},deletedDeals:[],activities:[],tasks:[],audit:[],views:[],newCompanies:[],newContacts:[],projects:{},rates:{}});
 let S=blank();
 try{const raw=localStorage.getItem(LS); if(raw) S=Object.assign(blank(), JSON.parse(raw));}catch(e){}
 function save(){try{localStorage.setItem(LS, JSON.stringify(S));}catch(e){toast('Could not save in this browser');}}
@@ -25,7 +25,7 @@ function toast(t){const el=$('#toast'); el.textContent=t; el.style.display='bloc
 // ---------- data ----------
 let CORE=[], CONDO=null, CONTACTS=[], SEED=[], EN=null, GUIDE=null, NETJ=[], NETO=null, PRICING=null, TALENT=null;
 let BYID=new Map();
-const UI={scope:'ne', view:'home', q:'', filters:{}, chips:new Set(), adv:[], sort:'name', dir:1, page:0, dealMode:'board', contactScope:'jax', cPage:0, seg:[]};
+const UI={scope:'ne', view:'tree', q:'', filters:{}, chips:new Set(), adv:[], sort:'name', dir:1, page:0, dealMode:'board', contactScope:'jax', cPage:0, seg:[]};
 
 async function j(url){const r=await fetch(url); if(!r.ok) throw new Error(url+' '+r.status); return r.json();}
 async function loadAll(){
@@ -123,8 +123,8 @@ function normName(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' 
 
 // ---------- navigation ----------
 const NAV=[
-  ['sec','Home'],['home','Market proof'],['rep','Rep view'],['svp','SVP view'],
-  ['sec','CRM'],['companies','Companies'],['contacts','Contacts'],['network','Networking'],['deals','Deals'],['tasks','Tasks'],
+  ['sec','Home'],['tree','All brands'],['home','Market proof'],['rep','Rep view'],['svp','SVP view'],
+  ['sec','CRM'],['companies','Companies'],['contacts','Contacts'],['network','Networking'],['deals','Deals'],['projects','Projects'],['tasks','Tasks'],
   ['sec','Enablement'],['segments','Segments'],['enable','Playbooks and prices'],
   ['sec','Admin'],['data','Import and export'],['audit','Audit trail'],['about','About']
 ];
@@ -134,7 +134,9 @@ function nav(){
   h+='<div class="sec">Saved views <button id="saveView" title="Save current company filters">＋</button></div>';
   const views=defaultViews().concat(S.views);
   views.forEach((v,i)=>{ h+='<a data-view="'+i+'">'+esc(v.name)+(v.custom?' <span class="n" data-del="'+esc(v.name)+'">✕</span>':'')+'</a>'; });
+  h+=renderTreeNav();
   $('#nav').innerHTML=h;
+  bindTreeNav();
   document.querySelectorAll('#nav a[data-v]').forEach(a=>a.onclick=()=>{UI.view=a.dataset.v; UI.page=0; $('#nav').classList.remove('open'); render();});
   document.querySelectorAll('#nav a[data-view]').forEach(a=>a.onclick=e=>{
     if(e.target.dataset.del){ S.views=S.views.filter(v=>v.name!==e.target.dataset.del); save(); nav(); return; }
@@ -199,6 +201,12 @@ function advPass(c){
 function filteredCompanies(){
   const f=UI.filters, q=(UI.q||'').toLowerCase();
   return scoped().filter(c=>{
+    if(!treePass(c)) return false;
+    if(UI.bucket){
+      const sets=bucketSets(UI.brandHome||'Critters on Call');
+      const list=sets[UI.bucket]||[];
+      if(!list.some(x=>x.id===c.id)) return false;
+    }
     if(!chipPass(c)) return false;
     if(!advPass(c)) return false;
     if(f.county && prop(c,'county')!==f.county) return false;
@@ -233,7 +241,7 @@ async function render(){
   nav();
   const m=$('#main');
   if(UI.scope==='all' && !CONDO){ m.innerHTML='<p>Loading Florida condo associations…</p>'; await loadCondo(); }
-  const fn={home:viewHome, rep:viewRep, svp:viewSvp, companies:viewCompanies, contacts:viewContacts, network:viewNetwork, deals:viewDeals, tasks:viewTasks, segments:viewSegments, enable:viewEnable, data:viewData, audit:viewAudit, about:viewAbout}[UI.view]||viewHome;
+  const fn={tree:viewTree, slice:viewSlice, brand:viewBrand, home:viewHome, rep:viewRep, svp:viewSvp, companies:viewCompanies, contacts:viewContacts, network:viewNetwork, deals:viewDeals, projects:viewProjects, tasks:viewTasks, segments:viewSegments, enable:viewEnable, data:viewData, audit:viewAudit, about:viewAbout}[UI.view]||viewHome;
   await fn();
 }
 
@@ -422,6 +430,7 @@ async function openCompany(id){
   const q=dq(c);
   const o=S.companies[id]||{};
   let h='<div class="rec"><span class="pill">Company</span>'+(c.check?' <span class="pill warn">Check first</span>':'')+(prop(c,'cust')?' <span class="pill won">Previous customer</span>':'')+'<h2>'+esc(c.name)+'</h2><div class="note">'+esc(prop(c,'seg'))+' · '+esc(prop(c,'county')||'county not on file')+(c.city?' · '+esc(c.city):'')+'</div>';
+  h+=nextStrip(stepForCompany(c), stepForCompany(c)===5?'5 Invoice':stepForCompany(c)===4?'4 Book or quote at the playbook price':stepForCompany(c)===3?'3 Log it':'2 Send touch with the paired B2C offer', 'coNext');
   h+='<div class="toolbar" style="margin-top:8px"><button class="btn sm" data-log="Note">Log note</button><button class="btn sm" data-log="Call">Log call</button><button class="btn sm" data-log="Email">Log email</button><button class="btn sm" id="addTask">Add task</button><button class="btn sm" id="addDeal">Create deal</button></div>';
   h+='<div class="tabs">'+[['overview','Overview'],['contacts','Contacts'],['deals','Deals'],['plan','Account plan'],['guide','IP and guidance'],['activity','Timeline'],['audit','History']].map(([k,l])=>'<button data-tab="'+k+'" class="'+(DTAB===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
   if(DTAB==='overview'){
@@ -493,6 +502,7 @@ async function openCompany(id){
   h+='</div>';
   drawer(h);
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{DTAB=b.dataset.tab; openCompany(id);});
+  const coNext=$('#coNext'); if(coNext) coNext.onclick=()=>{ const st=stepForCompany(co(id)); if(st===3) logActivity(id,'Note'); else if(st===4) dealForm(null,id); else if(st===5) { DTAB='deals'; openCompany(id);} else logActivity(id,'Email'); };
   document.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>logActivity(id, b.dataset.log));
   document.querySelectorAll('[data-edit]').forEach(el=>el.onchange=()=>{
     let v=el.value; if(el.dataset.edit==='named'||el.dataset.edit==='cust') v=Number(v); if(el.dataset.edit==='tier') v=v?Number(v):null;
@@ -518,7 +528,7 @@ function logActivity(id, type, after){
 function dealCard(d){
   return '<div class="deal" draggable="true" data-deal="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><div>'+money2(d.amount)+(d.seed?' · recorded':'')+'</div><div class="m">'+esc(coName(d.co))+'</div><div class="m">'+esc(d.stage)+(d.close?' · close '+esc(d.close):'')+(d.owner?' · '+esc(d.owner):'')+'</div></div>';
 }
-function dealInScope(d){ const c=co(d.co); return !c || inScope(c); }
+function dealInScope(d){ const c=co(d.co); return (!c || inScope(c)) && (!c || treePass(c)); }
 function viewDeals(){
   const L=allDeals().filter(dealInScope);
   let h='<h1>Deals</h1><p class="sub">'+num(L.length)+' deals · '+money2(L.reduce((s,d)=>s+(Number(d.amount)||0),0))+' · '+(UI.scope==='all'?'All Florida':'Northeast Florida')+'. Seeded from recorded deals only.</p>';
@@ -564,7 +574,7 @@ function setDeal(id, patch){
 }
 function openDeal(id, after, wantStage){
   const d=findDeal(id); if(!d) return;
-  let h='<div class="rec"><span class="pill">Deal</span>'+(d.seed?' <span class="pill won">Recorded</span>':'')+'<h2>'+esc(d.name)+'</h2><div class="note"><a id="dealCo">'+esc(coName(d.co))+'</a></div>';
+  let h='<div class="rec">'+(nextStrip(d.stage==='Closed won'?5:(d.stage==='Proposal'||d.stage==='Qualified'?4:(d.stage==='Contacted'?3:2)), '', ''))+'<span class="pill">Deal</span><span class="deal-next-added" hidden></span>'+(d.seed?' <span class="pill won">Recorded</span>':'')+'<h2>'+esc(d.name)+'</h2><div class="note"><a id="dealCo">'+esc(coName(d.co))+'</a></div>';
   if(wantStage) h+='<p class="pill warn">To move to '+esc(wantStage)+', fill in: '+esc(stageBlock(d,wantStage).join(', '))+'</p>';
   h+='<div class="form">'+
     '<label>Deal name *<input id="d_name" value="'+esc(d.name)+'"></label>'+
@@ -966,6 +976,385 @@ function viewAudit(){
 }
 function viewAbout(){
   $('#main').innerHTML='<h1>About</h1><div class="card"><p>On Call Brands CRM. Companies, contacts, deals and tasks for Northeast Florida and all of Florida, with account plans, guidance and prices.</p><p>Built on standard CRM objects; exports cleanly to HubSpot or Salesforce.</p><p class="note">Your edits stay in this browser until you export them.</p><p><a href="../revenue-stack/?v='+V_CACHE+'">Revenue stack</a> · <a href="../community-accounts/?v='+V_CACHE+'">Florida communities</a></p></div>';
+}
+
+
+// ---------- tree, projects, brand home ----------
+let TREE=null, EMAIL_OK=null;
+const BRANDS=[
+  ['Critters on Call','Critters on Call','#1f5130'],
+  ['STEM on Call','STEM on Call','#1d5f8a'],
+  ['Sheehan Homestead','Sheehan Homestead · Visit Us and signature events','#8a5a12'],
+  ['Critter Gold','Critter Gold','#9a7b12'],
+  ['Local GOAT','Local GOAT','#6b3fa0'],
+  ['Giving','Giving','#a33b5b'],
+  ['Talent management / label','Talent management / label','#3d5c4a'],
+  ['Santa','Santa · Santa Randy','#b23a48'],
+  ['Photo booth','Photo booth · Patrick','#3a6b8a'],
+  ['Wild Oak Explorers','Wild Oak Explorers · Stacey Tappan','#4d7c3a']
+];
+const STAGE_COLOR={'Target':'#6b7c72','Contacted':'#1d5f8a','Qualified':'#9a7b12','Proposal':'#6b3fa0','Closed won':'#1f5130','Closed lost':'#8a3b3b'};
+const USE_PRICE={
+  'CDD / HOA':'cdd-hoa','country club':'country-club','senior living':'senior','memory care':'memory',
+  'VPK / preschool':'vpk','schools':'schools','PTA':'pta','PPEC':'ppec','church':'church','corporate':'corporate',
+  'festivals':'festivals','homeschool co-op':'homeschool','any programmer':'any-prog',
+  'venue / local business':'business','local business owner':'business','nonprofit / school / church':'giving'
+};
+const MILESTONES=[
+  {label:'Jan 6, 2027', date:'2027-01-06'},
+  {label:'Jan 22, 2027', date:'2027-01-22'},
+  {label:'Feb 14/19, 2027', date:'2027-02-14'}
+];
+function brandColor(b){ const x=BRANDS.find(r=>r[0]===b); return x?x[2]:'#1f5130'; }
+function useMeta(use){ return TREE && TREE.uses.find(u=>u.use===use); }
+function brandsOfCompany(c){
+  const s=new Set();
+  if(c.sp) s.add('Local GOAT'); else s.add('Critters on Call');
+  const u=useMeta(c.use);
+  if(u) (u.brands||[]).forEach(b=>s.add(b));
+  if(c.use==='local talent'){ s.add('Talent management / label'); s.add('Santa'); s.add('Photo booth'); }
+  if(c.use==='homeschool co-op' || c.use==='homeschool') s.add('Wild Oak Explorers');
+  if(/CDD|HOA|club/i.test(String(c.type||'')+' '+String(c.seg||''))) s.add('Sheehan Homestead');
+  return s;
+}
+function problemOf(c){ const u=useMeta(c.use); return u?u.problem:''; }
+function icpOfUse(c){ const u=useMeta(c.use); return (u&&u.icp) || prop(c,'icp') || ''; }
+function emailIndex(){
+  if(EMAIL_OK) return EMAIL_OK;
+  EMAIL_OK=new Set();
+  CONTACTS.concat(S.newContacts).forEach(k=>{
+    const e=String(k.email||'').trim();
+    if(e.includes('@') && (k.kind==='named' || k.kind==='generic' || k.kind==='')) EMAIL_OK.add(k.co);
+  });
+  return EMAIL_OK;
+}
+function playbookPrice(c){
+  const use=c.use||'';
+  const tier=Number(prop(c,'tier'))||0;
+  if(use==='CDD / HOA' || /CDD|HOA|Condo/i.test(String(c.type||''))){
+    if(tier===1) return {amount:5263.49, label:'All Seasons 7 dates $5,263.49', basis:'suggested', why:'Tier 1 mapped to the All Seasons package on record. Tier mapping is suggested.'};
+    if(tier===2) return {amount:3772.50, label:'Most Booked 5 dates $3,772.50', basis:'suggested', why:'Tier 2 mapped to the Most Booked package on record. Tier mapping is suggested.'};
+    return {amount:1198.49, label:'Starter 3 dates $1,198.49', basis:'suggested', why:'Starter package on record. Used when tier is 3, 4 or not set. Tier mapping is suggested.'};
+  }
+  const pid=USE_PRICE[use];
+  const cell=pid && PRICING && PRICING.prices && PRICING.prices[pid] && PRICING.prices[pid].standard;
+  if(cell && cell.price!=null) return {amount:Number(cell.price), label:'Standard Petting Zoo (2 hr)', basis:cell.basis||'list price', why:'Price book standard package for this ICP.'};
+  if(c.sp) return {amount:2000, label:'Local GOAT package, about $2,000 list value', basis:'suggested', why:'List value on record is about $2,000. Not a recorded sale price.'};
+  return {amount:0, label:'No package price on record', basis:'', why:''};
+}
+function treePass(c){
+  const t=UI.tree||{};
+  if(t.brand && !brandsOfCompany(c).has(t.brand)) return false;
+  if(t.problem && problemOf(c)!==t.problem) return false;
+  if(t.use && c.use!==t.use) return false;
+  if(t.icp && icpOfUse(c)!==t.icp && prop(c,'icp')!==t.icp) return false;
+  return true;
+}
+function treeAccounts(){ return scoped().filter(treePass); }
+function treeLabel(){
+  const t=UI.tree||{};
+  const bits=[t.brand, t.problem, t.use, t.icp, t.persona].filter(Boolean);
+  return bits.length?bits.join(' › '):'All brands';
+}
+
+const PROJECTS=[
+  {id:'p-customers', kind:'B2B', name:'Customer offer push', problem:'I\'m a professional programmer, but I am serviced by side hustlers.', goal:'All past customers get the new offerings, keeping the 2-for-1 deals, with the goal of selling out Saturdays.', scope:'Previous customers. Check-first customers stay visible and marked.', brands:['Critters on Call'], icps:'Every segment with a previous customer', match:c=>!!prop(c,'cust'), b2c:'Resident offer: Critter Gold $50, Visit Us tickets $25 / $50, camp early bird, birthday parties.'},
+  {id:'p-prospects', kind:'B2B', name:'Prospect push', problem:'I\'m a professional programmer, but I am serviced by side hustlers.', goal:'All prospects in every segment, skipping do-not-contact and check-first accounts.', scope:'Not a customer, and not check-first.', brands:['Critters on Call'], icps:'Every segment', match:c=>!prop(c,'cust') && !c.check, b2c:'Pair every touch with the family offer for that buyer: residents get Critter Gold $50, Visit Us tickets, camp early bird and birthday parties; schools and senior centers get the family or grandparent offer.'},
+  {id:'p-camp', kind:'B2B', name:'Summer camp sell-out', problem:'It\'s hard to be a parent.', goal:'30 spots, early-bird bundles with signature events.', target:'30 spots', scope:'Homeschool groups, VPK and childcare, and CDD / HOA communities. Parents are the family audience, not a company list.', brands:['STEM on Call','Sheehan Homestead'], icps:'Homeschool, VPK, parents, CDDs', match:c=>{const s=String(prop(c,'seg')||'')+' '+String(c.use||'')+' '+String(prop(c,'type')||''); return /homeschool/i.test(s)||/VPK|childcare|preschool/i.test(s)||/CDD|HOA|amenity/i.test(s);}, b2c:'Camp early bird for families, plus Critter Gold $50.'},
+  {id:'p-visit', kind:'B2B', name:'Visit Us / signature events', problem:'I\'m a professional programmer, but I am serviced by side hustlers.', goal:'Signature events sold out in advance.', scope:'Community accounts: CDD, HOA, amenity and clubs.', brands:['Sheehan Homestead'], icps:'CDD / HOA / amenity manager, clubs', match:c=>c.src==='community'||c.src==='both'||/CDD|HOA|amenity|club/i.test(String(prop(c,'type')||'')+' '+String(prop(c,'seg')||'')), b2c:'Visit Us tickets $25 / $50 and signature-event tickets for residents.'},
+  {id:'p-sponsors', kind:'B2B', name:'Sponsorships', problem:'Being a business owner is hard.', goal:'Local GOATs and signature events.', scope:'Sponsor accounts.', brands:['Local GOAT'], icps:'Business owners, sponsors', match:c=>!!c.sp||/sponsor/i.test(String(prop(c,'seg')||'')), b2c:'Family offer alongside the sponsor ask: Critter Gold $50 and Visit Us tickets.'},
+  {id:'p-consult', kind:'B2B', name:'Big consulting / app sponsorship', problem:'Being a business owner is hard.', goal:'For example, the JSO app or an app bundle.', scope:'Big employer and foundation sponsors, and corporate HR and events. No Jacksonville Sheriff\'s Office company is on the account list.', brands:['Local GOAT','Giving'], icps:'Business owners, corporate', match:c=>/Big employer|Corporate HR/i.test(String(prop(c,'seg')||'')), b2c:'Community and family offer: Critter Gold $50 and Visit Us tickets.'},
+  {id:'p-gold', kind:'B2C', name:'Critter Gold memberships', problem:'It\'s hard to be a parent.', goal:'Gold memberships at $50.', unit:'$50 join, list price', brands:['Critter Gold'], icps:'Parents and families', match:c=>false, b2c:'This is the B2C offer.'},
+  {id:'p-tickets', kind:'B2C', name:'Visit Us tickets and farm visits', problem:'It\'s hard to be a parent.', goal:'Farm visits and Visit Us tickets.', unit:'$25 / $50, on record', brands:['Sheehan Homestead'], icps:'Parents and families', match:c=>false, b2c:'This is the B2C offer.'},
+  {id:'p-bday', kind:'B2C', name:'Birthday parties', problem:'It\'s hard to be a parent.', goal:'Birthday parties.', unit:'Birthday zoo $499, on record', brands:['Critters on Call'], icps:'Parents and families', match:c=>false, b2c:'This is the B2C offer.'},
+  {id:'p-campfam', kind:'B2C', name:'Summer camp family sign-ups', problem:'It\'s hard to be a parent.', goal:'Family sign-ups toward 30 spots.', target:'30 spots', unit:'About $100 per child per day, marked open on record', brands:['STEM on Call'], icps:'Parents and families', match:c=>false, b2c:'This is the B2C offer.'},
+  {id:'p-sig', kind:'B2C', name:'Signature-event tickets', problem:'It\'s hard to be a parent.', goal:'Signature-event tickets sold in advance.', unit:'No separate ticket price on record; Visit Us tickets are $25 / $50', brands:['Sheehan Homestead'], icps:'Parents and families', match:c=>false, b2c:'This is the B2C offer.'},
+  {id:'p-home', kind:'B2C', name:'Homeschool visits and STEM labs', problem:'It\'s hard to be a parent.', goal:'Homeschool visits and STEM labs.', unit:'Homeschool $40 per class; STEM on Call 2 hr session $300 list price for families', brands:['STEM on Call'], icps:'Parents and families, homeschool', match:c=>/homeschool/i.test(String(c.use||'')+' '+String(prop(c,'seg')||'')), b2c:'This is the B2C offer.'}
+];
+function projectState(id){ S.projects=S.projects||{}; return S.projects[id]||{}; }
+function projectAccounts(p){ return scoped().filter(c=>p.match(c) && treePass(c)); }
+function bookedOf(accts){ return accts.reduce((s,c)=>s+(Number(c.rec)||0),0); }
+function pipelineOf(accts){ return accts.reduce((s,c)=>s+(playbookPrice(c).amount||0),0); }
+function oppOf(accts){ return accts.reduce((s,c)=>s+(Number(c.opp)||0),0); }
+function reachOf(accts){ return accts.reduce((s,c)=>s+(Number(prop(c,'homes'))||0),0); }
+function nextMilestone(saved){
+  if(saved) return saved;
+  const t=today();
+  const m=MILESTONES.find(x=>x.date>=t);
+  return m?m.label:MILESTONES[MILESTONES.length-1].label;
+}
+function workstreams(pid){
+  const W={
+    'p-customers':[
+      ['Outreach','Customer sequence: start with existing customers','On record in the outreach sequence'],
+      ['Outreach','One-touch customers page','../exec/one-touch-customers.html'],
+      ['Hiring','Regional enterprise seat, hire priority 1','Sep 16, 2026 · HIRE_PRIORITIES'],
+      ['Blog','A Mobile Petting Zoo for Jacksonville CDD and HOA Events','Dec 14, 2026']
+    ],
+    'p-prospects':[
+      ['Outreach','Six-week outreach sequence, no more than one touch a week',''],
+      ['Outreach','One-touch CDD / HOA campaign','../exec/one-touch-campaign-cdd-hoa.html'],
+      ['Outreach','One-touch schools campaign','../exec/one-touch-campaign-schools.html'],
+      ['Outreach','One-touch senior forms','../exec/one-touch-campaign-senior-forms.html'],
+      ['Blog','Petting Zoo Visits for Senior Centers in the Jacksonville Area','Dec 17, 2026'],
+      ['Hiring','Regional enterprise seat, hire priority 1','Sep 16, 2026']
+    ],
+    'p-camp':[
+      ['Outreach','One-touch summer camp campaign','../exec/one-touch-campaign-summer-camp.html'],
+      ['Outreach','One-touch summer scholars campaign','../exec/one-touch-campaign-summer-scholars.html'],
+      ['Event','Spring Break Farm Camp','Mar 15–19, 2027'],
+      ['Event','Summer Scholars on the Farm (3 pods)','Jun 1 – Aug 6, 2027'],
+      ['Blog','School, VPK, and Co-op Field Trips to Our Farm near Jacksonville','Dec 28, 2026'],
+      ['Hiring','Event Helper / Farm Hand job post, draft, not posted','Nov 30, 2026']
+    ],
+    'p-visit':[
+      ['Event','New Year Goat Yoga Reset','Sat Jan 9, 2027'],
+      ['Event','Valentine\'s Goats & Mimosas','Sat Feb 13, 2027'],
+      ['Event','Signature event calendar','../on-farm-signature-calendar/'],
+      ['Blog','Winter Break Family Fun on a Nassau County Farm','Dec 10, 2026'],
+      ['Blog','Mommy & Me Farm Visits for Little Ones in Nassau County','Jan 4, 2027'],
+      ['Hiring','Event Helper / Farm Hand job post, draft, not posted','Nov 30, 2026']
+    ],
+    'p-sponsors':[
+      ['Outreach','Vendor campaign: vendors and talent under our shingle','Vendor campaign kit'],
+      ['Event','Spring Festival on the Farm & Vendor Village','Sat Apr 10, 2027'],
+      ['Blog','Founder blog series plan','Dec 22, 2026'],
+      ['Hiring','Partner and small-business seat, later bridge','Sep 16, 2026']
+    ],
+    'p-consult':[
+      ['Blog','JSO Is Hiring: community spotlight','Dec 2026'],
+      ['App','JSO Career Jumpstart','../jso/'],
+      ['Hiring','Local consulting is Michael\'s closing lane','Sep 16, 2026']
+    ],
+    'p-gold':[
+      ['Hiring','B2C conversion seat, hire priority 4','Sep 16, 2026'],
+      ['Blog','Birthday Parties with a Mobile Petting Zoo in Jacksonville','Dec 31, 2026']
+    ],
+    'p-tickets':[
+      ['Event','Signature event calendar','../on-farm-signature-calendar/'],
+      ['Blog','Mommy & Me Farm Visits for Little Ones in Nassau County','Jan 4, 2027']
+    ],
+    'p-bday':[['Blog','Birthday Parties with a Mobile Petting Zoo in Jacksonville','Dec 31, 2026']],
+    'p-campfam':[
+      ['Outreach','One-touch summer camp campaign','../exec/one-touch-campaign-summer-camp.html'],
+      ['Event','Summer Scholars on the Farm (3 pods)','Jun 1 – Aug 6, 2027']
+    ],
+    'p-sig':[
+      ['Event','New Year Goat Yoga Reset','Sat Jan 9, 2027'],
+      ['Event','Valentine\'s Goats & Mimosas','Sat Feb 13, 2027'],
+      ['Blog','Santa on the Farm near Jacksonville','Dec 7, 2026']
+    ],
+    'p-home':[
+      ['Blog','Florida Homeschool Annual Evaluations in Nassau County','Dec 21, 2026'],
+      ['Event','Homeschool Fall Kickoff Open House','Thu Aug 12, 2027']
+    ]
+  };
+  return W[pid]||[];
+}
+function legendHtml(){
+  return '<div class="legend"><b>Brands</b> '+BRANDS.map(b=>'<span><i style="background:'+b[2]+'"></i>'+esc(b[0])+'</span>').join('')+' <b>Stages</b> '+STAGES.map(s=>'<span><i style="background:'+STAGE_COLOR[s]+'"></i>'+s+'</span>').join('')+'</div>';
+}
+function nextStrip(step, actionLabel, actionId){
+  const steps=['1 Pick account','2 Send touch with the paired B2C offer','3 Log it','4 Book or quote at the playbook price','5 Invoice'];
+  return '<div class="steps">'+steps.map((s,i)=>'<span class="'+(i+1===step?'now':'')+'">'+s+'</span>').join('')+'</div>'+(actionLabel?'<button class="btn pri" id="'+actionId+'">'+esc(actionLabel)+'</button>':'');
+}
+function stepForCompany(c){
+  const ds=dealsFor(c.id);
+  if(ds.some(d=>d.stage==='Closed won')) return 5;
+  if(ds.some(d=>d.stage==='Proposal' || d.stage==='Qualified')) return 4;
+  if(lastTouch(c.id) || ds.some(d=>d.stage==='Contacted')) return 3;
+  return 2;
+}
+
+async function ensureTree(){
+  if(!TREE){ try{ TREE=await j('data/tree.json?v='+V_CACHE); }catch(e){ TREE={uses:[], events:[]}; } }
+  if(!PRICING){ try{ PRICING=await j('../community-accounts/icp-pricing.json?v='+V_CACHE); }catch(e){ PRICING={prices:{}}; } }
+  if(!CONDO) await loadCondo();
+}
+function renderTreeNav(){
+  const open=UI.treeOpen||(UI.treeOpen={});
+  let h='<div class="sec">Brands</div><a data-tree="all" class="'+(UI.view==='tree' && !(UI.tree&&UI.tree.brand)?'on':'')+'">All brands</a>';
+  BRANDS.forEach(([id,label,color])=>{
+    const isOpen=!!open[id];
+    h+='<div class="tnode"><button class="twist" data-twist="'+esc(id)+'">'+(isOpen?'▾':'▸')+'</button><a data-brand="'+esc(id)+'"><i class="dotb" style="background:'+color+'"></i>'+esc(label)+'</a></div>';
+    if(!isOpen || !TREE) return;
+    const uses=TREE.uses.filter(u=>(u.brands||[]).includes(id) || (id==='Critters on Call' && !(u.brands||[]).length) || (id==='Santa'||id==='Photo booth'?u.use==='local talent':false) || (id==='Wild Oak Explorers'?(u.use==='homeschool'||u.use==='homeschool co-op'):false) || (id==='Sheehan Homestead' && (u.brands||[]).includes('Sheehan Homestead')));
+    const probs=[];
+    uses.forEach(u=>{ if(!probs.includes(u.problem)) probs.push(u.problem); });
+    probs.forEach(prob=>{
+      const pk=id+'|'+prob;
+      h+='<div class="tnode l2"><button class="twist" data-twist="'+esc(pk)+'">'+(open[pk]?'▾':'▸')+'</button><a data-brand="'+esc(id)+'" data-problem="'+esc(prob)+'">'+esc(prob)+'</a></div>';
+      if(!open[pk]) return;
+      uses.filter(u=>u.problem===prob).forEach(u=>{
+        const uk=pk+'|'+u.use;
+        h+='<div class="tnode l3"><button class="twist" data-twist="'+esc(uk)+'">'+(open[uk]?'▾':'▸')+'</button><a data-brand="'+esc(id)+'" data-problem="'+esc(prob)+'" data-use="'+esc(u.use)+'" data-icp="'+esc(u.icp)+'">'+esc(u.use)+' · '+esc(u.icp)+'</a></div>';
+        if(!open[uk]) return;
+        (u.personas||[]).forEach(p=>{
+          h+='<div class="tnode l4"><a data-brand="'+esc(id)+'" data-problem="'+esc(prob)+'" data-use="'+esc(u.use)+'" data-icp="'+esc(u.icp)+'" data-persona="'+esc(p.name)+'">'+esc(p.name)+'</a></div>';
+        });
+      });
+    });
+  });
+  return h;
+}
+function bindTreeNav(){
+  document.querySelectorAll('[data-twist]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const k=b.dataset.twist; UI.treeOpen=UI.treeOpen||{}; UI.treeOpen[k]=!UI.treeOpen[k]; nav(); });
+  document.querySelectorAll('[data-tree="all"]').forEach(a=>a.onclick=()=>{ UI.tree={}; UI.view='tree'; UI.project=null; render(); });
+  document.querySelectorAll('#nav a[data-brand]').forEach(a=>a.onclick=()=>{
+    UI.tree={brand:a.dataset.brand, problem:a.dataset.problem||'', use:a.dataset.use||'', icp:a.dataset.icp||'', persona:a.dataset.persona||''};
+    UI.view='slice'; UI.project=null; UI.page=0; $('#nav').classList.remove('open'); render();
+  });
+}
+
+async function viewTree(){
+  await ensureTree();
+  let h='<h1>All brands</h1><p class="sub">Pick a brand, then a problem, a use case, an ICP, a persona, or an account. Northeast Florida is the default. Switch to All Florida at the top.</p>'+legendHtml();
+  h+='<div class="tiles">'+BRANDS.map(([id,label,color])=>'<button class="tile" data-bhome="'+esc(id)+'" style="border-top:4px solid '+color+'"><div class="l">I am</div><div class="v" style="font-size:18px">'+esc(label)+'</div><div class="s">Customers, open deals, warm by proof, cold</div></button>').join('')+'</div>';
+  h+='<div class="card"><h3>Projects</h3><p><a id="goProjects">Open project charters</a></p></div>';
+  $('#main').innerHTML=h;
+  document.querySelectorAll('[data-bhome]').forEach(b=>b.onclick=()=>{ UI.brandHome=b.dataset.bhome; UI.tree={brand:b.dataset.bhome}; UI.view='brand'; render(); });
+  $('#goProjects').onclick=()=>{ UI.view='projects'; UI.project=null; render(); };
+}
+async function viewSlice(){
+  await ensureTree();
+  const accts=treeAccounts();
+  const ids=new Set(accts.map(c=>c.id));
+  const deals=allDeals().filter(d=>ids.has(d.co));
+  const t=UI.tree||{};
+  const u=t.use?useMeta(t.use):null;
+  let h='<h1>'+esc(treeLabel())+'</h1><p class="sub">'+num(accts.length)+' accounts in this slice · '+(UI.scope==='all'?'All Florida':'Northeast Florida')+'</p>'+legendHtml();
+  h+=nextStrip(accts.length?2:1, accts.length?'Open the first account':'Show all brands', 'sliceNext');
+  if(t.problem) h+='<div class="card"><h3>Problem statement</h3><p>'+esc(t.problem)+'</p><p class="note">In the buyer\'s words, from the revenue stack.</p></div>';
+  if(u){
+    h+='<div class="card"><h3>Use case · '+esc(u.use)+' · '+esc(u.icp)+'</h3>';
+    h+='<p><b>Project and KPIs:</b> '+(u.use==='CDD / HOA' || brandsOfCompany({use:u.use}).has('Critters on Call') && u.icp==='Professional programmers' ? 'Project / KPI on record: $120,000 mobile. ' : '')+'No separate KPI is on record for this use case unless shown here.</p>';
+    h+='<p><b>Playbooks:</b> '+esc((u.playbooks||[]).map(k=>(EN.playbooks[k]||{}).title||k).join(', ')||'None listed')+'</p>';
+    if(EN.usecases[u.use] && EN.usecases[u.use].levels) h+=levelsHtml(EN.usecases[u.use].levels);
+    const persona=(u.personas||[]).find(p=>p.name===t.persona);
+    if(persona) h+='<p><b>Persona:</b> '+esc(persona.name)+' · '+esc(persona.price||'')+'<br>'+esc(persona.wiifm||'')+'</p>';
+    h+='</div>';
+  }
+  h+='<div class="cards3"><div class="mcard"><b>'+money2(bookedOf(accts))+'</b><span>booked $, recorded</span></div><div class="mcard"><b>'+money2(pipelineOf(accts))+'</b><span>pipeline, playbook-priced</span></div><div class="mcard"><b>'+money(oppOf(accts))+'</b><span>calculated opportunity</span></div></div>';
+  h+='<h3>Pipeline</h3><div class="board">'+STAGES.map(s=>{const c=deals.filter(d=>d.stage===s); return '<div class="col" data-stage="'+s+'" style="border-top:4px solid '+STAGE_COLOR[s]+'"><h4>'+s+'</h4><div class="tot">'+c.length+' recorded deals · '+money2(c.reduce((x,d)=>x+(Number(d.amount)||0),0))+'</div>'+c.slice(0,12).map(dealCard).join('')+'</div>';}).join('')+'</div>';
+  h+='<p class="note">Playbook-priced deals are not recorded deals. They start at Target and are counted above as pipeline.</p>';
+  const projs=PROJECTS.filter(p=>projectAccounts(p).length || (t.brand && (p.brands||[]).includes(t.brand)));
+  h+='<h3>Projects</h3><ul>'+projs.map(p=>'<li><a data-proj="'+p.id+'">'+esc(p.name)+'</a> · '+esc(p.kind)+'</li>').join('')+'</ul>';
+  h+='<h3>Accounts</h3>';
+  if(!accts.length) h+='<p class="note">No accounts in this slice. Pick another branch, or switch to All Florida.</p>';
+  else h+='<div class="tablewrap"><table><thead><tr><th>Account</th><th>Use case</th><th>County</th><th>Booked $</th><th>Playbook price</th></tr></thead><tbody>'+accts.slice(0,40).map(c=>{const pr=playbookPrice(c); return '<tr class="c" data-co="'+esc(c.id)+'"><td class="lk">'+esc(c.name)+'</td><td>'+esc(c.use||'')+'</td><td>'+esc(prop(c,'county')||'')+'</td><td class="r">'+money2(c.rec)+'</td><td class="r">'+money2(pr.amount)+' <span class="note">'+esc(pr.basis)+'</span></td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<p><a id="sliceCompanies">Open these accounts in Companies</a></p>';
+  $('#main').innerHTML=h;
+  const nb=$('#sliceNext'); if(nb) nb.onclick=()=>{ if(accts[0]) openCompany(accts[0].id); else { UI.tree={}; UI.view='tree'; render(); } };
+  document.querySelectorAll('[data-co]').forEach(r=>r.onclick=()=>openCompany(r.dataset.co));
+  document.querySelectorAll('[data-proj]').forEach(a=>a.onclick=()=>{ UI.project=a.dataset.proj; UI.view='projects'; render(); });
+  bindDealCards(()=>viewSlice());
+  $('#sliceCompanies').onclick=()=>{ UI.view='companies'; UI.page=0; render(); };
+}
+
+function bucketSets(brand){
+  const accts=scoped().filter(c=>brandsOfCompany(c).has(brand));
+  const customers=accts.filter(c=>prop(c,'cust') || Number(c.rec)>0);
+  const openIds=new Set(allDeals().filter(d=>!String(d.stage).startsWith('Closed')).map(d=>d.co));
+  const open=accts.filter(c=>openIds.has(c.id));
+  const provenUses=new Set(customers.map(c=>c.use).filter(Boolean));
+  const provenIcps=new Set(customers.map(c=>icpOfUse(c)).filter(Boolean));
+  const emails=emailIndex();
+  const warm=accts.filter(c=>!prop(c,'cust') && !(Number(c.rec)>0) && (provenUses.has(c.use) || provenIcps.has(icpOfUse(c))) && !c.check && emails.has(c.id));
+  const cold=accts.filter(c=>!prop(c,'cust') && !(Number(c.rec)>0) && !provenUses.has(c.use) && !provenIcps.has(icpOfUse(c)) && !c.check);
+  return {customers, open, warm, cold};
+}
+async function viewBrand(){
+  await ensureTree();
+  const brand=UI.brandHome||'Critters on Call';
+  const sets=bucketSets(brand);
+  S.rates=S.rates||{};
+  const defaults={customers:60, open:25, warm:10, cold:2.5};
+  const buckets=[
+    ['customers','Customers (recorded)', sets.customers, ''],
+    ['open','Open opportunities', sets.open, 'Deals in stage'],
+    ['warm','Warm by proof', sets.warm, 'No history, but this brand already has paid customers in the same use case or ICP. Left out: check-first, and accounts without a named or generic email.'],
+    ['cold','Cold', sets.cold, 'Use cases and ICPs with no paid customer yet for this brand.']
+  ];
+  let h='<h1>I am '+esc(brand)+'</h1><p class="sub">'+(UI.scope==='all'?'All Florida':'Northeast Florida')+'. Booked, playbook-priced pipeline, and calculated opportunity stay separate.</p>'+legendHtml();
+  h+='<div class="tiles">'+buckets.map(([k,label,list,note])=>{
+    const pipe=k==='customers'?bookedOf(list):pipelineOf(list);
+    const rate=S.rates[brand+'|'+k];
+    const r=rate==null||rate===''?defaults[k]:Number(rate);
+    const exp=pipe*(Number(r)||0)/100;
+    return '<div class="tile" style="border-top:4px solid '+brandColor(brand)+';cursor:default"><div class="l">'+esc(label)+'</div><div class="v">'+num(list.length)+'</div><div class="s">'+(k==='customers'?'booked ':'playbook-priced ')+money2(pipe)+'</div><div class="s">'+esc(note)+'</div><label class="note">Conversion rate % <input data-rate="'+k+'" type="number" min="0" max="100" step="0.1" value="'+esc(r)+'" style="width:70px"> <span class="pill">suggested</span></label><div class="s">Expected '+money2(exp)+'</div><button class="btn sm" data-bucket="'+k+'">Open accounts</button></div>';
+  }).join('')+'</div>';
+  h+='<div class="card"><h3>Third rail · Warm by proof</h3><p>Use named contacts, honor opt-out, one touch per week, no Marketplace, and no do-not-contact or check-first accounts.</p></div>';
+  h+=nextStrip(1, 'Open customers', 'brandNext');
+  $('#main').innerHTML=h;
+  document.querySelectorAll('[data-rate]').forEach(inp=>inp.onchange=()=>{ S.rates[brand+'|'+inp.dataset.rate]=inp.value; audit('Brand', brand, 'conversion '+inp.dataset.rate, '', inp.value); save(); viewBrand(); });
+  document.querySelectorAll('[data-bucket]').forEach(b=>b.onclick=()=>{
+    UI.bucket=b.dataset.bucket; UI.brandHome=brand; UI.view='companies'; UI.page=0; render();
+  });
+  $('#brandNext').onclick=()=>{ UI.bucket='customers'; UI.view='companies'; render(); };
+}
+
+async function viewProjects(){
+  await ensureTree();
+  if(UI.project){ renderCharter(UI.project); return; }
+  let h='<h1>Projects</h1><p class="sub">Project charters. Booked dollars are recorded. Pipeline is playbook-priced and starts at Target. Calculated opportunity stays separate.</p>'+legendHtml();
+  h+='<div class="card"><h3>Milestones</h3><p>'+MILESTONES.map(m=>'<span class="pill">'+esc(m.label)+'</span> ').join('')+'</p></div>';
+  h+='<div class="tablewrap"><table><thead><tr><th>Project</th><th>Kind</th><th>Accounts</th><th>Target</th><th>Booked $</th><th>Pipeline, playbook-priced</th><th>Calculated opportunity</th><th>Next milestone</th></tr></thead><tbody>';
+  PROJECTS.forEach(p=>{
+    const accts=projectAccounts(p);
+    const st=projectState(p.id);
+    const target=st.target!=null && st.target!==''?st.target:(p.target||'');
+    h+='<tr class="c" data-proj="'+p.id+'"><td class="lk">'+esc(p.name)+'</td><td>'+esc(p.kind)+'</td><td class="r">'+num(accts.length)+'</td><td>'+esc(target||'—')+'</td><td class="r">'+money2(bookedOf(accts))+'</td><td class="r">'+money2(pipelineOf(accts))+'</td><td class="r">'+money(oppOf(accts))+'</td><td>'+esc(nextMilestone(st.next))+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  $('#main').innerHTML=h;
+  document.querySelectorAll('[data-proj]').forEach(r=>r.onclick=()=>{ UI.project=r.dataset.proj; viewProjects(); });
+}
+function renderCharter(id){
+  const p=PROJECTS.find(x=>x.id===id); if(!p){ UI.project=null; viewProjects(); return; }
+  const accts=projectAccounts(p).sort((a,b)=>(Number(b.rec)||0)-(Number(a.rec)||0));
+  const ids=new Set(accts.map(c=>c.id));
+  const deals=allDeals().filter(d=>ids.has(d.co));
+  const tasks=S.tasks.filter(x=>x.project===p.id || (x.co && ids.has(x.co)));
+  const st=projectState(p.id);
+  const target=st.target!=null && st.target!==''?st.target:(p.target||'');
+  const reach=reachOf(accts);
+  let h='<p><a id="projBack">‹ Projects</a></p><h1>'+esc(p.name)+'</h1><p class="sub">'+esc(p.kind)+' project charter</p>';
+  h+=nextStrip(accts.length?2:1, accts.length?'1 Pick account':'Review scope', 'chNext');
+  h+='<div class="card"><h3>Problem statement</h3><p>'+esc(p.problem)+'</p>';
+  h+='<h3>Goal</h3><p>'+esc(p.goal)+'</p>';
+  h+='<h3>Scope</h3><p>'+esc(p.scope||p.icps)+'</p>';
+  h+='<p><b>Brands:</b> '+esc((p.brands||[]).join(', '))+'</p><p><b>ICPs:</b> '+esc(p.icps||'')+'</p>';
+  if(p.unit) h+='<p><b>Price on record:</b> '+esc(p.unit)+'</p>';
+  h+='<p><b>Owner:</b> '+esc(st.owner||S.me)+'</p></div>';
+  h+='<div class="cards3"><div class="mcard"><b>'+money2(bookedOf(accts))+'</b><span>booked $, recorded</span></div><div class="mcard"><b>'+money2(pipelineOf(accts))+'</b><span>pipeline, playbook-priced</span></div><div class="mcard"><b>'+money(oppOf(accts))+'</b><span>calculated opportunity</span></div><div class="mcard"><b>'+num(reach)+'</b><span>B2C reach, families/units on record</span></div></div>';
+  h+='<div class="form"><label>Target $<input id="pj_target" value="'+esc(target)+'" placeholder="Blank unless a target is on record"></label><label>Owner<input id="pj_owner" value="'+esc(st.owner||S.me)+'"></label><label>Next milestone<select id="pj_next"><option value="">Next upcoming</option>'+MILESTONES.map(m=>'<option'+(st.next===m.label?' selected':'')+'>'+esc(m.label)+'</option>').join('')+'</select></label></div><button class="btn pri sm" id="pj_save">Save charter</button>';
+  h+='<h3>Milestones</h3><ul>'+MILESTONES.map(m=>'<li>'+esc(m.label)+(nextMilestone(st.next)===m.label?' · next':'')+'</li>').join('')+'</ul>';
+  if(p.kind==='B2B'){
+    h+='<div class="card"><h3>Double point · paired B2C offer</h3><p>'+esc(p.b2c)+'</p><p><b>B2C reach:</b> '+num(reach)+' families/units where on record. Enrollment is not on the account list.</p><p class="note">B2C pipeline from these touches is counted separately from B2B booked dollars. No B2C dollar total is recorded from these touches.</p></div>';
+    h+='<h3>Sequence steps</h3><ol><li>Email 1 and call 1. Paired B2C offer: '+esc(p.b2c)+'</li><li>Email 2 with the one-page sheet. Paired B2C offer: '+esc(p.b2c)+'</li><li>Call 2. Paired B2C offer: '+esc(p.b2c)+'</li><li>Email 3 with proof. Paired B2C offer: '+esc(p.b2c)+'</li><li>Call 3, then email 4. Paired B2C offer: '+esc(p.b2c)+'</li></ol>';
+  }
+  h+='<h3>KPIs</h3><p>'+(p.target?esc(p.target):'No KPI number is on record beyond the goal.')+' Booked '+money2(bookedOf(accts))+'. Playbook-priced pipeline '+money2(pipelineOf(accts))+'.</p>';
+  h+='<h3>Risks and guardrails</h3><ul><li>Skip check-first accounts on prospect outreach.</li><li>One touch per week.</li><li>Playbook-priced amounts are not recorded dollars.</li>'+(p.id==='p-prospects'?'<li>Third rail: named contacts, opt-out, one touch per week, no Marketplace, no do-not-contact.</li>':'')+'</ul>';
+  h+='<h3>Playbook</h3><p><a href="../revenue-stack/?v='+V_CACHE+'">Revenue stack playbooks and prices</a></p>';
+  h+='<h3>Linked workstreams</h3><ul>'+workstreams(p.id).map(w=>'<li><b>'+esc(w[0])+'</b> · '+(String(w[2]).startsWith('../')?'<a href="'+esc(w[2])+'" target="_blank" rel="noopener">'+esc(w[1])+'</a>':esc(w[1]))+(w[2] && !String(w[2]).startsWith('../')?' · '+esc(w[2]):'')+'</li>').join('')+'</ul>';
+  h+='<h3>Deals in stage</h3><div class="tablewrap"><table><thead><tr><th>Stage</th><th>Recorded deals</th><th>Amount</th></tr></thead><tbody>'+STAGES.map(s=>{const c=deals.filter(d=>d.stage===s); return '<tr><td><span class="pill" style="background:'+STAGE_COLOR[s]+';color:#fff">'+s+'</span></td><td class="r">'+c.length+'</td><td class="r">'+money2(c.reduce((x,d)=>x+(Number(d.amount)||0),0))+'</td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<p class="note">Playbook-priced pipeline deals: '+num(accts.filter(c=>playbookPrice(c).amount>0).length)+' · '+money2(pipelineOf(accts))+' · stage Target · not recorded.</p>';
+  h+='<h3>Tasks</h3>'+(tasks.length?'<ul>'+tasks.map(x=>'<li>'+esc(x.title)+' · '+esc(x.due||'')+'</li>').join('')+'</ul>':'<p class="note">No tasks yet. Add the next task for this charter.</p>');
+  h+='<button class="btn sm" id="pj_task">Add task</button>';
+  h+='<h3>Target accounts</h3>';
+  if(!accts.length) h+='<p class="note">'+(p.kind==='B2C'?'This B2C project is sold to families, so it has no company list unless homeschool groups are linked. Use B2C reach on the paired B2B charter.':'No target accounts in this region. Switch to All Florida or clear the tree filter.')+'</p>';
+  else h+='<div class="tablewrap"><table><thead><tr><th>Account</th><th>Segment</th><th>Booked $</th><th>Playbook price</th><th>B2C reach</th></tr></thead><tbody>'+accts.slice(0,40).map(c=>{const pr=playbookPrice(c); return '<tr class="c" data-co="'+esc(c.id)+'"><td class="lk">'+esc(c.name)+(c.check?' <span class="pill warn">Check first</span>':'')+'</td><td>'+esc(prop(c,'seg')||'')+'</td><td class="r">'+money2(c.rec)+'</td><td class="r">'+money2(pr.amount)+' <span class="note">'+esc(pr.basis)+'</span></td><td class="r">'+num(prop(c,'homes'))+'</td></tr>';}).join('')+'</tbody></table></div>';
+  $('#main').innerHTML=h;
+  $('#projBack').onclick=()=>{ UI.project=null; viewProjects(); };
+  $('#pj_save').onclick=()=>{
+    S.projects=S.projects||{};
+    S.projects[p.id]=Object.assign({}, st, {target:$('#pj_target').value.trim(), owner:$('#pj_owner').value.trim(), next:$('#pj_next').value});
+    audit('Project', p.id, 'charter', '', $('#pj_target').value.trim());
+    save(); toast('Charter saved'); renderCharter(p.id);
+  };
+  $('#pj_task').onclick=()=>taskForm(null);
+  const nx=$('#chNext'); if(nx) nx.onclick=()=>{ if(accts[0]) openCompany(accts[0].id); };
+  document.querySelectorAll('[data-co]').forEach(r=>r.onclick=()=>openCompany(r.dataset.co));
 }
 
 // ---------- boot ----------
