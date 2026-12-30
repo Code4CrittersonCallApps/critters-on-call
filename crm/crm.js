@@ -1,7 +1,7 @@
 /* On Call Brands CRM. Layout is driven by NAV and the view functions below, so sections can be reordered easily. */
 (function(){
 'use strict';
-const V_CACHE='301b';
+const V_CACHE='301c';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>n==null||n===''?'—':Number(n).toLocaleString('en-US');
@@ -68,7 +68,7 @@ function scoped(){return allCompanies().filter(inScope);}
 function allDeals(){
   const out=[];
   SEED.forEach(d=>{ if(S.deletedDeals.includes(d.id)) return; out.push(Object.assign({}, d, S.deals[d.id]||{})); });
-  Object.values(S.deals).forEach(d=>{ if(!d.seed && !S.deletedDeals.includes(d.id)) out.push(d); });
+  Object.entries(S.deals).forEach(([id,d])=>{ if(!d.seed && !SEED.some(x=>x.id===id) && !S.deletedDeals.includes(id)) out.push(Object.assign({id}, d)); });
   return out;
 }
 function dealsFor(id){return allDeals().filter(d=>d.co===id);}
@@ -124,7 +124,7 @@ function normName(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' 
 // ---------- navigation ----------
 const NAV=[
   ['sec','Home'],['tree','All brands'],['home','Market proof'],['rep','Rep view'],['svp','SVP view'],
-  ['sec','CRM'],['companies','Companies'],['contacts','Contacts'],['network','Networking'],['deals','Deals'],['projects','Projects'],['tasks','Tasks'],
+  ['sec','CRM'],['companies','Companies'],['contacts','Contacts'],['network','Networking'],['deals','Deals'],['projects','Projects'],['calendar','Calendar'],['tasks','Tasks'],
   ['sec','Enablement'],['segments','Segments'],['enable','Playbooks and prices'],
   ['sec','Admin'],['data','Import and export'],['audit','Audit trail'],['about','About']
 ];
@@ -241,7 +241,7 @@ async function render(){
   nav();
   const m=$('#main');
   if(UI.scope==='all' && !CONDO){ m.innerHTML='<p>Loading Florida condo associations…</p>'; await loadCondo(); }
-  const fn={tree:viewTree, slice:viewSlice, brand:viewBrand, home:viewHome, rep:viewRep, svp:viewSvp, companies:viewCompanies, contacts:viewContacts, network:viewNetwork, deals:viewDeals, projects:viewProjects, tasks:viewTasks, segments:viewSegments, enable:viewEnable, data:viewData, audit:viewAudit, about:viewAbout}[UI.view]||viewHome;
+  const fn={tree:viewTree, slice:viewSlice, brand:viewBrand, home:viewHome, rep:viewRep, svp:viewSvp, companies:viewCompanies, contacts:viewContacts, network:viewNetwork, deals:viewDeals, projects:viewProjects, calendar:viewCalendar, tasks:viewTasks, segments:viewSegments, enable:viewEnable, data:viewData, audit:viewAudit, about:viewAbout}[UI.view]||viewHome;
   await fn();
 }
 
@@ -1355,6 +1355,177 @@ function renderCharter(id){
   $('#pj_task').onclick=()=>taskForm(null);
   const nx=$('#chNext'); if(nx) nx.onclick=()=>{ if(accts[0]) openCompany(accts[0].id); };
   document.querySelectorAll('[data-co]').forEach(r=>r.onclick=()=>openCompany(r.dataset.co));
+}
+
+
+// ---------- calendar ----------
+let CAL=null;
+async function loadCal(){
+  if(CAL) return CAL;
+  try{ CAL=await j('data/calendar.json?v='+V_CACHE); }catch(e){ CAL={signature:[], booked:[], communities:[]}; }
+  return CAL;
+}
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function parseSigDate(s){
+  const m=String(s||'').match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})(?:,\s*(\d{4}))?/i);
+  if(!m) return null;
+  const mi=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[1].slice(0,3).toLowerCase());
+  const y=m[3]?Number(m[3]):2027;
+  if(y!==2027) return null;
+  return '2027-'+String(mi+1).padStart(2,'0')+'-'+String(m[2]).padStart(2,'0');
+}
+function inRange(day, a, b){ return day>=a && day<=b; }
+function dayInfo(day){
+  const dt=new Date(day+'T12:00:00');
+  const dow=dt.getDay();
+  const reasons=[];
+  let score=0;
+  if(dow===6){ reasons.push('Saturday'); score+=1; }
+  const md=day.slice(5);
+  if(md>='10-01' && md<='10-31'){ reasons.push('Fall festival season'); score+=2; }
+  if(md>='11-20' && md<='12-31'){ reasons.push('Santa and holiday season'); score+=2; }
+  if(inRange(day,'2027-07-19','2027-07-25')){ reasons.push('Christmas in July'); score+=2; }
+  if(inRange(day,'2027-03-15','2027-03-19')){ reasons.push('Duval and St. Johns spring break'); score+=2; }
+  if(inRange(day,'2027-03-13','2027-03-22')){ reasons.push('Nassau spring break'); score+=1; }
+  if(inRange(day,'2027-03-26','2027-03-28')){ reasons.push('Easter weekend, Easter is Mar 28, 2027'); score+=2; }
+  if(inRange(day,'2027-05-08','2027-05-09')){ reasons.push("Mother's Day weekend"); score+=2; }
+  if(inRange(day,'2027-06-01','2027-08-06')){ reasons.push('Summer camp weeks'); score+=1; }
+  const sig=(CAL.signature||[]).filter(e=>parseSigDate(e.date)===day);
+  if(sig.length){ reasons.push('Signature event: '+sig.map(e=>e.name).join('; ')); score+=2; }
+  const booked=(CAL.booked||[]).filter(b=>b.date===day);
+  const tier=score>=3?'Hot':score>=1?'Warm':'Standard';
+  const mod=tier==='Hot'?25:tier==='Warm'?10:0;
+  return {day, dow, tier, mod, reasons, sig, booked, status: booked.length?'Booked':(sig.length?'Held':'Open')};
+}
+function likelyAccounts(info){
+  const keys=[];
+  const text=info.reasons.join(' ').toLowerCase();
+  if(text.includes('fall')) keys.push('fall','boo','halloween','october','oct');
+  if(text.includes('santa') || text.includes('holiday')) keys.push('holiday','santa','december','tree lighting','christmas');
+  if(text.includes('easter') || text.includes('spring')) keys.push('spring','easter','egg');
+  if(text.includes('summer') || text.includes('camp')) keys.push('summer','camp');
+  if(text.includes('christmas in july')) keys.push('july','freedom');
+  if(!keys.length) keys.push('market','festival','event');
+  return (CAL.communities||[]).filter(c=>{
+    const blob=(c.signature+' '+c.prime).toLowerCase();
+    return keys.some(k=>blob.includes(k));
+  }).slice(0,8);
+}
+function projectForDay(info){
+  const text=(info.reasons.join(' ')+' '+info.sig.map(e=>e.name).join(' ')).toLowerCase();
+  if(text.includes('camp') || text.includes('summer')) return 'p-camp';
+  if(text.includes('santa') || text.includes('holiday') || text.includes('christmas')) return 'p-sig';
+  return 'p-visit';
+}
+function calPrice(info){
+  const base=749;
+  const suggested=Math.round(base*(1+info.mod/100)*100)/100;
+  return {base, suggested};
+}
+async function viewCalendar(){
+  await loadCal();
+  UI.calMonth=UI.calMonth==null?0:UI.calMonth;
+  UI.calMode=UI.calMode||'month';
+  const brand=UI.calBrand||'';
+  const tierF=UI.calTier||'';
+  const statF=UI.calStatus||'';
+  let h='<h1>Calendar</h1><p class="sub">2027 dates by month and by week. Hot, Warm and Standard use Saturdays, seasons, signature events and booked dates. Price changes are suggested. List price is the base.</p>'+legendHtml();
+  h+='<div class="toolbar"><span class="seg"><button data-cm="month" class="'+(UI.calMode==='month'?'on':'')+'">Month</button><button data-cm="week" class="'+(UI.calMode==='week'?'on':'')+'">Week</button></span>';
+  h+='<select id="calBrand"><option value="">All brands</option>'+BRANDS.map(b=>'<option'+(brand===b[0]?' selected':'')+'>'+esc(b[0])+'</option>').join('')+'</select>';
+  h+='<select id="calTier"><option value="">All tiers</option>'+['Hot','Warm','Standard'].map(t=>'<option'+(tierF===t?' selected':'')+'>'+t+'</option>').join('')+'</select>';
+  h+='<select id="calStatus"><option value="">Open and booked</option><option value="Open"'+(statF==='Open'?' selected':'')+'>Open</option><option value="Booked"'+(statF==='Booked'?' selected':'')+'>Booked</option><option value="Held"'+(statF==='Held'?' selected':'')+'>Held</option></select></div>';
+  h+='<p class="note">Suggested modifiers: Hot +25%, Warm +10%, Standard list price. Base shown is the CDD / HOA standard petting zoo list price, $749.</p>';
+  if(UI.calMode==='month'){
+    h+='<div class="toolbar"><button class="btn sm" id="calPrev">◀</button><b>'+MONTHS[UI.calMonth]+' 2027</b><button class="btn sm" id="calNext">▶</button></div>';
+    h+=monthGrid(UI.calMonth, brand, tierF, statF);
+  } else {
+    UI.calWeek=UI.calWeek||0;
+    h+='<div class="toolbar"><button class="btn sm" id="calPrev">◀</button><b>Week '+(UI.calWeek+1)+' of 2027</b><button class="btn sm" id="calNext">▶</button></div>';
+    h+=weekGrid(UI.calWeek, brand, tierF, statF);
+  }
+  if(UI.calDay) h+=dayPanel(UI.calDay);
+  $('#main').innerHTML=h;
+  document.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{ UI.calMode=b.dataset.cm; viewCalendar(); });
+  $('#calBrand').onchange=e=>{ UI.calBrand=e.target.value; viewCalendar(); };
+  $('#calTier').onchange=e=>{ UI.calTier=e.target.value; viewCalendar(); };
+  $('#calStatus').onchange=e=>{ UI.calStatus=e.target.value; viewCalendar(); };
+  $('#calPrev').onclick=()=>{ if(UI.calMode==='month') UI.calMonth=Math.max(0,UI.calMonth-1); else UI.calWeek=Math.max(0,(UI.calWeek||0)-1); viewCalendar(); };
+  $('#calNext').onclick=()=>{ if(UI.calMode==='month') UI.calMonth=Math.min(11,UI.calMonth+1); else UI.calWeek=Math.min(52,(UI.calWeek||0)+1); viewCalendar(); };
+  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{ UI.calDay=b.dataset.day; viewCalendar(); });
+  const bk=$('#calBook');
+  if(bk) bk.onclick=()=>bookDate(UI.calDay);
+  const pj=$('#calProj');
+  if(pj) pj.onclick=()=>{ UI.project=pj.dataset.proj; UI.view='projects'; render(); };
+}
+function dayMatches(info, brand, tierF, statF){
+  if(tierF && info.tier!==tierF) return false;
+  if(statF && info.status!==statF) return false;
+  if(brand){
+    const tags=info.sig.flatMap(e=>e.tags||[]).join(' ');
+    if(brand==='Sheehan Homestead') return true;
+    if(brand==='STEM on Call' && /camp|summer|stem/i.test(info.reasons.join(' ')+tags)) return true;
+    if(brand==='Critters on Call' && (info.dow===6 || info.booked.length || /petting|goat|bunny/i.test(info.booked.map(b=>b.event).join(' ')))) return true;
+    if(brand!=='Sheehan Homestead' && brand!=='STEM on Call' && brand!=='Critters on Call') return info.sig.length>0;
+  }
+  return true;
+}
+function cell(day, brand, tierF, statF){
+  const info=dayInfo(day);
+  if(!dayMatches(info, brand, tierF, statF)) return '<div class="calcell off"></div>';
+  const color=info.tier==='Hot'?'#b23a48':info.tier==='Warm'?'#9a7b12':'#1f5130';
+  return '<button class="calcell" data-day="'+day+'" style="border-top:4px solid '+color+'"><b>'+Number(day.slice(8))+'</b><span>'+info.tier+'</span><span class="note">'+info.status+'</span></button>';
+}
+function monthGrid(month, brand, tierF, statF){
+  const first=new Date(2027, month, 1);
+  const start=first.getDay();
+  const days=new Date(2027, month+1, 0).getDate();
+  let h='<div class="calgrid"><div class="calhead">Sun</div><div class="calhead">Mon</div><div class="calhead">Tue</div><div class="calhead">Wed</div><div class="calhead">Thu</div><div class="calhead">Fri</div><div class="calhead">Sat</div>';
+  for(let i=0;i<start;i++) h+='<div class="calcell off"></div>';
+  for(let d=1;d<=days;d++) h+=cell(iso(new Date(2027, month, d)), brand, tierF, statF);
+  return h+'</div>';
+}
+function weekGrid(week, brand, tierF, statF){
+  const start=new Date(2027,0,1);
+  start.setDate(start.getDate()-start.getDay()+week*7);
+  let h='<div class="calgrid">';
+  for(let i=0;i<7;i++){
+    const d=new Date(start); d.setDate(start.getDate()+i);
+    const day=iso(d);
+    if(d.getFullYear()!==2027) h+='<div class="calcell off"></div>';
+    else h+=cell(day, brand, tierF, statF);
+  }
+  return h+'</div>';
+}
+function dayPanel(day){
+  const info=dayInfo(day);
+  const price=calPrice(info);
+  const likely=likelyAccounts(info);
+  const proj=projectForDay(info);
+  const pname=(PROJECTS.find(p=>p.id===proj)||{}).name||proj;
+  let h='<div class="card" id="dayPanel"><h3>'+esc(day)+' · '+info.tier+' · '+info.status+'</h3>';
+  h+='<p>'+(info.reasons.length?esc(info.reasons.join(' · ')):'No demand signal beyond a standard date.')+'</p>';
+  h+='<p><b>List price base:</b> '+money2(price.base)+' · <b>Suggested price:</b> '+money2(price.suggested)+' <span class="pill">suggested</span> · modifier '+(info.mod?'+'+info.mod+'%':'none')+'</p>';
+  if(info.booked.length) h+='<h4>Booked on the payment sheet</h4><ul>'+info.booked.map(b=>'<li>'+esc(b.event)+(b.amount!=null?' · '+money2(b.amount)+' on record':'')+(b.paid?' · payment '+esc(b.paid):'')+'</li>').join('')+'</ul>';
+  else h+='<p class="note">No booking on the 2027 payment sheet for this date.</p>';
+  if(info.sig.length) h+='<h4>Signature events</h4><ul>'+info.sig.map(e=>'<li>'+esc(e.name)+' · '+esc(e.status||'')+' · '+esc(e.date)+'</li>').join('')+'</ul>';
+  h+='<h4>Accounts likely to want this date</h4>'+(likely.length?'<ul>'+likely.map(c=>'<li>'+esc(c.name)+' · '+esc(c.county)+'</li>').join('')+'</ul>':'<p class="note">No community calendar match for this date.</p>');
+  h+='<h4>Turnkey sponsor package</h4><p>Local GOAT package, about $2,000 list value, plus the date price '+money2(price.suggested)+'. <span class="pill">suggested</span></p>';
+  h+='<h4>Gift package</h4><p>Critter Gold $50 join, and Visit Us tickets $25 / $50. <span class="pill">suggested</span> as a gift bundle.</p>';
+  h+='<button class="btn pri" id="calBook">Book this date into a deal</button> <button class="btn" id="calProj" data-proj="'+proj+'">Open '+esc(pname)+'</button></div>';
+  return h;
+}
+function bookDate(day){
+  const info=dayInfo(day);
+  const price=calPrice(info);
+  const cname=prompt('Company for this date');
+  if(!cname) return;
+  const c=allCompanies().find(x=>normName(x.name)===normName(cname)) || allCompanies().find(x=>normName(x.name).includes(normName(cname)));
+  if(!c){ toast('Choose an existing company'); return; }
+  const id=uid('deal');
+  S.deals[id]={id, co:c.id, name:c.name+' · '+day, amount:price.suggested, stage:'Target', close:day, owner:S.me, basis:'Playbook-priced, suggested date price'};
+  audit('Deal', id, 'created from calendar', '', day);
+  save(); toast('Deal created for '+day);
 }
 
 // ---------- boot ----------

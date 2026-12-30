@@ -65,3 +65,9 @@ a{color:#1c5fb8}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .steps span{border:1px solid #d9e2da;border-radius:999px;padding:4px 8px;font-size:12px;background:#fff}
 .steps span.now{background:#1f5130;color:#fff;border-color:#1f5130;font-weight:700}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calhead{font-size:11px;color:#5b6b5f;text-align:center}
+.calcell{min-height:62px;border:1px solid #d9e2da;border-radius:6px;background:#fff;padding:4px;text-align:left;font-size:11px;display:flex;flex-direction:column;gap:2px}
+.calcell.off{background:transparent;border:0}
+.calcell span{display:block}
+@media (max-width:900px){.calcell{min-height:48px;font-size:10px;padding:2px}}
