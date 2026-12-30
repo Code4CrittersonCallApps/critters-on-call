@@ -1547,18 +1547,107 @@ function givingFor(c){
   for(const k of keys){ if(GBY.has(k)) return GBY.get(k); }
   return null;
 }
+function isCddAccount(c){
+  const t=String(c.type||'')+' '+String(c.use||'')+' '+String(prop(c,'seg')||'');
+  return c.use==='CDD / HOA' || /CDD|HOA|Condo|amenity/i.test(t);
+}
+function ladderAsk(raw){
+  if(raw>=50000) return 50000;
+  if(raw>=25000) return 25000;
+  if(raw>=10000) return 10000;
+  if(raw>=5000) return 5000;
+  if(raw>=2500) return 2500;
+  return 0;
+}
 function whaleDeal(c){
   const play=playbookPrice(c).amount||0;
   const special=Number(c.se)||0;
   const sponsor=sponsorCapacity(c);
   const g=givingFor(c);
   const hist=g && g.giving ? Number(g.giving) : 0;
-  const size=Math.max(play, special, sponsor, hist);
-  let basis='playbook package';
-  if(size===special && special>play) basis='published special events budget';
-  if(size===sponsor && sponsor>play && sponsor>=special) basis='sponsor tier capacity';
-  if(size===hist && hist>play && hist>=special && hist>=sponsor) basis='historical giving';
-  return {size, basis, play, special, sponsor, hist, g};
+  if(isCddAccount(c)){
+    return {size:play, basis:'CDD package, calculated ask', play, special, sponsor, hist, g, ask:play};
+  }
+  let raw=0, basis='sponsor ladder, calculated ask';
+  if(hist>0){
+    raw=hist*0.03;
+    basis='3% of historical giving, capped by sponsor ladder, calculated ask';
+  } else if(sponsor>0){
+    raw=sponsor;
+    basis='sponsor tier ladder, calculated ask';
+  } else if(special>0){
+    raw=Math.min(special*0.03, 50000);
+    basis='3% of published budget, capped by sponsor ladder, calculated ask';
+  } else {
+    raw=play;
+    basis='playbook package, calculated ask';
+  }
+  let size=ladderAsk(raw);
+  if(!size) size=raw>0 ? Math.round(raw) : play;
+  if(hist>0 && size>hist) size=hist;
+  return {size, basis, play, special, sponsor, hist, g, ask:size};
+}
+function whaleOffer(c, ask){
+  if(isCddAccount(c)){
+    const p=playbookPrice(c);
+    return {label:p.label, amount:p.amount};
+  }
+  const seg=String(prop(c,'seg')||'')+' '+String(c.use||'')+' '+String(c.type||'');
+  if(/school|VPK|education/i.test(seg) && !c.sp){
+    return {label:'Sponsored STEM kits or tele-tutoring for schools', amount:ask||5000};
+  }
+  if(ask>=50000) return {label:'$50,000 Farm Naming Partner, title sponsor of the signature event series', amount:50000};
+  if(ask>=25000) return {label:'$25,000 Gold Membership Title Sponsor', amount:25000};
+  if(ask>=10000) return {label:'$10,000 Stead Talks and Giving Wheel Presenter, presenting sponsor', amount:10000};
+  if(ask>=5000) return {label:'$5,000 Program Underwriter, title sponsor', amount:5000};
+  if(ask>=2500) return {label:'Gold Partner $2,500 for 12 months, Local GOAT giving package', amount:2500};
+  return {label:'Local GOAT giving package', amount:ask||0};
+}
+let CONTACT_BY_CO=null, CONTACT_BY_NAME=null;
+function contactIndexes(){
+  if(CONTACT_BY_CO) return;
+  CONTACT_BY_CO=new Map();
+  CONTACT_BY_NAME=new Map();
+  const cos=new Map(allCompanies().map(c=>[c.id,c]));
+  CONTACTS.forEach(k=>{
+    if(!CONTACT_BY_CO.has(k.co)) CONTACT_BY_CO.set(k.co,[]);
+    CONTACT_BY_CO.get(k.co).push(k);
+    const co=cos.get(k.co);
+    if(!co) return;
+    [co.name].concat(co.aka||[]).map(normName).forEach(n=>{
+      if(!n) return;
+      if(!CONTACT_BY_NAME.has(n)) CONTACT_BY_NAME.set(n,[]);
+      CONTACT_BY_NAME.get(n).push(k);
+    });
+  });
+}
+function whaleContact(c){
+  const id=c.id;
+  const aka=(c.aka||[]).join(' ')+' '+c.name;
+  if(id==='c:coastal-ridge-community-development-district-duval' || id==='c:cypress-bluff-community-development-district-duval-county-duval' || /EverRange|eTown/i.test(aka)){
+    if(/Coastal Ridge|Cypress Bluff Community Development District \(Duval|EverRange|eTown/i.test(c.name+' '+aka) && !/Lake County/i.test(c.name)){
+      return {person:'Marcy Pollicino', title:'Community Manager, Vesta Property Services', email:'mpollicino@vestapropertyservices.com and thegrove@everrange.com', verify:'in our records', note: id.indexOf('cypress-bluff')>=0 || /eTown|Cypress Bluff/i.test(c.name) ? 'Recorded $500. March 20, 2027 booking, invoice 0297, $798.50.' : ''};
+    }
+  }
+  const g=givingFor(c);
+  if(g && g.person){
+    let email=g.email||'', verify=g.verify||'';
+    if(!email){
+      contactIndexes();
+      const pool=(CONTACT_BY_CO.get(c.id)||[]).concat([c.name].concat(c.aka||[]).flatMap(n=>CONTACT_BY_NAME.get(normName(n))||[]));
+      const same=pool.filter(k=>k.email && normName(k.name)===normName(g.person) && !/^info@/i.test(k.email));
+      if(same.length){ email=[...new Set(same.map(k=>k.email))].join(' and '); verify='in our records'; }
+    }
+    return {person:g.person, title:g.title||'', email, verify, note:''};
+  }
+  contactIndexes();
+  const pool=(CONTACT_BY_CO.get(c.id)||[]).concat([c.name].concat(c.aka||[]).flatMap(n=>CONTACT_BY_NAME.get(normName(n))||[]));
+  const named=pool.find(k=>k.name && String(k.name).trim() && !/inbox/i.test(k.name));
+  if(named){
+    const emails=[...new Set(pool.filter(k=>normName(k.name)===normName(named.name) && k.email).map(k=>k.email))];
+    return {person:named.name, title:named.title||'', email:emails.join(' and '), verify:'in our records', note:''};
+  }
+  return null;
 }
 function mgmtCounts(){
   const m=new Map();
@@ -1608,7 +1697,7 @@ function whaleRows(){
   return list.map(c=>{
     const d=whaleDeal(c);
     const e=whaleEase(c, provenUses, provenIcps, mgmt, emails, nets);
-    return {c, size:d.size, basis:d.basis, ease:e.pts, why:e.why, score:d.size*e.pts, play:playbookPrice(c), hist:d.hist, g:d.g};
+    const offer=whaleOffer(c, d.size); return {c, size:d.size, basis:d.basis, ease:e.pts, why:e.why, score:d.size*e.pts, play:offer, hist:d.hist, g:d.g, who:whaleContact(c)};
   }).sort((a,b)=>b.score-a.score || b.size-a.size).filter(r=>{
     const k=normName(r.c.name);
     if(!k || seenNames.has(k)) return false;
@@ -1733,15 +1822,15 @@ async function viewWhales(){
     top.map((r,i)=>{
       const g=r.g;
       const src=g&&g.url?' <a href="'+esc(g.url)+'" target="_blank" rel="noopener">Source</a>':'';
-      const person=g&&g.person?esc(g.person)+(g.title?' · '+esc(g.title):''):'No named decision maker on record';
-      const email=g&&g.email?esc(g.email)+' · '+esc(g.verify):'No email on record';
+      const who=r.who; const person=who&&who.person?esc(who.person)+(who.title?' · '+esc(who.title):''):'No named decision maker on record';
+      const email=who&&who.email?esc(who.email)+(who.verify?' · '+esc(who.verify):''):'No email on record';
       return '<tr class="c" data-co="'+esc(r.c.id)+'"><td>'+(i+1)+'</td><td class="lk">'+esc(r.c.name)+'<div class="note">'+esc(prop(r.c,'county')||'')+'</div></td><td class="r">'+money2(r.size)+'<div class="note">'+esc(r.basis)+'</div></td><td class="r">'+(r.hist?money2(r.hist):'—')+src+'</td><td>'+(g&&g.similar?'Yes':'No record')+'</td><td class="r">'+r.ease+'</td><td class="r">'+money2(r.score)+'<div class="note">calculated</div></td><td>'+esc(r.why.join('; '))+'</td><td>'+person+'<div class="note">'+email+'</div></td><td>'+esc(r.play.label)+' · '+money2(r.play.amount)+'</td><td>'+esc(b2cPair(r.c))+'</td></tr>';
     }).join('')+'</tbody></table></div>';
     h+='<h3>Whale cards</h3><div class="cards3">'+top.map((r,i)=>{
       const g=r.g;
       const mutual=NETJ.concat(NETO||[]).filter(p=>p.company && normName(p.company)===normName(r.c.name) && (S.includeFamily||!isFamily(p)));
-      const person=g&&g.person?esc(g.person)+(g.title?', '+esc(g.title):''):'No named decision maker found on record.';
-      const email=g&&g.email?esc(g.email)+' ('+esc(g.verify)+')':'No email on record.';
+      const who=r.who; const person=who&&who.person?esc(who.person)+(who.title?', '+esc(who.title):''):'No named decision maker found on record.';
+      const email=(who&&who.email?esc(who.email)+(who.verify?' ('+esc(who.verify)+')':''):'No email on record.')+(who&&who.note?' '+esc(who.note):'');
       const gave=r.hist?money2(r.hist):'No historical giving dollar amount on record';
       const src=g&&g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">Source</a>':'';
       return '<div class="mcard" data-co="'+esc(r.c.id)+'"><b>'+(i+1)+'. '+esc(r.c.name)+'</b><span>Who they are: '+esc((g&&g.category)||prop(r.c,'seg')||'Account on file')+'</span><span>What they gave: '+gave+(g&&g.evidence?' · '+esc(g.evidence):'')+' '+src+'</span><span>Where our ask fits: '+esc(r.play.label)+' at '+money2(r.play.amount)+'. '+esc(b2cPair(r.c))+'</span><span>Decision maker: '+person+'. '+email+'</span><span>People note: tenure not on record. '+(mutual.length?mutual.length+' networking contact'+(mutual.length===1?'':'s')+' at this company.':'No mutual connection found in the networking contacts.')+'</span><span>Whale score '+money2(r.score)+' calculated · deal size '+money2(r.size)+' · ease '+r.ease+'</span></div>';
