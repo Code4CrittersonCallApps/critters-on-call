@@ -275,7 +275,7 @@ let scene = null;
 function setScene(s){ scene=s; pointers.clear(); joy=null; parts=[]; floats=[]; shake=0; btnRects=[]; if(s.enter) s.enter(); }
 function goMenu(){ setScene(menu); }
 const MODES = [
-  {id:'duel', name:'ENERGY BLADE DUEL', sub:'Face a masked Shadow Knight', color:'#1f5fbf', icon:'blade'},
+  {id:'duel', name:'ENERGY BLADE DUEL', sub:'Bright Knight vs a masked Shadow Knight', color:'#1f5fbf', icon:'blade'},
   {id:'blaster', name:'BLASTER SHOOTOUT', sub:'Hold off the Iron Legion droids', color:'#b5531b', icon:'blaster'},
   {id:'dogfight', name:'STARFIGHTER DOGFIGHT', sub:'Fly the Cross-Wing vs Hex Drones', color:'#1d8a5a', icon:'ship'},
   {id:'sling', name:'CRITTER SLINGSHOT', sub:'Fling critters at the Space Hogs', color:'#7a3fb5', icon:'sling'}
@@ -377,7 +377,7 @@ function drawOverlay(title, lines, buttons, color){
 
 // ================= DUEL: KNIGHT & BLADE SELECT =================
 const KNIGHTS = [
-  {id:'nathan', name:'SIR NATHAN', tag:'Bright Knight, golden hero', tunic:'#f4f1e6', trim:'#e8b830', cape:'#1f5fd0', pants:'#d9cfb4', hair:'#e2b24a', skin:'#f1c9a5', helm:'gold'},
+  {id:'nathan', name:'SIR NATHAN', tag:'Bright Knight, golden hero', tunic:'#f4f1e6', trim:'#e8b830', cape:'#1f5fd0', pants:'#d9cfb4', hair:'#6b4226', skin:'#f1c9a5', helm:'none'},
   {id:'lyra', name:'LADY LYRA', tag:'Bright Knight, swift guardian', tunic:'#e9fbf7', trim:'#22b8a0', cape:'#12806f', pants:'#cfe9e2', hair:'#5a2e1a', skin:'#d9a57a', helm:'none', pony:true},
   {id:'orion', name:'SIR ORION', tag:'Bright Knight, brave shield', tunic:'#e6efd6', trim:'#6aa33a', cape:'#2f7a3a', pants:'#cfd8bd', hair:'#2a1a10', skin:'#c98b62', helm:'silver'},
   {id:'nova', name:'KNIGHT NOVA', tag:'Bright Knight, dawn champion', tunic:'#f1e8ff', trim:'#a874ff', cape:'#6a3dcc', pants:'#ddd2f0', hair:'#f0d27a', skin:'#8d5a3c', helm:'none'}
@@ -411,14 +411,41 @@ function drawBladeLocal(b,len,spin){
   }
   ctx.restore();
 }
+// attack pose: returns blade angle, spin, lean and twin info for jab / power shot
+function attackPose(duel, f, b){
+  const wind=duel.windup(f), sw=duel.swingT(f);
+  const out={ang:-0.9, spin:0, twinSwing:0, lean:0, ext:0, cross:false};
+  if(f.state==='attack'){
+    const inWind = f.t<wind;
+    const wp = inWind? f.t/wind : 1;
+    const sp = inWind? 0 : clamp((f.t-wind)/sw,0,1);
+    const prog = clamp(f.t/(wind+sw),0,1);
+    if(f.atk==='power'){
+      if(b.kind==='staff'){ out.ang = lerp(-0.3, 0.1, wp); out.spin = prog*TAU*2.5; }
+      else if(b.kind==='twin'){ out.ang = inWind? lerp(-0.9,-2.4,wp) : lerp(-2.4, 0.9, sp); out.twinSwing = inWind? -0.8*wp : lerp(-0.8, 2.6, sp); out.cross = !inWind; }
+      else { out.ang = inWind? lerp(-0.9,-2.9,wp) : lerp(-2.9, 1.0, sp); }
+      out.lean = inWind? -4*wp : 8*Math.sin(sp*Math.PI);
+    } else {
+      out.ang = inWind? lerp(-0.9,-1.3,wp) : lerp(-1.3, -0.05, Math.min(1,sp*2));
+      out.ext = inWind? -4*wp : 16*Math.sin(Math.min(1,sp*1.5)*Math.PI*0.5);
+      out.lean = out.ext*0.6;
+      if(b.kind==='staff'){ out.ang = inWind? lerp(-0.9,-0.6,wp) : 0; out.spin = 0; }
+    }
+  } else if(f.state==='stun'){ out.ang = 0.9 + Math.sin(duel.time*30)*0.1; }
+  else { out.ang = -0.9 + Math.sin(duel.time*2)*0.05; if(b.kind==='staff') out.spin = Math.sin(duel.time*1.5)*0.15; }
+  return out;
+}
 // draw a knight figure in local coords (feet at 0,0, facing right), like the duel fighter
 function drawKnightFigure(k, b, opt){
   opt = opt||{};
   const flash = opt.flash>0;
+  if(opt.lean){ ctx.translate(opt.lean, 0); if(opt.jab) ctx.rotate(opt.lean*0.012); }
   ctx.fillStyle=k.cape; ctx.beginPath(); ctx.moveTo(-6,-92); ctx.lineTo(-36,-8); ctx.lineTo(-12,-2); ctx.lineTo(-2,-80); ctx.closePath(); ctx.fill();
   ctx.strokeStyle=k.pants; ctx.lineWidth=11; ctx.lineCap='round';
   const ls = opt.legSwing||0;
-  ctx.beginPath(); ctx.moveTo(-5,-44); ctx.lineTo(-10-ls,-4); ctx.moveTo(6,-44); ctx.lineTo(11+ls,-4); ctx.stroke();
+  if(opt.jump){ ctx.beginPath(); ctx.moveTo(-5,-44); ctx.lineTo(-16,-26); ctx.lineTo(-8,-14); ctx.moveTo(6,-44); ctx.lineTo(16,-28); ctx.lineTo(10,-14); }
+  else { ctx.beginPath(); ctx.moveTo(-5,-44); ctx.lineTo(-10-ls,-4); ctx.moveTo(6,-44); ctx.lineTo(11+ls,-4); }
+  ctx.stroke();
   ctx.fillStyle=flash?'#fff':k.tunic; rr(-15,-94,30,54,8); ctx.fill();
   ctx.fillStyle=k.trim; ctx.fillRect(-15,-52,30,7);
   ctx.fillStyle=k.trim; ctx.beginPath(); ctx.moveTo(0,-86); ctx.lineTo(6,-78); ctx.lineTo(0,-70); ctx.lineTo(-6,-78); ctx.closePath(); ctx.fill();
@@ -441,10 +468,11 @@ function drawKnightFigure(k, b, opt){
     ctx.beginPath(); ctx.moveTo(-6,-86); ctx.lineTo(-14,-70); ctx.stroke();
     ctx.save(); ctx.translate(-14,-70); ctx.rotate(ang*0.6 + Math.PI/2 + (opt.twinSwing||0)); drawBladeLocal({kind:'single',color:b.color2}, 62, 0); ctx.restore();
   }
-  ctx.beginPath(); ctx.moveTo(8,-86); ctx.lineTo(hx,hy); ctx.stroke();
+  const ex=opt.ext||0;
+  ctx.beginPath(); ctx.moveTo(8,-86); ctx.lineTo(hx+ex,hy+(ex>0?6:0)); ctx.stroke();
   ctx.save();
   if(opt.block){ ctx.translate(hx+8, hy+10); ctx.rotate(-0.15); drawBladeLocal(b, 78, 0); }
-  else { ctx.translate(hx,hy); ctx.rotate(ang + Math.PI/2); drawBladeLocal(b, b.kind==='staff'? 84 : 80, opt.spin||0); }
+  else { ctx.translate(hx+ex, hy+(ex>0?6:0)); ctx.rotate(ang + Math.PI/2); drawBladeLocal(b, b.kind==='staff'? 84 : 80, opt.spin||0); }
   ctx.restore();
 }
 
@@ -561,7 +589,7 @@ function bladeStats(b){
 
 // ================= MODE 1: ENERGY BLADE DUEL =================
 function makeFighter(isCPU){
-  return {x:0,vx:0,face:isCPU?-1:1,hp:100,max:100,state:'idle',t:0,cool:0,dashT:0,dashCool:0,dashDir:1,blockStart:-9,stun:0,hitDone:false,cpu:isCPU,walk:0,flash:0,color:isCPU?'#ff3b3b':curBlade().color};
+  return {x:0,vx:0,face:isCPU?-1:1,hp:100,max:100,state:'idle',t:0,cool:0,dashT:0,dashCool:0,dashDir:1,blockStart:-9,stun:0,hitDone:false,cpu:isCPU,air:0,vyA:0,atk:'jab',lunge:0,walk:0,flash:0,color:isCPU?'#ff3b3b':curBlade().color};
 }
 const duel = {
   joystick:true, touchControls:true, time:0,
@@ -580,11 +608,14 @@ const duel = {
     this.scale = clamp(Math.min(H/620, W/480), 0.6, 1.35);
   },
   reach(){ return 100*this.scale; },
-  startAttack(f){ if((f.state==='idle'||f.state==='walk'||f.state==='block') && f.cool<=0 && f.stun<=0){ f.state='attack'; f.t=0; f.hitDone=false; Snd.swing(); } },
+  startAttack(f, kind){ if((f.state==='idle'||f.state==='walk'||f.state==='block'||f.state==='jump') && f.cool<=0 && f.stun<=0){ f.state='attack'; f.atk=kind||'jab'; f.t=0; f.hitDone=false; if(f.atk==='jab'){ f.lunge=1; } if(f.atk==='power') Snd.swing(); else Snd.zap(); } },
+  startJump(f){ if(f.air<=0 && f.stun<=0 && f.state!=='attack' && f.state!=='dash'){ f.vyA=640; f.air=0.01; if(f.state!=='block') f.state='jump'; Snd.dash(); } },
+  airborne(f){ return f.air > 26; },
   startBlock(f){ if(f.state!=='block'){ f.blockStart=this.time; f.state='block'; } },
   startDash(f,dir){ if(f.dashCool<=0 && f.stun<=0 && f.state!=='attack'){ f.state='dash'; f.dashT=0.2; f.dashCool=0.9; f.dashDir=dir; Snd.dash(); } },
-  windup(f){ return f.cpu? Math.max(0.16, 0.34 - this.round*0.025) : curBlade().wind; },
-  swingT(f){ return f.cpu? 0.16 : curBlade().swing; },
+  windup(f){ const pw=f.atk==='power'; if(f.cpu) return pw? Math.max(0.42, 0.7 - this.round*0.03) : Math.max(0.12, 0.24 - this.round*0.02); const b=curBlade(); return pw? b.wind*1.6+0.14 : b.wind*0.5; },
+  swingT(f){ const pw=f.atk==='power'; if(f.cpu) return pw? 0.22 : 0.12; const b=curBlade(); return pw? b.swing*1.4 : b.swing*0.7; },
+  coolAfter(f){ const pw=f.atk==='power'; if(f.cpu){ const c=Math.max(0.35, 0.9-this.round*0.07); return pw? c*1.5 : c*0.7; } const c=curBlade().cool; return pw? c*1.6+0.12 : c*0.5; },
   bladeOf(f){ return f.cpu? {kind:'single', color:f.color} : curBlade(); },
   update(dt){
     this.layout();
@@ -597,12 +628,12 @@ const duel = {
     if(kd('ArrowLeft','a')) mv-=1; if(kd('ArrowRight','d')) mv+=1;
     const jv=joyAxis(); if(Math.abs(jv.x)>0.2) mv = jv.x;
     mv=clamp(mv,-1,1);
-    const wantBlock = kd('k','Shift','ArrowDown','s') || held.block || mouse.right;
+    const wantBlock = kd('l','Shift','ArrowDown','s') || held.block || mouse.right;
     if(fighting && p.stun<=0){
-      if(kp('j','z',' ') || pressed.attack) this.startAttack(p);
-      for(const t of taps){ if(t.touch && !btnHit(t.x,t.y)) this.startAttack(p); }
-      if(!touchSeen && mouse.down){ for(const t of taps){ if(!t.touch) this.startAttack(p); } }
-      if(kp('l','x','ArrowUp','w') || pressed.dash){ this.startDash(p, mv!==0? Math.sign(mv) : p.face); }
+      if(kp('j','z') || pressed.jab) this.startAttack(p, 'jab');
+      if(kp('k','x') || pressed.power) this.startAttack(p, 'power');
+      if(!touchSeen && mouse.down){ for(const t of taps){ if(!t.touch) this.startAttack(p, 'jab'); } }
+      if(kp('w','ArrowUp',' ') || pressed.jump) this.startJump(p);
       if(wantBlock && p.state!=='attack' && p.state!=='dash') this.startBlock(p);
       else if(!wantBlock && p.state==='block') p.state='idle';
     }
@@ -615,11 +646,16 @@ const duel = {
       f.cool=Math.max(0,f.cool-dt); f.dashCool=Math.max(0,f.dashCool-dt); f.flash=Math.max(0,f.flash-dt);
       if(f.stun>0){ f.stun-=dt; f.state='stun'; if(f.stun<=0) f.state='idle'; }
       if(f.state==='dash'){ f.dashT-=dt; f.vx = f.dashDir*640*this.scale; if(f.dashT<=0){ f.state='idle'; f.vx=0; } }
+      if(f.air>0 || f.vyA!==0){
+        f.vyA -= 1900*dt; f.air += f.vyA*dt;
+        if(f.air<=0){ f.air=0; f.vyA=0; if(f.state==='jump') f.state='idle'; }
+      }
       if(f.state==='attack'){
-        f.t+=dt; f.vx*=0.85;
+        f.t+=dt;
         const wind=this.windup(f);
+        if(f.atk==='jab' && f.t<wind+this.swingT(f)) f.vx = f.face*300*this.scale; else f.vx*=0.85;
         if(!f.hitDone && f.t>=wind){ f.hitDone=true; this.resolveStrike(f, f===p?e:p); }
-        if(f.t>=wind+0.06+this.swingT(f)){ f.state='idle'; f.cool = f.cpu? Math.max(0.35, 0.9-this.round*0.07) : curBlade().cool; }
+        if(f.t>=wind+0.06+this.swingT(f)){ const wasAir=f.air>0; f.state= wasAir? 'jump' : 'idle'; f.cool = this.coolAfter(f); }
       }
       f.x += f.vx*dt;
       f.walk += Math.abs(f.vx)*dt*0.03;
@@ -640,6 +676,7 @@ const duel = {
     if(d<0 || d>R) return;
     const cy=this.ground-70*this.scale, cx=(att.x+def.x)/2;
     if(def.state==='dash'){ floatText(def.x, this.ground-130*this.scale, 'DODGE!', '#9fe8ff', 18); return; }
+    if(att.atk!=='power' && this.airborne(def)){ floatText(def.x, this.ground-(150+def.air)*this.scale, 'HOP!', '#9dffb0', 20); return; }
     if(def.state==='block' && def.face===-att.face){
       if(this.time - def.blockStart < 0.26){
         att.stun=0.9; att.state='stun';
@@ -653,11 +690,13 @@ const duel = {
       }
       return;
     }
-    const dmg = att.cpu ? Math.min(20, 9 + this.round*1.5) : curBlade().dmg;
+    let dmg = att.cpu ? Math.min(20, 9 + this.round*1.5) : curBlade().dmg;
+    dmg = att.atk==='power' ? dmg*1.8 : dmg*0.55;
+    if(att.atk==='power') shake=10;
     def.hp -= dmg; def.flash=0.2; Snd.hit(); sparks(cx,cy, att.color, 18); shake=6;
     def.x += att.face*26*this.scale;
     if(!att.cpu) this.score += 10;
-    floatText(def.x, this.ground-140*this.scale, '-'+Math.round(dmg), att.cpu?'#ff8080':'#9fe8ff', 20);
+    floatText(def.x, this.ground-140*this.scale, (att.atk==='power'?'POWER! ':'')+'-'+Math.round(dmg), att.cpu?'#ff8080':'#9fe8ff', att.atk==='power'?24:20);
   },
   cpuThink(dt){
     const p=this.p, e=this.e, R=this.reach(), ai=this.ai, r=this.round;
@@ -666,11 +705,15 @@ const duel = {
     ai.think-=dt;
     const react = Math.max(0.08, 0.34 - r*0.03);
     const blockChance = Math.min(0.8, 0.2 + r*0.08);
-    if(p.state==='attack' && d<R*1.15 && ai.blockReact<0 && e.state!=='attack' && e.stun<=0){ ai.blockReact = Math.random()<blockChance ? react : 999; }
+    if(p.state==='attack' && d<R*1.15 && ai.blockReact<0 && e.state!=='attack' && e.stun<=0){
+      if(p.atk!=='power' && e.air<=0 && Math.random()<0.28){ this.startJump(e); ai.blockReact=999; }
+      else ai.blockReact = Math.random()<(p.atk==='power'? Math.min(0.9, blockChance+0.2) : blockChance) ? react : 999;
+    }
     if(ai.blockReact>=0 && ai.blockReact<900){ ai.blockReact-=dt; if(ai.blockReact<=0){ if(e.state!=='attack'&&e.stun<=0){ this.startBlock(e); ai.holdBlock=0.45; } ai.blockReact=-1; } }
     if(ai.holdBlock>0){ ai.holdBlock-=dt; if(ai.holdBlock<=0 && e.state==='block') e.state='idle'; }
     if(p.state!=='attack') ai.blockReact=-1;
     if(e.stun>0 || e.state==='attack' || e.state==='dash') return;
+    if(e.air>0 && e.state!=='block'){ /* in air: keep drifting */ }
     if(e.state==='block' && ai.holdBlock>0){ e.vx=0; return; }
     if(ai.think<=0){
       ai.think = rnd(0.25, 0.55) * Math.max(0.5, 1-r*0.05);
@@ -687,7 +730,8 @@ const duel = {
     const dir = Math.sign(p.x-e.x)||1;
     if(ai.plan==='approach'){ e.vx=dir*speed; e.state='walk'; }
     else if(ai.plan==='back'){ e.vx=-dir*speed*0.8; e.state='walk'; }
-    else if(ai.plan==='attack'){ e.vx=0; if(d<=R){ this.startAttack(e); ai.plan='wait'; } else { e.vx=dir*speed; } }
+    else if(ai.plan==='attack'){ e.vx=0; if(d<=R*(Math.random()<0.3?1.1:1)){ this.startAttack(e, Math.random()<0.32? 'power' : 'jab'); ai.plan='wait'; } else { e.vx=dir*speed; } }
+    else if(ai.plan==='wait' && e.air<=0 && Math.random()<0.004){ this.startJump(e); }
     else if(ai.plan==='dash'){ this.startDash(e, dir); ai.plan='approach'; }
     else if(ai.plan==='dashback'){ this.startDash(e, -dir); ai.plan='wait'; }
     else { e.vx*=0.8; if(e.state==='walk') e.state='idle'; }
@@ -718,17 +762,18 @@ const duel = {
     drawTopBar();
     if(this.state==='intro' || this.state==='roundend'){
       glowText(this.msg, W/2, H*0.34, fitSize(this.msg, W*0.9, 52), '#ffe066');
-      if(this.state==='intro') text(this.round===1? 'Bright Knight vs Shadow Knight: strike, block and dash!' : 'The Shadow Knight is faster now...', W/2, H*0.34+44, 20, '#dfe8ff', 'center', 'normal');
+      if(this.state==='intro') text(this.round===1? 'Jab, Power, Block and Jump! Hop over jabs.' : 'The Misguided Shadow Knight is faster now...', W/2, H*0.34+44, 20, '#dfe8ff', 'center', 'normal');
       if(this.state==='roundend') text('+25 health', W/2, H*0.34+44, 20, '#9dffb0', 'center', 'normal');
     }
     const br = clamp(Math.min(W,H)*0.085, 30, 46);
     const bx = W-br-16, by = H-br-16;
     drawTouchControls([
-      {id:'attack', x:bx, y:by-br*0.4, r:br*1.15, label:'ATTACK', color:'#2f7fe0'},
-      {id:'block', x:bx-br*2.5, y:by, r:br, label:'BLOCK', color:'#d0a020'},
-      {id:'dash', x:bx-br*1.2, y:by-br*2.5, r:br*0.9, label:'DASH', color:'#2aa070'}
+      {id:'jab', x:bx, y:by, r:br*1.05, label:'JAB', color:'#2f7fe0'},
+      {id:'power', x:bx-br*0.55, y:by-br*2.25, r:br*1.05, label:'POWER', color:'#c0392b'},
+      {id:'block', x:bx-br*2.3, y:by, r:br*0.95, label:'BLOCK', color:'#d0a020'},
+      {id:'jump', x:bx-br*2.85, y:by-br*2.25, r:br*0.95, label:'JUMP', color:'#2aa070'}
     ]);
-    if(!touchSeen && !coarse){ const hint='Left/Right move   J / click: attack   K / right-click: block (tap early = parry)   L: dash'; text(hint, W/2, H-14, fitSize(hint, W*0.95, 13), '#9aa8d0', 'center', 'normal'); }
+    if(!touchSeen && !coarse){ const hint='Left/Right move   J / click: jab   K: power shot   L / right-click: block (tap early = parry)   W / Up / Space: jump'; text(hint, W/2, H-14, fitSize(hint, W*0.95, 13), '#9aa8d0', 'center', 'normal'); }
     if(this.state==='over'){
       const w=this.round-1;
       drawOverlay('DEFEATED', ['You won '+w+' round'+(w===1?'':'s'), 'Score: '+this.score+(this.newBest?'   NEW BEST!':''), 'Best: '+hi.get('duel')], [{id:'retry',label:'TRY AGAIN',color:'#1f5fbf'},{id:'duelpick',label:'CHANGE KNIGHT / BLADE',color:'#2a7a5a'},{id:'tomenu',label:'MENU'}], '#ff6b6b');
@@ -742,38 +787,33 @@ const duel = {
     ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0,2,34,7,0,0,TAU); ctx.fill();
     const legSwing = f.state==='walk'? Math.sin(f.walk*3)*8 : 0;
     if(f.state==='dash') ctx.globalAlpha=0.55;
-    let ang;
-    if(f.state==='attack'){
-      const wind = this.windup(f);
-      if(f.t<wind) ang = lerp(-2.2,-1.6,f.t/wind);
-      else ang = lerp(-1.6, 0.55, clamp((f.t-wind)/this.swingT(f),0,1));
-    } else if(f.state==='stun'){ ang = 0.9 + Math.sin(this.time*30)*0.1; }
-    else { ang = -0.9 + Math.sin(this.time*2)*0.05; }
     const b = this.bladeOf(f);
-    let spin=0, twinSwing=0;
-    if(f.state==='attack'){
-      const prog = clamp(f.t/(this.windup(f)+this.swingT(f)),0,1);
-      if(b.kind==='staff') spin = prog*TAU*2;
-      if(b.kind==='twin') twinSwing = Math.sin(prog*Math.PI)*1.2;
-    } else if(b.kind==='staff'){ spin = Math.sin(this.time*1.5)*0.15; }
+    const pose = attackPose(this, f, b);
+    const ang = pose.ang;
+    const jump = f.air>0;
+    if(jump){ ctx.translate(0, -f.air); }
+    if(f.state==='dash') ctx.globalAlpha=0.55;
     if(cpu){
+      if(pose.lean) ctx.translate(pose.lean,0);
       ctx.fillStyle='#1a1a22'; ctx.beginPath(); ctx.moveTo(-8,-92); ctx.lineTo(-34,-10); ctx.lineTo(-14,-4); ctx.lineTo(-2,-80); ctx.closePath(); ctx.fill();
       ctx.strokeStyle='#15151c'; ctx.lineWidth=11; ctx.lineCap='round';
-      ctx.beginPath(); ctx.moveTo(-5,-44); ctx.lineTo(-10-legSwing,-4); ctx.moveTo(6,-44); ctx.lineTo(11+legSwing,-4); ctx.stroke();
+      if(jump){ ctx.beginPath(); ctx.moveTo(-5,-44); ctx.lineTo(-16,-26); ctx.lineTo(-8,-14); ctx.moveTo(6,-44); ctx.lineTo(16,-28); ctx.lineTo(10,-14); }
+      else { ctx.beginPath(); ctx.moveTo(-5,-44); ctx.lineTo(-10-legSwing,-4); ctx.moveTo(6,-44); ctx.lineTo(11+legSwing,-4); }
+      ctx.stroke();
       ctx.fillStyle=f.flash>0?'#fff':'#1e1e28'; rr(-17,-96,34,56,8); ctx.fill(); ctx.fillStyle='#3a3a48'; ctx.fillRect(-17,-70,34,6); ctx.fillStyle='#777'; ctx.fillRect(-6,-66,12,5);
       ctx.fillStyle='#0d0d12'; ctx.beginPath(); ctx.arc(0,-110,17,0,TAU); ctx.fill();
       ctx.fillStyle='#2a2a36'; ctx.beginPath(); ctx.moveTo(-20,-112); ctx.quadraticCurveTo(0,-136,20,-112); ctx.lineTo(17,-100); ctx.lineTo(-17,-100); ctx.closePath(); ctx.fill();
       ctx.save(); ctx.fillStyle='#ff3b3b'; ctx.shadowColor='#ff3b3b'; ctx.shadowBlur=8; ctx.fillRect(-11,-113,8,4); ctx.fillRect(3,-113,8,4); ctx.restore();
       ctx.strokeStyle='#555'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-8,-102); ctx.lineTo(8,-102); ctx.stroke();
-      const hx=16, hy=-72;
+      const hx=16+pose.ext, hy=-72+(pose.ext>0?6:0);
       ctx.strokeStyle='#15151c'; ctx.lineWidth=9;
       ctx.beginPath(); ctx.moveTo(8,-86); ctx.lineTo(hx,hy); ctx.stroke();
       ctx.save();
       if(f.state==='block'){ ctx.translate(hx+8, hy+10); ctx.rotate(-0.15); bladeShape(0,0,78,f.color); }
-      else { ctx.translate(hx,hy); ctx.rotate(ang + Math.PI/2); bladeShape(0,0,80,f.color); }
+      else { ctx.translate(hx,hy); ctx.rotate(ang + Math.PI/2); bladeShape(0,0,f.state==='attack'&&f.atk==='power'?100:80,f.color); }
       ctx.restore();
     } else {
-      drawKnightFigure(curKnight(), b, {flash:f.flash, legSwing, ang, block:f.state==='block', spin, twinSwing});
+      drawKnightFigure(curKnight(), b, {flash:f.flash, legSwing, ang, block:f.state==='block', spin:pose.spin, twinSwing:pose.twinSwing, lean:pose.lean, ext:pose.ext, jab:f.state==='attack'&&f.atk==='jab', jump});
     }
     if(f.state==='stun'){ ctx.fillStyle='#fff6a0'; for(let i=0;i<3;i++){ const a=this.time*6+i*TAU/3; ctx.beginPath(); ctx.arc(Math.cos(a)*16,-136+Math.sin(a)*5,3,0,TAU); ctx.fill(); } }
     ctx.restore();
@@ -1155,7 +1195,7 @@ const LEVELS = [
            ['glass',960,300,16,60],['glass',1040,300,16,60],['wood',1000,261,130,18]],
     hogs:[[660,462],[660,352],[1000,422],[1000,312]] },
   // 5: staircase of platforms
-  { shots:['droid','droid','pilot','droid'],
+  { shots:['droid','droid','pilot','droid','pilot'],
     rocks:[[560,530,200,60],[780,510,200,100],[1010,490,220,140]],
     boxes:[['wood',520,455,16,90],['wood',600,455,16,90],['wood',560,400,120,20],
            ['glass',750,415,16,90],['glass',820,415,16,90],['wood',785,360,120,20]],
@@ -1201,19 +1241,16 @@ const LEVELS = [
     hogs:[[620,462],[620,352],[1000,422],[1000,312],[850,542]] },
   // 11: sky islands
   { shots:['droid','pilot','droid','pilot','droid','pilot'],
-    rocks:[[600,520,220,80],[850,440,160,20],[1080,360,180,20]],
+    rocks:[[600,520,220,80],[850,440,160,20],[1060,470,200,20]],
     boxes:[['glass',560,435,16,90],['glass',640,435,16,90],['wood',600,380,120,20],
            ['wood',820,385,16,90],['wood',880,385,16,90],['wood',850,330,110,20]],
-    hogs:[[600,462],[850,412],[1080,332],[850,312]] },
+    hogs:[[600,462],[850,412],[1060,442],[850,312]] },
   // 12: grand finale, three towers
-  { shots:['droid','pilot','droid','pilot','droid','pilot','droid'],
-    rocks:[[560,530,200,60],[830,510,220,100],[1090,490,220,140]],
-    boxes:[['wood',520,455,16,90],['wood',600,455,16,90],['wood',560,400,120,20],
-           ['glass',780,415,16,90],['glass',880,415,16,90],['wood',830,360,150,20],
-           ['wood',800,315,16,70],['wood',860,315,16,70],['wood',830,270,110,18],
-           ['metal',1040,375,18,90],['metal',1140,375,18,90],['wood',1090,320,150,20],
-           ['glass',1060,275,16,70],['glass',1120,275,16,70],['wood',1090,230,110,18]],
-    hogs:[[560,482],[830,442],[830,342],[1090,402],[1090,302]] }
+  { shots:['droid','pilot','droid','pilot','droid','pilot','droid','pilot'],
+    rocks:[[640,520,300,80],[960,520,220,80]],
+    boxes:[['wood',640,435,20,90],['wood',760,435,20,90],['wood',700,380,160,20],['wood',700,350,20,40],
+           ['glass',900,435,16,90],['glass',1010,435,16,90],['wood',955,380,150,20]],
+    hogs:[[700,462],[880,462],[955,462],[955,352]] }
 ];
 function mkBody(o){
   const b = Object.assign({x:0,y:0,vx:0,vy:0,a:0,w:0,shape:'box',hw:10,hh:10,r:10,static:false,mat:'wood',dead:false,dmg:0,sleep:false,kind:'block'}, o);
@@ -1526,14 +1563,15 @@ const sling = {
     drawTopBar();
     const st=store.get('sling_stars',[0,0,0,0]);
     const n=LEVELS.length;
-    const cols = portrait? 2 : 4;
+    const cols = portrait? 3 : (H<480? 6 : 4);
     const rows = Math.ceil(n/cols);
-    const gap=16;
-    const cw=Math.min((W-gap*(cols+1))/cols, 200), ch=Math.min(cw*0.9, (H*0.6)/rows);
-    const totalW=cols*cw+(cols-1)*gap;
-    const y0=H*0.3;
+    const gap = portrait? 10 : 14;
+    const y0 = Math.max(50,H*0.1)+ (portrait? 58 : 50);
+    const availH = H - 44 - y0;
+    const cw=Math.min((W-gap*(cols+1))/cols, 200), ch=Math.min(cw*0.9, (availH-gap*(rows-1))/rows);
     for(let i=0;i<n;i++){
-      const cx=(W-totalW)/2 + (i%cols)*(cw+gap), cy=y0+Math.floor(i/cols)*(ch+gap);
+      const inRow=Math.min(cols, n-Math.floor(i/cols)*cols), rowW=inRow*cw+(inRow-1)*gap;
+      const cx=(W-rowW)/2 + (i%cols)*(cw+gap), cy=y0+Math.floor(i/cols)*(ch+gap);
       rr(cx,cy,cw,ch,16); ctx.fillStyle='#3b2560'; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle='#d9a8ff'; ctx.stroke();
       text(''+(i+1), cx+cw/2, cy+ch*0.36, Math.min(48,ch*0.4), '#fff');
       for(let k=0;k<3;k++) drawStar(cx+cw/2+(k-1)*Math.min(30,cw*0.22), cy+ch*0.74, Math.min(13,cw*0.1), k<(st[i]||0));
